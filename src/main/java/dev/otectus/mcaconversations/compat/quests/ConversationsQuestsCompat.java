@@ -37,13 +37,23 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
      * events for gossip/memory.
      */
     public static void register() {
-        TalkAboutObjective.TYPE = McaQuestsApi.registerObjective(
-                new ResourceLocation("mcaconversations", "talk_about"), TalkAboutObjective.CODEC);
-        UnlockTopicReward.TYPE = McaQuestsApi.registerReward(
-                new ResourceLocation("mcaconversations", "unlock_topic"), UnlockTopicReward.CODEC);
-        QuestDialogueHooks.setResolver(new QuestVoiceResolver());
-        MinecraftForge.EVENT_BUS.register(new ConversationsQuestsEvents());
-        QuestsBridge.setQueries(new ConversationsQuestsCompat());
+        ConversationsQuestsEvents events = new ConversationsQuestsEvents();
+        try {
+            TalkAboutObjective.TYPE = McaQuestsApi.registerObjective(
+                    new ResourceLocation("mcaconversations", "talk_about"), TalkAboutObjective.CODEC);
+            UnlockTopicReward.TYPE = McaQuestsApi.registerReward(
+                    new ResourceLocation("mcaconversations", "unlock_topic"), UnlockTopicReward.CODEC);
+            QuestDialogueHooks.setResolver(new QuestVoiceResolver());
+            MinecraftForge.EVENT_BUS.register(events);
+            QuestsBridge.setQueries(new ConversationsQuestsCompat());
+        } catch (Throwable t) {
+            try {
+                MinecraftForge.EVENT_BUS.unregister(events);
+            } catch (Throwable ignored) {
+            }
+            QuestsBridge.setQueries(null);
+            throw t;
+        }
         McaConversations.LOGGER.info("MCA: Quests integration: registered talk_about objective, unlock_topic reward, "
                 + "voice resolver, and quest-event subscriber.");
     }

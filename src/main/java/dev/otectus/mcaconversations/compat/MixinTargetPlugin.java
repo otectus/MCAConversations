@@ -90,6 +90,31 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
             "dev.otectus.mcaconversations.mixin.client.HeartsteadInteractGuardMixin";
     static final String HEARTSTEAD_DIALOGUE_UI = "com.delirium.pueblovivo.client.DialogueUi";
 
+    /** Optional Heartstead mixins guarded with ASM signature/shadow verification. */
+    static final String HEARTSTEAD_DIALOGUE_UI_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.HeartsteadDialogueUiMixin";
+    static final String HEARTSTEAD_BUBBLES_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.HeartsteadBubblesMixin";
+    static final String HEARTSTEAD_VOICE_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.HeartsteadVoiceMixin";
+    static final String HEARTSTEAD_GIFTS_MIXIN =
+            "dev.otectus.mcaconversations.mixin.HeartsteadGiftsMixin";
+    static final String HEARTSTEAD_ANIMATOR_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.HeartsteadAnimatorMixin";
+    static final String TOWNSTEAD_RPG_SCREEN_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.TownsteadRpgDialogueScreenMixin";
+    static final String BREEDABLE_REL_MIXIN =
+            "dev.otectus.mcaconversations.mixin.BreedableRelationshipMixin";
+    static final String NETWORK_HANDLER_MIXIN =
+            "dev.otectus.mcaconversations.mixin.NetworkHandlerMixin";
+    static final String QUESTION_MIXIN =
+            "dev.otectus.mcaconversations.mixin.QuestionMixin";
+    static final String DIALOGUES_MIXIN =
+            "dev.otectus.mcaconversations.mixin.DialoguesMixin";
+    static final String INTERACT_SCREEN_CHOICE_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.InteractScreenChoiceMixin";
+    static final String DIALOGUE_LINE_FALLBACK_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.DialogueLineFallbackMixin";
     /** The shapes of {@code followPlayer} this mod has a handler for. */
     public enum FollowShape { VILLAGER, VILLAGER_AND_TIME }
 
@@ -119,7 +144,7 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
         }
         if (TOWNSTEAD_CONFIG_OVERRIDE_MIXIN.equals(mixinClassName)) {
             byte[] bytes = classBytes(owner, targetClassName);
-            return bytes == null || hasIsRpgDialogueEnabled(bytes);
+            return bytes != null && hasIsRpgDialogueEnabled(bytes);
         }
         if (LEGACY_TOWNSTEAD_TALK_MIXIN.equals(mixinClassName)) {
             if (!Boolean.TRUE.equals(present("townstead", TOWNSTEAD_CONFIG))) {
@@ -130,12 +155,136 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
                 return false;
             }
             byte[] screenBytes = classBytes(owner, targetClassName);
-            return screenBytes == null || hasButtonPressedMethod(screenBytes);
+            return hasButtonPressedMethod(screenBytes);
         }
         if (HEARTSTEAD_INTERACT_GUARD_MIXIN.equals(mixinClassName)) {
-            return Boolean.TRUE.equals(present("pueblovivo", HEARTSTEAD_DIALOGUE_UI));
+            if (!Boolean.TRUE.equals(present("pueblovivo", HEARTSTEAD_DIALOGUE_UI))) {
+                return false;
+            }
+            byte[] bytes = classBytes(owner, targetClassName);
+            return bytes == null || verifyMixinContract(mixinClassName, bytes);
         }
-        return !LEGACY_PANEL_MIXIN.equals(mixinClassName) || !Boolean.TRUE.equals(present("townstead", CLIENT_API_V1));
+        if (LEGACY_PANEL_MIXIN.equals(mixinClassName) && Boolean.TRUE.equals(present("townstead", CLIENT_API_V1))) {
+            return false;
+        }
+        byte[] bytes = classBytes(owner, targetClassName);
+        if (bytes != null && !verifyMixinContract(mixinClassName, bytes)) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Verifies ASM method-arity and declared {@code @Shadow} invariants for {@code @Pseudo} mixins
+     * that use {@code @Coerce} or descriptor-less targets so reshaped dependency jars skip cleanly
+     * instead of crashing JVM startup with {@code InvalidInjectionException}.
+     */
+    public static boolean verifyMixinContract(String mixinClassName, byte[] bytes) {
+        if (mixinClassName == null || bytes == null) {
+            return false;
+        }
+        ClassNode node = parseNode(bytes);
+        if (node == null) {
+            return false;
+        }
+        return switch (mixinClassName) {
+            case TOWNSTEAD_RPG_SCREEN_MIXIN ->
+                    hasField(node, "villagerUUID")
+                            && hasField(node, "userInitiatedClose")
+                            && hasExactMethod(node, "closeByUser", false, "()V")
+                            && matchesUniqueArityIfPresent(node, "<init>", false, 1, "V");
+            case HEARTSTEAD_INTERACT_GUARD_MIXIN ->
+                    hasField(node, "dialogQuestionText")
+                            && hasField(node, "inGiftMode")
+                            && matchesUniqueArityIfPresent(node, "<init>", false, 1, "V");
+            case HEARTSTEAD_DIALOGUE_UI_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "before", true, 3, "V")
+                            && matchesUniqueArityIfPresent(node, "after", true, 9, "Ljava/lang/String;")
+                            && matchesUniqueArityIfPresent(node, "click", true, 4, null);
+            case HEARTSTEAD_BUBBLES_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "render", true, 1, "V");
+            case HEARTSTEAD_VOICE_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "blip", true, 3, "V");
+            case HEARTSTEAD_GIFTS_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "onGift", true, 2, "V");
+            case HEARTSTEAD_ANIMATOR_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "animate", true, 7, "V");
+            case BREEDABLE_REL_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "giveGift", false, 3, "V")
+                            && matchesUniqueArityIfPresent(node, "acceptGift", false, 2, "V");
+            case NETWORK_HANDLER_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "sendToPlayer", true, 2, "V")
+                            && matchesUniqueArityIfPresent(node, "sendToServer", true, 1, "V");
+            case QUESTION_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "getValidAnswers", false, 2, "Ljava/util/List;");
+            case DIALOGUES_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "getQuestion", false, 1, null);
+            case INTERACT_SCREEN_CHOICE_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "<init>", false, 1, "V")
+                            && matchesUniqueArityIfPresent(node, "setSpouse", false, 2, "V")
+                            && matchesUniqueArityIfPresent(node, "buttonPressed", false, 1, "V");
+            case DIALOGUE_LINE_FALLBACK_MIXIN ->
+                    matchesUniqueArityIfPresent(node, "handleDialogueQuestionResponse", false, 1, "V");
+            default -> true;
+        };
+    }
+
+    private static ClassNode parseNode(byte[] bytes) {
+        try {
+            ClassNode node = new ClassNode();
+            new org.objectweb.asm.ClassReader(bytes).accept(node, org.objectweb.asm.ClassReader.SKIP_CODE);
+            return node;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static boolean hasField(ClassNode node, String fieldName) {
+        if (node.fields == null) return false;
+        for (org.objectweb.asm.tree.FieldNode f : node.fields) {
+            if (fieldName.equals(f.name)) return true;
+        }
+        return false;
+    }
+
+    private static boolean hasExactMethod(ClassNode node, String methodName, boolean isStatic, String desc) {
+        if (node.methods == null) return false;
+        for (org.objectweb.asm.tree.MethodNode m : node.methods) {
+            boolean mStatic = (m.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0;
+            if (methodName.equals(m.name) && mStatic == isStatic && desc.equals(m.desc)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Returns {@code true} when either no method named {@code methodName} exists (safe for
+     * {@code require = 0}) or exactly one non-bridge method exists with the expected staticness,
+     * parameter count, and optional return descriptor. Returns {@code false} if reshaped or overloaded.
+     */
+    private static boolean matchesUniqueArityIfPresent(
+            ClassNode node, String methodName, boolean isStatic, int expectedArity, String expectedReturnDesc) {
+        if (node.methods == null) return true;
+        int seen = 0;
+        for (org.objectweb.asm.tree.MethodNode m : node.methods) {
+            if (!methodName.equals(m.name)) continue;
+            if ((m.access & org.objectweb.asm.Opcodes.ACC_BRIDGE) != 0
+                    || (m.access & org.objectweb.asm.Opcodes.ACC_SYNTHETIC) != 0) {
+                continue;
+            }
+            boolean mStatic = (m.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0;
+            if (mStatic != isStatic) return false;
+            org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(m.desc);
+            if (args.length != expectedArity) return false;
+            if (expectedReturnDesc != null
+                    && !expectedReturnDesc.equals(org.objectweb.asm.Type.getReturnType(m.desc).getDescriptor())) {
+                return false;
+            }
+            seen++;
+            if (seen > 1) return false;
+        }
+        return true;
     }
 
     /** The mod that ships this target, or null when it is not one this plugin knows how to check. */
@@ -206,7 +355,9 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
             for (org.objectweb.asm.tree.MethodNode method : node.methods) {
                 if (!"followPlayer".equals(method.name)) continue;
                 if ((method.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0) continue;
-                if (!org.objectweb.asm.Type.VOID_TYPE.equals(org.objectweb.asm.Type.getReturnType(method.desc))) continue;
+                if (!org.objectweb.asm.Type.VOID_TYPE.equals(org.objectweb.asm.Type.getReturnType(method.desc))) {
+                    return null;
+                }
                 org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(method.desc);
                 FollowShape shape = args.length == 1 && args[0].getSort() == org.objectweb.asm.Type.OBJECT ? FollowShape.VILLAGER
                         : args.length == 2 && args[0].getSort() == org.objectweb.asm.Type.OBJECT
@@ -279,7 +430,10 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
         }
     }
 
-    /** True when {@code InteractScreen} declares non-static 1-arg {@code buttonPressed}. */
+    /**
+     * True when {@code InteractScreen} declares a unique non-static void 1-object-arg
+     * {@code buttonPressed} method matching {@code InteractScreenLegacyTalkMixin}.
+     */
     public static boolean hasButtonPressedMethod(byte[] bytes) {
         if (bytes == null) {
             return false;
@@ -287,14 +441,22 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
         try {
             ClassNode node = new ClassNode();
             new org.objectweb.asm.ClassReader(bytes).accept(node, org.objectweb.asm.ClassReader.SKIP_CODE);
+            boolean found = false;
             for (org.objectweb.asm.tree.MethodNode method : node.methods) {
-                if ("buttonPressed".equals(method.name)
-                        && (method.access & org.objectweb.asm.Opcodes.ACC_STATIC) == 0
-                        && org.objectweb.asm.Type.getArgumentTypes(method.desc).length == 1) {
-                    return true;
+                if (!"buttonPressed".equals(method.name)
+                        || (method.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0) {
+                    continue;
                 }
+                if (!org.objectweb.asm.Type.VOID_TYPE.equals(org.objectweb.asm.Type.getReturnType(method.desc))) {
+                    return false;
+                }
+                org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(method.desc);
+                if (args.length != 1 || args[0].getSort() != org.objectweb.asm.Type.OBJECT || found) {
+                    return false;
+                }
+                found = true;
             }
-            return false;
+            return found;
         } catch (Throwable t) {
             return false;
         }

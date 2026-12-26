@@ -36,8 +36,13 @@ public record ChoiceReturnC2S(ConversationRef handle, long revision) {
 
     static void handle(ChoiceReturnC2S message, Supplier<NetworkEvent.Context> supplier) {
         NetworkEvent.Context context = supplier.get();
-        context.enqueueWork(() -> ChoiceSelectionService.returnToTopics(context.getSender(),
-                message.handle().sessionId(), message.revision(), message.villagerId()));
+        context.enqueueWork(() -> {
+            net.minecraft.server.level.ServerPlayer sender = context.getSender();
+            if (sender != null) {
+                ChoiceSelectionService.returnToTopics(sender,
+                        message.handle().sessionId(), message.revision(), message.villagerId());
+            }
+        });
         context.setPacketHandled(true);
     }
 }

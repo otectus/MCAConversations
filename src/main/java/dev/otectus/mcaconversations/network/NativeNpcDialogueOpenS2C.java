@@ -28,27 +28,40 @@ public record NativeNpcDialogueOpenS2C(
         List<ChoiceView> choices) {
 
     public record ChoiceView(String choiceId, String labelKey, boolean enabled, boolean onCooldown) {
+        public ChoiceView {
+            DialogueLimits.check("choiceId", choiceId, DialogueLimits.ID);
+            DialogueLimits.check("labelKey", labelKey, DialogueLimits.KEY);
+            if (choiceId.isBlank() || labelKey.isBlank()) throw new IllegalArgumentException("Blank dialogue choice");
+        }
     }
 
     public NativeNpcDialogueOpenS2C {
-        speakerName = speakerName == null ? "" : speakerName;
+        speakerName = DialogueLimits.displayName(speakerName);
         roleBadgeKey = roleBadgeKey == null ? "" : roleBadgeKey;
         nodeId = nodeId == null ? "root" : nodeId;
         promptKey = promptKey == null ? "" : promptKey;
         replyKey = replyKey == null ? "" : replyKey;
         choices = choices == null ? List.of() : List.copyOf(choices);
+        DialogueLimits.check("nodeId", nodeId, DialogueLimits.ID);
+        DialogueLimits.check("promptKey", promptKey, DialogueLimits.KEY);
+        DialogueLimits.check("replyKey", replyKey, DialogueLimits.KEY);
+        DialogueLimits.check("roleBadgeKey", roleBadgeKey, DialogueLimits.KEY);
+        if (choices.size() > DialogueLimits.CHOICES
+                || choices.stream().map(ChoiceView::choiceId).distinct().count() != choices.size()) {
+            throw new IllegalArgumentException("Too many or duplicate dialogue choices");
+        }
     }
 
     public static void encode(NativeNpcDialogueOpenS2C msg, FriendlyByteBuf buf) {
         buf.writeUUID(msg.sessionId);
         buf.writeVarInt(msg.entityId);
         buf.writeUUID(msg.entityUuid);
-        buf.writeUtf(msg.speakerName, 128);
-        buf.writeUtf(msg.roleBadgeKey, 128);
-        buf.writeUtf(msg.nodeId, 64);
+        buf.writeUtf(msg.speakerName, DialogueLimits.KEY);
+        buf.writeUtf(msg.roleBadgeKey, DialogueLimits.KEY);
+        buf.writeUtf(msg.nodeId, DialogueLimits.ID);
         buf.writeVarInt(msg.revision);
-        buf.writeUtf(msg.promptKey, 128);
-        buf.writeUtf(msg.replyKey, 128);
+        buf.writeUtf(msg.promptKey, DialogueLimits.KEY);
+        buf.writeUtf(msg.replyKey, DialogueLimits.KEY);
         buf.writeBoolean(msg.hasBack);
         buf.writeVarInt(msg.choices.size());
         for (ChoiceView choice : msg.choices) {
@@ -63,18 +76,21 @@ public record NativeNpcDialogueOpenS2C(
         UUID sessionId = buf.readUUID();
         int entityId = buf.readVarInt();
         UUID entityUuid = buf.readUUID();
-        String speakerName = buf.readUtf(128);
-        String roleBadgeKey = buf.readUtf(128);
-        String nodeId = buf.readUtf(64);
+        String speakerName = buf.readUtf(DialogueLimits.KEY);
+        String roleBadgeKey = buf.readUtf(DialogueLimits.KEY);
+        String nodeId = buf.readUtf(DialogueLimits.ID);
         int revision = buf.readVarInt();
-        String promptKey = buf.readUtf(128);
-        String replyKey = buf.readUtf(128);
+        String promptKey = buf.readUtf(DialogueLimits.KEY);
+        String replyKey = buf.readUtf(DialogueLimits.KEY);
         boolean hasBack = buf.readBoolean();
-        int count = Math.min(buf.readVarInt(), 32);
+        int count = buf.readVarInt();
+        if (count < 0 || count > DialogueLimits.CHOICES) {
+            throw new io.netty.handler.codec.DecoderException("Invalid NativeNpcDialogueOpenS2C choice count: " + count);
+        }
         List<ChoiceView> choices = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            String cid = buf.readUtf(64);
-            String label = buf.readUtf(128);
+            String cid = buf.readUtf(DialogueLimits.ID);
+            String label = buf.readUtf(DialogueLimits.KEY);
             boolean enabled = buf.readBoolean();
             boolean onCooldown = buf.readBoolean();
             choices.add(new ChoiceView(cid, label, enabled, onCooldown));

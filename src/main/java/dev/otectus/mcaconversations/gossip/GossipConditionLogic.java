@@ -63,7 +63,7 @@ public final class GossipConditionLogic {
         }
         try {
             return findNext(new GossipQuery(EnumSet.allOf(GossipEventType.class),
-                            GossipQuery.DEFAULT_MAX_AGE), villager, player)
+                            GossipQuery.DEFAULT_MAX_AGE), villager, player, false)
                     .filter(gossip -> !gossip.isExternal())
                     .map(gossip -> gossip.nativeEvent().type().jsonName());
         } catch (Throwable t) {
@@ -95,6 +95,11 @@ public final class GossipConditionLogic {
 
     private static Optional<NormalizedGossip> findNext(GossipQuery query, Entity villager,
                                                        ServerPlayer player) {
+        return findNext(query, villager, player, true);
+    }
+
+    private static Optional<NormalizedGossip> findNext(GossipQuery query, Entity villager,
+                                                       ServerPlayer player, boolean includeExternal) {
         if (!McaConversationsConfig.COMMON.enableGossip.get()) {
             return Optional.empty();
         }
@@ -121,7 +126,9 @@ public final class GossipConditionLogic {
                                 || !protectedSubjectsClear(player, e))
                 .map(NormalizedGossip::ofNative)
                 .ifPresent(candidates::add);
-        candidates.addAll(untoldExternal(villager, player, query.types(), maxAge));
+        if (includeExternal) {
+            candidates.addAll(untoldExternal(villager, player, query.types(), maxAge));
+        }
         return NormalizedGossip.newest(candidates);
     }
 

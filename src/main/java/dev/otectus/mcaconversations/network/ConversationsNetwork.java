@@ -349,12 +349,15 @@ public final class ConversationsNetwork {
      */
     public static void sendClosed(ServerPlayer player, ConversationRef handle,
                                   dev.otectus.mcaconversations.conversation.CloseReason reason) {
-        if (player == null || player.hasDisconnected()) {
+        if (player == null) {
+            return;
+        }
+        dev.otectus.mcaconversations.conversation.DynamicAudienceService.onConversationClosed(
+                player, handle, reason == null ? "closed" : reason.name().toLowerCase(java.util.Locale.ROOT));
+        if (player.hasDisconnected()) {
             return;
         }
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ConversationClosedS2C(handle, reason));
-        dev.otectus.mcaconversations.conversation.DynamicAudienceService.onConversationClosed(
-                player, handle, reason == null ? "closed" : reason.name().toLowerCase(java.util.Locale.ROOT));
     }
 
     public static void sendOffer(ServerPlayer player, ChoiceOfferS2C offer) {

@@ -52,10 +52,10 @@ public final class DeliveryReceipts {
     }
 
     static void emit(DeliveryReceipt receipt) {
-        Runnable onDelivered = receipt.context().intent().onDelivered();
-        if (onDelivered != null) {
+        DeliveryIntent intent = receipt.context() == null ? null : receipt.context().intent();
+        if (intent != null) {
             try {
-                onDelivered.run();
+                intent.fireDelivered();
             } catch (Throwable t) {
                 McaConversations.LOGGER.debug("delivery follow-up failed; the line itself was delivered", t);
             }

@@ -130,6 +130,14 @@ public enum VoiceFamily {
      * gets the least-decorated voice rather than a guess at a temperament nobody described.
      */
     public static VoiceFamily of(String rawPersonality) {
+        try {
+            var override = dev.otectus.mcaconversations.interiority.Interiority.profile(rawPersonality).voiceFamily();
+            if (override.isPresent()) {
+                return override.get();
+            }
+        } catch (Throwable ignored) {
+            // Content bundle not yet initialized in early startup or isolated tests.
+        }
         VoiceFamily direct = BY_PERSONALITY.get(Personalities.normalize(rawPersonality));
         if (direct != null) {
             return direct;

@@ -50,6 +50,7 @@ public final class ConversationCameraController {
     private static float smoothedYaw;
     private static float smoothedPitch;
     private static boolean hadPose;
+    private static long lastFrameNanos;
     private static int consecutiveCameraFailures;
     private static boolean autoFallbackTriggered;
     private static double lastTargetEyeHeight = 1.62D;
@@ -61,6 +62,7 @@ public final class ConversationCameraController {
         blendProgress = 0.0F;
         smoothedCamPos = null;
         hadPose = false;
+        lastFrameNanos = 0L;
         lastTargetEyeHeight = 1.62D;
     }
 
@@ -223,16 +225,24 @@ public final class ConversationCameraController {
             double smoothRate = ClientChoiceController.motionMode() == McaConversationsConfig.MotionMode.REDUCED
                     ? Math.min(1.0D, McaConversationsConfig.cinematicSmoothness() * 1.8D)
                     : McaConversationsConfig.cinematicSmoothness();
+            long nowNanos = System.nanoTime();
             if (!hadPose || smoothedCamPos == null) {
                 smoothedCamPos = blendedPos;
                 smoothedYaw = targetYaw;
                 smoothedPitch = targetPitch;
                 hadPose = true;
             } else {
-                smoothedCamPos = smoothedCamPos.lerp(blendedPos, smoothRate);
-                smoothedYaw = Mth.rotLerp((float) smoothRate, smoothedYaw, targetYaw);
-                smoothedPitch = Mth.lerp((float) smoothRate, smoothedPitch, targetPitch);
+                // Frame-rate-independent exponential smoothing normalized to 20 Hz reference ticks.
+                double dtSec = lastFrameNanos == 0L ? 0.016D
+                        : Mth.clamp((nowNanos - lastFrameNanos) / 1.0E9D, 0.001D, 0.1D);
+                double clampedRate = Mth.clamp(smoothRate, 0.02D, 0.999D);
+                double alpha = clampedRate >= 0.995D ? 1.0D
+                        : 1.0D - Math.pow(1.0D - clampedRate, dtSec * 20.0D);
+                smoothedCamPos = smoothedCamPos.lerp(blendedPos, alpha);
+                smoothedYaw = Mth.rotLerp((float) alpha, smoothedYaw, targetYaw);
+                smoothedPitch = Mth.lerp((float) alpha, smoothedPitch, targetPitch);
             }
+            lastFrameNanos = nowNanos;
             posSetter.set(smoothedCamPos.x, smoothedCamPos.y, smoothedCamPos.z);
             rotSetter.set(smoothedYaw, smoothedPitch);
             consecutiveCameraFailures = 0;
@@ -339,12 +349,14 @@ public final class ConversationCameraController {
             Vec3 speakerPos = null;
             double speakerHeight = 1.62D;
             int count = 0;
-            for (Entity entity : mc.level.entitiesForRendering()) {
-                if (ids.contains(entity.getUUID())) {
+            for (UUID id : ids) {
+                Entity entity = dev.otectus.mcaconversations.client.ClientPresentation
+                        .findLoadedEntity(mc.level, id);
+                if (entity != null) {
                     Vec3 pos = entity.getEyePosition(partialTick);
                     sum = sum.add(pos);
                     count++;
-                    if (activeSpeakerId != null && activeSpeakerId.equals(entity.getUUID())) {
+                    if (activeSpeakerId != null && activeSpeakerId.equals(id)) {
                         speakerPos = pos;
                         speakerHeight = entity.getEyeHeight();
                     }
@@ -362,11 +374,11 @@ public final class ConversationCameraController {
         if (activeSpeakerId == null) {
             return null;
         }
-        for (Entity entity : mc.level.entitiesForRendering()) {
-            if (activeSpeakerId.equals(entity.getUUID())) {
-                lastTargetEyeHeight = entity.getEyeHeight();
-                return entity.getEyePosition(partialTick);
-            }
+        Entity entity = dev.otectus.mcaconversations.client.ClientPresentation
+                .findLoadedEntity(mc.level, activeSpeakerId);
+        if (entity != null) {
+            lastTargetEyeHeight = entity.getEyeHeight();
+            return entity.getEyePosition(partialTick);
         }
         return null;
     }

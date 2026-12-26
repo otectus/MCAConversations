@@ -42,14 +42,14 @@ public final class TopicGate {
         if (!dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(villager, player)) return false;
         if (entry.townstead() && !dev.otectus.mcaconversations.compat.Townstead.contentEnabled()) return false;
         if (entry.townstead() && !TownsteadTopics.systemsOn(entry.id())) return false;
-        if (entry.heartstead() && !allowsHeartsteadSubFeature(entry.id())) return false;
-        if (entry.vampirism() && !allowsVampirismTopic(entry.id(), villager, player)) return false;
+        if (entry.heartstead() && !allowsHeartsteadSubFeature(entry.id(), entry.subGate().orElse(null))) return false;
+        if (entry.vampirism() && !allowsVampirismTopic(entry.id(), entry.subGate().orElse(null), villager, player)) return false;
         if (entry.werewolves() && !allowsWerewolvesTopic(entry.id(), villager, player)) return false;
         if (entry.romanticExpansion() && (!dev.otectus.mcaconversations.compat.RomanticExpansion.active()
                 || !dev.otectus.mcaconversations.McaConversationsConfig.romanticExpansionDialogueTopics())) {
             return false;
         }
-        if (entry.socialExpansion() && !allowsSocialExpansionTopic(entry.id(), villager, player)) {
+        if (entry.socialExpansion() && !allowsSocialExpansionTopic(entry.id(), entry.subGate().orElse(null), villager, player)) {
             return false;
         }
         if (entry.kingdomGate().map(gate -> KingdomBridge.allows(gate, player, villager)).orElse(true) == false) {
@@ -104,8 +104,32 @@ public final class TopicGate {
 
     /** Sub-feature gate for Heartstead topic packs based on topic id prefix. */
     public static boolean allowsHeartsteadSubFeature(String topicId) {
+        return allowsHeartsteadSubFeature(topicId, null);
+    }
+
+    /** Sub-feature gate for Heartstead topic packs based on explicit {@code sub_gate} or topic id prefix. */
+    public static boolean allowsHeartsteadSubFeature(String topicId, @javax.annotation.Nullable String subGate) {
         if (!dev.otectus.mcaconversations.compat.Heartstead.active()) {
             return false;
+        }
+        if (subGate != null && !subGate.isBlank()) {
+            return switch (subGate) {
+                case "heartstead:needs" -> dev.otectus.mcaconversations.McaConversationsConfig.heartsteadNeedsSync();
+                case "heartstead:daily_life", "heartstead:schedule" ->
+                        dev.otectus.mcaconversations.McaConversationsConfig.heartsteadScheduleAwareness();
+                case "heartstead:relationships" ->
+                        dev.otectus.mcaconversations.McaConversationsConfig.heartsteadRelationshipSync();
+                case "heartstead:restaurants", "heartstead:businesses" ->
+                        dev.otectus.mcaconversations.McaConversationsConfig.heartsteadBusinessesEnabled();
+                case "heartstead:pets", "heartstead:pets_zoo" ->
+                        dev.otectus.mcaconversations.McaConversationsConfig.heartsteadPetsZooEnabled();
+                case "heartstead:settlement", "heartstead:settlements" ->
+                        dev.otectus.mcaconversations.McaConversationsConfig.heartsteadSettlementsEnabled();
+                case "heartstead:favors", "heartstead:quests" ->
+                        dev.otectus.mcaconversations.McaConversationsConfig.heartsteadQuestsEnabled();
+                case "heartstead:rpg" -> dev.otectus.mcaconversations.McaConversationsConfig.heartsteadRpgEnabled();
+                default -> true;
+            };
         }
         if (topicId == null) {
             return true;
@@ -139,6 +163,7 @@ public final class TopicGate {
 
     private static boolean allowsSocialExpansionTopic(
             String topicId,
+            @javax.annotation.Nullable String subGate,
             net.minecraft.world.entity.Entity villager,
             @javax.annotation.Nullable ServerPlayer player) {
         if (player == null || !dev.otectus.mcaconversations.compat.SocialExpansion.active()) {
@@ -148,7 +173,9 @@ public final class TopicGate {
         if (!snap.hasContact() || snap.deceased()) {
             return false;
         }
-        if (topicId != null && topicId.startsWith("social_expansion_repair")) {
+        boolean repairGate = "social_expansion:repair".equals(subGate)
+                || (subGate == null && topicId != null && topicId.startsWith("social_expansion_repair"));
+        if (repairGate) {
             return dev.otectus.mcaconversations.McaConversationsConfig.socialExpansionConflictIntegration()
                     && (snap.tension() > 0 || dev.otectus.mcaconversations.social.socialexpansion
                     .SocialExpansionEventIngest.evaluateCondition("reconciled_checkin_ready", villager, player));
@@ -162,6 +189,7 @@ public final class TopicGate {
 
     private static boolean allowsVampirismTopic(
             String topicId,
+            @javax.annotation.Nullable String subGate,
             net.minecraft.world.entity.Entity villager,
             @javax.annotation.Nullable net.minecraft.world.entity.player.Player player) {
         if (!dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.topicsEnabled()) {
@@ -170,6 +198,15 @@ public final class TopicGate {
         var snap = dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.snapshot(villager, player);
         if (!snap.loaded()) {
             return false;
+        }
+        if ("vampirism:vampire".equals(subGate)) {
+            return snap.speakerIsVampire();
+        }
+        if ("vampirism:hunter".equals(subGate)) {
+            return snap.speakerIsHunter();
+        }
+        if ("vampirism:non_vampire".equals(subGate)) {
+            return !snap.speakerIsVampire();
         }
         if ("vampirism_night_routine".equals(topicId)) {
             return snap.speakerIsVampire();

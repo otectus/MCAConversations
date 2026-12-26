@@ -103,9 +103,19 @@ public final class KingdomsCinematicExtension implements CinematicGuiExtensionSp
             List<DynamicAudiencePageS2C.OptionPayload> catOptions = cat.options();
             for (int rowIdx = 0; rowIdx < catOptions.size(); rowIdx++) {
                 DynamicAudiencePageS2C.OptionPayload row = catOptions.get(rowIdx);
-                Component label = Component.literal(row.label());
-                Component subtitle = row.subtitle().isBlank() ? Component.empty() : Component.literal(row.subtitle());
-                Component disabledReason = row.disabledReason().isBlank() ? Component.empty() : Component.literal(row.disabledReason());
+                Component label = Component.literal(
+                        dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                                .resolveAudienceText(row.label()));
+                Component subtitle = row.subtitle().isBlank()
+                        ? Component.empty()
+                        : Component.literal(
+                                dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                                        .resolveAudienceText(row.subtitle()));
+                Component disabledReason = row.disabledReason().isBlank()
+                        ? Component.empty()
+                        : Component.literal(
+                                dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                                        .resolveAudienceText(row.disabledReason()));
                 String badge = badges ? row.badgeText() : "";
                 if (badge.isEmpty() && badges && row.requiresConfirmation()) {
                     badge = Component.translatable("gui.mcaconversations.kingdoms.badge.confirm").getString();

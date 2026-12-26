@@ -19,19 +19,20 @@ public record NativeNpcDialogueSelectC2S(
 
     public NativeNpcDialogueSelectC2S {
         choiceId = choiceId == null ? "" : choiceId;
+        DialogueLimits.check("choiceId", choiceId, DialogueLimits.ID);
     }
 
     public static void encode(NativeNpcDialogueSelectC2S msg, FriendlyByteBuf buf) {
         buf.writeUUID(msg.sessionId);
         buf.writeVarInt(msg.revision);
-        buf.writeUtf(msg.choiceId, 64);
+        buf.writeUtf(msg.choiceId, DialogueLimits.ID);
         buf.writeBoolean(msg.closeOnly);
     }
 
     public static NativeNpcDialogueSelectC2S decode(FriendlyByteBuf buf) {
         UUID sessionId = buf.readUUID();
         int revision = buf.readVarInt();
-        String choiceId = buf.readUtf(64);
+        String choiceId = buf.readUtf(DialogueLimits.ID);
         boolean closeOnly = buf.readBoolean();
         return new NativeNpcDialogueSelectC2S(sessionId, revision, choiceId, closeOnly);
     }

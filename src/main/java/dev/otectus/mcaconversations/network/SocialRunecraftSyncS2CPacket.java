@@ -133,14 +133,23 @@ public record SocialRunecraftSyncS2CPacket(
         buf.writeUtf(m.activeSettlementName(), 96);
     }
 
+    private static int readBoundedCount(FriendlyByteBuf buf, String label) {
+        int count = buf.readVarInt();
+        if (count < 0 || count > MAX_LIST_ITEMS) {
+            throw new io.netty.handler.codec.DecoderException(
+                    "Invalid SocialRunecraftSyncS2CPacket " + label + " count: " + count);
+        }
+        return count;
+    }
+
     static SocialRunecraftSyncS2CPacket decode(FriendlyByteBuf buf) {
-        int sSize = Math.min(MAX_LIST_ITEMS, Math.max(0, buf.readVarInt()));
+        int sSize = readBoundedCount(buf, "standing");
         List<StandingSummaryEntry> standing = new ArrayList<>(sSize);
         for (int i = 0; i < sSize; i++) {
             standing.add(new StandingSummaryEntry(
                     buf.readUtf(64), buf.readUtf(64), buf.readUtf(128), buf.readBoolean()));
         }
-        int rSize = Math.min(MAX_LIST_ITEMS, Math.max(0, buf.readVarInt()));
+        int rSize = readBoundedCount(buf, "returnCards");
         List<ReturnCardEntry> cards = new ArrayList<>(rSize);
         for (int i = 0; i < rSize; i++) {
             cards.add(new ReturnCardEntry(
@@ -149,12 +158,12 @@ public record SocialRunecraftSyncS2CPacket(
         }
         boolean dnd = buf.readBoolean();
         boolean quietHours = buf.readBoolean();
-        int mSize = Math.min(MAX_LIST_ITEMS, Math.max(0, buf.readVarInt()));
+        int mSize = readBoundedCount(buf, "mutedSettlements");
         List<String> muted = new ArrayList<>(mSize);
         for (int i = 0; i < mSize; i++) {
             muted.add(buf.readUtf(64));
         }
-        int aSize = Math.min(MAX_LIST_ITEMS, Math.max(0, buf.readVarInt()));
+        int aSize = readBoundedCount(buf, "activeMicroChoiceIds");
         List<String> choices = new ArrayList<>(aSize);
         for (int i = 0; i < aSize; i++) {
             choices.add(buf.readUtf(64));

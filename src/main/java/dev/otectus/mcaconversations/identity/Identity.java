@@ -233,7 +233,7 @@ public final class Identity {
         long worldSeed = overworld == null ? 0L : overworld.getSeed();
         long seed = VillagerIdentityGenerator.seedFor(worldSeed, villager.getUUID());
 
-        String age = McaCompat.getAgeGroup(villager).orElse(null);
+        String age = McaCompat.ageGroup(villager).id();
         String professionId = McaCompat.getProfessionId(villager).orElse(null);
         ProfessionProfile profile = ProfessionProfileLoader.profile(professionId,
                 McaCompat.getProfessionText(villager).map(c -> c.getString()).orElse("villager"));

@@ -25,7 +25,7 @@ public final class NoveltyLedgerSavedData extends SavedData {
     }
 
     public static NoveltyLedgerSavedData get(MinecraftServer server) {
-        long today = server.overworld().getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
         return server.overworld().getDataStorage().computeIfAbsent(
                 tag -> new NoveltyLedgerSavedData(NoveltyLedger.load(tag, today)),
                 () -> {
@@ -40,7 +40,7 @@ public final class NoveltyLedgerSavedData extends SavedData {
         if (server == null || server.overworld() == null) {
             return Optional.empty();
         }
-        long today = server.overworld().getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
         return Optional.ofNullable(server.overworld().getDataStorage().get(
                 tag -> new NoveltyLedgerSavedData(NoveltyLedger.load(tag, today)), DATA_NAME));
     }

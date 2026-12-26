@@ -233,6 +233,10 @@ public final class Relationships {
             deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.TRUST, 0.02F);
             deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.AFFECTION, 0.015F);
         }
+        if (explicitRomantic) {
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.ROMANTIC_INTEREST,
+                    tag.contains("special_gift") ? 0.12F : 0.08F);
+        }
         dev.otectus.mcaconversations.social.relationship.RelationshipService.applyInteraction(
                 villager, player, tag, deltas, explicitRomantic);
         // Contextual neighbor role once a home-village resident has been met across multiple days.

@@ -16023,11 +16023,9 @@
       "keywords": {
         "planks": 1.8,
         "timber": 1.8,
-        "grab": 0.8,
         "ill": 0.8,
-        "help": 0.8,
-        "patch": 0.8,
         "bring": 0.8,
+        "patch": 0.8,
         "let": 0.8,
         "fetch": 0.8
       },
@@ -16036,10 +16034,10 @@
         "timber"
       ],
       "phrases": [
-        "grab the timber ill help you patch it",
+        "ill bring planks to patch it",
         "i can bring planks for that",
         "let me fetch timber",
-        "separa a madeira que eu te ajudo"
+        "eu trago tabuas pra remendar"
       ],
       "category": "topics"
     },
@@ -17862,19 +17860,21 @@
         "coin": 1.8,
         "cover": 1.8,
         "pay": 1.8,
-        "owe": 0.8,
+        "emerald": 1.8,
         "owed": 0.8
       },
       "requiresAny": [
         "coin",
         "cover",
-        "pay"
+        "pay",
+        "emerald"
       ],
       "phrases": [
-        "i can cover what they owe you",
+        "i can cover it with an emerald",
         "i can cover the coin you are owed",
         "let me pay you the coin",
-        "posso cobrir o que eles te devem"
+        "i can cover it with an emerald",
+        "posso cobrir isso com uma esmeralda"
       ],
       "category": "topics"
     },
@@ -18574,8 +18574,9 @@
         "went": 1.8,
         "ask": 0.8,
         "ill": 0.8,
-        "check": 0.8,
         "back": 0.8,
+        "within": 0.8,
+        "days": 0.8,
         "tell": 0.8,
         "after": 0.8
       },
@@ -18585,10 +18586,10 @@
         "went"
       ],
       "phrases": [
-        "go ask this week ill check back",
+        "go ask ill come back within 4 days",
         "ill come back and ask how it went",
         "go this week and tell me after",
-        "vai la essa semana depois eu cobro"
+        "vai la perguntar volto em ate 4 dias"
       ],
       "category": "topics"
     },
@@ -18928,21 +18929,23 @@
       "keywords": {
         "coin": 1.8,
         "contribute": 1.8,
-        "throw": 0.8,
-        "some": 0.8,
-        "put": 0.8,
+        "emerald": 1.8,
         "toward": 0.8,
-        "let": 0.8
+        "put": 0.8,
+        "let": 0.8,
+        "pitch": 0.8
       },
       "requiresAny": [
         "coin",
-        "contribute"
+        "contribute",
+        "emerald"
       ],
       "phrases": [
-        "i can throw some coin at it",
+        "i can contribute an emerald toward it",
         "i can put coin toward it",
         "let me contribute coin",
-        "posso botar umas moedas nisso"
+        "i can pitch in an emerald",
+        "posso contribuir com uma esmeralda"
       ],
       "category": "topics"
     },

@@ -89,6 +89,8 @@ class ContentStagingTest {
             case CONVERSATION_ATTENTION -> """
                     {"schema_version": 1, "provider": "mcaconversations:continuation",
                      "category": "mcaconversations:follow_up"}""";
+            case SUPERNATURAL_DIALOGUES -> """
+                    {"npc_type":"hunter","role_badge":"badge","nodes":{"root":{"prompts":[{"prompt":"hello"}]}}}""";
             case SOCIAL_DIALOGUES -> """
                     {"topics": {"probe_social": {"domain": "everyday", "entry_node": "start",
                      "nodes": {"start": {"phrase": "conversations.social.probe"}}}}}""";
@@ -108,6 +110,7 @@ class ContentStagingTest {
             case COMMITMENT_TEMPLATES -> "commitments";
             case TOWNSTEAD_HOLIDAYS -> "holidays";
             case SOCIAL_DIALOGUES -> "topics";
+            case SUPERNATURAL_DIALOGUES -> "nodes";
             case CONVERSATION_EXPRESSIONS, EXPRESSION_PROFILES, CONVERSATION_ATTENTION -> "schema_version";
         };
     }
@@ -162,6 +165,10 @@ class ContentStagingTest {
                         valid(ContentSection.CONVERSATION_CATALOG))
                 .run();
 
+        if (section == ContentSection.SOCIAL_DIALOGUES || section == ContentSection.SUPERNATURAL_DIALOGUES) {
+            assertFalse(outcome.committedNow(), "Dialogue documents require their declared root schema");
+            return;
+        }
         assertTrue(outcome.committedNow(),
                 section + ": the beat directory legitimately holds files with only replies in them");
     }

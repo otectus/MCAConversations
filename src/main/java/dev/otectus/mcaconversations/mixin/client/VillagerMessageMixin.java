@@ -98,14 +98,15 @@ public abstract class VillagerMessageMixin {
     @Unique
     private transient MutableComponent mcaconversations$message;
 
-    @Inject(method = "<init>", at = @At("RETURN"), require = 0)
+    @Inject(method = "<init>(Lnet/minecraft/network/chat/MutableComponent;Lnet/minecraft/network/chat/MutableComponent;Ljava/util/UUID;)V",
+            at = @At("RETURN"), require = 0)
     private void mcaconversations$keepOriginals(MutableComponent prefix, MutableComponent message,
                                                 UUID uuid, CallbackInfo ci) {
         this.mcaconversations$prefix = prefix;
         this.mcaconversations$message = message;
     }
 
-    @Inject(method = "getMessage", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getMessage()Lnet/minecraft/network/chat/MutableComponent;", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$reuseResolvedMessage(CallbackInfoReturnable<MutableComponent> cir) {
         try {
             ClientDiagnostics.fired(ClientDiagnostics.Hook.VILLAGER_MESSAGE);
@@ -138,7 +139,7 @@ public abstract class VillagerMessageMixin {
         }
     }
 
-    @Inject(method = "getContent", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "getContent()Lnet/minecraft/network/chat/MutableComponent;", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$reuseResolvedContent(CallbackInfoReturnable<MutableComponent> cir) {
         try {
             if (!mcaconversations$ensureParsed()) {

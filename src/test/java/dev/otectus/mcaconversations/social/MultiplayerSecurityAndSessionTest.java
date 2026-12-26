@@ -38,10 +38,13 @@ class MultiplayerSecurityAndSessionTest {
 
     @Test
     void rejectsSpoofedActionsWithNullSenderOrNonParticipantUuid() {
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () ->
+                new SocialJournalActionC2SPacket(SocialJournalActionC2SPacket.Action.INVITATION_ACCEPT,
+                        Optional.of(UUID.randomUUID()), "x".repeat(129)));
         SocialJournalActionC2SPacket packet = new SocialJournalActionC2SPacket(
                 SocialJournalActionC2SPacket.Action.INVITATION_ACCEPT,
                 Optional.of(UUID.randomUUID()),
-                "x".repeat(256));
+                "x".repeat(128));
         assertEquals(SocialJournalActionC2SPacket.MAX_ARGUMENT_LENGTH, packet.argument().length());
         assertFalse(SocialJournalActionC2SPacket.executeServer(null, packet));
 

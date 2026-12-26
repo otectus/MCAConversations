@@ -38,3 +38,16 @@
     - With MCA: Kingdoms `0.6.0+`, switch governance categories, enter inline input, open Task Hub / War Room via specialist handoff, and return; confirm no stale pages persist across disconnect/rejoin and specialist screens do not open twice.
 13. **Client Trace Diagnostics**:
     - Run `/conversations client trace on`, converse with a villager, run `/conversations client trace dump` and `/conversations client diagnose`, and confirm zero villager/player names or dialogue text appear in the trace.
+
+## 2.1.4 Opening a conversation
+
+Automated in packaged clients, on either loader (`tools/interaction/runtime.gradle` builds the harness jar with `interactionRuntimeJar`):
+
+```bash
+python3 tools/interaction/run_client.py ... --mod <Conversations jar> --mod <MCA jar> --mod <harness jar> --property interaction.talk=true
+```
+
+- `interaction.talk=true` covers ordinary opens, the hub and three topics, MCA's own replies, a tired villager, a stalled server, missing and failing dialogue data, a menu without a Talk button, `/reload` and forged answers. With MCA: Mob Compatibility installed it also covers a character who refuses to talk. The results are in `TALK_REPORT.txt`.
+- Add `interaction.talkStyles=true` for the other dialogue styles, for `cinematicAutoOpenDialogue = false` and for `keepDialogueGuiOpen = false`.
+- `--connect host:port` joins a server instead. Run two clients whose players are operators, the second with `--player` and `interaction.second=true`.
+- `interaction.captureOnly=true` records the results of an older release without failing on them.

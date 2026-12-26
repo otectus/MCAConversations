@@ -90,6 +90,16 @@ public final class PersonalityVector {
         String mca = Personalities.canonical(rawMcaPersonality);
         applyMcaBaseline(vec, mca);
 
+        try {
+            Map<PersonalityDimension, Float> customVec = dev.otectus.mcaconversations.interiority.Interiority
+                    .profile(rawMcaPersonality).personalityVector();
+            if (!customVec.isEmpty()) {
+                customVec.forEach((dim, val) -> add(vec, dim, val == null ? 0.0F : val));
+            }
+        } catch (Throwable ignored) {
+            // Content bundle unavailable in isolated unit tests.
+        }
+
         if (identity != null) {
             applyIdentityModulation(vec, identity);
             identity.personalityOverrides().forEach((key, val) ->
@@ -162,20 +172,38 @@ public final class PersonalityVector {
                 add(vec, PersonalityDimension.GENEROSITY, 0.35F);
                 add(vec, PersonalityDimension.LOYALTY, 0.30F);
             }
-            case "sensitive", "gloomy" -> {
-                add(vec, PersonalityDimension.EMPATHY, 0.35F);
-                add(vec, PersonalityDimension.RESERVEDNESS, 0.25F);
-                add(vec, PersonalityDimension.CONFIDENCE, -0.20F);
+            case "peaceful" -> {
+                add(vec, PersonalityDimension.PATIENCE, 0.35F);
+                add(vec, PersonalityDimension.EMPATHY, 0.25F);
+                add(vec, PersonalityDimension.SUSPICION, -0.25F);
+                add(vec, PersonalityDimension.RISK_TOLERANCE, -0.15F);
+            }
+            case "sensitive" -> {
+                add(vec, PersonalityDimension.EMPATHY, 0.40F);
+                add(vec, PersonalityDimension.RESERVEDNESS, 0.20F);
+                add(vec, PersonalityDimension.CONFIDENCE, -0.15F);
+            }
+            case "gloomy" -> {
+                add(vec, PersonalityDimension.RESERVEDNESS, 0.30F);
+                add(vec, PersonalityDimension.CONFIDENCE, -0.35F);
+                add(vec, PersonalityDimension.HUMOR, -0.25F);
+                add(vec, PersonalityDimension.PATIENCE, 0.10F);
             }
             case "flirty" -> {
                 add(vec, PersonalityDimension.SOCIABILITY, 0.35F);
                 add(vec, PersonalityDimension.EXPRESSIVENESS, 0.35F);
                 add(vec, PersonalityDimension.FORMALITY, -0.25F);
             }
-            case "serious", "greedy" -> {
-                add(vec, PersonalityDimension.FORMALITY, 0.30F);
-                add(vec, PersonalityDimension.AMBITION, 0.35F);
-                add(vec, PersonalityDimension.HUMOR, -0.20F);
+            case "greedy" -> {
+                add(vec, PersonalityDimension.AMBITION, 0.40F);
+                add(vec, PersonalityDimension.SUSPICION, 0.30F);
+                add(vec, PersonalityDimension.GENEROSITY, -0.40F);
+                add(vec, PersonalityDimension.FORMALITY, 0.10F);
+            }
+            case "serious" -> {
+                add(vec, PersonalityDimension.FORMALITY, 0.35F);
+                add(vec, PersonalityDimension.AMBITION, 0.30F);
+                add(vec, PersonalityDimension.HUMOR, -0.25F);
             }
             default -> {
                 // Neutral MCA personality keeps purely seed-individualized spread.

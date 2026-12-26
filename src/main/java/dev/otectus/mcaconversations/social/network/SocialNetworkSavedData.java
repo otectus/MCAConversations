@@ -24,6 +24,7 @@ import java.util.UUID;
 public final class SocialNetworkSavedData extends SavedData {
 
     private static final String DATA_NAME = "mcaconversations_social_network";
+    public static final int MAX_VILLAGERS = 4096;
 
     private record EdgeKey(UUID a, UUID b) implements Comparable<EdgeKey> {
         static EdgeKey of(UUID u1, UUID u2) {
@@ -71,6 +72,7 @@ public final class SocialNetworkSavedData extends SavedData {
         EdgeKey key = EdgeKey.of(u1, u2);
         NpcRelationEdge existing = edges.get(key);
         if (existing == null) {
+            ensureVillagerCapacity(key.a(), key.b());
             enforceHardDegreeCap(key.a(), SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD);
             enforceHardDegreeCap(key.b(), SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD);
             existing = new NpcRelationEdge(key.a(), key.b(), day);
@@ -179,10 +181,27 @@ public final class SocialNetworkSavedData extends SavedData {
         }
     }
 
+    private void ensureVillagerCapacity(UUID keepA, UUID keepB) {
+        while (adjacency.size() >= MAX_VILLAGERS) {
+            UUID victim = null;
+            for (UUID id : adjacency.keySet()) {
+                if (!id.equals(keepA) && !id.equals(keepB)) {
+                    victim = id;
+                    break;
+                }
+            }
+            if (victim == null) {
+                return;
+            }
+            removeVillager(victim);
+        }
+    }
+
     public NpcRelationEdge getOrCreateEdge(UUID u1, UUID u2, long day) {
         EdgeKey key = EdgeKey.of(u1, u2);
         NpcRelationEdge existing = edges.get(key);
         if (existing == null) {
+            ensureVillagerCapacity(key.a(), key.b());
             enforceHardDegreeCap(key.a(), SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD);
             enforceHardDegreeCap(key.b(), SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD);
             existing = new NpcRelationEdge(key.a(), key.b(), day);
@@ -223,6 +242,9 @@ public final class SocialNetworkSavedData extends SavedData {
                 NpcRelationEdge edge = NpcRelationEdge.load(list.getCompound(i));
                 if (edge != null) {
                     EdgeKey key = EdgeKey.of(edge.villagerA(), edge.villagerB());
+                    if (data.edges.containsKey(key)) {
+                        continue;
+                    }
                     if (data.degreeOf(key.a()) >= SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD
                             || data.degreeOf(key.b()) >= SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD) {
                         continue;

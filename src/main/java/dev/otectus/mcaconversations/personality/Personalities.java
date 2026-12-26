@@ -31,7 +31,7 @@ public final class Personalities {
      * is deliberately absent: it is a sentinel, never rolled onto a villager, and MCA's resolver
      * falls back to it only when an id fails to parse.
      */
-    public static final Set<String> CANONICAL = Collections.unmodifiableSet(new LinkedHashSet<>(Set.of(
+    public static final Set<String> CANONICAL = Collections.unmodifiableSet(new LinkedHashSet<>(java.util.List.of(
             "confident", "peppy", "friendly", "flirty", "playful", "gloomy", "sensitive", "greedy",
             "odd", "crabby", "extroverted", "introverted", "relaxed", "anxious", "peaceful", "upbeat")));
 

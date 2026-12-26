@@ -13,7 +13,7 @@
       "nav_title": "Getting Started",
       "section": "players",
       "order": 1,
-      "summary": "Supported CurseForge versions and loaders (2.0.4 on Forge 1.20.1 & NeoForge 1.21.1, plus in-repo Fabric 26.2 notes), dependencies, Journal (J), CINEMATIC cards, and your first 10 minutes."
+      "summary": "Supported CurseForge releases (2.1.3 on Forge 1.20.1 & NeoForge 1.21.1, Protocol 13), MCA Reborn dependencies, Social Journal (J), CINEMATIC cards, and your first 10 minutes."
     },
     {
       "file": "BRANCHING_DIALOGUE.md",
@@ -22,7 +22,7 @@
       "nav_title": "Branching Dialogue",
       "section": "players",
       "order": 2,
-      "summary": "The Conversations hub, 80 catalog topics, 51 modular social_dialogues themes across 11 packs, 12 phases, 7 player attitudes, initiative, and CINEMATIC cards."
+      "summary": "The Conversations hub, all 87 catalog topics (including Kingdoms governance, Heartstead, MobCompat, and supernatural packs), 57 modular social_dialogues themes across 13 packs, 12 phases, 7 attitudes, and CINEMATIC cards."
     },
     {
       "file": "CHAT_MODE.md",
@@ -31,7 +31,7 @@
       "nav_title": "Chat Mode",
       "section": "players",
       "order": 3,
-      "summary": "Deterministic typed chat with villagers, name and look-at addressing, approach greetings, GroupConversationManager multi-participant sessions, and TTS options."
+      "summary": "Deterministic EN/PT typed chat with villagers, name and look-at addressing, approach greetings, GroupConversationManager multi-participant sessions, overhead spoken-line bubbles, and TTS options."
     },
     {
       "file": "RELATIONSHIPS_AND_REPUTATION.md",
@@ -40,7 +40,7 @@
       "nav_title": "Relationships & Reputation",
       "section": "players",
       "order": 4,
-      "summary": "Contact-day bands, 10-axis RelationshipRecord, 17 coexisting roles, 14-state half-life emotions, conflict recovery, ambitions, sparse NPC graph, Reputation, and Crime."
+      "summary": "Contact-day bands, 10-axis RelationshipRecord, 17 coexisting roles, 7 courtship stages, 14-state half-life emotions, conflict recovery, ambitions, sparse NPC graph, Reputation, and Crime."
     },
     {
       "file": "LIVING_HISTORIES.md",
@@ -49,7 +49,7 @@
       "nav_title": "Living Histories",
       "section": "players",
       "order": 5,
-      "summary": "73 identity tokens across 9 families (including hobbies), 15-axis personality vectors, 3-tier provenance-strict memories, episodes, promises, gestures, and bubbles."
+      "summary": "73 identity tokens across 9 families (including hobbies), 15-axis personality vectors, 3-tier provenance-strict memories, episodes, promised supply fulfillment, gestures, and attention bubbles."
     },
     {
       "file": "INVITATIONS_AND_ACTIVITIES.md",
@@ -58,7 +58,7 @@
       "nav_title": "Journal, Invitations & Activities",
       "section": "players",
       "order": 6,
-      "summary": "The restrained Social Journal (J), 14 invitation kinds with non-punitive declining, 12 shared activities plus chess/dice, distant letters, and the epistemic ledger."
+      "summary": "The Living Social Journal (J) with search/filters/sorting and 6-audience standing, 14 invitation kinds with non-punitive declining, 12 built-in activity adapters plus chess/dice, distant letters, and the epistemic ledger."
     },
     {
       "file": "COMMANDS.md",
@@ -67,7 +67,7 @@
       "nav_title": "Commands",
       "section": "pack-makers",
       "order": 7,
-      "summary": "Reference for /conversations journal (including introduction, apologize, traditions), /conversations compat heartstead, all 15 /conversations social20 subcommands, and player/diagnostic/operator commands."
+      "summary": "Reference for /conversations journal (inspect, open, introduction, apologize, traditions), /conversations compat bridges, /conversations client trace/diagnose, and all 15 /conversations social20 subcommands."
     },
     {
       "file": "CONFIGURATION.md",
@@ -76,7 +76,7 @@
       "nav_title": "Configuration",
       "section": "pack-makers",
       "order": 8,
-      "summary": "Complete reference for mcaconversations-common.toml, mcaconversations-server.toml ([social20]), and mcaconversations-client.toml ([camera], [accessibility], [journal])."
+      "summary": "Complete 2.1.3 reference for mcaconversations-common.toml, mcaconversations-server.toml ([social20] including enableSocialJournal), and mcaconversations-client.toml ([camera], [emotions], [kingdoms], [journal])."
     },
     {
       "file": "COMPATIBILITY.md",
@@ -85,7 +85,7 @@
       "nav_title": "Compatibility",
       "section": "pack-makers",
       "order": 9,
-      "summary": "MCA Reborn compatibility, Protocol 10 sync, world migration, companion bridges (Heartstead, Townstead, Quests, Kingdoms, Capitals, Crime, Mob Compatibility 0.4.3, Vampirism/Werewolves, Romantic & Social Expansion, Runic, Immersive), and contract SPIs."
+      "summary": "MCA Reborn compatibility, Protocol 13 sync, Townstead 0.7.6–0.8.2 animation & ownership rules, and optional bridges (Kingdoms 0.6.2+, Heartstead, Quests, Capitals, Crime, MobCompat 0.4.3, Vampirism/Werewolves, Romantic & Social Expansion, Runic, Immersive)."
     },
     {
       "file": "HEARTSTEAD_INTEGRATION.md",
@@ -102,8 +102,8 @@
       "title": "MCA: Conversations: Pack Author Guide",
       "nav_title": "Pack Authors",
       "section": "pack-makers",
-      "order": 10,
-      "summary": "All 16 datapack sections, social_dialogues authoring, 6 Draft-2020-12 JSON schemas, v2 conditions, sample packs 01-15, and resource-pack layouts."
+      "order": 11,
+      "summary": "All 16 owned datapack sections, social_dialogues authoring, Draft-2020-12 JSON schemas, custom conditions and actions, sample packs 01-15, and resource-pack emotion profiles."
     },
     {
       "file": "PUBLIC_API.md",
@@ -111,8 +111,8 @@
       "title": "MCA: Conversations: Public API & Events",
       "nav_title": "Public API & Events",
       "section": "pack-makers",
-      "order": 11,
-      "summary": "Bytecode-isolated apiJar artifact, McaConversationsApi query/write entrypoints, 26 SocialExtensionRegistry SPIs, and the bounded SocialEventBus."
+      "order": 12,
+      "summary": "Bytecode-isolated apiJar artifact, McaConversationsApi query/write entrypoints, 26 SocialExtensionRegistry SPIs (including CinematicGuiExtensionSpi), and the bounded 19-event SocialEventBus."
     },
     {
       "file": "SAVE_MIGRATION.md",
@@ -120,8 +120,8 @@
       "title": "MCA: Conversations: Save Migration (2.0.0)",
       "nav_title": "Save Migration (2.0.0)",
       "section": "pack-makers",
-      "order": 12,
-      "summary": "Non-destructive 1.8.x-to-2.0.0 store upgrades, ForgeCaps-to-NeoForge player migration, optional mod removal, deceased NPC memorial retention, and recovery."
+      "order": 13,
+      "summary": "Non-destructive 1.8.x-to-2.x store upgrades, ForgeCaps-to-NeoForge player attachment migration, canonical MobCompat actor identity, optional mod removal, deceased NPC memorials, and recovery."
     },
     {
       "file": "ARCHITECTURE.md",
@@ -129,8 +129,8 @@
       "title": "MCA: Conversations: Architecture (2.0.0)",
       "nav_title": "Architecture (2.0.0)",
       "section": "pack-makers",
-      "order": 13,
-      "summary": "Modular social package topology, 12-phase conversation lifecycle, 20 context sources, bounded event bus guarantees, and server tick scalability."
+      "order": 14,
+      "summary": "Modular social package topology, Protocol 13 networking isolation, 12-phase conversation lifecycle, 23 context sources, bounded 19-event SocialEventBus guarantees, and server tick scalability."
     },
     {
       "file": "FAQ.md",
@@ -138,8 +138,8 @@
       "title": "MCA: Conversations: FAQ and Troubleshooting",
       "nav_title": "FAQ & Troubleshooting",
       "section": "players",
-      "order": 14,
-      "summary": "Answers on CINEMATIC framing, J keybind conflicts, Social Journal privacy, non-punitive invitations, Protocol 7, startup pack fallback, and diagnostics."
+      "order": 15,
+      "summary": "Answers on CINEMATIC framing and style switching, J keybind conflicts, Social Journal privacy, Quiet Nights, non-punitive invitations, Protocol 13 sync, startup pack fallback, and diagnostics."
     }
   ]
 }

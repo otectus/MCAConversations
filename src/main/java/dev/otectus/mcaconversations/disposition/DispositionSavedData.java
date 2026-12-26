@@ -48,11 +48,19 @@ public final class DispositionSavedData extends SavedData {
                                                Map<DispositionAxis, Integer> deltas,
                                                ToIntFunction<DispositionAxis> baselines, long now,
                                                int dailyCap, double gainMultiplier, double decayMultiplier) {
+        return apply(villager, player, topic, deltas, baselines, now, Math.floorDiv(now, 24_000L),
+                dailyCap, gainMultiplier, decayMultiplier);
+    }
+
+    public Map<DispositionAxis, Integer> apply(UUID villager, UUID player, String topic,
+                                               Map<DispositionAxis, Integer> deltas,
+                                               ToIntFunction<DispositionAxis> baselines, long now, long day,
+                                               int dailyCap, double gainMultiplier, double decayMultiplier) {
         if (store.isReadOnly()) {
             return Map.of();
         }
         Map<DispositionAxis, Integer> applied = store.apply(villager, player, topic, deltas,
-                baselines, now, dailyCap, gainMultiplier, decayMultiplier);
+                baselines, now, day, dailyCap, gainMultiplier, decayMultiplier);
         setDirty();
         return applied;
     }

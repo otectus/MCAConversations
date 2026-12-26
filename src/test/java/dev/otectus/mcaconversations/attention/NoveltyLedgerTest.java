@@ -99,4 +99,13 @@ class NoveltyLedgerTest {
         assertEquals(2, ledger.forgetVillager(VILLAGER));
         assertFalse(ledger.isMuted(B, VILLAGER));
     }
+
+    @Test
+    void forgetVillagerCountsMuteOnlyVillager() {
+        NoveltyLedger ledger = new NoveltyLedger(0L);
+        ledger.mute(A, VILLAGER);
+        assertTrue(ledger.isMuted(A, VILLAGER));
+        assertEquals(1, ledger.forgetVillager(VILLAGER));
+        assertFalse(ledger.isMuted(A, VILLAGER));
+    }
 }

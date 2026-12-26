@@ -46,6 +46,7 @@ class PresentationSettingsTest {
         @Override public boolean hints() { return hints; }
         @Override public void hints(boolean value) { hints = value; }
         @Override public boolean legacyOverride() { return legacy; }
+        @Override public void clearLegacyOverride() { legacy = false; }
         @Override public boolean townsteadPresent() { return townstead; }
         @Override public void save() { saves++; }
     }
@@ -151,6 +152,30 @@ class PresentationSettingsTest {
         assertTrue(afterToggle.applyRecommended());
         assertTrue(store.spoken);
         assertTrue(new PresentationSettings(store).recommendedChanges().isEmpty());
+    }
+
+    @Test
+    void legacyOverrideCanBeRecoveredByCyclingStyleOrApplyingRecommended() {
+        FakeStore store = new FakeStore();
+        store.style = DialogueMenuStyle.CINEMATIC;
+        store.legacy = true;
+        PresentationSettings settings = new PresentationSettings(store);
+
+        assertFalse(settings.recommendedChanges().isEmpty(),
+                "legacy override forcing MCA_ORIGINAL must be reported by recommendedChanges()");
+        assertTrue(settings.applyRecommended());
+        assertFalse(store.legacy, "applyRecommended() must clear legacy numberedResponses=false override");
+        assertEquals(DialogueMenuStyle.CINEMATIC,
+                ClientChoiceController.resolve(!store.legacyOverride(), store.style()));
+
+        // Re-arm legacy override and verify cycling style row directly escapes MCA_ORIGINAL.
+        store.style = DialogueMenuStyle.MINIMAL;
+        store.legacy = true;
+        int styleRow = rowIndex(settings, "style");
+        assertTrue(settings.cycle(styleRow, 1));
+        assertFalse(store.legacy, "explicitly cycling to a custom style must clear legacy override");
+        assertEquals(DialogueMenuStyle.CINEMATIC,
+                ClientChoiceController.resolve(!store.legacyOverride(), store.style()));
     }
 
     private static int rowIndex(PresentationSettings settings, String id) {

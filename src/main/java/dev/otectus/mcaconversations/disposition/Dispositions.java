@@ -108,6 +108,7 @@ public final class Dispositions {
             Map<DispositionAxis, Integer> applied = DispositionSavedData.get(server).apply(
                     villager.getUUID(), player.getUUID(), directive.topic(), deltas,
                     axis -> baseline(villager, axis), villager.level().getGameTime(),
+                    dev.otectus.mcaconversations.util.WorldClock.gameDay(villager.level()),
                     McaConversationsConfig.dispositionDailyAxisCap(),
                     McaConversationsConfig.dispositionGainMultiplier(),
                     McaConversationsConfig.dispositionDecayMultiplier());

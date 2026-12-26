@@ -114,17 +114,16 @@ public final class ConversationsReputationCompat implements ReputationBridge.Rep
         // the annotation would put a Reputation event type on the classpath of an install that has no
         // Reputation. Registered here instead, where the mod is already known to be present.
         MinecraftForge.EVENT_BUS.register(new ConversationsReputationEvents());
+        try {
+            Class.forName("dev.otectus.mcareputation.api.event.ReputationProfileChangedEvent", false,
+                    ConversationsReputationCompat.class.getClassLoader());
+            MinecraftForge.EVENT_BUS.register(new ConversationsReputationEvents.ProfileEvents());
+        } catch (Throwable olderReputation) {
+            McaConversations.LOGGER.debug("MCA: Reputation profile-change event unavailable; using cache TTL", olderReputation);
+        }
         ReputationBridge.setQueries(new ConversationsReputationCompat());
     }
 
-    /**
-     * That the capability strings the always-loaded bridge spells out still match Reputation's own.
-     *
-     * <p>The bridge cannot name {@code ReputationCapabilities} — it loads on installs that have no
-     * Reputation — so the two lists are checked against each other here, once, where both are on the
-     * classpath. A rename would otherwise make every optional operation read as permanently absent,
-     * which is a silent degradation rather than a fault anybody would notice.
-     */
     private static boolean featureStringsAgree() {
         return ReputationBridge.FEATURE_DELIVERY.equals(ReputationCapabilities.FEATURE_DELIVERY)
                 && ReputationBridge.FEATURE_RECEIPTS.equals(ReputationCapabilities.FEATURE_RECEIPTS)
@@ -133,14 +132,22 @@ public final class ConversationsReputationCompat implements ReputationBridge.Rep
                         .equals(ReputationCapabilities.FEATURE_SPEAKER_QUERY)
                 && ReputationBridge.FEATURE_GOSSIP_STORY
                         .equals(ReputationCapabilities.FEATURE_GOSSIP_STORY)
-                && ReputationBridge.FEATURE_PROFILE_SNAPSHOT
-                        .equals(ReputationCapabilities.FEATURE_PROFILE_SNAPSHOT)
-                && ReputationBridge.FEATURE_SPEAKER_PROFILE
-                        .equals(ReputationCapabilities.FEATURE_SPEAKER_PROFILE)
-                && ReputationBridge.FEATURE_PROFILED_DELIVERY
-                        .equals(ReputationCapabilities.FEATURE_PROFILED_DELIVERY)
-                && ReputationBridge.FEATURE_PROFILE_CHANGE
-                        .equals(ReputationCapabilities.FEATURE_PROFILE_CHANGE);
+                && optionalCapabilityMatches("FEATURE_PROFILE_SNAPSHOT", ReputationBridge.FEATURE_PROFILE_SNAPSHOT)
+                && optionalCapabilityMatches("FEATURE_SPEAKER_PROFILE", ReputationBridge.FEATURE_SPEAKER_PROFILE)
+                && optionalCapabilityMatches("FEATURE_PROFILED_DELIVERY", ReputationBridge.FEATURE_PROFILED_DELIVERY)
+                && optionalCapabilityMatches("FEATURE_PROFILE_CHANGE", ReputationBridge.FEATURE_PROFILE_CHANGE);
+    }
+
+    private static boolean optionalCapabilityMatches(String fieldName, String expected) {
+        try {
+            java.lang.reflect.Field field = ReputationCapabilities.class.getField(fieldName);
+            Object value = field.get(null);
+            return expected.equals(value);
+        } catch (NoSuchFieldException absentInOlderBuild) {
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /**

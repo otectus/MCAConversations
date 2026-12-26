@@ -235,6 +235,23 @@ public final class RelationshipRecord {
                 interactionCount);
     }
 
+    // Absolute business days use the same clock as the relationship's anti-grind ledger.
+    private final Map<String, Long> dialogueUntil = new java.util.HashMap<>();
+
+    boolean expireDialogue(long today) {
+        return dialogueUntil.values().removeIf(until -> until <= today);
+    }
+
+    Set<String> recentDialogue() {
+        return Set.copyOf(dialogueUntil.keySet());
+    }
+
+    boolean claimDialogue(String topic, long today, int days) {
+        if (dialogueUntil.getOrDefault(topic, Long.MIN_VALUE) > today) return false;
+        dialogueUntil.put(topic, Math.addExact(today, Math.max(1, days)));
+        return true;
+    }
+
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         CompoundTag dims = new CompoundTag();
@@ -276,6 +293,11 @@ public final class RelationshipRecord {
                 habits.add(h.save());
             }
             tag.put("play_habits", habits);
+        }
+        if (!dialogueUntil.isEmpty()) {
+            CompoundTag cooldowns = new CompoundTag();
+            dialogueUntil.forEach(cooldowns::putLong);
+            tag.put("dialogue_until", cooldowns);
         }
         return tag;
     }
@@ -328,6 +350,8 @@ public final class RelationshipRecord {
                 }
             }
         }
+        CompoundTag cooldowns = tag.getCompound("dialogue_until");
+        for (String topic : cooldowns.getAllKeys()) rec.dialogueUntil.put(topic, cooldowns.getLong(topic));
         return rec;
     }
 }

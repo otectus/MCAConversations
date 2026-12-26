@@ -20,21 +20,23 @@ public record NativeNpcDialogueCloseS2C(
     public NativeNpcDialogueCloseS2C {
         reasonKey = reasonKey == null ? "" : reasonKey;
         finalReplyKey = finalReplyKey == null ? "" : finalReplyKey;
-        speakerName = speakerName == null ? "" : speakerName;
+        speakerName = DialogueLimits.displayName(speakerName);
+        DialogueLimits.check("reasonKey", reasonKey, DialogueLimits.KEY);
+        DialogueLimits.check("finalReplyKey", finalReplyKey, DialogueLimits.KEY);
     }
 
     public static void encode(NativeNpcDialogueCloseS2C msg, FriendlyByteBuf buf) {
         buf.writeUUID(msg.sessionId);
-        buf.writeUtf(msg.reasonKey, 128);
-        buf.writeUtf(msg.finalReplyKey, 128);
-        buf.writeUtf(msg.speakerName, 128);
+        buf.writeUtf(msg.reasonKey, DialogueLimits.KEY);
+        buf.writeUtf(msg.finalReplyKey, DialogueLimits.KEY);
+        buf.writeUtf(msg.speakerName, DialogueLimits.KEY);
     }
 
     public static NativeNpcDialogueCloseS2C decode(FriendlyByteBuf buf) {
         UUID sessionId = buf.readUUID();
-        String reasonKey = buf.readUtf(128);
-        String finalReplyKey = buf.readUtf(128);
-        String speakerName = buf.readUtf(128);
+        String reasonKey = buf.readUtf(DialogueLimits.KEY);
+        String finalReplyKey = buf.readUtf(DialogueLimits.KEY);
+        String speakerName = buf.readUtf(DialogueLimits.KEY);
         return new NativeNpcDialogueCloseS2C(sessionId, reasonKey, finalReplyKey, speakerName);
     }
 

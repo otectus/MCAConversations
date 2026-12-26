@@ -3,7 +3,7 @@ package dev.otectus.mcaconversations.api.v1.model;
 import java.util.Locale;
 
 /**
- * Seven-state lifecycle covering active shared activities, graceful pauses/interruptions,
+ * Activity lifecycle covering active shared activities, graceful pauses/interruptions,
  * clean teardown, and completion with zero friendship penalty on involuntary stops.
  */
 public enum ActivityLifecycleState {
@@ -14,7 +14,9 @@ public enum ActivityLifecycleState {
     INTERRUPTED_UNLOADED,
     INTERRUPTED_PATHING_BLOCKED,
     CANCELLED_CLEAN,
-    COMPLETED;
+    COMPLETED,
+    RESIGNED,
+    FAILED;
 
     public boolean isPausedOrInterrupted() {
         return this == PAUSED_DANGER
@@ -25,7 +27,7 @@ public enum ActivityLifecycleState {
     }
 
     public boolean isTerminal() {
-        return this == CANCELLED_CLEAN || this == COMPLETED;
+        return this == CANCELLED_CLEAN || this == COMPLETED || this == RESIGNED || this == FAILED;
     }
 
     public String stateKey() {

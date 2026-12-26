@@ -35,7 +35,11 @@ public final class SpokenLines {
     static final int MAX_SPEAKERS = 32;
     static final int RECENT_IDS = 64;
     /** Ticks a line fades out over at the end of its time (under FULL and REDUCED motion). */
-    public static final int FADE_OUT_TICKS = 10;
+    public static final int FADE_OUT_TICKS = 20;
+    /** Characters above which spoken-line bubbles gain extra reading time. */
+    static final int EXTRA_TEXT_THRESHOLD = 40;
+    /** Maximum extra reading ticks added for long multi-sentence spoken lines. */
+    static final int MAX_LENGTH_BONUS_TICKS = 360;
     private static final UUID EXTERNAL_CONVERSATION_ID =
             UUID.fromString("00000000-0000-4000-8000-6d6361657874");
 
@@ -115,7 +119,7 @@ public final class SpokenLines {
         return offer(synthetic, text, entityId, now, durationTicks);
     }
 
-    /** Scales {@code baseTicks} upward gently for longer lines so multi-sentence messages remain readable. */
+    /** Scales {@code baseTicks} upward with message length so full spoken lines linger long enough to read. */
     public static int durationTicks(int baseTicks, Component text) {
         if (baseTicks <= 0 || text == null) {
             return baseTicks;
@@ -123,10 +127,11 @@ public final class SpokenLines {
         String plain = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
                 .stripToPlainText(text.getString()).trim();
         int len = plain.length();
-        if (len <= 80) {
+        if (len <= EXTRA_TEXT_THRESHOLD) {
             return baseTicks;
         }
-        return Math.min(Math.max(baseTicks, 320), baseTicks + (len - 80) / 2);
+        int bonus = Math.min(MAX_LENGTH_BONUS_TICKS, len - EXTRA_TEXT_THRESHOLD);
+        return baseTicks + bonus;
     }
 
     /** Once per client tick: lines whose time is up go, and the tick they went at is kept briefly. */

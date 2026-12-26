@@ -211,7 +211,7 @@ public final class ConversationPlanner {
             return false;
         }
         // Revalidate named people and episode payload without replacing any pinned binding.
-        SlotBinder.Result bound = SlotBinder.bind(scene, episode, snapshot, player.serverLevel());
+        SlotBinder.Result bound = SlotBinder.bind(scene, episode, snapshot, player.serverLevel(), player);
         return bound.bound() && bound.slots().entrySet().stream()
                 .allMatch(entry -> entry.getValue().equals(plan.slots().get(entry.getKey())));
     }
@@ -242,6 +242,7 @@ public final class ConversationPlanner {
         }
         try {
             Optional<ConversationPlan> plan = ConversationSessions.raw(player.getUUID())
+                    .filter(live -> villager.getUUID().equals(live.villagerId()))
                     .flatMap(ConversationSession::plan);
             if (plan.isEmpty() || !plan.get().openingBeatId().equals(beatId)) {
                 return;
@@ -250,7 +251,7 @@ public final class ConversationPlanner {
             if (scene == null) {
                 return;
             }
-            long today = villager.level().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(villager.level());
             ConversationPlan played = plan.get();
             Runnable record = () -> {
                 History.recordPlayed(villager, player, scene.id(),

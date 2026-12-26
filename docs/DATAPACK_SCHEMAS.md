@@ -12,14 +12,14 @@ All 6 formal JSON Schemas ship under `data/mcaconversations/schemas/`:
 
 ## Reload Safety & Validation Guarantees
 
-During server startup and `/reload`, `ContentStaging.socialDialogues` runs `SocialDialogueCatalog.parseAndValidate`:
-- Rejects malformed section/entry types (`section_wrong_shape`, `entry_not_an_object`).
-- Rejects missing translation keys or missing `entry_node` (`missing_phrase`, `missing_response_label`, `missing_entry_node`).
-- Validates every `next` node target (`missing_node_reference`) and runs DFS 3-color cycle detection (`cyclic_node_reference`), cleanly refusing corrupt graphs without breaking valid packs.
+The server checks each social dialogue file on startup and `/reload`. A file must contain a nonempty `topics` object and may specify `schema_version` (1 or 2). Use the shipped schema for field names and types. Unknown fields, duplicate JSON keys, duplicate topic or response IDs, reserved navigation IDs, unknown emotions or memories, cycles and missing node targets are errors. Correct the path in the diagnostic and reload again. A failed dialogue replacement keeps the last published content and open sessions.
 
-## Built-In 2.0.0 Social Dialogues & Sample Packs
+Use lowercase IDs matching `[a-z0-9_./-]+` with at most 64 characters. Translation keys, including the generated domain key, must fit 128 UTF-16 units. A social topic may have 1–32 nodes and up to 8 responses per node, with at most 16 context variables. The native dialogue packet permits up to 32 choices. Keep each relationship delta within −1 to 1. Use `romantic` or `flirt` for a `romantic_interest` delta. The server checks eligibility on both opening and answering.
 
-- **Built-in Content (`data/mcaconversations/social_dialogues/`)**: Modular JSON packs (`01`..`06` core, `07`..`08` Runecraft/succession, plus optional `09_mobcompat_species.json` and `10_mobcompat_surrender_redemption.json` for `MCA: Mob Compatibility`) across `en_us`, `pt_br`, and `pt_pt` with zero placeholder errors or untranslated keys.
+## Built-in social dialogues and sample packs
+
+The [57 bundled topics](BRANCHING_DIALOGUE.md) span 13 packs including the Mob Compatibility, Heartstead, Romantic Expansion and Social Expansion packs. Optional topics stay gated until their integration is available.
+
 - **Topic Catalog MobCompat Gates (`conversation_catalog/topics.json`)**: Topics may declare `"mobcompat_species"` and/or `"mobcompat_surrender_state"` arrays (`calmly_surrendered`, `surrendered`, `retaliating`, `redeemed`, `ever_surrendered`, `betrayed`, `triggered_by_player`, `none`), evaluated by `TopicGate` and emitted by `TopicPackCompiler`.
 - **Worked Examples (`datapack_samples/`)**:
   - `12-social-everyday-life`: Hobby-gated stargazing conversation.

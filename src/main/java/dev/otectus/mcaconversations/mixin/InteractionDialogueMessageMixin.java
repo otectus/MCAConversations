@@ -65,7 +65,7 @@ public abstract class InteractionDialogueMessageMixin {
     @org.spongepowered.asm.mixin.Unique
     private boolean mcaconversations$scoped;
 
-    @Inject(method = "receive", at = @At("RETURN"), require = 0)
+    @Inject(method = "receive(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("RETURN"), require = 0)
     private void mcaconversations$closePairScope(ServerPlayer player, CallbackInfo ci) {
         if (mcaconversations$scoped) {
             mcaconversations$scoped = false;
@@ -75,14 +75,19 @@ public abstract class InteractionDialogueMessageMixin {
             // hub/menu navigation. Deduplicated per tick in SocialJournalService.
             if (player != null && villagerUUID != null) {
                 try {
-                    net.minecraft.world.entity.Entity villager = player.serverLevel().getEntity(villagerUUID);
-                    if (villager != null) {
+                    net.minecraft.world.entity.Entity entity = player.serverLevel().getEntity(villagerUUID);
+                    if (entity != null && dev.otectus.mcaconversations.compat.McaCompat.isMcaVillager(entity)) {
                         boolean chatRedirectsToHub = dev.otectus.mcaconversations.McaConversationsConfig
                                 .hubEntryMode().replacesMcaChat()
                                 && dev.otectus.mcaconversations.compat.TownsteadStoryPolicy
-                                        .genericAllowed(villager, player);
-                        dev.otectus.mcaconversations.conversation.Relationships.creditNativeSpokenExchange(
-                                villager, player, question, answer, chatRedirectsToHub);
+                                        .genericAllowed(entity, player);
+                        if (dev.otectus.mcaconversations.conversation.MeaningfulExchange
+                                .countsNativeReply(question, answer, chatRedirectsToHub)) {
+                            dev.otectus.mcaconversations.conversation.Relationships.creditNativeSpokenExchange(
+                                    entity, player, question, answer, chatRedirectsToHub);
+                            dev.otectus.mcaconversations.social.journal.OrganicSocialDirector
+                                    .onSpokenExchange(entity, player, question, answer);
+                        }
                     }
                 } catch (Throwable t) {
                     McaConversations.LOGGER.debug("Native dialogue contact credit failed; ignoring", t);
@@ -91,18 +96,27 @@ public abstract class InteractionDialogueMessageMixin {
         }
     }
 
-    @Inject(method = "receive", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "receive(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$validateSubmission(ServerPlayer player, CallbackInfo ci) {
         if (player != null && villagerUUID != null) {
             net.minecraft.world.entity.Entity entity = player.serverLevel().getEntity(villagerUUID);
             if (entity != null && !MobCompatBridge.mayDialogue(entity, player)) {
                 ci.cancel();
+                dev.otectus.mcaconversations.conversation.TalkOpening.refuse(player, entity);
                 return;
             }
         }
         if (!ConversationGuard.isOurQuestion(question) && !TopicGate.isCatalogStarter(question, answer)) {
             if (NativeGuiIntegration.handleNativeDialogueSubmission(player, villagerUUID, question, answer).enteredMca()) {
                 ci.cancel();
+                return;
+            }
+            net.minecraft.world.entity.Entity asked = player == null || villagerUUID == null
+                    ? null : player.serverLevel().getEntity(villagerUUID);
+            if (!dev.otectus.mcaconversations.compat.mca.McaHandles.isQuestionPending(asked, player, question)
+                    .orElse(Boolean.TRUE)) {
+                // MCA asked something else, or nothing. Its handler refuses the answer, so there is no
+                // reply to route and no conversation to credit.
                 return;
             }
             // MCA's own receive runs next ONLY on NOT_DISPATCHED: name the pair for the redirect.

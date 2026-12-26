@@ -58,7 +58,7 @@ public final class HeartsteadEventIngest {
         }
 
         int batchSize = Math.max(1, McaConversationsConfig.heartsteadSweepBatchSize());
-        List<Entity> candidates = collectNearbyLoadedVillagers(server);
+        List<Entity> candidates = collectNearbyLoadedVillagers(server, gameTime);
         if (candidates.isEmpty()) {
             return;
         }
@@ -124,7 +124,12 @@ public final class HeartsteadEventIngest {
             long nowTick) {
         ServerPlayer nearest = nearestPlayer(level, villager);
         HeartsteadSnapshot snapshot = Heartstead.snapshot(villager, nearest);
-        ingestSnapshot(server, level, villager, snapshot, watermarks, today, nowTick);
+        int actions = ingestSnapshot(server, level, villager, snapshot, watermarks, today, nowTick);
+        if (actions > 0 && McaConversationsConfig.heartsteadDebugLogging()) {
+            McaConversations.LOGGER.info("Heartstead ingest: villager={} actions={} needs={} social={} rpg={} quest={}",
+                    villager.getUUID(), actions, snapshot.needs().known(), snapshot.social().known(),
+                    snapshot.rpg().known(), snapshot.quest().known());
+        }
     }
 
     private static int ingestMemories(
@@ -290,9 +295,20 @@ public final class HeartsteadEventIngest {
         return best;
     }
 
-    private static List<Entity> collectNearbyLoadedVillagers(MinecraftServer server) {
+    private static List<Entity> collectNearbyLoadedVillagers(MinecraftServer server, long gameTime) {
+        List<ServerPlayer> players = server.getPlayerList().getPlayers();
+        if (players.isEmpty()) {
+            return List.of();
+        }
+        // Stagger player AABB scans across 4 sweep buckets when multiple players are online so
+        // large servers do not run full 64-block scans for every player on the same tick.
+        int buckets = players.size() > 4 ? 4 : 1;
+        int phase = buckets == 1 ? 0 : Math.floorMod(gameTime / 40L, buckets);
         Set<Entity> seen = new LinkedHashSet<>();
-        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+        for (ServerPlayer player : players) {
+            if (buckets > 1 && Math.floorMod(player.getUUID().hashCode(), buckets) != phase) {
+                continue;
+            }
             ServerLevel level = player.serverLevel();
             var nearby = level.getEntitiesOfClass(
                     net.minecraft.world.entity.LivingEntity.class,
@@ -301,5 +317,38 @@ public final class HeartsteadEventIngest {
             seen.addAll(nearby);
         }
         return new ArrayList<>(seen);
+    }
+
+    /**
+     * Joins an ongoing nearby Heartstead NPC encounter cleanly into a bounded group session when a
+     * player greets a villager who is actively conversing with a nearby companion.
+     */
+    public static void maybeJoinEncounterOnInteract(ServerPlayer player, Entity hostVillager) {
+        if (player == null || hostVillager == null || !Heartstead.active()
+                || !McaConversationsConfig.heartsteadNpcGroupCoordination()
+                || !(hostVillager.level() instanceof ServerLevel level)) {
+            return;
+        }
+        try {
+            var sched = Heartstead.schedule(hostVillager);
+            if (!sched.known() || !sched.inActivity() || !sched.activityInterruptible()) {
+                return;
+            }
+            String act = sched.activeActivityKey().toLowerCase(Locale.ROOT);
+            if (!act.contains("social") && !act.contains("chat") && !act.contains("hangout")
+                    && !act.contains("talk") && !act.contains("tavern") && sched.partnerName().isBlank()) {
+                return;
+            }
+            Entity partner = level.getEntitiesOfClass(
+                    net.minecraft.world.entity.LivingEntity.class,
+                    hostVillager.getBoundingBox().inflate(4.0D),
+                    e -> e != hostVillager && e.isAlive() && !e.isRemoved() && McaCompat.isMcaVillager(e))
+                    .stream().findFirst().orElse(null);
+            if (partner != null) {
+                HeartsteadGroupBridge.joinOngoingEncounter(player, hostVillager, partner);
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Heartstead encounter join skipped", t);
+        }
     }
 }

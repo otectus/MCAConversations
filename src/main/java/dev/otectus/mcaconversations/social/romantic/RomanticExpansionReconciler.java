@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.social.romantic;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.api.v1.model.MemoryCategory;
@@ -60,6 +61,11 @@ public final class RomanticExpansionReconciler {
                 pv.engagedWithPlayer(),
                 today,
                 false);
+        if (McaConversationsConfig.romanticExpansionDebugLogging()) {
+            McaConversations.LOGGER.info("Romantic Expansion reconcile: player={} state={} married={} separated={} occurrence={}",
+                    player.getUUID(), pv.relationshipState(), outcome.marriedTransition(), outcome.separated(),
+                    outcome.occurrence());
+        }
         if (outcome.separated()) {
             InvitationManager.cancelRomanticInvitationsForPlayer(server, player.getUUID(), "separation");
             emitPrivateMilestone(player.getUUID(), outcome.previousPartnerUuid(),

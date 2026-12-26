@@ -214,6 +214,10 @@ public final class NativeGuiIntegration {
         if (villager == null || !TownsteadStoryPolicy.genericAllowed(villager, player)) {
             return McaHandles.DispatchResult.NOT_DISPATCHED;
         }
+        if (!McaHandles.isQuestionPending(villager, player, question).orElse(Boolean.TRUE)) {
+            // MCA is not waiting for this answer. Its own handler says so and refuses it.
+            return McaHandles.DispatchResult.NOT_DISPATCHED;
+        }
         long revBefore = currentOfferRevision(player);
         return executeGuardedNativeSubmission(
                 player.getUUID(),
@@ -223,7 +227,13 @@ public final class NativeGuiIntegration {
                         return McaCompat.selectAnswerDetailed(villager, player, question, answer);
                     }
                 },
-                () -> Relationships.creditNativeSpokenExchange(villager, player, question, answer),
+                () -> {
+                    Relationships.creditNativeSpokenExchange(villager, player, question, answer);
+                    if (MeaningfulExchange.countsNativeReply(question, answer, false)) {
+                        dev.otectus.mcaconversations.social.journal.OrganicSocialDirector
+                                .onSpokenExchange(villager, player, question, answer);
+                    }
+                },
                 () -> reopenMainIfStillTerminal(player, villager, question, revBefore),
                 () -> recoverAfterPostEntryFailure(player, revBefore),
                 question,
@@ -504,6 +514,18 @@ public final class NativeGuiIntegration {
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("failed to send GUI side reply", t);
             return false;
+        }
+    }
+
+    /** Shows a line about Talk itself in the dialogue window: on screen, but not spoken or echoed to chat. */
+    static void sendTalkNotice(ServerPlayer player, Component notice) {
+        if (player == null || player.hasDisconnected()) {
+            return;
+        }
+        try (AutoCloseable ignored = openSideReplyScope()) {
+            McaHandles.sendDialogueLine(player, notice, true);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("failed to send a Talk notice", t);
         }
     }
 

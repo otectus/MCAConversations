@@ -37,20 +37,21 @@ public abstract class TownsteadChoicePanelMixin implements NumberedChoicePanelBr
     @Unique private int mcaconversations$badgeFadeTicks;
     @Unique private int mcaconversations$entryCount = -1;
 
-    @Inject(method = "setVisible", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "setVisible(Z)V", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$badgeVisibility(boolean show, CallbackInfo ci) {
         mcaconversations$badgeFadeTicks = show ? 0 : 5;
         mcaconversations$entryCount = displayEntries.size();
     }
 
-    @Inject(method = "tick", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "tick()V", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$tickBadgeFade(CallbackInfo ci) {
         if (visible && mcaconversations$badgeFadeTicks < 5) {
             mcaconversations$badgeFadeTicks++;
         }
     }
 
-    @Inject(method = "render", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/gui/Font;II)V",
+            at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$renderNumbers(GuiGraphics graphics, Font font, int mouseX, int mouseY,
                                                 CallbackInfo ci) {
         if (!ClientChoiceController.numberingEnabled() || !visible || displayEntries.isEmpty()

@@ -454,6 +454,31 @@ public final class ConversationsMcaRegistrar {
                     }
                 });
 
+        // Public SPI bridge: custom relationship condition registered by external mods/addons.
+        McaHandles.registerCondition("conversations_custom_condition",
+                (json, name) -> SafeParse.orNull("conversations_custom_condition", json,
+                        () -> parseSpiInvocation(json, "id")),
+                spec -> (villager, stack, player) -> {
+                    try {
+                        if (spec == null || player == null || villager == null
+                                || !(villager.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+                            return 0.0f;
+                        }
+                        var provider = dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry
+                                .instance().relationshipCondition(spec.id());
+                        if (provider.isEmpty()) {
+                            return 0.0f;
+                        }
+                        var rel = dev.otectus.mcaconversations.social.relationship.RelationshipService
+                                .inspect(villager.getServer(), villager, player);
+                        return provider.get().testCondition(level, villager.getUUID(), player, rel, spec.params())
+                                ? 1.0f : 0.0f;
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_custom_condition failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
         // Who the speaker's own family includes: {"has": "children"} (1.8.0, feedback remediation
         // WP-C2). Read from MCA's family tree by UUID; an unreadable tree has nobody in it.
         McaHandles.registerCondition("conversations_family",
@@ -1143,6 +1168,58 @@ public final class ConversationsMcaRegistrar {
                     }
                 });
 
+        // Public SPI bridge: custom server-executed dialogue actions registered by external mods.
+        McaHandles.registerAction("conversations_custom_action",
+                (json, name) -> SafeParse.orNull("conversations_custom_action", json,
+                        () -> parseSpiInvocation(json, "id")),
+                spec -> (villager, player) -> {
+                    try {
+                        if (spec == null || villager == null || player == null
+                                || !(villager.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+                            return;
+                        }
+                        dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance()
+                                .customDialogueAction(spec.id())
+                                .ifPresent(provider -> provider.execute(level, villager.getUUID(), player, spec.params()));
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_custom_action failed; ignoring", t);
+                    }
+                });
+
+        // Public SPI bridge: server-validated external dialogue consequences.
+        McaHandles.registerAction("conversations_consequence",
+                (json, name) -> SafeParse.orNull("conversations_consequence", json,
+                        () -> parseSpiInvocation(json, "id")),
+                spec -> (villager, player) -> {
+                    try {
+                        if (spec == null || villager == null || player == null
+                                || !(villager.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+                            return;
+                        }
+                        dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance()
+                                .consequenceHandler(spec.id())
+                                .ifPresent(handler -> handler.apply(level, villager.getUUID(), player, spec.params()));
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_consequence failed; ignoring", t);
+                    }
+                });
+
+        // Opens a declarative Social 2.0 multi-turn dialogue from data/<ns>/social_dialogues/*.json.
+        McaHandles.registerAction("conversations_social_dialogue",
+                (json, name) -> SafeParse.orNull("conversations_social_dialogue", json,
+                        () -> parseSocialDialogueTopic(json)),
+                topicOpt -> (villager, player) -> {
+                    try {
+                        if (villager == null || player == null) {
+                            return;
+                        }
+                        dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner
+                                .tryOpen(villager, player, topicOpt == null ? java.util.Optional.empty() : topicOpt);
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_social_dialogue failed; ignoring", t);
+                    }
+                });
+
         McaConversations.LOGGER.info("Registered dialogue conditions conversations_enabled/conversations_disabled/conversations_gossip"
                 + "/conversations_weather/conversations_season/conversations_holiday/conversations_personality/conversations_disposition"
                 + "/conversations_check/conversations_progress/conversations_kingdom/conversations_townstead*/conversations_quest_* and actions conversations_record/conversations_say"
@@ -1233,7 +1310,7 @@ public final class ConversationsMcaRegistrar {
             if (subject.isBlank()) {
                 return;
             }
-            long today = villager.level().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(villager.level());
             dev.otectus.mcaconversations.history.History.recordExchange(villager, player,
                     new dev.otectus.mcaconversations.history.StanceEchoRecord(
                             session.lastPlayerStance().orElse(null),
@@ -1370,6 +1447,64 @@ public final class ConversationsMcaRegistrar {
     }
 
     /** Scores {@code conversations_reputation_incident}; {@code 0} when MCA: Reputation is absent. */
+    private record SpiInvocation(net.minecraft.resources.ResourceLocation id,
+                                 java.util.Map<String, String> params) {
+    }
+
+    private static SpiInvocation parseSpiInvocation(com.google.gson.JsonElement json, String idField) {
+        if (json == null || json.isJsonNull()) {
+            throw new IllegalArgumentException("SPI invocation requires a namespaced id or object");
+        }
+        String rawId;
+        java.util.Map<String, String> params = new java.util.LinkedHashMap<>();
+        if (json.isJsonPrimitive()) {
+            rawId = json.getAsString().trim();
+        } else if (json.isJsonObject()) {
+            var obj = json.getAsJsonObject();
+            if (!obj.has(idField) || !obj.get(idField).isJsonPrimitive()) {
+                throw new IllegalArgumentException("SPI invocation object requires string field '" + idField + "'");
+            }
+            rawId = obj.get(idField).getAsString().trim();
+            if (obj.has("params") && obj.get("params").isJsonObject()) {
+                for (var entry : obj.getAsJsonObject("params").entrySet()) {
+                    if (entry.getValue().isJsonPrimitive() && params.size() < 32) {
+                        params.put(entry.getKey(), entry.getValue().getAsString());
+                    }
+                }
+            }
+        } else {
+            throw new IllegalArgumentException("SPI invocation expects a string or object");
+        }
+        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(rawId);
+        if (id == null || !rawId.contains(":")) {
+            throw new IllegalArgumentException("SPI invocation id must be namespaced: " + rawId);
+        }
+        return new SpiInvocation(id, java.util.Map.copyOf(params));
+    }
+
+    private static java.util.Optional<String> parseSocialDialogueTopic(com.google.gson.JsonElement json) {
+        if (json == null || json.isJsonNull()) {
+            return java.util.Optional.empty();
+        }
+        if (json.isJsonPrimitive()) {
+            var prim = json.getAsJsonPrimitive();
+            if (prim.isBoolean()) {
+                return java.util.Optional.empty();
+            }
+            String s = prim.getAsString().trim();
+            return s.isEmpty() ? java.util.Optional.empty() : java.util.Optional.of(s);
+        }
+        if (json.isJsonObject()) {
+            var obj = json.getAsJsonObject();
+            if (obj.has("topic") && obj.get("topic").isJsonPrimitive()) {
+                String s = obj.get("topic").getAsString().trim();
+                return s.isEmpty() ? java.util.Optional.empty() : java.util.Optional.of(s);
+            }
+            return java.util.Optional.empty();
+        }
+        throw new IllegalArgumentException("conversations_social_dialogue expects true, topic string, or {topic}");
+    }
+
     private static float incidentScore(dev.otectus.mcaconversations.compat.ReputationBridge.IncidentQuery query,
                                        net.minecraft.server.level.ServerPlayer player,
                                        net.minecraft.world.entity.Entity villager) {

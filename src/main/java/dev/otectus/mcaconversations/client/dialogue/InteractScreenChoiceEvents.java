@@ -10,11 +10,12 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * Client-side {@link ScreenEvent} router for MCA's {@code InteractScreen}.
  *
- * <p>Sponge Mixin {@code @Inject} only matches methods declared directly on the target class, never
- * inherited {@code Screen} methods. Forwarding {@code CharacterTyped}, {@code KeyReleased},
- * {@code MouseButtonReleased}, {@code MouseDragged}, and {@code Closing} through Forge screen
- * events ensures typing into Kingdoms dynamic audience inputs, scrollbar dragging/releasing, key
- * release tracking, and screen-replacement teardown fire reliably across every MCA version.
+ * <p>Forwards inherited {@code Screen} callbacks ({@code CharacterTyped}, {@code KeyReleased},
+ * {@code MouseButtonReleased}, {@code MouseDragged}, and {@code Closing}) reliably across MCA
+ * versions, and intercepts pointer/scroll/keyboard input at {@link EventPriority#HIGH} while
+ * exclusive modals ("Kingdom Affairs" or in-place "Conversation Settings") are open so no
+ * underlying MCA button, dialogue choice, shortcut, or third-party screen listener can execute
+ * behind the modal.
  */
 @Mod.EventBusSubscriber(modid = McaConversations.MOD_ID, value = Dist.CLIENT)
 public final class InteractScreenChoiceEvents {
@@ -22,7 +23,58 @@ public final class InteractScreenChoiceEvents {
     private InteractScreenChoiceEvents() {
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onMouseButtonPressed(ScreenEvent.MouseButtonPressed.Pre event) {
+        if (event.getScreen() instanceof InteractScreenChoiceHost host) {
+            if (host.mcaconversations$isNativeSettingsOpen()
+                    && host.mcaconversations$onNativeSettingsMouseClicked(
+                            event.getMouseX(), event.getMouseY(), event.getButton())) {
+                event.setCanceled(true);
+                return;
+            }
+            if (host.mcaconversations$isKingdomsOverlayOpen()
+                    && host.mcaconversations$onKingdomsMouseClicked(
+                            event.getMouseX(), event.getMouseY(), event.getButton())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onMouseScrolled(ScreenEvent.MouseScrolled.Pre event) {
+        if (event.getScreen() instanceof InteractScreenChoiceHost host) {
+            if (host.mcaconversations$isNativeSettingsOpen()
+                    && host.mcaconversations$onNativeSettingsMouseScrolled(
+                            event.getMouseX(), event.getMouseY(), event.getScrollDelta())) {
+                event.setCanceled(true);
+                return;
+            }
+            if (host.mcaconversations$isKingdomsOverlayOpen()
+                    && host.mcaconversations$onKingdomsMouseScrolled(
+                            event.getMouseX(), event.getMouseY(), event.getScrollDelta())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onKeyPressed(ScreenEvent.KeyPressed.Pre event) {
+        if (event.getScreen() instanceof InteractScreenChoiceHost host) {
+            if (host.mcaconversations$isNativeSettingsOpen()
+                    && host.mcaconversations$onNativeSettingsKeyPressed(
+                            event.getKeyCode(), event.getScanCode(), event.getModifiers())) {
+                event.setCanceled(true);
+                return;
+            }
+            if (host.mcaconversations$isKingdomsOverlayOpen()
+                    && host.mcaconversations$onKingdomsKeyPressed(
+                            event.getKeyCode(), event.getScanCode(), event.getModifiers())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onCharacterTyped(ScreenEvent.CharacterTyped.Pre event) {
         if (event.getScreen() instanceof InteractScreenChoiceHost host
                 && host.mcaconversations$onCharTyped(event.getCodePoint(), event.getModifiers())) {
@@ -30,14 +82,16 @@ public final class InteractScreenChoiceEvents {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onKeyReleased(ScreenEvent.KeyReleased.Pre event) {
-        if (event.getScreen() instanceof InteractScreenChoiceHost host) {
-            host.mcaconversations$onKeyReleased(event.getKeyCode(), event.getScanCode(), event.getModifiers());
+        if (event.getScreen() instanceof InteractScreenChoiceHost host
+                && host.mcaconversations$onKeyReleased(
+                        event.getKeyCode(), event.getScanCode(), event.getModifiers())) {
+            event.setCanceled(true);
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onMouseButtonReleased(ScreenEvent.MouseButtonReleased.Pre event) {
         if (event.getScreen() instanceof InteractScreenChoiceHost host
                 && host.mcaconversations$onMouseReleased(event.getMouseX(), event.getMouseY(), event.getButton())) {
@@ -45,7 +99,7 @@ public final class InteractScreenChoiceEvents {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onMouseDragged(ScreenEvent.MouseDragged.Pre event) {
         if (event.getScreen() instanceof InteractScreenChoiceHost host
                 && host.mcaconversations$onMouseDragged(

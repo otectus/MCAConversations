@@ -1165,7 +1165,8 @@ public final class McaConversationsConfig {
                     "Minimum ticks between moodlet writebacks from Conversations onto the same villager.")
                     .defineInRange("moodletCooldownTicks", 2400, 200, 24000);
             heartsteadAutonomousFrequencyScale = b.comment(
-                    "Scaling factor for Heartstead-driven social initiatives and outing suggestions.")
+                    "While Heartstead is active and activitiesAndInvitations is on, scales how often villagers offer",
+                    "invitations, on top of [social20] invitationFrequencyMultiplier. 0 stops them.")
                     .defineInRange("autonomousFrequencyScale", 1.0D, 0.0D, 2.0D);
             heartsteadDebugLogging = b.comment("Verbose diagnostics for Heartstead binding, caching, and event ingestion.")
                     .define("debugLogging", false);
@@ -1785,6 +1786,7 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.EnumValue<QuestionReveal> questionRevealMode;
         public final ForgeConfigSpec.IntValue deliveredHistoryEntries;
         public final ForgeConfigSpec.BooleanValue overrideTownsteadDialogueGui;
+        public final ForgeConfigSpec.BooleanValue showNativeSettingsButton;
         public final ForgeConfigSpec.BooleanValue chatModeSpeech;
         // [expressions] / [signals] (1.8.3)
         public final ForgeConfigSpec.EnumValue<VillagerGestures> villagerGestures;
@@ -1797,6 +1799,7 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> mutedSignalCategories;
         public final ForgeConfigSpec.BooleanValue spokenLineBubbles;
         public final ForgeConfigSpec.IntValue spokenLineTicks;
+        public final ForgeConfigSpec.BooleanValue bubbleAvoidCeiling;
         // 2.0.0: Cinematic camera, accessibility, and journal preferences
         public final ForgeConfigSpec.BooleanValue cinematicCameraEnabled;
         public final ForgeConfigSpec.DoubleValue cinematicFovOffset;
@@ -1900,6 +1903,13 @@ public final class McaConversationsConfig {
                     "        [dialogue] useRpgDialogue setting is enabled (falls back gracefully if disabled).",
                     "Townstead Costume NPCs and Personas always preserve their specialized interaction flow.")
                     .define("overrideTownsteadDialogueGui", true);
+            showNativeSettingsButton = b.comment(
+                    "Show a small, unobtrusive Conversation Settings button in the corner of MCA's native",
+                    "InteractScreen while Original MCA style is active (or while no custom dialogue card",
+                    "is on screen) so players can always return to Cinematic, Responsive, or Minimal",
+                    "without editing config files. Even when false, the Conversation Settings keybind",
+                    "and /conversations client settings remain available.")
+                    .define("showNativeSettingsButton", true);
             b.pop();
 
             b.push("speech");
@@ -1958,8 +1968,13 @@ public final class McaConversationsConfig {
                     .define("spokenLineBubbles", true);
             spokenLineTicks = b.comment(
                     "Base duration a spoken-line bubble stays, in client ticks (20 = one second).",
-                    "Longer messages automatically extend slightly for readability.")
-                    .defineInRange("spokenLineTicks", 120, 40, 400);
+                    "Longer messages automatically extend up to +360 ticks (+18s) for comfortable reading.")
+                    .defineInRange("spokenLineTicks", 240, 40, 1200);
+            bubbleAvoidCeiling = b.comment(
+                    "Automatically detect when blocks or overhangs above a villager obscure their overhead",
+                    "speech or attention bubble, and shift the bubble off to the villager's clearest side",
+                    "for readability indoors and under low roofs.")
+                    .define("bubbleAvoidCeiling", true);
             b.pop();
 
             b.push("camera");
@@ -2255,12 +2270,22 @@ public final class McaConversationsConfig {
     }
 
     public static int spokenLineTicks() {
-        return read(CLIENT.spokenLineTicks::get, 120);
+        return read(CLIENT.spokenLineTicks::get, 240);
+    }
+
+    /** {@code [signals] bubbleAvoidCeiling}: true whenever the client spec cannot be read. */
+    public static boolean bubbleAvoidCeiling() {
+        return read(CLIENT.bubbleAvoidCeiling::get, true);
     }
 
     /** {@code [display] overrideTownsteadDialogueGui}; true whenever the client spec cannot be read. */
     public static boolean overrideTownsteadDialogueGui() {
         return read(CLIENT.overrideTownsteadDialogueGui::get, true);
+    }
+
+    /** {@code [display] showNativeSettingsButton}; true whenever the client spec cannot be read. */
+    public static boolean showNativeSettingsButton() {
+        return read(CLIENT.showNativeSettingsButton::get, true);
     }
 
     /** {@code [speech] chatModeSpeech}; false whenever the client spec cannot be read. */

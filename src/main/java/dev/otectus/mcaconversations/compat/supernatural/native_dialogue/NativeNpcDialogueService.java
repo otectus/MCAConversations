@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import dev.otectus.mcaconversations.conversation.ContentReloadCoordinator;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -56,7 +57,19 @@ public final class NativeNpcDialogueService {
             int revision,
             Set<String> offeredChoiceIds,
             boolean hasBack,
-            long openedGameTime) {
+            long openedGameTime,
+            long generation) {
+        public ActiveSession(UUID sessionId, UUID playerUuid, UUID entityUuid, int entityId, ResourceKey<Level> dimension,
+                             String npcType, String roleBadgeKey, String speakerName, String nodeId, int revision,
+                             Set<String> offeredChoiceIds, boolean hasBack, long openedGameTime) {
+            this(sessionId, playerUuid, entityUuid, entityId, dimension, npcType, roleBadgeKey, speakerName, nodeId,
+                    revision, offeredChoiceIds, hasBack, openedGameTime,
+                    dev.otectus.mcaconversations.conversation.ContentGeneration.current());
+        }
+
+        boolean currentGeneration() {
+            return generation == ContentReloadCoordinator.committed().generation();
+        }
     }
 
     public enum SelectStatus {
@@ -90,6 +103,7 @@ public final class NativeNpcDialogueService {
         LAST_REFUSAL_TICK.clear();
         LAST_CHAT_TICK.clear();
         tickCounter = 0;
+        dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner.resetForTest();
     }
 
     public static Optional<ActiveSession> peekSession(@Nullable UUID playerUuid) {
@@ -177,10 +191,19 @@ public final class NativeNpcDialogueService {
         if (player == null || sessionId == null) {
             return;
         }
+        if (dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner
+                .handleSelect(player, sessionId, revision, choiceId, closeOnly)) {
+            return;
+        }
         ActiveSession session = SESSIONS.get(player.getUUID());
         if (session == null || !session.sessionId().equals(sessionId)) {
             return;
         }
+        if (!session.currentGeneration()) {
+            invalidateAndNotify(player, session, "gui.mcaconversations.native_dialogue.closed.invalid");
+            return;
+        }
+        if (revision != session.revision()) return;
         if (closeOnly) {
             SESSIONS.remove(player.getUUID(), session);
             return;
@@ -245,7 +268,7 @@ public final class NativeNpcDialogueService {
         if (current == null) {
             return new SelectOutcome(SelectStatus.REJECTED_NO_SESSION, null, null, null);
         }
-        if (current.revision() != revision) {
+        if (!current.currentGeneration() || current.revision() != revision) {
             return new SelectOutcome(SelectStatus.REJECTED_STALE_REVISION, null, null, null);
         }
         if (!res.canOpenNativeDialogue()) {
@@ -279,7 +302,7 @@ public final class NativeNpcDialogueService {
                     current.revision() + 1,
                     built.offeredIds(),
                     built.hasBack(),
-                    current.openedGameTime());
+                    current.openedGameTime(), current.generation());
             if (!sessionMap.replace(current.playerUuid(), current, next)) {
                 return new SelectOutcome(SelectStatus.REJECTED_STALE_REVISION, null, null, null);
             }
@@ -321,12 +344,13 @@ public final class NativeNpcDialogueService {
                         : current.nodeId();
         boolean closes = selected.closeOnSelect() || targetNode.isBlank();
 
+        ActiveSession provisional = null;
         if (closes) {
             if (!sessionMap.remove(current.playerUuid(), current)) {
                 return new SelectOutcome(SelectStatus.REJECTED_STALE_REVISION, null, null, null);
             }
         } else {
-            ActiveSession provisional = new ActiveSession(
+            provisional = new ActiveSession(
                     current.sessionId(),
                     current.playerUuid(),
                     current.entityUuid(),
@@ -339,7 +363,7 @@ public final class NativeNpcDialogueService {
                     current.revision() + 1,
                     Set.of(),
                     !"root".equals(targetNode),
-                    current.openedGameTime());
+                    current.openedGameTime(), current.generation());
             if (!sessionMap.replace(current.playerUuid(), current, provisional)) {
                 return new SelectOutcome(SelectStatus.REJECTED_STALE_REVISION, null, null, null);
             }
@@ -364,7 +388,7 @@ public final class NativeNpcDialogueService {
                 ? null : memoryStore.peek(current.entityUuid(), current.playerUuid());
         BuiltNode nextBuilt = buildNode(pack, targetNode, res, refreshedMemory, gameTime);
         if (nextBuilt == null) {
-            sessionMap.remove(current.playerUuid());
+            sessionMap.remove(current.playerUuid(), provisional);
             return new SelectOutcome(SelectStatus.ACCEPTED_CLOSED, null, replyKey, "");
         }
         ActiveSession finalSession = new ActiveSession(
@@ -380,8 +404,9 @@ public final class NativeNpcDialogueService {
                 current.revision() + 1,
                 nextBuilt.offeredIds(),
                 nextBuilt.hasBack(),
-                current.openedGameTime());
-        sessionMap.put(current.playerUuid(), finalSession);
+                current.openedGameTime(), current.generation());
+        if (!sessionMap.replace(current.playerUuid(), provisional, finalSession))
+            return new SelectOutcome(SelectStatus.REJECTED_STALE_REVISION, null, null, null);
         return new SelectOutcome(SelectStatus.ACCEPTED_NEXT_NODE, finalSession, replyKey, null);
     }
 
@@ -442,7 +467,20 @@ public final class NativeNpcDialogueService {
         }
     }
 
+    public static void contentPublished(MinecraftServer server) {
+        if (SESSIONS.isEmpty()) return;
+        server.execute(() -> {
+            for (ActiveSession session : List.copyOf(SESSIONS.values())) {
+                if (session.currentGeneration()) continue;
+                ServerPlayer player = server.getPlayerList().getPlayer(session.playerUuid());
+                if (player == null || player.hasDisconnected()) SESSIONS.remove(session.playerUuid(), session);
+                else invalidateAndNotify(player, session, "gui.mcaconversations.native_dialogue.closed.invalid");
+            }
+        });
+    }
+
     public static void onServerTick(MinecraftServer server) {
+        dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner.onServerTick(server);
         if (server == null || SESSIONS.isEmpty()) {
             return;
         }
@@ -479,6 +517,7 @@ public final class NativeNpcDialogueService {
     }
 
     public static void onEntityInvalidated(@Nullable Entity entity) {
+        dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner.onEntityInvalidated(entity);
         if (entity == null || SESSIONS.isEmpty()) {
             return;
         }
@@ -502,6 +541,7 @@ public final class NativeNpcDialogueService {
     }
 
     public static void onPlayerLogout(@Nullable UUID playerUuid) {
+        dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner.onPlayerLogout(playerUuid);
         if (playerUuid != null) {
             SESSIONS.remove(playerUuid);
             LAST_REFUSAL_TICK.remove(playerUuid);

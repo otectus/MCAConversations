@@ -60,6 +60,7 @@ public final class PresentationCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> attention() {
         return Commands.literal("attention")
+                .then(Commands.literal("status").executes(ctx -> quietStatus(ctx.getSource())))
                 .then(Commands.literal("inspect")
                         .requires(source -> source.hasPermission(2))
                         .executes(ctx -> attentionInspect(ctx, false))
@@ -76,6 +77,103 @@ public final class PresentationCommand {
                                 .executes(ctx -> attentionSnoozeCategory(ctx.getSource(),
                                         StringArgumentType.getString(ctx, "category")))))
                 .then(Commands.literal("clear-snooze").executes(ctx -> attentionClear(ctx.getSource())));
+    }
+
+    /**
+     * Player-safe (permission level 0, strictly self-only) quiet preference and unsolicited-speech
+     * summary subtree: {@code /conversations quiet [status|dnd on|off|nights on|off]}.
+     */
+    public static LiteralArgumentBuilder<CommandSourceStack> quiet() {
+        return Commands.literal("quiet")
+                .executes(ctx -> quietStatus(ctx.getSource()))
+                .then(Commands.literal("status").executes(ctx -> quietStatus(ctx.getSource())))
+                .then(Commands.literal("dnd")
+                        .then(Commands.literal("on").executes(ctx -> setQuietDnd(ctx.getSource(), true)))
+                        .then(Commands.literal("off").executes(ctx -> setQuietDnd(ctx.getSource(), false))))
+                .then(Commands.literal("nights")
+                        .then(Commands.literal("on").executes(ctx -> setQuietNights(ctx.getSource(), true)))
+                        .then(Commands.literal("off").executes(ctx -> setQuietNights(ctx.getSource(), false))));
+    }
+
+    private static int quietStatus(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var life = dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(player.getServer());
+        var prefs = life.quietPreferences().get(player.getUUID());
+        long now = player.getServer().overworld().getGameTime();
+        long remTicks = dev.otectus.mcaconversations.scene.InitiativeGate
+                .sharedCooldownRemainingTicks(player.getUUID(), now);
+        long remSec = (remTicks + 19L) / 20L;
+        boolean serverInit = McaConversationsConfig.enableSocialInitiative();
+        boolean serverApproach = McaConversationsConfig.COMMON.chatModeGreetOnApproach.get();
+        boolean chatOptIn = dev.otectus.mcaconversations.chat.ChatModeDispatcher.isOptedIn(player);
+        source.sendSuccess(() -> Component.translatable(
+                "commands.mcaconversations.quiet.status.prefs",
+                onOffComp(prefs.doNotDisturb()),
+                onOffComp(prefs.quietHoursOnly()),
+                prefs.mutedVillagers().size(),
+                prefs.mutedSettlements().size()), false);
+        source.sendSuccess(() -> Component.translatable(
+                "commands.mcaconversations.quiet.status.gates",
+                onOffComp(serverInit),
+                onOffComp(serverApproach),
+                onOffComp(chatOptIn),
+                remSec), false);
+        var traceOpt = dev.otectus.mcaconversations.scene.InitiativeGate.lastTrace(player.getUUID());
+        if (traceOpt.isPresent()) {
+            var t = traceOpt.get();
+            source.sendSuccess(() -> Component.translatable(
+                    "commands.mcaconversations.quiet.status.last",
+                    t.source(),
+                    t.purpose(),
+                    t.outcome(),
+                    plainTraceReason(t.reason())), false);
+        } else {
+            source.sendSuccess(() -> Component.translatable(
+                    "commands.mcaconversations.quiet.status.last_none"), false);
+        }
+        source.sendSuccess(() -> Component.translatable(
+                "commands.mcaconversations.quiet.status.hint"), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int setQuietDnd(CommandSourceStack source, boolean enabled) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var life = dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(player.getServer());
+        life.quietPreferences().setDoNotDisturb(player.getUUID(), enabled);
+        life.setDirty();
+        dev.otectus.mcaconversations.social.journal.SocialJournalService.sendSyncTo(player);
+        source.sendSuccess(() -> Component.translatable(enabled
+                ? "commands.mcaconversations.quiet.dnd.enabled"
+                : "commands.mcaconversations.quiet.dnd.disabled"), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int setQuietNights(CommandSourceStack source, boolean enabled) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var life = dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(player.getServer());
+        life.quietPreferences().setQuietHoursOnly(player.getUUID(), enabled);
+        life.setDirty();
+        dev.otectus.mcaconversations.social.journal.SocialJournalService.sendSyncTo(player);
+        source.sendSuccess(() -> Component.translatable(enabled
+                ? "commands.mcaconversations.quiet.nights.enabled"
+                : "commands.mcaconversations.quiet.nights.disabled"), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static Component onOffComp(boolean on) {
+        return Component.translatable(on ? "commands.mcaconversations.chat.on" : "commands.mcaconversations.chat.off");
+    }
+
+    private static String plainTraceReason(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "ready";
+        }
+        return switch (raw) {
+            case "delivered" -> "spoken naturally";
+            case "shared_player_cooldown_or_pending", "ambient_player_cooldown" -> "pacing cooldown active";
+            case "dropped_before_delivery" -> "cancelled before speaking (out of range or busy)";
+            default -> raw;
+        };
     }
 
     // --- expressions ------------------------------------------------------------------------------
@@ -161,10 +259,15 @@ public final class PresentationCommand {
                 : life.stateChangeNotices().activeFollowUp(player.getUUID(), canonicalId, today)
                         .map(n -> n.topic() + " (rev=" + n.revision() + ")")
                         .orElse("none");
+        boolean hasPending = dev.otectus.mcaconversations.scene.InitiativePlanner
+                .hasPlayerPendingReservation(player.getUUID(), now);
         say(ctx.getSource(), "  initiative enabled=" + McaConversationsConfig.enableSocialInitiative()
-                + " sharedCooldownRem=" + sharedRem + "t passiveFollowUp=" + followUp
+                + " sharedCooldownRem=" + sharedRem + "t pending=" + hasPending + " passiveFollowUp=" + followUp
                 + " last=" + lastInit.map(t -> t.source() + "/" + t.purpose()
-                + (t.permitted() ? " PERMITTED" : " SUPPRESSED") + " (" + t.reason() + ")").orElse("none"));
+                + (t.speakerShortId().isEmpty() ? "" : "@" + t.speakerShortId())
+                + " " + t.outcome()
+                + (t.quietSuppressed() ? "[quiet]" : "")
+                + " (" + t.reason() + ")").orElse("none"));
         return Command.SINGLE_SUCCESS;
     }
 

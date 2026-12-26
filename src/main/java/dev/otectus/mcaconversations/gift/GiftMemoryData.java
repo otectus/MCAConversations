@@ -19,8 +19,13 @@ public final class GiftMemoryData implements INBTSerializable<CompoundTag> {
     private final Map<UUID, LastGift> byVillager = new HashMap<>();
 
     public void recordGift(UUID villager, LastGift gift, int cap) {
+        int effectiveCap = Math.max(0, cap);
+        if (effectiveCap == 0) {
+            byVillager.clear();
+            return;
+        }
         byVillager.put(villager, gift);
-        while (byVillager.size() > cap) {
+        while (byVillager.size() > effectiveCap) {
             byVillager.entrySet().stream()
                     .min(Comparator.comparingLong(e -> e.getValue().gameTime()))
                     .map(Map.Entry::getKey)

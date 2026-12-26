@@ -53,4 +53,29 @@ class EmotionEngineTest {
         long farLater = 24_000L * 6L;
         assertEquals(EmotionalState.CONTENTMENT, reloaded.dominantAt(farLater));
     }
+
+    @Test
+    void higherDecayMultiplierAcceleratesHalfLifeDecayAndCauseTracksWinningEmotion() {
+        EmotionCause griefCause = new EmotionCause(
+                ResourceLocation.tryBuild("mcaconversations", "loss_event"),
+                "bereavement", 0L, 0.90F, Optional.empty());
+        EmotionCause worryCause = new EmotionCause(
+                ResourceLocation.tryBuild("mcaconversations", "storm_alert"),
+                "weather", 0L, 0.50F, Optional.empty());
+
+        EmotionRecord.Entry entry = new EmotionRecord.Entry(0.80F, 0L, griefCause);
+        long elapsed = (long) EmotionalState.GRIEF.halfLifeTicks();
+        float slow = entry.decayedIntensity(EmotionalState.GRIEF, elapsed, 0.5D);
+        float normal = entry.decayedIntensity(EmotionalState.GRIEF, elapsed, 1.0D);
+        float fast = entry.decayedIntensity(EmotionalState.GRIEF, elapsed, 2.0D);
+        assertTrue(slow > normal && normal > fast,
+                "Higher decay multiplier must decay faster: slow=" + slow + " normal=" + normal + " fast=" + fast);
+
+        EmotionRecord record = new EmotionRecord();
+        record.record(EmotionalState.CONCERN, 0.45F, worryCause, 100L);
+        record.record(EmotionalState.GRIEF, 0.85F, griefCause, 100L);
+        assertEquals(EmotionalState.GRIEF, record.dominantAt(200L));
+        assertEquals("mcaconversations:loss_event", record.causeKeyFor(EmotionalState.GRIEF, 200L));
+        assertEquals("mcaconversations:storm_alert", record.causeKeyFor(EmotionalState.CONCERN, 200L));
+    }
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "dialogues": {
+  "topics": {
     "romantic_engagement_confide": {
-      "domain": "relationship",
+      "domain": "relationships",
       "schema_version": 1,
       "weight": 8,
       "cooldown_days": 3,
@@ -23,7 +23,7 @@
               "end": true,
               "deltas": { "trust": 0.04, "familiarity": 0.03 },
               "emotion": "contentment",
-              "memory": "confide_vows"
+              "memory": "meaningful_conversation"
             },
             {
               "id": "offer_wisdom",
@@ -31,14 +31,14 @@
               "attitude": "respectful",
               "end": true,
               "deltas": { "respect": 0.04, "trust": 0.03 },
-              "emotion": "joy"
+              "emotion": "happiness"
             }
           ]
         }
       }
     },
     "romantic_rainy_companionship": {
-      "domain": "relationship",
+      "domain": "relationships",
       "schema_version": 1,
       "weight": 7,
       "cooldown_days": 3,

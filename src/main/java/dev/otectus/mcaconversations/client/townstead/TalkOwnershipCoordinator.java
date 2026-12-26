@@ -5,6 +5,7 @@ import dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.McaClientScreenBridge;
 import dev.otectus.mcaconversations.client.dialogue.dev.DialogueTraceLog;
 import dev.otectus.mcaconversations.compat.policy.InteractionPolicy;
+import dev.otectus.mcaconversations.conversation.TalkInitDispatch;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.ResourceLocation;
@@ -41,6 +42,16 @@ public final class TalkOwnershipCoordinator {
     /** Minimum main-layout harvest frames (or fallback ticks) before auto-Talk runs. */
     public static final int MIN_HARVEST_FRAMES = 2;
     public static final int FALLBACK_HARVEST_TICKS = 6;
+    /**
+     * How long auto-Talk keeps looking for a usable Talk button. MCA builds its menus from data the
+     * server sends after the window opens, so a slow server must delay the attempt, not spend it.
+     */
+    public static final int BUTTON_READY_TIMEOUT_TICKS = 60;
+    /**
+     * How long a spoken line may stand alone before it counts as the whole answer. MCA sends a line and
+     * the question that follows it in the same server tick.
+     */
+    public static final int SPOKEN_SETTLE_TICKS = 10;
 
     public enum RouteStatus {
         NOT_NEEDED,
@@ -64,14 +75,35 @@ public final class TalkOwnershipCoordinator {
         DISPATCHING,
         AWAITING_RESPONSE,
         ACTIVE,
+        /** The villager answered with a line and no question: "I'm busy", "go away". */
+        SPOKEN,
         FAILED_PRE_SEND,
         TIMED_OUT
+    }
+
+    /** Why nothing was sent. */
+    public enum PreSendFailure {
+        NONE,
+        /** MCA's menu has no Talk button, or the one it has is not allowed for this villager. */
+        NO_BUTTON,
+        /** The press went through and MCA sent no request: something else took it. */
+        PRESS_INTERCEPTED,
+        /** The owner of this villager, or the state of the window, allows no request from here. */
+        NOT_ALLOWED,
+        ERROR
     }
 
     public enum TalkUiState {
         IDLE,
         LOADING,
-        RETRY
+        /** A request went out and no answer has come yet. */
+        RETRY,
+        /** No request went out. */
+        NOT_SENT,
+        /** This villager's menu offers no Talk. */
+        NO_TALK_BUTTON,
+        /** The villager has said all they will for now; the line is on screen. */
+        SPOKEN
     }
 
     public enum TalkDispatchPlan {
@@ -108,6 +140,13 @@ public final class TalkOwnershipCoordinator {
         private boolean autoTalkConsumed;
         private boolean manualInteractionTaken;
         private boolean released;
+        /** Talk requests this client had sent when this host last looked; see {@link TalkInitDispatch}. */
+        private int initsSeen = TalkInitDispatch.sent();
+        private long spokenAtTick = -1L;
+        private PreSendFailure preSendFailure = PreSendFailure.NONE;
+        /** A Talk the player asked for while the route was still unknown. */
+        private boolean manualTalkQueued;
+        private long buttonAwaitedSinceTick = -1L;
         @Nullable private UUID sessionId;
 
         HostContext(
@@ -155,6 +194,7 @@ public final class TalkOwnershipCoordinator {
         public TalkState talkState() { return talkState; }
         public int initSentCount() { return initSentCount; }
         public boolean released() { return released; }
+        public PreSendFailure preSendFailure() { return preSendFailure; }
         @Nullable public UUID sessionId() { return sessionId; }
 
         public boolean allowsConversationsPresentation() {
@@ -172,8 +212,18 @@ public final class TalkOwnershipCoordinator {
             if (talkState == TalkState.DISPATCHING || talkState == TalkState.AWAITING_RESPONSE) {
                 return TalkUiState.LOADING;
             }
-            if (talkState == TalkState.FAILED_PRE_SEND || talkState == TalkState.TIMED_OUT) {
+            if (talkState == TalkState.SPOKEN) {
+                return TalkUiState.SPOKEN;
+            }
+            if (talkState == TalkState.FAILED_PRE_SEND) {
+                return preSendFailure == PreSendFailure.NO_BUTTON
+                        ? TalkUiState.NO_TALK_BUTTON : TalkUiState.NOT_SENT;
+            }
+            if (talkState == TalkState.TIMED_OUT) {
                 return TalkUiState.RETRY;
+            }
+            if (manualTalkQueued) {
+                return TalkUiState.LOADING;
             }
             if (autoOpenEnabled && !autoTalkConsumed && !manualInteractionTaken
                     && effectiveOwner == EffectiveOwner.CONVERSATIONS) {
@@ -188,6 +238,7 @@ public final class TalkOwnershipCoordinator {
 
     @Nullable private static HostContext activeHost;
     private static long currentTick;
+    private static String lastAttempt = "none";
 
     private TalkOwnershipCoordinator() {
     }
@@ -321,11 +372,74 @@ public final class TalkOwnershipCoordinator {
         if (sessionId != null) {
             ctx.sessionId = sessionId;
         }
-        if (ctx.talkState == TalkState.DISPATCHING || ctx.talkState == TalkState.AWAITING_RESPONSE
-                || ctx.talkState == TalkState.IDLE) {
+        // A question on this host settles it whatever came before: an answer that was late is still the
+        // answer, and must not leave the window saying it never came.
+        if (ctx.talkState != TalkState.ACTIVE) {
+            if (ctx.talkState == TalkState.TIMED_OUT || ctx.talkState == TalkState.FAILED_PRE_SEND) {
+                remember(ctx, "answered late");
+            } else {
+                remember(ctx, "answered");
+            }
             ctx.talkState = TalkState.ACTIVE;
-            ctx.autoTalkConsumed = true;
         }
+        ctx.initsSeen = TalkInitDispatch.sent();
+        ctx.autoTalkConsumed = true;
+        ctx.manualTalkQueued = false;
+        ctx.spokenAtTick = -1L;
+        ctx.preSendFailure = PreSendFailure.NONE;
+    }
+
+    /**
+     * Records that MCA put a line of speech on this host. While a request is open this may be all the
+     * answer there is (MCA's own "I'm busy" and "go away" end the exchange without a question), and
+     * {@link #tickHost} settles that shortly after.
+     */
+    public static void noteLineSpoken(Object hostScreen) {
+        HostContext ctx = contextFor(hostScreen);
+        if (ctx == null || ctx.released) {
+            return;
+        }
+        syncInitDispatch(ctx);
+        if (ctx.talkState == TalkState.AWAITING_RESPONSE || ctx.talkState == TalkState.DISPATCHING
+                || ctx.talkState == TalkState.TIMED_OUT) {
+            ctx.spokenAtTick = currentTick;
+        }
+    }
+
+    /** Picks up a Talk request sent by any route, including the player pressing MCA's own button. */
+    private static void syncInitDispatch(HostContext ctx) {
+        int sent = TalkInitDispatch.sent();
+        if (sent == ctx.initsSeen) {
+            return;
+        }
+        ctx.initSentCount += sent - ctx.initsSeen;
+        ctx.initsSeen = sent;
+        if (ctx.talkState != TalkState.DISPATCHING) {
+            awaitResponse(ctx);
+        }
+    }
+
+    private static void awaitResponse(HostContext ctx) {
+        ctx.talkState = TalkState.AWAITING_RESPONSE;
+        ctx.talkDispatchedAtTick = currentTick;
+        ctx.spokenAtTick = -1L;
+        ctx.preSendFailure = PreSendFailure.NONE;
+        ctx.autoTalkConsumed = true;
+        ctx.manualTalkQueued = false;
+        remember(ctx, "sent");
+    }
+
+    private static void failPreSend(HostContext ctx, PreSendFailure why) {
+        ctx.talkState = TalkState.FAILED_PRE_SEND;
+        ctx.preSendFailure = why;
+        ctx.manualTalkQueued = false;
+        remember(ctx, "not sent: " + why);
+    }
+
+    /** The last attempt, kept after its window closes so a report can still name it. Holds no text. */
+    private static void remember(HostContext ctx, String what) {
+        lastAttempt = what + " (route=" + ctx.routeStatus + " owner=" + ctx.effectiveOwner
+                + " inits=" + ctx.initSentCount + " after=" + (currentTick - ctx.openedAtTick) + "t)";
     }
 
     /** Client-thread route reply callback from {@link TownsteadSpecialActionsClient}. */
@@ -351,6 +465,11 @@ public final class TalkOwnershipCoordinator {
 
         if (ctx.installed && prevOwner != EffectiveOwner.CONVERSATIONS
                 && ctx.effectiveOwner == EffectiveOwner.CONVERSATIONS) {
+            if (prevStatus == RouteStatus.TIMED_OUT && !ctx.manualInteractionTaken
+                    && ctx.initSentCount == 0 && ctx.talkState == TalkState.IDLE) {
+                // The reply was late, not absent. Nothing has been tried yet, so auto-Talk may still run.
+                ctx.autoTalkConsumed = false;
+            }
             Minecraft mc = Minecraft.getInstance();
             if (mc != null && mc.screen == ctx.hostScreen) {
                 ClientChoiceMessages.screenOpened(ctx.hostScreen, ctx.villagerUuid);
@@ -401,6 +520,7 @@ public final class TalkOwnershipCoordinator {
             return;
         }
         ctx.ticksInstalled++;
+        syncInitDispatch(ctx);
 
         if (hasActiveOffer || (activeQuestionId != null && !activeQuestionId.isBlank())) {
             noteDialogueActive(hostScreen, ClientChoiceMessages.currentRef().sessionId());
@@ -417,13 +537,14 @@ public final class TalkOwnershipCoordinator {
             return;
         }
 
-        // Bounded Talk response wait timeout: transition to explicit retry without auto-re-sending.
-        if (ctx.talkState == TalkState.AWAITING_RESPONSE
-                && ctx.talkDispatchedAtTick >= 0L
-                && (currentTick - ctx.talkDispatchedAtTick) >= TALK_RESPONSE_TIMEOUT_TICKS) {
-            ctx.talkState = TalkState.TIMED_OUT;
-            DialogueTraceLog.record(currentTick, "talk.timeout",
-                    "token=" + ctx.openToken + " inits=" + ctx.initSentCount);
+        if (settleWithoutQuestion(ctx)) {
+            restoreNativeMenu(hostScreen);
+            return;
+        }
+
+        if (ctx.manualTalkQueued && ctx.routeStatus != RouteStatus.PENDING) {
+            ctx.manualTalkQueued = false;
+            dispatchTalk(hostScreen, false);
             return;
         }
 
@@ -444,8 +565,54 @@ public final class TalkOwnershipCoordinator {
         if (!harvestReady) {
             return;
         }
+        if (ctx.buttonAwaitedSinceTick < 0L) {
+            ctx.buttonAwaitedSinceTick = currentTick;
+        }
+        if (!shouldAutoTalkNow(findValidTalkButton(hostScreen) != null,
+                currentTick - ctx.buttonAwaitedSinceTick)) {
+            return;
+        }
         ctx.autoTalkConsumed = true;
         dispatchTalk(hostScreen, true);
+    }
+
+    /** Ends an open request that has no question to show: with what the villager said, or as unanswered. */
+    static boolean settleWithoutQuestion(HostContext ctx) {
+        if (ctx.spokenAtTick >= 0L && (currentTick - ctx.spokenAtTick) >= SPOKEN_SETTLE_TICKS) {
+            ctx.spokenAtTick = -1L;
+            ctx.talkState = TalkState.SPOKEN;
+            remember(ctx, "answered with a line only");
+            DialogueTraceLog.record(currentTick, "talk.spoken",
+                    "token=" + ctx.openToken + " inits=" + ctx.initSentCount);
+            return true;
+        }
+        // Bounded: an unanswered request turns into an explicit retry and is never re-sent by itself.
+        if (ctx.talkState == TalkState.AWAITING_RESPONSE && ctx.spokenAtTick < 0L
+                && ctx.talkDispatchedAtTick >= 0L
+                && (currentTick - ctx.talkDispatchedAtTick) >= TALK_RESPONSE_TIMEOUT_TICKS) {
+            ctx.talkState = TalkState.TIMED_OUT;
+            remember(ctx, "no answer within " + TALK_RESPONSE_TIMEOUT_TICKS + " ticks");
+            DialogueTraceLog.record(currentTick, "talk.timeout",
+                    "token=" + ctx.openToken + " inits=" + ctx.initSentCount);
+            return true;
+        }
+        return false;
+    }
+
+    /** Auto-Talk waits for its button, but not forever: past the limit the attempt runs and says what is wrong. */
+    static boolean shouldAutoTalkNow(boolean buttonReady, long ticksWaited) {
+        return buttonReady || ticksWaited >= BUTTON_READY_TIMEOUT_TICKS;
+    }
+
+    /**
+     * MCA clears its buttons when Talk is pressed and expects either a question or a closed window.
+     * Kept open without a question, the plain styles would show a line above nothing at all, so MCA's
+     * own menu goes back up. Cinematic draws its own rows and needs none.
+     */
+    private static void restoreNativeMenu(Screen hostScreen) {
+        if (!ClientChoiceController.cinematicDialogueEnabled()) {
+            McaClientScreenBridge.setLayout(hostScreen, "main");
+        }
     }
 
     /** Explicit manual Talk trigger from Cinematic's Talk / Retry row. */
@@ -458,7 +625,25 @@ public final class TalkOwnershipCoordinator {
             return false;
         }
         ctx.autoTalkConsumed = true;
+        if (ctx.routeStatus == RouteStatus.PENDING) {
+            // Nobody can say yet who owns this villager. Hold the click until the reply or its timeout.
+            ctx.manualTalkQueued = true;
+            return false;
+        }
         return dispatchTalk(hostScreen, false);
+    }
+
+    /**
+     * As {@link #requestManualTalk(Screen)} for a window that has lost its record here (a connection
+     * change clears them), which is registered again first so the request is tracked like any other.
+     */
+    public static boolean requestManualTalk(Screen hostScreen, @Nullable Entity villager) {
+        Minecraft mc = Minecraft.getInstance();
+        if (contextFor(hostScreen) == null && hostScreen != null && mc != null && mc.screen == hostScreen) {
+            registerInteractScreen(hostScreen, villager);
+            ensureInstalled(hostScreen);
+        }
+        return requestManualTalk(hostScreen);
     }
 
     /**
@@ -478,12 +663,14 @@ public final class TalkOwnershipCoordinator {
         if (ctx.talkState == TalkState.DISPATCHING || ctx.talkState == TalkState.AWAITING_RESPONSE) {
             return false;
         }
+        boolean repeatAfterIntercept = !automatic && ctx.talkState == TalkState.FAILED_PRE_SEND
+                && ctx.preSendFailure == PreSendFailure.PRESS_INTERCEPTED;
         boolean legacyDirectReady = McaClientScreenBridge.canSendMcaDialogueInit(hostScreen);
         TalkDispatchPlan plan = decideTalkDispatch(
                 ctx.effectiveOwner, ctx.routeStatus, ctx.townsteadLoaded, ctx.legacyTownstead, legacyDirectReady);
         if (plan == TalkDispatchPlan.NONE) {
             if (!automatic) {
-                ctx.talkState = TalkState.FAILED_PRE_SEND;
+                failPreSend(ctx, PreSendFailure.NOT_ALLOWED);
             }
             return false;
         }
@@ -491,16 +678,23 @@ public final class TalkOwnershipCoordinator {
         // Verify Talk button exists and is valid for current constraints before sending.
         Object talkButton = findValidTalkButton(hostScreen);
         if (talkButton == null) {
-            ctx.talkState = TalkState.FAILED_PRE_SEND;
+            failPreSend(ctx, PreSendFailure.NO_BUTTON);
             DialogueTraceLog.record(currentTick, "talk.no_button",
                     "token=" + ctx.openToken + " auto=" + automatic);
             return false;
         }
 
         ctx.talkState = TalkState.DISPATCHING;
+        int sentBefore = TalkInitDispatch.sent();
         try {
             boolean sent;
-            if (plan == TalkDispatchPlan.LEGACY_DIRECT_INIT) {
+            if (repeatAfterIntercept && plan == TalkDispatchPlan.MCA_BUTTON_WITH_SCOPED_OVERRIDE
+                    && legacyDirectReady && ctx.villagerUuid != null) {
+                // The last press was taken before MCA could send anything, and pressing again would end
+                // the same way. The player asked twice, so this once the request goes out on its own;
+                // the server still decides what comes of it.
+                sent = McaClientScreenBridge.sendMcaDialogueInit(hostScreen, ctx.villagerUuid);
+            } else if (plan == TalkDispatchPlan.LEGACY_DIRECT_INIT) {
                 // Legacy 0.7.6: dispatch via buttonPressed so our priority-900 InteractScreenLegacyTalkMixin
                 // clears MCA widgets and sends the sole InteractionDialogueInitMessage before Townstead's
                 // unconditional priority-1000 mixin can intercept it.
@@ -513,26 +707,41 @@ public final class TalkOwnershipCoordinator {
                 sent = McaClientScreenBridge.pressMcaButton(hostScreen, talkButton);
             }
             if (!sent) {
-                ctx.talkState = TalkState.FAILED_PRE_SEND;
+                failPreSend(ctx, PreSendFailure.ERROR);
                 DialogueTraceLog.record(currentTick, "talk.pre_send_fail",
                         "token=" + ctx.openToken + " plan=" + plan);
                 return false;
             }
             if (ctx.talkState == TalkState.DISPATCHING) {
+                if (pressWasIntercepted(plan, TalkInitDispatch.observed(), TalkInitDispatch.sent() - sentBefore)) {
+                    failPreSend(ctx, PreSendFailure.PRESS_INTERCEPTED);
+                    DialogueTraceLog.record(currentTick, "talk.intercepted",
+                            "token=" + ctx.openToken + " plan=" + plan + " sameScreen=" + (mc.screen == hostScreen));
+                    return false;
+                }
                 ctx.initSentCount++;
-                ctx.talkState = TalkState.AWAITING_RESPONSE;
-                ctx.talkDispatchedAtTick = currentTick;
+                ctx.initsSeen = TalkInitDispatch.sent();
+                awaitResponse(ctx);
             }
             DialogueTraceLog.record(currentTick, "talk.dispatched",
                     "token=" + ctx.openToken + " auto=" + automatic + " plan=" + plan
                             + " inits=" + ctx.initSentCount);
             return true;
         } catch (Throwable t) {
-            ctx.talkState = TalkState.FAILED_PRE_SEND;
+            failPreSend(ctx, PreSendFailure.ERROR);
             DialogueTraceLog.record(currentTick, "talk.error",
                     "token=" + ctx.openToken + " ex=" + t.getClass().getSimpleName());
             return false;
         }
+    }
+
+    /**
+     * Whether a press that raised no error still sent nothing. Only judged where MCA's own request is
+     * the expected result (Townstead's screen replaces it on the native route) and where the network
+     * hook is known to be in place.
+     */
+    static boolean pressWasIntercepted(TalkDispatchPlan plan, boolean hookObserved, int requestsSent) {
+        return plan != TalkDispatchPlan.NATIVE_TOWNSTEAD_BUTTON && hookObserved && requestsSent <= 0;
     }
 
     /**
@@ -593,9 +802,8 @@ public final class TalkOwnershipCoordinator {
             return;
         }
         ctx.initSentCount++;
-        ctx.talkState = TalkState.AWAITING_RESPONSE;
-        ctx.talkDispatchedAtTick = currentTick;
-        ctx.autoTalkConsumed = true;
+        ctx.initsSeen = TalkInitDispatch.sent();
+        awaitResponse(ctx);
         DialogueTraceLog.record(currentTick, "talk.legacy_init",
                 "token=" + ctx.openToken + " inits=" + ctx.initSentCount);
     }
@@ -615,6 +823,8 @@ public final class TalkOwnershipCoordinator {
 
     /** Full connection/world teardown. */
     public static void clearAll() {
+        currentTick = 0L;
+        lastAttempt = "none";
         HostContext ctx = activeHost;
         if (ctx != null) {
             ctx.released = true;
@@ -642,14 +852,17 @@ public final class TalkOwnershipCoordinator {
     public static String diagnoseLine() {
         HostContext ctx = activeHost;
         if (ctx == null) {
-            return "talkHost=none";
+            return "talkHost=none lastTalk=" + lastAttempt;
         }
         return "talkHost=token:" + ctx.openToken
                 + " installed=" + ctx.installed
                 + " route=" + ctx.routeStatus
                 + " owner=" + ctx.effectiveOwner
                 + " talk=" + ctx.talkState
-                + " inits=" + ctx.initSentCount;
+                + " notSent=" + ctx.preSendFailure
+                + " inits=" + ctx.initSentCount
+                + " sendHook=" + TalkInitDispatch.observed()
+                + " lastTalk=" + lastAttempt;
     }
 
     @Nullable
@@ -698,12 +911,19 @@ public final class TalkOwnershipCoordinator {
         return ctx;
     }
 
+    static void pickUpSentForTest(HostContext ctx) {
+        syncInitDispatch(ctx);
+    }
+
+    static void failForTest(HostContext ctx, PreSendFailure why) {
+        failPreSend(ctx, why);
+    }
+
     static void setTickForTest(long tick) {
         currentTick = tick;
     }
 
     static void resetForTest() {
         clearAll();
-        currentTick = 0L;
     }
 }

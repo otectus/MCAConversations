@@ -76,6 +76,16 @@ public final class LineVoice {
                 }
             });
 
+    /** Bounded per-(recipient, semanticPool) recent variant index preventing back-to-back cross-NPC duplicates. */
+    static final int MAX_RECENT_RECIPIENT_POOLS = 2048;
+
+    private static final Map<String, Integer> RECENT_BY_RECIPIENT = new LinkedHashMap<>(128, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) {
+            return size() > MAX_RECENT_RECIPIENT_POOLS;
+        }
+    };
+
     private LineVoice() {
     }
 
@@ -111,8 +121,11 @@ public final class LineVoice {
                         McaCompat.getPersonality(villager).orElse(""));
                 if (pool >= 2) {
                     int n = next(villager, player, base, pool);
-                    MutableComponent pinned = Component.translatable(contents.getKey() + "/" + n,
-                                    contents.getArgs())
+                    String pinnedKey = contents.getKey() + "/" + n;
+                    String fallback = contents.getFallback();
+                    MutableComponent pinned = (fallback != null
+                            ? Component.translatableWithFallback(pinnedKey, fallback, contents.getArgs())
+                            : Component.translatable(pinnedKey, contents.getArgs()))
                             .setStyle(line.getStyle());
                     line.getSiblings().forEach(pinned::append);
                     return new Voiced(pinned, Math.max(0, VariantPools.variantLength(base, n)));
@@ -137,14 +150,19 @@ public final class LineVoice {
      */
     private static int next(Entity villager, ServerPlayer player, String base, int pool) {
         String key = stateKey(villager, player, base);
+        String recipientKey = player == null ? null : (uuid(player) + "|" + base);
         long seedBase = seedBasis(villager, player, base);
         // Read, decide and write under one lock: two villagers answering one shouted question are
         // delivered from the same thread today, but a split second of interleaving here would silently
         // undo the exhaustion rule rather than fail, and that is the kind of bug nobody reports.
         synchronized (STATE) {
             int state = STATE.getOrDefault(key, 0);
-            int chosen = chooseVariant(pool, state, seedBase);
+            int recentForRecipient = recipientKey == null ? 0 : RECENT_BY_RECIPIENT.getOrDefault(recipientKey, 0);
+            int chosen = chooseVariant(pool, state, seedBase, recentForRecipient);
             STATE.put(key, advance(pool, state, chosen));
+            if (recipientKey != null) {
+                RECENT_BY_RECIPIENT.put(recipientKey, chosen);
+            }
             return chosen;
         }
     }
@@ -160,8 +178,15 @@ public final class LineVoice {
      * last index alone, and a function iterated on its own output falls into a short cycle almost at
      * once — two sentences alternating forever, which is worse than the random draw being replaced.
      */
+    private static final int PASS_SHIFT = 16;
+    private static final int PASS_MASK = 0xFFFF;
+
     static int pack(int usedMask, int lastIndex) {
-        return (usedMask & MASK) | ((lastIndex & MASK) << MASK_BITS);
+        return pack(usedMask, lastIndex, 0);
+    }
+
+    static int pack(int usedMask, int lastIndex, int passCount) {
+        return (usedMask & MASK) | ((lastIndex & MASK) << MASK_BITS) | ((passCount & PASS_MASK) << PASS_SHIFT);
     }
 
     /** Variants already spoken in the current pass. */
@@ -172,6 +197,11 @@ public final class LineVoice {
     /** The variant spoken last, 1-based; 0 before anything has been said. */
     static int lastIndex(int state) {
         return (state >>> MASK_BITS) & MASK;
+    }
+
+    /** Completed pass counter packed in bits 16..31 so consecutive passes vary their shuffle order. */
+    static int passCount(int state) {
+        return (state >>> PASS_SHIFT) & PASS_MASK;
     }
 
     /**
@@ -185,22 +215,62 @@ public final class LineVoice {
      * rule; a mask cannot describe it, and at that width a player will not notice the difference.
      */
     static int chooseVariant(int pool, int state, long seed) {
+        return chooseVariant(pool, state, seed, 0);
+    }
+
+    /**
+     * Chooses a 1-based variant from {@code pool}, preferring not to repeat {@code recentRecipientVariant}
+     * (the variant another NPC most recently spoke from this exact semantic pool to the same player)
+     * whenever at least one alternate unused variant exists in the speaker's current pass.
+     */
+    static int chooseVariant(int pool, int state, long seed, int recentRecipientVariant) {
         if (pool <= 1) {
             return 1;
         }
         int last = lastIndex(state);
+        int pass = passCount(state);
         if (pool > MAX_MASKED_POOL) {
-            return pickExcluding(pool, last, mix(seed, usedMask(state)));
+            int exclude = (recentRecipientVariant >= 1 && recentRecipientVariant <= pool)
+                    ? recentRecipientVariant : last;
+            return pickExcluding(pool, exclude, mix(seed, ((long) pass << MASK_BITS) | usedMask(state)));
         }
-        int used = usedMask(state) & ((1 << pool) - 1);
-        int available = ~used & ((1 << pool) - 1);
+        int all = (1 << pool) - 1;
+        int used = usedMask(state) & all;
+        int available = ~used & all;
         if (available == 0) {
-            return pickExcluding(pool, last, seed);
+            int mask = all;
+            if (last >= 1 && last <= pool) {
+                mask &= ~(1 << (last - 1));
+            }
+            if (recentRecipientVariant >= 1 && recentRecipientVariant <= pool) {
+                int withoutRecent = mask & ~(1 << (recentRecipientVariant - 1));
+                if (withoutRecent != 0) {
+                    mask = withoutRecent;
+                }
+            }
+            if (mask == 0) {
+                return pickExcluding(pool, last, mix(seed, (pass + 1L) * 0x9E3779B9L));
+            }
+            return pickFromMask(pool, mask, mix(seed, (pass + 1L) * 0x9E3779B9L));
         }
-        int count = Integer.bitCount(available);
-        int wanted = (int) Math.floorMod(mix(seed, used), count);
+        if (recentRecipientVariant >= 1 && recentRecipientVariant <= pool) {
+            int preferred = available & ~(1 << (recentRecipientVariant - 1));
+            if (preferred != 0) {
+                available = preferred;
+            }
+        }
+        long passSeed = pass == 0 ? seed : mix(seed, pass * 0x9E3779B9L);
+        return pickFromMask(pool, available, mix(passSeed, used));
+    }
+
+    private static int pickFromMask(int pool, int mask, long mixedSeed) {
+        int count = Integer.bitCount(mask);
+        if (count <= 0) {
+            return 1;
+        }
+        int wanted = (int) Math.floorMod(mixedSeed, count);
         for (int i = 0; i < pool; i++) {
-            if ((available & (1 << i)) != 0 && wanted-- == 0) {
+            if ((mask & (1 << i)) != 0 && wanted-- == 0) {
                 return i + 1;
             }
         }
@@ -209,17 +279,22 @@ public final class LineVoice {
 
     /** The pass after {@code chosen} was said: a full mask starts over, holding only the new choice. */
     static int advance(int pool, int state, int chosen) {
+        int pass = passCount(state);
         if (pool > MAX_MASKED_POOL && chosen >= 1 && chosen <= pool) {
-            return pack(usedMask(state) + 1, chosen);
+            int nextStep = (usedMask(state) + 1) & MASK;
+            int nextPass = nextStep == 0 ? ((pass + 1) & PASS_MASK) : pass;
+            return pack(nextStep, chosen, nextPass);
         }
         if (pool <= 1 || pool > MAX_MASKED_POOL || chosen < 1 || chosen > pool) {
-            return pack(0, Math.max(0, Math.min(MASK, chosen)));
+            return pack(0, Math.max(0, Math.min(MASK, chosen)), pass);
         }
         int all = (1 << pool) - 1;
         int used = usedMask(state) & all;
         // A pick made after the mask filled belongs to the new pass, not the finished one.
-        int next = used == all ? 0 : used;
-        return pack(next | (1 << (chosen - 1)), chosen);
+        boolean wrapping = used == all;
+        int next = wrapping ? 0 : used;
+        int nextPass = wrapping ? ((pass + 1) & PASS_MASK) : pass;
+        return pack(next | (1 << (chosen - 1)), chosen, nextPass);
     }
 
     /** A seeded pick from {@code 1..pool}, never {@code excluded} unless the pool has nothing else. */
@@ -303,7 +378,10 @@ public final class LineVoice {
 
     /** Drops every remembered voice-variant pass (server stop and tests). */
     public static void reset() {
-        STATE.clear();
+        synchronized (STATE) {
+            STATE.clear();
+            RECENT_BY_RECIPIENT.clear();
+        }
     }
 
     /** Test seam: drops every remembered pass. */

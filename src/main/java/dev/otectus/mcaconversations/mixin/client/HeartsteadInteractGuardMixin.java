@@ -34,7 +34,7 @@ public abstract class HeartsteadInteractGuardMixin {
         mcaconversations$heartsteadVillager = villager;
     }
 
-    @Inject(method = {"render", "m_88315_"}, at = @At("HEAD"), require = 0, remap = false)
+    @Inject(method = {"render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", "m_88315_(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"}, at = @At("HEAD"), require = 0, remap = false)
     private void mcaconversations$stashQuestionBeforeHeartstead(
             GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         HeartsteadClientBridge.beginInteractRender(

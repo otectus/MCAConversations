@@ -155,6 +155,7 @@ public final class DynamicHub {
         plan = ensureInterruptedResumeSlot(plan, villager, player, budget);
         plan = ensurePassiveNoticeFollowUp(plan, villager, player, today, budget);
         plan = appendSpiTopicProposals(plan, villager, player, budget);
+        plan = appendSocialDialogueProposal(plan, villager, player, budget);
         return withoutUnavailableTopics(plan, villager, player);
     }
 
@@ -195,8 +196,8 @@ public final class DynamicHub {
 
     /**
      * Ensures a villager who recently delivered an unsolicited village-news / state-change notice
-     * keeps that exact subject reachable in the hub ("Something on your mind?") even when attention
-     * bubbles are disabled, until the player actually asks about it.
+     * keeps that exact subject reachable in the hub under a readable domain-specific {@code ASK}
+     * label while the underlying episode remains live, until the player actually asks about it.
      */
     private static HubPlan ensurePassiveNoticeFollowUp(
             HubPlan base, Entity villager, ServerPlayer player, long today, int budget) {
@@ -210,27 +211,93 @@ public final class DynamicHub {
         if (noticeOpt.isEmpty()) {
             return base == null ? HubPlan.EMPTY : base;
         }
-        Optional<HubSlot> followSlot = slotOf(HubSlot.Kind.MIND, noticeOpt.get().topic());
-        if (followSlot.isEmpty()) {
-            return base == null ? HubPlan.EMPTY : base;
+        Optional<VillagerHistory> vh = History.of(villager);
+        java.util.function.Predicate<UUID> episodeLive = epId -> vh
+                .flatMap(h -> h.episode(epId))
+                .filter(ep -> ep.isLive(today) && offerable(ep.privacy()))
+                .isPresent();
+        return mergePassiveNoticeFollowUp(base, noticeOpt.get(), episodeLive, budget);
+    }
+
+    /**
+     * Pure merger for an announced passive notice follow-up: drops stale notices whose backing
+     * episode is no longer live and surfaces a domain-specific {@link HubSlot.Kind#ASK} slot.
+     */
+    static HubPlan mergePassiveNoticeFollowUp(
+            HubPlan base,
+            dev.otectus.mcaconversations.social.journal.StateChangeNoticeLedger.DeliveredNotice notice,
+            java.util.function.Predicate<UUID> episodeLive,
+            int budget) {
+        HubPlan safeBase = base == null ? HubPlan.EMPTY : base;
+        if (budget <= 0 || notice == null || notice.acknowledged()) {
+            return safeBase;
         }
-        List<HubSlot> current = base == null ? List.of() : base.slots();
-        for (HubSlot existing : current) {
+        if (notice.episodeId() != null && episodeLive != null && !episodeLive.test(notice.episodeId())) {
+            return safeBase;
+        }
+        Optional<HubSlot> followSlot = slotOf(HubSlot.Kind.ASK, notice.topic());
+        if (followSlot.isEmpty()) {
+            return safeBase;
+        }
+        List<HubSlot> current = safeBase.slots();
+        for (int i = 0; i < current.size(); i++) {
+            HubSlot existing = current.get(i);
             if (existing.topic().equals(followSlot.get().topic())) {
-                return base;
+                if (existing.kind() == HubSlot.Kind.MIND) {
+                    List<HubSlot> upgraded = new ArrayList<>(current);
+                    upgraded.set(i, followSlot.get());
+                    return new HubPlan(upgraded);
+                }
+                return safeBase;
             }
         }
         List<HubSlot> merged = new ArrayList<>(Math.min(budget, current.size() + 1));
-        merged.add(followSlot.get());
-        for (HubSlot existing : current) {
-            if (merged.size() >= budget) {
-                break;
-            }
-            if (existing.kind() != HubSlot.Kind.MIND) {
+        int idx = 0;
+        if (!current.isEmpty() && current.get(0).kind() == HubSlot.Kind.CONTINUE) {
+            merged.add(current.get(0));
+            idx = 1;
+        }
+        if (merged.size() < budget) {
+            merged.add(followSlot.get());
+        }
+        for (; idx < current.size() && merged.size() < budget; idx++) {
+            HubSlot existing = current.get(idx);
+            if (existing.kind() != HubSlot.Kind.ASK) {
                 merged.add(existing);
             }
         }
         return new HubPlan(merged);
+    }
+
+    /**
+     * Resolves a Chat Mode {@code "What's on your mind?"} inquiry to either an offered {@code MIND}
+     * slot or the active passive-notice {@code ASK} slot on {@code hub}.
+     */
+    public static Optional<HubSlot> resolveAttentionFollowUp(
+            HubPlan hub, Entity villager, ServerPlayer player, long today) {
+        if (hub == null || hub.isEmpty()) {
+            return Optional.empty();
+        }
+        for (HubSlot slot : hub.slots()) {
+            if (slot.kind() == HubSlot.Kind.MIND) {
+                return Optional.of(slot);
+            }
+        }
+        if (villager != null && player != null && player.getServer() != null) {
+            UUID canonicalSpeaker = dev.otectus.mcaconversations.social.journal.SocialJournalService
+                    .resolveCanonicalCharacterId(villager);
+            var noticeOpt = dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(player.getServer())
+                    .stateChangeNotices().activeFollowUp(player.getUUID(), canonicalSpeaker, today);
+            if (noticeOpt.isPresent()) {
+                String topic = noticeOpt.get().topic();
+                for (HubSlot slot : hub.slots()) {
+                    if (slot.topic().equals(topic)) {
+                        return Optional.of(slot);
+                    }
+                }
+            }
+        }
+        return Optional.empty();
     }
 
     private static HubPlan appendSpiTopicProposals(HubPlan base, Entity villager, ServerPlayer player, int budget) {
@@ -277,6 +344,31 @@ public final class DynamicHub {
         return new HubPlan(merged);
     }
 
+    /** Surfaces the top eligible declarative Social 2.0 topic when the hub still has free slot room. */
+    private static HubPlan appendSocialDialogueProposal(HubPlan base, Entity villager, ServerPlayer player, int budget) {
+        if (base == null || base.slots().size() >= budget) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        var proposed = dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner
+                .proposeForHub(villager, player);
+        if (proposed.isEmpty()) {
+            return base;
+        }
+        var topic = proposed.get();
+        Optional<HubSlot> slot = slotOf(HubSlot.Kind.ASK, topic.id());
+        if (slot.isEmpty()) {
+            return base;
+        }
+        List<HubSlot> merged = new ArrayList<>(base.slots());
+        for (HubSlot existing : merged) {
+            if (existing.topic().equals(slot.get().topic())) {
+                return base;
+            }
+        }
+        merged.add(slot.get());
+        return new HubPlan(merged);
+    }
+
     /**
      * Drops entries the catalog says this villager is too young to be asked about. The hub is an
      * entry path like any other, and a slot that opened a teen-and-adult topic on a child would walk
@@ -299,7 +391,12 @@ public final class DynamicHub {
         boolean hasCatalog = !catalog.topics().isEmpty();
         List<HubSlot> kept = new ArrayList<>(plan.slots().size());
         for (HubSlot slot : plan.slots()) {
-            if (catalog.topic(slot.topic()).map(entry -> TopicGate.allows(entry, villager, player)).orElse(!hasCatalog)) {
+            boolean allowed = catalog.topic(slot.topic())
+                    .map(entry -> TopicGate.allows(entry, villager, player))
+                    .orElseGet(() -> !hasCatalog
+                            || dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner
+                                    .isTopicAvailableForPair(slot.topic(), villager, player));
+            if (allowed) {
                 kept.add(slot);
             }
         }

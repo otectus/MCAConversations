@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "com.aetherianartificer.townstead.TownsteadConfig", remap = false)
 public abstract class TownsteadConfigDialogueOverrideMixin {
 
-    @Inject(method = "isRpgDialogueEnabled", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "isRpgDialogueEnabled()Z", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$overrideRpgDialogue(CallbackInfoReturnable<Boolean> cir) {
         if (dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.isBypassingConfigMixin()) {
             return;

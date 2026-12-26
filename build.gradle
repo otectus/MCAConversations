@@ -249,6 +249,13 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    // Gradle checks inputs before doFirst. Supplying or replacing the optional jar must rerun its probe.
+    def ssJar = project.findProperty('shoulderSurfingJar') ?: System.getProperty('mcaconversations.shouldersurfing.probe.jar')
+    if (ssJar != null && !ssJar.toString().isBlank()) {
+        def shoulderSurfing = project.file(ssJar)
+        inputs.file(shoulderSurfing).withPropertyName('shoulderSurfingJar')
+        systemProperty 'mcaconversations.shouldersurfing.probe.jar', shoulderSurfing.absolutePath
+    }
     // The MCA jars travel as paths, not a classpath: McaBindingProbeTest opens each in its own
     // URLClassLoader, so the binding manifest is verified against real MCA without a single MCA class
     // being linked into the test JVM.
@@ -262,10 +269,6 @@ test {
                 .flatten()
                 .findAll { it.name.contains('minecraft-comes-alive') }
                 .join(File.pathSeparator)
-        def ssJar = project.findProperty('shoulderSurfingJar') ?: System.getProperty('mcaconversations.shouldersurfing.probe.jar')
-        if (ssJar != null && !ssJar.toString().isBlank()) {
-            systemProperty 'mcaconversations.shouldersurfing.probe.jar', ssJar.toString()
-        }
     }
 }
 

@@ -43,6 +43,9 @@ public final class AmbitionManager {
         if (server == null || event == null || event.primaryActorId().isEmpty()) {
             return;
         }
+        if (event.type() == SocialEventType.SHARED_ACTIVITY_COMPLETED && event.payload().containsKey("invitation_id")) {
+            return; // The invitation it fulfilled already counted, as COMMITMENT_FULFILLED.
+        }
         UUID actorId = event.primaryActorId().get();
         if (event.type() == SocialEventType.COMMITMENT_FULFILLED
                 || event.type() == SocialEventType.SHARED_ACTIVITY_COMPLETED) {
@@ -173,8 +176,8 @@ public final class AmbitionManager {
     }
 
     public static AmbitionKind deriveInitialAmbition(Entity villager) {
-        String age = McaCompat.getAgeGroup(villager).orElse("adult");
-        if ("baby".equals(age) || "toddler".equals(age) || "child".equals(age)) {
+        String age = McaCompat.ageGroup(villager).id();
+        if ("unknown".equals(age) || "baby".equals(age) || "toddler".equals(age) || "child".equals(age)) {
             return AmbitionKind.FORM_FRIENDSHIPS;
         }
         if ("teen".equals(age)) {

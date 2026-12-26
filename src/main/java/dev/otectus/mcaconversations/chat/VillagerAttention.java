@@ -262,7 +262,8 @@ public final class VillagerAttention {
         }
 
         List<UUID> drop = new ArrayList<>(0);
-        List<UUID> revoke = new ArrayList<>(0);
+        List<UUID> revokeAttacked = new ArrayList<>(0);
+        List<UUID> revokeDanger = new ArrayList<>(0);
         for (Map.Entry<UUID, Hold> e : LEDGER.activeHolds().entrySet()) {
             try {
                 Hold hold = e.getValue();
@@ -280,7 +281,8 @@ public final class VillagerAttention {
                         ConversationMovementController.judge(villager, player, hold.ownsMovement(), true);
                 switch (stance) {
                     case DROP -> drop.add(e.getKey());
-                    case REVOKE_ATTACKED, REVOKE_DANGER -> revoke.add(e.getKey());
+                    case REVOKE_ATTACKED -> revokeAttacked.add(e.getKey());
+                    case REVOKE_DANGER -> revokeDanger.add(e.getKey());
                     case LEAVE -> { /* fleeing, and this server has chosen not to interrupt */ }
                     case FACE, HOLD -> ConversationMovementController.apply(villager, player, stance);
                 }
@@ -289,10 +291,14 @@ public final class VillagerAttention {
                 drop.add(e.getKey());
             }
         }
-        for (UUID id : revoke) {
+        for (UUID id : revokeAttacked) {
             // Ends the discussion, drops the hold and starts the re-open delay. Never a skipped tick:
             // a hold that could resume after hurtTime expired is the bug this replaced.
             ConversationDanger.onAttacked(VILLAGERS.get(id), id, now);
+            VILLAGERS.remove(id);
+        }
+        for (UUID id : revokeDanger) {
+            ConversationDanger.onDanger(VILLAGERS.get(id), id, now);
             VILLAGERS.remove(id);
         }
         for (UUID id : drop) {

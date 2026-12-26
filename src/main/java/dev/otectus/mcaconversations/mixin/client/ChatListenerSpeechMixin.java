@@ -21,19 +21,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ChatListenerSpeechMixin {
 
     @Unique
-    private Component mcaconversations$pendingReplacement;
+    private final java.util.Deque<Component> mcaconversations$pendingReplacements = new java.util.ArrayDeque<>();
+
+    @Unique
+    private static final Component MCACONVERSATIONS$NO_REPLACEMENT = Component.empty();
 
     @Inject(method = "handleSystemMessage", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$speakChatModeLine(Component message, boolean overlay, CallbackInfo ci) {
-        mcaconversations$pendingReplacement = null;
         VillagerChatInterceptor.Result result = ChatModeSpeech.onSystemMessage(message, overlay);
         if (result.suppressChat()) {
             ci.cancel();
             return;
         }
-        if (result.replacementChat() != null) {
-            mcaconversations$pendingReplacement = result.replacementChat();
+        while (mcaconversations$pendingReplacements.size() >= 8) {
+            mcaconversations$pendingReplacements.pollLast();
         }
+        mcaconversations$pendingReplacements.push(
+                result.replacementChat() != null ? result.replacementChat() : MCACONVERSATIONS$NO_REPLACEMENT);
     }
 
     @ModifyVariable(method = "handleSystemMessage",
@@ -41,15 +45,17 @@ public abstract class ChatListenerSpeechMixin {
                     target = "Lnet/minecraft/client/gui/components/ChatComponent;addMessage(Lnet/minecraft/network/chat/Component;)V"),
             argsOnly = true, index = 1, require = 0)
     private Component mcaconversations$formatEmotionChatLine(Component message) {
-        if (mcaconversations$pendingReplacement != null) {
-            message = mcaconversations$pendingReplacement;
-            mcaconversations$pendingReplacement = null;
+        Component pending = mcaconversations$pendingReplacements.peek();
+        if (pending != null && pending != MCACONVERSATIONS$NO_REPLACEMENT) {
+            message = pending;
         }
         return ChatModeSpeech.formatIncomingSystemMessage(message);
     }
 
     @Inject(method = "handleSystemMessage", at = @At("RETURN"), require = 0)
     private void mcaconversations$clearPendingReplacement(Component message, boolean overlay, CallbackInfo ci) {
-        mcaconversations$pendingReplacement = null;
+        if (!mcaconversations$pendingReplacements.isEmpty()) {
+            mcaconversations$pendingReplacements.pop();
+        }
     }
 }

@@ -81,6 +81,30 @@ public final class DialoguePriorityArbitrator {
             long monotonicBusinessDay,
             long factCooldownDays,
             boolean explicitInquiry) {
+        return arbitrate(
+                candidates,
+                relationship,
+                hasActiveArgumentTension,
+                tracker,
+                speakerId,
+                playerId,
+                monotonicBusinessDay,
+                factCooldownDays,
+                explicitInquiry,
+                true);
+    }
+
+    public static Optional<ArbitratedOpening> arbitrate(
+            List<DialogueCandidate> candidates,
+            RelationshipView relationship,
+            boolean hasActiveArgumentTension,
+            FactMentionTracker tracker,
+            UUID speakerId,
+            UUID playerId,
+            long monotonicBusinessDay,
+            long factCooldownDays,
+            boolean explicitInquiry,
+            boolean recordOnSelect) {
         if (candidates == null || candidates.isEmpty()) {
             return Optional.empty();
         }
@@ -112,7 +136,7 @@ public final class DialoguePriorityArbitrator {
 
         DialogueCandidate lead = eligible.get(0);
         Optional<WarmGreetingHeader> warmHeader = buildWarmGreetingHeader(relationship, hasActiveArgumentTension, lead);
-        if (tracker != null && lead.factId().isPresent()) {
+        if (recordOnSelect && tracker != null && lead.factId().isPresent()) {
             tracker.recordMention(speakerId, playerId, lead.factId().get(), monotonicBusinessDay, lead.factRevision());
         }
         return Optional.of(new ArbitratedOpening(warmHeader, lead, warmHeader.isPresent()));

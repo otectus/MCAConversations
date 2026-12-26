@@ -18,10 +18,26 @@ public final class ConversationGuard {
     private ConversationGuard() {
     }
 
-    /** True when the question belongs to this mod and is therefore ours to validate. */
+    /** Native MCA questions that must always remain outside this guard even if referenced as return_question. */
+    private static final java.util.Set<String> NATIVE_MCA_QUESTIONS = java.util.Set.of(
+            "main", "greet", "chat", "joke", "story", "rumor", "flirt", "hug", "kiss");
+
+    /** True when the question belongs to this mod or a catalog-declared topic pack and is ours to validate. */
     public static boolean isOurQuestion(String question) {
-        return "conversations".equals(question)
-                || question != null && question.startsWith("conversations.");
+        if (question == null || question.isBlank()) {
+            return false;
+        }
+        if ("conversations".equals(question) || question.startsWith("conversations.")) {
+            return true;
+        }
+        if (NATIVE_MCA_QUESTIONS.contains(question)) {
+            return false;
+        }
+        try {
+            return ConversationCatalogLoader.active().ownsQuestion(question);
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     /**

@@ -76,6 +76,51 @@ class MixinTargetPluginTest {
                 writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC,
                         "followPlayer", "(Lnet/minecraft/world/entity/player/Player;J)V", null, null).visitEnd());
         assertEquals(MixinTargetPlugin.FollowShape.VILLAGER_AND_TIME, MixinTargetPlugin.followShape(timedVoid));
+
+        byte[] overloaded = buildClassBytes(writer -> {
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PRIVATE,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;)V", null, null).visitEnd();
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PRIVATE,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;J)V", null, null).visitEnd();
+        });
+        assertNull(MixinTargetPlugin.followShape(overloaded));
+
+        byte[] nonVoidInstanceOverload = buildClassBytes(writer -> {
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PRIVATE,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;)V", null, null).visitEnd();
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PRIVATE,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;)Z", null, null).visitEnd();
+        });
+        assertNull(MixinTargetPlugin.followShape(nonVoidInstanceOverload));
+        assertNull(MixinTargetPlugin.followShape(null));
+    }
+
+    @Test
+    @DisplayName("hasButtonPressedMethod requires a unique non-static void 1-object-arg method")
+    void hasButtonPressedMethodValidatesSignatureAndUniqueness() {
+        byte[] valid = buildClassBytes(writer ->
+                writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PROTECTED,
+                        "buttonPressed", "(Ljava/lang/Object;)V", null, null).visitEnd());
+        assertTrue(MixinTargetPlugin.hasButtonPressedMethod(valid));
+
+        byte[] primitiveArg = buildClassBytes(writer ->
+                writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PROTECTED,
+                        "buttonPressed", "(I)V", null, null).visitEnd());
+        assertFalse(MixinTargetPlugin.hasButtonPressedMethod(primitiveArg));
+
+        byte[] nonVoid = buildClassBytes(writer ->
+                writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PROTECTED,
+                        "buttonPressed", "(Ljava/lang/Object;)Z", null, null).visitEnd());
+        assertFalse(MixinTargetPlugin.hasButtonPressedMethod(nonVoid));
+
+        byte[] overloaded = buildClassBytes(writer -> {
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PROTECTED,
+                    "buttonPressed", "(Ljava/lang/Object;)V", null, null).visitEnd();
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PROTECTED,
+                    "buttonPressed", "(Ljava/lang/Object;I)V", null, null).visitEnd();
+        });
+        assertFalse(MixinTargetPlugin.hasButtonPressedMethod(overloaded));
+        assertFalse(MixinTargetPlugin.hasButtonPressedMethod(null));
     }
 
     @Test

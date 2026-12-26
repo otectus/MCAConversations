@@ -50,7 +50,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 }, remap = false)
 public abstract class MCAClientMixin {
 
-    @Inject(method = "useExpandedPersonalityTranslations", at = @At("RETURN"),
+    @Inject(method = "useExpandedPersonalityTranslations()Z", at = @At("RETURN"),
             cancellable = true, require = 0)
     private static void mcaconversations$allowOverlayLocales(CallbackInfoReturnable<Boolean> cir) {
         try {

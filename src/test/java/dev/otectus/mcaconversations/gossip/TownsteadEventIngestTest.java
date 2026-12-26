@@ -59,7 +59,7 @@ class TownsteadEventIngestTest {
     void anEventBeforeTheFirstSweepIsSilent() {
         TownsteadObservations obs = new TownsteadObservations();
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.TIER_CHANGED, villager,
-                Map.of("profession", "minecraft:farmer", "after", "3")), 100L, ON, sink);
+                Map.of("profession", "minecraft:farmer", "after", "3")), 100L, 100L / 24_000L, ON, sink);
         assertEquals(List.of(), told, "first sight only seeds; an event alone never broadcasts a backlog");
     }
 
@@ -69,8 +69,8 @@ class TownsteadEventIngestTest {
         obs.putResident(villager, resident("minecraft:farmer", 2, Set.of(), "adult"));
         TownsteadSignal tier = signal(TownsteadSignal.Kind.TIER_CHANGED, villager,
                 Map.of("profession", "farmer", "after", "3"));
-        TownsteadEventIngest.apply(obs, tier, 100L, ON, sink);
-        TownsteadEventIngest.apply(obs, tier, 101L, ON, sink); // the same event twice
+        TownsteadEventIngest.apply(obs, tier, 100L, 100L / 24_000L, ON, sink);
+        TownsteadEventIngest.apply(obs, tier, 101L, 101L / 24_000L, ON, sink); // the same event twice
         assertEquals(1, told.size());
         assertEquals(3, obs.resident(villager).tier(), "the stored observation moved with the event");
 
@@ -82,7 +82,7 @@ class TownsteadEventIngestTest {
 
         // A work completion that crossed the same tier is not news on its own.
         assertFalse(TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.WORK_COMPLETED, villager,
-                Map.of("tier_before", "2", "tier_after", "3")), 300L, ON, sink));
+                Map.of("tier_before", "2", "tier_after", "3")), 300L, 300L / 24_000L, ON, sink));
         assertEquals(1, told.size());
     }
 
@@ -96,7 +96,7 @@ class TownsteadEventIngestTest {
         assertEquals(1, sweep.events().size());
         obs.putResident(villager, sweep.next());
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.TIER_CHANGED, villager,
-                Map.of("profession", "minecraft:farmer", "after", "3")), 201L, ON, sink);
+                Map.of("profession", "minecraft:farmer", "after", "3")), 201L, 201L / 24_000L, ON, sink);
         assertEquals(List.of(), told);
     }
 
@@ -105,10 +105,10 @@ class TownsteadEventIngestTest {
         TownsteadObservations obs = new TownsteadObservations();
         obs.putResident(villager, resident("minecraft:farmer", 2, Set.of(), "adult"));
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.TIER_CHANGED, villager,
-                Map.of("profession", "minecraft:farmer", "after", "3")), 100L,
+                Map.of("profession", "minecraft:farmer", "after", "3")), 100L, 100L / 24_000L,
                 new TownsteadEventIngest.Switches(false, true, 2, 2), sink);
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.SKILL_LEARNED, villager,
-                Map.of("skill", "townstead:baking")), 100L, new TownsteadEventIngest.Switches(false, true, 2, 2), sink);
+                Map.of("skill", "townstead:baking")), 100L, 100L / 24_000L, new TownsteadEventIngest.Switches(false, true, 2, 2), sink);
         assertEquals(List.of(), told);
     }
 
@@ -117,15 +117,15 @@ class TownsteadEventIngestTest {
         TownsteadObservations obs = new TownsteadObservations();
         obs.putResident(villager, resident("", 0, Set.of(), "adult"));
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.CRISIS, villager,
-                Map.of("kind", "townstead:cured")), 100L, ON, sink);
+                Map.of("kind", "townstead:cured")), 100L, 100L / 24_000L, ON, sink);
         assertEquals(List.of(), told);
 
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.COLLAPSED, villager, Map.of("energy", "0")),
-                100L, ON, sink);
+                100L, 100L / 24_000L, ON, sink);
         assertEquals(1, told.size());
         assertTrue(obs.resident(villager).collapsed());
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.RECOVERED, villager, Map.of("energy", "6")),
-                200L, ON, sink);
+                200L, 200L / 24_000L, ON, sink);
         assertFalse(obs.resident(villager).collapsed());
         assertTrue(obs.resident(villager).crisis(), "standing again is not every need being comfortable");
         assertEquals(1, told.size(), "the sweep tells the recovery once every need is comfortable, not the event");
@@ -136,9 +136,9 @@ class TownsteadEventIngestTest {
         TownsteadObservations obs = new TownsteadObservations();
         obs.putResident(villager, resident("", 0, Set.of(), "adult"));
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.CRISIS, villager,
-                Map.of("kind", "townstead:freezing")), 24000L * 5, ON, sink);
+                Map.of("kind", "townstead:freezing")), 24000L * 5, (24000L * 5) / 24_000L, ON, sink);
         TownsteadEventIngest.apply(obs, signal(TownsteadSignal.Kind.CRISIS, villager,
-                Map.of("kind", "townstead:sweltering")), 24000L * 5 + 10, ON, sink);
+                Map.of("kind", "townstead:sweltering")), 24000L * 5 + 10, (24000L * 5 + 10) / 24_000L, ON, sink);
         assertEquals(1, told.size(), "already in crisis: a second kind is not a second emergency");
     }
 
@@ -147,13 +147,13 @@ class TownsteadEventIngestTest {
         TownsteadObservations obs = new TownsteadObservations();
         obs.putResident(villager, resident("minecraft:farmer", 2, Set.of(), "adult"));
         TownsteadSignal skill = signal(TownsteadSignal.Kind.SKILL_LEARNED, villager, Map.of("skill", "townstead:baking"));
-        TownsteadEventIngest.apply(obs, skill, 100L, ON, sink);
+        TownsteadEventIngest.apply(obs, skill, 100L, 100L / 24_000L, ON, sink);
         assertEquals(1, told.size());
 
         TownsteadObservations reloaded = TownsteadObservations.fromNbt(obs.toNbt());
         // Even with the skill forgotten and relearned, the same origin is never told twice.
         reloaded.putResident(villager, resident("minecraft:farmer", 2, Set.of(), "adult"));
-        TownsteadEventIngest.apply(reloaded, skill, 500L, ON, sink);
+        TownsteadEventIngest.apply(reloaded, skill, 500L, 500L / 24_000L, ON, sink);
         assertEquals(1, told.size());
         assertTrue(reloaded.knowsOrigin("skill:" + villager + ":townstead:baking"));
     }
@@ -165,18 +165,18 @@ class TownsteadEventIngestTest {
         obs.putVillage(NETHER, 3, new Village(Map.of(), Map.of(), 0, "", "", "", 0L));
 
         TownsteadEventIngest.apply(obs, village(TownsteadSignal.Kind.BUILDING_ESTABLISHED, NETHER, 3,
-                Map.of("building", "1", "type", "forge_l1", "family", "forge", "tier", "1")), 100L, ON, sink);
+                Map.of("building", "1", "type", "forge_l1", "family", "forge", "tier", "1")), 100L, 100L / 24_000L, ON, sink);
         assertEquals(1, told.size(), "the Nether's building 1 is not the overworld's inn");
         assertEquals("inn", obs.village(OVERWORLD, 3).buildings().get(1));
         assertEquals("forge_l1", obs.village(NETHER, 3).buildings().get(1));
 
         TownsteadEventIngest.apply(obs, village(TownsteadSignal.Kind.BUILDING_UPGRADED, OVERWORLD, 3,
-                Map.of("building", "1", "type_after", "inn_l2")), 110L, ON, sink);
+                Map.of("building", "1", "type_after", "inn_l2")), 110L, 110L / 24_000L, ON, sink);
         assertEquals("inn_l2", obs.village(OVERWORLD, 3).buildings().get(1));
         assertEquals(1, told.size());
 
         TownsteadEventIngest.apply(obs, village(TownsteadSignal.Kind.BUILDING_REMOVED, OVERWORLD, 3,
-                Map.of("building", "1", "type", "inn_l2")), 120L, ON, sink);
+                Map.of("building", "1", "type", "inn_l2")), 120L, 120L / 24_000L, ON, sink);
         assertEquals(2, told.size(), "a removal event is authoritative: no confirmation sweeps needed");
         assertTrue(obs.village(OVERWORLD, 3).buildings().isEmpty());
     }

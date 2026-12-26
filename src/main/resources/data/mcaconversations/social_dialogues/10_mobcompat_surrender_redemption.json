@@ -43,7 +43,7 @@
               "label": "mcaconversations.social20.mobcompat.surrender.r.room",
               "attitude": "supportive",
               "end": true,
-              "deltas": { "trust": 0.05, "respect": 0.04, "warmth": 0.04 },
+              "deltas": { "trust": 0.05, "respect": 0.04, "affection": 0.04 },
               "emotion": "contentment",
               "memory": "agreement"
             }
@@ -75,7 +75,7 @@
               "label": "mcaconversations.social20.mobcompat.redeemed.r.welcome",
               "attitude": "friendly",
               "next": "hearth",
-              "deltas": { "warmth": 0.06, "trust": 0.05 }
+              "deltas": { "affection": 0.06, "trust": 0.05 }
             }
           ]
         },

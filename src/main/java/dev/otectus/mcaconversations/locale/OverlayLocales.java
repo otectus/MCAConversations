@@ -29,10 +29,10 @@ import java.util.Set;
 public final class OverlayLocales {
 
     /** Locales with full personality-overlay coverage. Lowercase MC language codes. */
-    public static final Set<String> WITH_PERSONALITY_OVERLAYS = Set.of("en_us", "pt_br");
+    public static final Set<String> WITH_PERSONALITY_OVERLAYS = Set.of("en_us", "pt_br", "pt_pt");
 
     /** Locales this mod itself authors personality overlays for (i.e. excluding MCA's own). */
-    public static final Set<String> AUTHORED_BY_THIS_MOD = Set.of("en_us", "pt_br");
+    public static final Set<String> AUTHORED_BY_THIS_MOD = Set.of("en_us", "pt_br", "pt_pt");
 
     /**
      * Locales with full shipped base translations ({@code mcaconversations}, {@code mca_dialogue},
@@ -43,6 +43,22 @@ public final class OverlayLocales {
 
     private static final int MAX_FALLBACK_DEPTH = 16;
     private static final ThreadLocal<Deque<String>> ACTIVE_FALLBACK_KEYS = new ThreadLocal<>();
+    private static final java.util.Set<String> EXTRA_OVERLAY_PREFIXES = new java.util.concurrent.CopyOnWriteArraySet<>();
+
+    /** Registers a custom dialogue key prefix (e.g. {@code "dialogue.runecraft."}) for personality overlay widening. */
+    public static void registerOverlayPrefix(String prefix) {
+        if (prefix != null) {
+            String trimmed = prefix.trim();
+            if (!trimmed.isEmpty()) {
+                EXTRA_OVERLAY_PREFIXES.add(trimmed);
+            }
+        }
+    }
+
+    /** Clears extra registered overlay prefixes; for isolated test cleanup. */
+    public static void clearExtraOverlayPrefixesForTesting() {
+        EXTRA_OVERLAY_PREFIXES.clear();
+    }
 
     private OverlayLocales() {
     }
@@ -127,11 +143,19 @@ public final class OverlayLocales {
         if (stripped.isEmpty()) {
             return false;
         }
-        return stripped.equals("dialogue.conversations")
+        if (stripped.equals("dialogue.conversations")
                 || stripped.startsWith("dialogue.conversations.")
                 || stripped.startsWith("dialogue.conversations/")
                 || stripped.startsWith("dialogue.chatmode.")
                 || stripped.equals("dialogue.chat")
-                || stripped.startsWith("dialogue.chat/");
+                || stripped.startsWith("dialogue.chat/")) {
+            return true;
+        }
+        for (String extra : EXTRA_OVERLAY_PREFIXES) {
+            if (stripped.equals(extra) || stripped.startsWith(extra)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

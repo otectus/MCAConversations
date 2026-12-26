@@ -139,7 +139,7 @@ public final class ConversationDirector {
         List<ContinuationResolver.Continuation> continuations = ContinuationResolver.resolve(pair.orElse(null),
                 dev.otectus.mcaconversations.history.NarrativeCatalogLoader.active(), catalog,
                 episodeId -> villagerHistory.flatMap(records -> records.episode(episodeId)), today);
-        Gate gate = new Gate(villager, snapshot, profile, identity, pair, continuations, recency, level, today);
+        Gate gate = new Gate(villager, player, snapshot, profile, identity, pair, continuations, recency, level, today);
 
         // Stage 2-3: hard eligibility, then semantic eligibility through slot binding — in admission
         // order, so what this pair already has open is evaluated before the ordinary priority run
@@ -213,7 +213,7 @@ public final class ConversationDirector {
         // Stage 4-6: continuity priority and transparent scoring with recency suppression.
         int best = Integer.MIN_VALUE;
         for (Candidate candidate : eligible) {
-            candidate.score = score(candidate, purpose, snapshot, identity, pair, recency, today);
+            candidate.score = score(villager, player, candidate, purpose, snapshot, identity, pair, recency, today);
             explanation.finalist(candidate.scene.id(), candidate.score);
             best = Math.max(best, candidate.score.total());
         }
@@ -249,7 +249,8 @@ public final class ConversationDirector {
      * (spec §4.1). What continuity may <em>not</em> do is bypass a gate, which is why every term here
      * is a number and every gate is somewhere else.
      */
-    private static SelectionScore score(Candidate candidate, ScenePurpose purpose,
+    private static SelectionScore score(Entity villager, ServerPlayer player,
+                                        Candidate candidate, ScenePurpose purpose,
                                         ConversationContextSnapshot snapshot,
                                         Optional<VillagerIdentityRecord> identity,
                                         Optional<PairHistory> pair,
@@ -260,11 +261,21 @@ public final class ConversationDirector {
 
         // Continuity.
         pair.ifPresent(history -> {
-            if (!history.due(today).isEmpty() && purpose == ScenePurpose.DUE_COMMITMENT) {
-                score.add(SelectionScore.DUE_OBLIGATION, DUE_OBLIGATION_WEIGHT);
+            List<CommitmentRecord> dueList = history.due(today);
+            if (!dueList.isEmpty()) {
+                if (purpose == ScenePurpose.DUE_COMMITMENT) {
+                    score.add(SelectionScore.DUE_OBLIGATION, DUE_OBLIGATION_WEIGHT);
+                } else if (purpose == ScenePurpose.TOPIC && matchesDueThread(history, dueList, scene)) {
+                    score.add(SelectionScore.DUE_OBLIGATION, DUE_OBLIGATION_WEIGHT / 2);
+                }
             }
-            if (history.rupture().isPresent() && purpose == ScenePurpose.REPAIR) {
-                score.add(SelectionScore.UNRESOLVED_CONTINUITY, RUPTURE_WEIGHT);
+            Optional<SharedThreadRecord> rupture = history.rupture();
+            if (rupture.isPresent()) {
+                if (purpose == ScenePurpose.REPAIR) {
+                    score.add(SelectionScore.UNRESOLVED_CONTINUITY, RUPTURE_WEIGHT);
+                } else if (purpose == ScenePurpose.TOPIC && matchesThread(rupture.get(), scene)) {
+                    score.add(SelectionScore.UNRESOLVED_CONTINUITY, RUPTURE_WEIGHT / 2);
+                }
             }
             if (scene.opensThread()) {
                 Optional<SharedThreadRecord> thread = history.thread(scene.threadTemplate());
@@ -313,6 +324,10 @@ public final class ConversationDirector {
             score.add(SelectionScore.STABLE_IDENTITY_FIT, fit);
         });
 
+        // Bounded personality, multidimensional relationship, and active emotional relevance terms.
+        // Kept narrow so they color selection without ever bypassing gates or drowning continuity.
+        applySocialSelectionTerms(score, villager, player, scene, identity);
+
         // Novelty: never seen beats seen, but only mildly.
         long daysSinceScene = recency.daysSince(TopicRecencyRecord.Level.SCENE, scene.id(), today);
         if (daysSinceScene == Long.MAX_VALUE) {
@@ -354,6 +369,113 @@ public final class ConversationDirector {
      * day four; and clamped at zero so an ancient scene is not rewarded for being old, which would
      * quietly turn the recency term into a second novelty bonus.
      */
+    private static boolean matchesDueThread(PairHistory history, List<CommitmentRecord> dueList,
+                                            SceneDefinition scene) {
+        Set<String> dueIds = new java.util.HashSet<>();
+        for (CommitmentRecord commitment : dueList) {
+            dueIds.add(commitment.id());
+        }
+        for (SharedThreadRecord thread : history.threads()) {
+            if (thread.outstandingCommitment().filter(dueIds::contains).isPresent()
+                    && matchesThread(thread, scene)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean matchesThread(SharedThreadRecord thread, SceneDefinition scene) {
+        if (thread == null || scene == null) {
+            return false;
+        }
+        if (scene.opensThread() && scene.threadTemplate().equals(thread.templateId())) {
+            return true;
+        }
+        return !thread.subject().isEmpty() && scene.subjectsAny().contains(thread.subject());
+    }
+
+    private static void applySocialSelectionTerms(SelectionScore score, Entity villager, ServerPlayer player,
+                                                  SceneDefinition scene, Optional<VillagerIdentityRecord> identity) {
+        try {
+            long seed = identity.map(VillagerIdentityRecord::profileSeed)
+                    .orElseGet(() -> villager.getUUID().getLeastSignificantBits());
+            var vec = dev.otectus.mcaconversations.social.personality.PersonalityVector.derive(
+                    McaCompat.getPersonality(villager).orElse(""), seed, identity.orElse(null));
+            int personalityFit = switch (scene.shape()) {
+                case CONFIDE -> Math.round((vec.disclosurePacing() - 0.5F) * 8.0F);
+                case REPAIR -> Math.round((vec.conflictDeescalation() - 0.5F) * 8.0F);
+                case CELEBRATE -> Math.round((vec.humorReceptivity() - 0.5F) * 6.0F
+                        + vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.SOCIABILITY) * 2.0F);
+                case DEBATE -> Math.round((vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.CONFIDENCE)
+                        + vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.CURIOSITY)
+                        - vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.RESERVEDNESS)) * 2.5F);
+                case TEACH_BACK -> Math.round((vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.PATIENCE)
+                        + vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.EXPRESSIVENESS)) * 2.5F);
+                case PROBLEM_SOLVE, PLAN -> Math.round((vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.AMBITION)
+                        + vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.PATIENCE)) * 2.0F);
+                case REMINISCE -> Math.round((vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.TRADITIONALISM)
+                        + vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.EMPATHY)) * 2.5F);
+                case OBSERVE -> Math.round((vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.CURIOSITY)
+                        - vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.FORMALITY) * 0.5F) * 2.5F);
+            };
+            score.add(SelectionScore.PERSONALITY_FIT, Math.max(-4, Math.min(4, personalityFit)));
+
+            var rel = dev.otectus.mcaconversations.social.relationship.RelationshipService
+                    .inspect(villager.getServer(), villager, player);
+            int relFit = 0;
+            switch (scene.shape()) {
+                case CONFIDE, REMINISCE -> {
+                    if (rel.trust() >= 0.35F) relFit += Math.min(5, Math.round(rel.trust() * 6.0F));
+                    if (rel.resentment() >= 0.40F) relFit -= 3;
+                }
+                case REPAIR -> {
+                    if (rel.resentment() >= 0.30F || rel.rivalry() >= 0.30F) relFit += 5;
+                    else relFit -= 2;
+                }
+                case CELEBRATE -> {
+                    if (rel.affection() >= 0.35F || rel.gratitude() >= 0.35F) relFit += 3;
+                    if (rel.resentment() >= 0.45F) relFit -= 4;
+                }
+                case OBSERVE, TEACH_BACK -> {
+                    if (rel.familiarity() < 0.20F) relFit += 2;
+                }
+                default -> {
+                    if (rel.trust() >= 0.30F && rel.resentment() < 0.30F) relFit += 1;
+                }
+            }
+            score.add(SelectionScore.RELATIONSHIP_FIT, Math.max(-4, Math.min(5, relFit)));
+
+            var emo = dev.otectus.mcaconversations.social.emotion.EmotionEngine
+                    .evaluate(villager.getServer(), villager);
+            int socialRel = 0;
+            if (emo.intensity() >= 0.45F && !"contentment".equals(emo.dominantEmotion())) {
+                String dom = emo.dominantEmotion();
+                if (("grief".equals(dom) || "concern".equals(dom) || "stress".equals(dom)
+                        || "frustration".equals(dom) || "fear".equals(dom))
+                        && (scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.REPAIR
+                        || scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.CONFIDE
+                        || scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.PROBLEM_SOLVE
+                        || "wellbeing".equals(scene.topic()) || "fears".equals(scene.topic())
+                        || "worries".equals(scene.topic()))) {
+                    socialRel += 4;
+                } else if (("happiness".equals(dom) || "pride".equals(dom) || "excitement".equals(dom)
+                        || "relief".equals(dom) || "gratitude".equals(dom))
+                        && (scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.CELEBRATE
+                        || scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.PLAN)) {
+                    socialRel += 4;
+                } else if (("curiosity".equals(dom) || "anticipation".equals(dom))
+                        && (scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.DEBATE
+                        || scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.TEACH_BACK
+                        || scene.shape() == dev.otectus.mcaconversations.conversation.SceneShape.PLAN)) {
+                    socialRel += 3;
+                }
+            }
+            score.add(SelectionScore.SOCIAL_RELEVANCE, Math.max(0, Math.min(6, socialRel)));
+        } catch (Throwable ignored) {
+            // Social context enrichment is additive; never block scene scoring.
+        }
+    }
+
     private static int decayed(long daysSince, int weight, int windowDays) {
         if (daysSince == Long.MAX_VALUE || windowDays <= 0 || daysSince >= windowDays) {
             return 0;
@@ -367,7 +489,7 @@ public final class ConversationDirector {
     }
 
     /** The inputs every gate needs, gathered so evaluating one scene is one call (spec §9.1). */
-    private record Gate(Entity villager, ConversationContextSnapshot snapshot, ProfessionProfile profile,
+    private record Gate(Entity villager, ServerPlayer viewer, ConversationContextSnapshot snapshot, ProfessionProfile profile,
                         Optional<VillagerIdentityRecord> identity, Optional<PairHistory> pair,
                         List<ContinuationResolver.Continuation> continuations, TopicRecencyRecord recency,
                         ServerLevel level, long today) {
@@ -403,7 +525,7 @@ public final class ConversationDirector {
             explanation.reject(scene.id(), reason);
             return null;
         }
-        SlotBinder.Result binding = SlotBinder.bind(scene, episode, gate.snapshot(), gate.level());
+        SlotBinder.Result binding = SlotBinder.bind(scene, episode, gate.snapshot(), gate.level(), gate.viewer());
         if (!binding.bound()) {
             explanation.reject(scene.id(), "slot '" + binding.failedSlot() + "' could not bind");
             return null;

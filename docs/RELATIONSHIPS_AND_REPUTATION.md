@@ -23,9 +23,9 @@ Since `1.8.0`, how close a villager treats you depends on **separate days of rea
 
 A **contact day** advances (at most once per in-game day per villager–player pair) only when you:
 - Receive a real reply to a Conversations question or catalog starter (in GUI or Chat Mode), **or**
-- Give a gift that the villager accepts.
+- Give a gift that the villager accepts (including MCA special-case gifts such as rings, bouquets, cakes, or divorce papers, and explicitly promised everyday supply items fulfilled via `CommitmentObserver` in `2.1.2+`).
 
-Opening the hub, browsing categories, pressing Back, passing greetings, or keeping a window open do **not** farm contact days.
+Social villager interactions (`trade`, `hire`, `adopt`, `apologize`, `divorce`, etc.) also register the villager as a known contact in your Social Journal (`2.1.2+`), while merely opening the hub, browsing categories, pressing Back, passing greetings, or keeping a window open do **not** farm contact days.
 
 ### Existing worlds and upgrades
 
@@ -89,7 +89,7 @@ Recent events leave temporary mood flags on villagers (`[states]`, enabled via `
 | `grieving` | A death occurred in this village | 2 MC days (`48,000` ticks) | Village-wide |
 | `elated` | A birth or marriage occurred in this village | 1 MC day (`24,000` ticks) | Village-wide |
 
-Gift gratitude also remembers up to `giftMemoryPerPlayerCap` (`16`) recent accepted gifts per player so villagers can refer to the item by name (`last_gift_item`). With **Townstead**, villagers only claim a gift relieved hunger, thirst, or fatigue if Townstead's own need level actually improved a tick afterward.
+Gift gratitude also remembers up to `giftMemoryPerPlayerCap` (`16`) recent accepted gifts per player so villagers can refer to the item by name (`last_gift_item`).
 
 ---
 
@@ -101,13 +101,13 @@ Gift gratitude also remembers up to `giftMemoryPerPlayerCap` (`16`) recent accep
 
 ---
 
-## 2.0.0 Living social world: 10-axis bonds, emotions, conflict, ambitions, and NPC network
+## 2.0.0+ Living social world: 10-axis bonds, emotions, conflict, ambitions, and NPC network
 
 *(Available on **Forge 1.20.1 `2.0.0+`** and **NeoForge 1.21.1 `2.0.0+`**.)*
 
-Alongside the 6-axis `1.x` disposition vector above, `2.0.0` adds a multidimensional social layer scaled by `[social20] relationshipProgressionMultiplier`:
+Alongside the 6-axis `1.x` disposition vector above, `2.0.0+` adds a multidimensional social layer scaled by `[social20] relationshipProgressionMultiplier`:
 
-### 10-axis `RelationshipRecord` & 17 coexisting roles
+### 10-axis `RelationshipRecord`, 17 coexisting roles, and 7 courtship stages
 
 Stored in `data/mcaconversations_relationships_v2.dat` (`RelationshipSavedData`), each `(villager, player)` pair tracks **10 continuous dimensions** (`RelationshipDimension`):
 
@@ -124,8 +124,9 @@ Stored in `data/mcaconversations_relationships_v2.dat` (`RelationshipSavedData`)
 | `romantic_interest` | `0.0..1.0` | Strictly gated through `McaCompat.isRomanceEligible` (eligible adult NPCs) **and** explicit romantic actions only |
 | `reliability` | `0.0..1.0` | Follow-through on accepted commitments and invitations |
 
-Each pair can hold **multiple coexisting `RelationshipRole`s** simultaneously across 17 roles (`stranger`, `acquaintance`, `neighbor`, `friend`, `close_friend`, `confidant`, `rival`, `mentor`, `apprentice`, `colleague`, `business_associate`, `employer`, `employee`, `family_member`, `romantic_partner`, `former_partner`, `adversary`) plus `CourtshipStage` (`none`, `promised`, `engaged`, `partnered`, `former_partner`). Friendship is a complete end-state path and **never** auto-promotes into romance.
+Each pair can hold **multiple coexisting `RelationshipRole`s** simultaneously across **`17` roles** (`stranger`, `acquaintance`, `neighbor`, `friend`, `close_friend`, `confidant`, `rival`, `mentor`, `apprentice`, `colleague`, `business_associate`, `employer`, `employee`, `family_member`, `romantic_partner`, `former_partner`, `adversary`) plus **`7` `CourtshipStage`s** (`none`, `interested`, `courting`, `promised`, `engaged`, `partnered`, `former_partner`). Friendship is a complete end-state path and **never** auto-promotes into romance.
 
+- **Negative-heart & resentment demotion (`2.1.2+`)**: When hearts drop negative or resentment climbs, positive roles (`acquaintance`, `friend`, etc.) demote cleanly and negative standing promotes `rival` / `adversary` so hostile villagers never appear as friends in the Social Journal.
 - **Anti-grind protection (`RelationshipRecord.computeGainMultiplier`)**: Repeated daily gains decay after `3` and `6` daily gains (`1.0` → `0.50` → `0.15`), immediate category repetition is scaled by `0.35x`, and fresh daily categories (`varietyMask`) earn a `1.15x` variety bonus (capped at `1.20x`).
 
 ### 14-state half-life `EmotionEngine`
@@ -151,7 +152,7 @@ Stored lazily in `data/mcaconversations_emotions.dat` (`EmotionSavedData`), vill
 
 ### Cause-backed conflicts (`ConflictService`) & life ambitions (`AmbitionManager`)
 
-- **`ConflictService`**: Conflicts require concrete causes (`ConflictSeverity`: `MINOR_DISAGREEMENT`, `BROKEN_PROMISE`, `BETRAYAL`, `CRIMINAL_OFFENSE`); passive hostility drift never occurs. Apologies run through `ConflictService.evaluateApologyPure` (factoring personality `conflictDeescalation`, resentment, max severity, affection, and `withRestitution`), returning `RECONCILED`, `ACKNOWLEDGED_STILL_HURT`, or `REFUSED` (for uncompensated severe breaches).
+- **`ConflictService`**: Conflicts require concrete causes (`ConflictSeverity`: `MINOR_DISAGREEMENT`, `BROKEN_PROMISE`, `BETRAYAL`, `CRIMINAL_OFFENSE`); passive hostility drift never occurs. Apologies run through `ConflictService.evaluateApologyPure` (or `/conversations journal apologize` within `5` blocks, factoring personality `conflictDeescalation`, resentment, max severity, affection, and `withRestitution`), returning `RECONCILED`, `ACKNOWLEDGED_STILL_HURT`, or `REFUSED` (for uncompensated severe breaches).
 - **`AmbitionManager`**: Stores per-villager aspirations in `data/mcaconversations_ambitions.dat` across `13` `AmbitionKind`s (`learn_profession`, `establish_business`, `seek_apprentice`, `save_for_home`, `improve_workshop`, `form_friendships`, `travel_settlement`, `pursue_religion`, `learn_magic`, `raise_family`, `retire`, `find_successor`, `reconnect_relatives`). Aspirations remain strictly separated from simulation reality: `Stage.WORLD_CONFIRMED_REALIZED` can only be set by `markWorldConfirmedRealized` with a non-blank verified proof string from an authoritative mod/simulation.
 
 ### Sparse NPC-to-NPC graph (`SocialNetworkSavedData` & `NpcSocialPulse`)
@@ -162,16 +163,16 @@ Stored lazily in `data/mcaconversations_emotions.dat` (`EmotionSavedData`), vill
 
 ## Reputation and crime awareness
 
-### MCA: Reputation (`0.2+` / `0.6.0+`)
+### MCA: Reputation (`0.2+` / `0.6.0+` / `0.7.3`)
 
 When **MCA: Reputation** is installed (optional):
-- **Public standing & greetings**: Even if a villager has never met you personally, a positive community respect bias earns a courteous `respected_stranger` greeting without claiming personal friendship.
+- **Public standing, six-audience summaries & greetings**: Even if a villager has never met you personally, a positive community respect bias earns a courteous `respected_stranger` greeting without claiming personal friendship. In `2.1.2+`, `SixAudienceStandingResolver` combines MCA village reputation, relationships, and installed companion mods into live **Standing** tab summaries (**Commons**, **Guild**, **Merchant**, **Guard**, **Civic**, **Faith**) in your Social Journal.
 - **Public profiles & facets (`0.6.0+`)**: In topics like **What do folks say about me?** (`standing`), villagers can remark on your recognition tier (`unknown`, `noticed`, `recognized`, `well_known`, `renowned`, `famous`) and up to three observed facets (`reliability`, `bravery`, `compassion`, `lawfulness`, `generosity`, `mercy`, `violence`). Everything is filtered through what **that individual villager** has actually heard — villagers never pretend to know deeds that have not reached them.
 - **Deduplicated apologies**: Making amends (`conversations_reputation_signal`) binds to the exact decision and known grievance, so repeating the same apology across several villagers does not stack extra reputation payouts, and a fuller apology supersedes a partial one.
 
-### MCA: Crime
+### MCA: Crime (`[0.7,)`, verified on `1.0.6`)
 
-When **MCA: Crime** is installed (optional, `enableCrime = true` on `1.8.0+`):
-- Villagers read your legal status (`crime.wanted`, `crime.band` as `lawful` / `neutral` / `outlaw`, `crime.jailed`, and heat) and distinguish between ordinary citizens and law-enforcement villagers (`crime.speaker_is_law` for guards and archers).
+When **MCA: Crime** is installed (optional, `enableCrime = true`):
+- Villagers read your legal status (`crime.wanted`, `crime.band` as `lawful` / `neutral` / `outlaw`, `crime.jailed`, and heat) and distinguish between ordinary citizens and law-enforcement villagers (`crime.speaker_is_law` for guards and archers), surfacing live lawful/criminal options in the `CINEMATIC` **Crime** category.
 - Guards deliver challenges in their own MCA personality voice.
 - Villagers identified by MCA: Crime as witnesses to an offense record a permanent player-scoped memory (`mcaconversations.crime.saw.<crime_id>`) so later dialogue can reflect what they saw.

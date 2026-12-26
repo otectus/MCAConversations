@@ -72,7 +72,8 @@ public abstract class BreedableRelationshipMixin {
         }
     }
 
-    @Inject(method = "handleSpecialCaseGift", at = @At("RETURN"), require = 0, remap = false)
+    @Inject(method = "handleSpecialCaseGift(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/ItemStack;)Z",
+            at = @At("RETURN"), require = 0, remap = false)
     private void mcaconversations$onSpecialCaseGift(ServerPlayer player, ItemStack stack,
                                                     CallbackInfoReturnable<Boolean> cir) {
         if (player == null || cir == null || !cir.getReturnValueZ()) {

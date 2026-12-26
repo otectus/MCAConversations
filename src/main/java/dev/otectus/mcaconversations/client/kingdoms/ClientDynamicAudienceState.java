@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -53,6 +54,8 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
     private static volatile String inputBuffer = "";
     private static volatile boolean specialistHandoffPendingRefresh;
     @Nullable private static volatile UUID specialistHandoffVillager;
+    @Nullable private static volatile Screen suspendReleaseParent;
+    @Nullable private static volatile Screen specialistChildScreen;
     private static volatile long pendingHistoryRevision = -1L;
     private static volatile Boolean warRoomAvailableCache;
     private static final Set<HandoffKey> DISPATCHED_HANDOFFS = Collections.synchronizedSet(new LinkedHashSet<>());
@@ -191,7 +194,17 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
         DynamicAudiencePageS2C prev = currentPage;
         if (prev != null && prev.ref() != null && packet.ref() != null
                 && Objects.equals(prev.ref().sessionId(), packet.ref().sessionId())) {
-            if (packet.pageRevision() <= prev.pageRevision()) {
+            if (packet.pageRevision() < prev.pageRevision()) {
+                return false;
+            }
+            if (packet.pageRevision() == prev.pageRevision()) {
+                // Allow a read-only CHECK status refresh to update statusLine without wiping the
+                // player's typed inputBuffer or re-opening specialist screens; ignore pure duplicates.
+                if ("INFO".equalsIgnoreCase(packet.outcomeKind())
+                        && !Objects.equals(prev.statusLine(), packet.statusLine())) {
+                    currentPage = packet;
+                    return true;
+                }
                 return false;
             }
         }
@@ -216,7 +229,9 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
             Component speaker = resolveSpeakerName(packet.ref().villagerId());
             String identity = ClientDialogueHistory.spokenIdentity(
                     "kingdoms:" + packet.ref().sessionId(), packet.pageRevision());
-            ClientDialogueHistory.spoken(identity, speaker, Component.literal(packet.speakerLine()));
+            String resolvedLine = dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                    .resolveAudienceText(packet.speakerLine());
+            ClientDialogueHistory.spoken(identity, speaker, Component.literal(resolvedLine));
             if (prev != null && Minecraft.getInstance() != null) {
                 DialogueUiSounds.page();
             }
@@ -308,7 +323,74 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
         inputBuffer = "";
         specialistHandoffPendingRefresh = false;
         specialistHandoffVillager = null;
+        suspendReleaseParent = null;
+        specialistChildScreen = null;
         pendingHistoryRevision = -1L;
+    }
+
+    public static boolean isSuspendingParentRelease(@Nullable Object screen) {
+        return screen != null && screen == suspendReleaseParent;
+    }
+
+    @SubscribeEvent
+    public static void onScreenOpening(ScreenEvent.Opening event) {
+        Screen parent = suspendReleaseParent;
+        if (parent == null) {
+            return;
+        }
+        Screen opening = event.getNewScreen();
+        if (opening == parent) {
+            suspendReleaseParent = null;
+            specialistChildScreen = null;
+            return;
+        }
+        Screen child = specialistChildScreen;
+        if (child != null && opening != null && opening != child) {
+            suspendReleaseParent = null;
+            specialistChildScreen = null;
+            specialistHandoffPendingRefresh = false;
+            specialistHandoffVillager = null;
+            ClientChoiceMessages.unregisterChildScreen(child);
+            if (event.getCurrentScreen() == child) {
+                retireSuspendedParent(parent);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onScreenClosing(ScreenEvent.Closing event) {
+        Screen closing = event.getScreen();
+        Screen parent = suspendReleaseParent;
+        Screen child = specialistChildScreen;
+        if (closing == null || parent == null) {
+            return;
+        }
+        if (child != null && closing == child) {
+            ClientChoiceMessages.unregisterChildScreen(closing);
+            Minecraft mc = Minecraft.getInstance();
+            if (mc != null) {
+                mc.tell(() -> {
+                    if (mc.screen != parent && suspendReleaseParent == parent) {
+                        suspendReleaseParent = null;
+                        specialistChildScreen = null;
+                        specialistHandoffPendingRefresh = false;
+                        specialistHandoffVillager = null;
+                        retireSuspendedParent(parent);
+                    }
+                });
+            }
+        }
+    }
+
+    private static void retireSuspendedParent(@Nullable Screen parent) {
+        if (parent == null) {
+            return;
+        }
+        try {
+            parent.removed();
+        } catch (Throwable ignored) {
+            ClientChoiceMessages.screenClosed(parent);
+        }
     }
 
     public static void clear() {
@@ -347,12 +429,19 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
         return pageFor(villagerId).map(p -> !p.categories().isEmpty()).orElse(false);
     }
 
+    private static boolean hasClientConnection() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc != null && mc.getConnection() != null;
+    }
+
     public static void onHostScreenResumed(UUID villagerId) {
+        suspendReleaseParent = null;
+        specialistChildScreen = null;
         if (specialistHandoffPendingRefresh && villagerId != null && villagerId.equals(specialistHandoffVillager)) {
             specialistHandoffPendingRefresh = false;
             specialistHandoffVillager = null;
             ConversationRef ref = ClientChoiceMessages.refFor(villagerId);
-            if (ref.identified()) {
+            if (ref.identified() && hasClientConnection()) {
                 ConversationsNetwork.sendDynamicAudienceAction(
                         new DynamicAudienceActionC2S(ref, DynamicAudienceActionC2S.Action.OPEN, ""));
             }
@@ -369,6 +458,20 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
         if (cur.length() < DynamicAudienceSelectC2S.MAX_INPUT) {
             inputBuffer = cur + ch;
         }
+    }
+
+    public static void pasteInput(@Nullable String raw) {
+        if (raw == null || raw.isEmpty()) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder(inputBuffer);
+        for (int i = 0; i < raw.length() && sb.length() < DynamicAudienceSelectC2S.MAX_INPUT; i++) {
+            char ch = raw.charAt(i);
+            if (ch >= 32 && ch != 127) {
+                sb.append(ch);
+            }
+        }
+        inputBuffer = sb.toString();
     }
 
     public static void backspaceInput() {
@@ -414,17 +517,23 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
             }
             StringBuilder sb = new StringBuilder();
             if (!page.speakerLine().isBlank()) {
-                sb.append(page.speakerLine());
+                sb.append(dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                        .resolveAudienceText(page.speakerLine()));
             }
             String scope = page.handoffPrefill().getOrDefault("_scope", "").trim();
             String review = page.statusLine().trim();
             if (!review.isBlank() && !review.equals(scope)) {
                 if (!sb.isEmpty()) sb.append("\n\n");
-                sb.append(review);
+                sb.append(dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                        .resolveAudienceText(review));
             }
             if (page.acceptsInput() && canon.equals(page.activeCategoryId())) {
                 if (!sb.isEmpty()) sb.append("\n");
-                String hint = page.inputHint().isBlank() ? "Type optional note" : page.inputHint();
+                String hint = page.inputHint().isBlank()
+                        ? Component.translatableWithFallback(
+                                "gui.mcaconversations.kingdoms.input_hint", "Type optional note").getString()
+                        : dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                                .resolveAudienceText(page.inputHint());
                 sb.append("[").append(hint).append(": ").append(inputBuffer.isEmpty() ? "..." : inputBuffer).append("]");
             }
             String built = sb.toString();
@@ -518,13 +627,17 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
             }
         }
         if (!label.isEmpty()) {
-            String recorded = !note.isBlank() ? label + " (" + note + ")" : label;
+            String displayLabel = dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver
+                    .resolveAudienceText(label);
+            String recorded = !note.isBlank() ? displayLabel + " (" + note + ")" : displayLabel;
             long histRev = HISTORY_REV_OFFSET + page.pageRevision();
             pendingHistoryRevision = histRev;
             ClientDialogueHistory.submitted(histRev, 0, Component.literal(recorded));
         }
-        ConversationsNetwork.sendDynamicAudienceSelect(
-                new DynamicAudienceSelectC2S(page.ref(), page.pageRevision(), choiceHandle, note));
+        if (hasClientConnection()) {
+            ConversationsNetwork.sendDynamicAudienceSelect(
+                    new DynamicAudienceSelectC2S(page.ref(), page.pageRevision(), choiceHandle, note));
+        }
         inputBuffer = "";
         return true;
     }
@@ -532,8 +645,10 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
     public static boolean requestCheck(UUID villagerId, UUID operationId) {
         Optional<DynamicAudiencePageS2C> opt = pageFor(villagerId);
         if (opt.isEmpty() || operationId == null) return false;
-        ConversationsNetwork.sendDynamicAudienceAction(
-                new DynamicAudienceActionC2S(opt.get().ref(), DynamicAudienceActionC2S.Action.CHECK, operationId.toString()));
+        if (hasClientConnection()) {
+            ConversationsNetwork.sendDynamicAudienceAction(
+                    new DynamicAudienceActionC2S(opt.get().ref(), DynamicAudienceActionC2S.Action.CHECK, operationId.toString()));
+        }
         return true;
     }
 
@@ -541,8 +656,10 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
         Optional<DynamicAudiencePageS2C> opt = pageFor(villagerId);
         if (opt.isEmpty() || categoryId == null || categoryId.isBlank()) return false;
         String canon = canonicalAudienceCategoryId(categoryId);
-        ConversationsNetwork.sendDynamicAudienceAction(
-                new DynamicAudienceActionC2S(opt.get().ref(), DynamicAudienceActionC2S.Action.CATEGORY, canon));
+        if (hasClientConnection()) {
+            ConversationsNetwork.sendDynamicAudienceAction(
+                    new DynamicAudienceActionC2S(opt.get().ref(), DynamicAudienceActionC2S.Action.CATEGORY, canon));
+        }
         return true;
     }
 
@@ -566,6 +683,8 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
         Minecraft mc = Minecraft.getInstance();
         if (mc == null || !ClientChoiceMessages.hasAuthorizedHostFor(villagerId)) return false;
         Screen before = mc.screen;
+        boolean transitioned = false;
+        suspendReleaseParent = before;
         try {
             if ("war_room".equalsIgnoreCase(target)) {
                 Class<?> wr = Class.forName("dev.otectus.mcakingdoms.client.warfare.WarRoomV2Screen");
@@ -589,14 +708,21 @@ public final class ClientDynamicAudienceState implements DynamicAudiencePacketSi
             }
             Screen after = mc.screen;
             if (after != null && after != before) {
+                specialistChildScreen = after;
                 ClientChoiceMessages.registerChildScreen(after, villagerId);
                 specialistHandoffPendingRefresh = true;
                 specialistHandoffVillager = villagerId;
+                transitioned = true;
                 return true;
             }
         } catch (Throwable failure) {
             McaConversations.LOGGER.debug("Kingdoms specialist handoff unavailable for {} ({}): {}",
                     target, taskId, failure.toString());
+        } finally {
+            if (!transitioned && suspendReleaseParent == before) {
+                suspendReleaseParent = null;
+                specialistChildScreen = null;
+            }
         }
         return false;
     }

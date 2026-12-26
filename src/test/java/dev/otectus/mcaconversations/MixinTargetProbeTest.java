@@ -7,6 +7,13 @@ import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.AnnotationNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 import org.spongepowered.asm.mixin.Shadow;
 
 import java.io.File;
@@ -184,9 +191,406 @@ class MixinTargetProbeTest {
         if (mixin.equals("InteractScreenChoiceMixin")) {
             checkQuestionCapture(jar, target, problems);
         }
-        checkDeclaredInjectTargets(jar, mixin, compiled.classFile(), target, problems);
+        if (mixinActiveForJar(jar, mixin, target)) {
+            checkDeclaredInjectTargets(jar, mixin, compiled.classFile(), target, problems);
+            checkBytecodeContracts(jar, mixin, compiled.classFile(), target, problems);
+        }
         checkDialogueSecurityPriority(mixin, compiled.classFile(), problems);
         checkShadows(jar, mixin, compiled.binaryName(), target, problems);
+    }
+
+    /**
+     * Mirrors {@link dev.otectus.mcaconversations.compat.MixinTargetPlugin}'s shape gating so
+     * shape-split mixins are contract-checked against the MCA versions where they actually apply.
+     */
+    private static boolean mixinActiveForJar(Path jar, String mixin, Class<?> target) {
+        if (mixin.equals("InteractTaskMovementMixin") || mixin.equals("InteractTaskMovementTimedMixin")) {
+            var shape = dev.otectus.mcaconversations.compat.MixinTargetPlugin.followShape(readJarClassBytes(jar, target));
+            if (shape == null) {
+                return false;
+            }
+            return mixin.equals(shape == dev.otectus.mcaconversations.compat.MixinTargetPlugin.FollowShape.VILLAGER
+                    ? "InteractTaskMovementMixin"
+                    : "InteractTaskMovementTimedMixin");
+        }
+        if (mixin.equals("DialogueTypeOverlayScopeMixin") || mixin.equals("DialogueTypeGatedOverlayScopeMixin")) {
+            var shape = dev.otectus.mcaconversations.compat.MixinTargetPlugin.applyFallbackShape(
+                    readJarClassBytes(jar, target));
+            if (shape == null) {
+                return false;
+            }
+            return mixin.equals(shape == dev.otectus.mcaconversations.compat.MixinTargetPlugin.ApplyFallbackShape.KEY_ONLY
+                    ? "DialogueTypeOverlayScopeMixin"
+                    : "DialogueTypeGatedOverlayScopeMixin");
+        }
+        if (mixin.equals("InteractScreenLegacyTalkMixin")) {
+            return dev.otectus.mcaconversations.compat.MixinTargetPlugin.hasButtonPressedMethod(
+                    readJarClassBytes(jar, target));
+        }
+        return true;
+    }
+
+    private static byte[] readJarClassBytes(Path jar, Class<?> target) {
+        String entryName = target.getName().replace('.', '/') + ".class";
+        try (JarFile opened = new JarFile(jar.toFile())) {
+            java.util.jar.JarEntry entry = opened.getJarEntry(entryName);
+            return entry == null ? null : opened.getInputStream(entry).readAllBytes();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static Map<String, Map<String, String>> loadRefmap() {
+        Path refmap = Paths.get("build", "tmp", "compileJava", "mcaconversations.refmap.json");
+        if (!Files.isRegularFile(refmap)) {
+            return Map.of();
+        }
+        try {
+            com.google.gson.JsonObject root = com.google.gson.JsonParser
+                    .parseString(Files.readString(refmap)).getAsJsonObject();
+            com.google.gson.JsonObject mappings = root.getAsJsonObject("mappings");
+            if (mappings == null) {
+                return Map.of();
+            }
+            Map<String, Map<String, String>> out = new LinkedHashMap<>();
+            for (var clsEntry : mappings.entrySet()) {
+                Map<String, String> map = new LinkedHashMap<>();
+                for (var kv : clsEntry.getValue().getAsJsonObject().entrySet()) {
+                    map.put(kv.getKey(), kv.getValue().getAsString());
+                }
+                out.put(clsEntry.getKey(), map);
+            }
+            return out;
+        } catch (Exception e) {
+            return Map.of();
+        }
+    }
+
+    private static final Map<String, Map<String, String>> REFMAP = loadRefmap();
+
+    /**
+     * Full bytecode-level verification for every active MCA mixin on {@code jar}:
+     * handler staticness, CallbackInfo/CallbackInfoReturnable, arity, parameter descriptors
+     * (respecting {@code @Coerce}) against EVERY resolved target method (including overloads and
+     * synthetic/bridge methods), {@code @At(INVOKE)} instructions (with SRG refmap resolution),
+     * and {@code @Shadow} field/method descriptors and {@code @Final} parity.
+     */
+    private static void checkBytecodeContracts(Path jar, String mixin, Path mixinClassFile,
+                                               Class<?> target, List<String> problems) {
+        byte[] targetBytes = readJarClassBytes(jar, target);
+        if (targetBytes == null) {
+            problems.add(jar.getFileName() + ": missing bytecode for " + target.getName());
+            return;
+        }
+        ClassNode targetNode = new ClassNode();
+        new ClassReader(targetBytes).accept(targetNode, 0);
+        ClassNode mixinNode = new ClassNode();
+        try {
+            new ClassReader(Files.readAllBytes(mixinClassFile)).accept(mixinNode, 0);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        Map<String, String> mixinRefmap = REFMAP.getOrDefault(mixinNode.name, Map.of());
+
+        for (FieldNode mf : mixinNode.fields) {
+            if (findAnn(mf.visibleAnnotations, mf.invisibleAnnotations, "Lorg/spongepowered/asm/mixin/Shadow;") == null) {
+                continue;
+            }
+            FieldNode tf = targetNode.fields.stream().filter(f -> f.name.equals(mf.name)).findFirst().orElse(null);
+            if (tf == null) {
+                continue;
+            }
+            if (!tf.desc.equals(mf.desc)) {
+                problems.add(jar.getFileName() + ": " + mixin + " @Shadow field '" + mf.name
+                        + "' descriptor mismatch: mixin=" + mf.desc + " target=" + tf.desc);
+            }
+            if (((tf.access & Opcodes.ACC_STATIC) != 0) != ((mf.access & Opcodes.ACC_STATIC) != 0)) {
+                problems.add(jar.getFileName() + ": " + mixin + " @Shadow field '" + mf.name + "' static mismatch");
+            }
+            boolean targetFinal = (tf.access & Opcodes.ACC_FINAL) != 0;
+            boolean mixinFinal = findAnn(mf.visibleAnnotations, mf.invisibleAnnotations,
+                    "Lorg/spongepowered/asm/mixin/Final;") != null;
+            if (targetFinal && !mixinFinal) {
+                problems.add(jar.getFileName() + ": " + mixin + " @Shadow field '" + mf.name
+                        + "' is final on " + target.getName() + " but missing @Final");
+            }
+        }
+
+        for (MethodNode mm : mixinNode.methods) {
+            if (findAnn(mm.visibleAnnotations, mm.invisibleAnnotations, "Lorg/spongepowered/asm/mixin/Shadow;") != null) {
+                boolean exact = targetNode.methods.stream()
+                        .anyMatch(tm -> tm.name.equals(mm.name) && tm.desc.equals(mm.desc)
+                                && (((tm.access & Opcodes.ACC_STATIC) != 0) == ((mm.access & Opcodes.ACC_STATIC) != 0)));
+                if (!exact) {
+                    problems.add(jar.getFileName() + ": " + mixin + " @Shadow method " + mm.name + mm.desc
+                            + " does not match any declared method on " + target.getName());
+                }
+            }
+            AnnotationNode inj = findAnn(mm.visibleAnnotations, mm.invisibleAnnotations,
+                    "Lorg/spongepowered/asm/mixin/injection/Inject;");
+            if (inj != null) {
+                verifyInjectContract(jar, mixin, mm, inj, targetNode, mixinRefmap, problems);
+            }
+            AnnotationNode modArg = findAnn(mm.visibleAnnotations, mm.invisibleAnnotations,
+                    "Lorg/spongepowered/asm/mixin/injection/ModifyArg;");
+            if (modArg != null) {
+                verifyModifyArgContract(jar, mixin, mm, modArg, targetNode, mixinRefmap, problems);
+            }
+        }
+    }
+
+    private static void verifyInjectContract(Path jar, String mixin, MethodNode handler, AnnotationNode inj,
+                                             ClassNode targetNode, Map<String, String> mixinRefmap,
+                                             List<String> problems) {
+        List<String> selectors = getStringListAttr(inj, "method");
+        List<MethodNode> matched = resolveDeclaredMethods(selectors, targetNode);
+        if (matched.isEmpty()) {
+            problems.add(jar.getFileName() + ": " + mixin + "." + handler.name + " @Inject targets " + selectors
+                    + " matched 0 methods on " + targetNode.name);
+            return;
+        }
+        Type[] handlerArgs = Type.getArgumentTypes(handler.desc);
+        boolean handlerStatic = (handler.access & Opcodes.ACC_STATIC) != 0;
+        if (handlerArgs.length == 0) {
+            problems.add(jar.getFileName() + ": " + mixin + "." + handler.name + " missing CallbackInfo parameter");
+            return;
+        }
+        String lastInternal = handlerArgs[handlerArgs.length - 1].getInternalName();
+        boolean isCi = "org/spongepowered/asm/mixin/injection/callback/CallbackInfo".equals(lastInternal);
+        boolean isCir = "org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable".equals(lastInternal);
+        if (!isCi && !isCir) {
+            problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                    + " last parameter must be CallbackInfo/CallbackInfoReturnable, found " + lastInternal);
+            return;
+        }
+        int handlerTargetArgs = handlerArgs.length - 1;
+        Set<Integer> coerced = coercedParamIndices(handler);
+
+        for (MethodNode tm : matched) {
+            boolean targetStatic = (tm.access & Opcodes.ACC_STATIC) != 0;
+            if (targetStatic != handlerStatic) {
+                problems.add(jar.getFileName() + ": " + mixin + "." + handler.name + " static mismatch for "
+                        + targetNode.name + "." + tm.name + tm.desc);
+            }
+            Type targetRet = Type.getReturnType(tm.desc);
+            if (targetRet == Type.VOID_TYPE && !isCi) {
+                problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                        + " expects CallbackInfoReturnable for void target " + tm.name + tm.desc);
+            } else if (targetRet != Type.VOID_TYPE && !isCir) {
+                problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                        + " expects CallbackInfo for non-void target " + tm.name + tm.desc);
+            }
+            Type[] targetArgs = Type.getArgumentTypes(tm.desc);
+            if (handlerTargetArgs != 0 && handlerTargetArgs != targetArgs.length) {
+                problems.add(jar.getFileName() + ": " + mixin + "." + handler.name + handler.desc
+                        + " parameter count mismatch on " + targetNode.name + "." + tm.name + tm.desc
+                        + " (InvalidInjectionException risk)");
+            } else if (handlerTargetArgs == targetArgs.length) {
+                for (int i = 0; i < targetArgs.length; i++) {
+                    String td = targetArgs[i].getDescriptor();
+                    String hd = handlerArgs[i].getDescriptor();
+                    if (!td.equals(hd)) {
+                        if (coerced.contains(i)) {
+                            if (targetArgs[i].getSort() != Type.OBJECT && targetArgs[i].getSort() != Type.ARRAY) {
+                                problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                                        + " @Coerce on primitive arg " + i + " of " + tm.name + tm.desc);
+                            }
+                        } else {
+                            problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                                    + " arg " + i + " descriptor mismatch on " + targetNode.name + "." + tm.name
+                                    + tm.desc + ": target=" + td + ", handler=" + hd);
+                        }
+                    }
+                }
+            }
+        }
+
+        for (AnnotationNode at : getAnnListAttr(inj, "at")) {
+            if ("INVOKE".equals(getStringAttr(at, "value"))) {
+                String rawSel = getStringAttr(at, "target");
+                String mappedSel = mixinRefmap.getOrDefault(rawSel, rawSel);
+                if (findMatchingInvokes(mappedSel, matched).isEmpty()
+                        && findMatchingInvokes(rawSel, matched).isEmpty()) {
+                    problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                            + " @At(INVOKE, target=" + rawSel + ", mapped=" + mappedSel
+                            + ") not found in " + targetNode.name + "." + selectors);
+                }
+            }
+        }
+    }
+
+    private static void verifyModifyArgContract(Path jar, String mixin, MethodNode handler, AnnotationNode modArg,
+                                                ClassNode targetNode, Map<String, String> mixinRefmap,
+                                                List<String> problems) {
+        List<String> selectors = getStringListAttr(modArg, "method");
+        List<MethodNode> matched = resolveDeclaredMethods(selectors, targetNode);
+        if (matched.isEmpty()) {
+            problems.add(jar.getFileName() + ": " + mixin + "." + handler.name + " @ModifyArg targets " + selectors
+                    + " matched 0 methods on " + targetNode.name);
+            return;
+        }
+        Object atObj = getAttr(modArg, "at");
+        if (atObj instanceof AnnotationNode at && "INVOKE".equals(getStringAttr(at, "value"))) {
+            String rawSel = getStringAttr(at, "target");
+            String mappedSel = mixinRefmap.getOrDefault(rawSel, rawSel);
+            List<MethodInsnNode> insns = findMatchingInvokes(mappedSel, matched);
+            if (insns.isEmpty()) {
+                insns = findMatchingInvokes(rawSel, matched);
+            }
+            if (insns.isEmpty()) {
+                problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                        + " @ModifyArg @At(INVOKE, target=" + rawSel + ", mapped=" + mappedSel
+                        + ") not found in " + targetNode.name);
+                return;
+            }
+            Object idxObj = getAttr(modArg, "index");
+            int idx = idxObj instanceof Integer i ? i : -1;
+            Type[] hArgs = Type.getArgumentTypes(handler.desc);
+            Type hRet = Type.getReturnType(handler.desc);
+            for (MethodInsnNode mi : insns) {
+                Type[] callArgs = Type.getArgumentTypes(mi.desc);
+                if (idx >= 0 && (idx >= callArgs.length || !callArgs[idx].equals(hRet)
+                        || (hArgs.length > 0 && !callArgs[idx].equals(hArgs[0])))) {
+                    problems.add(jar.getFileName() + ": " + mixin + "." + handler.name
+                            + " @ModifyArg index=" + idx + " type mismatch on " + mi.owner + "." + mi.name + mi.desc);
+                }
+            }
+        }
+    }
+
+    private static List<MethodNode> resolveDeclaredMethods(List<String> selectors, ClassNode targetNode) {
+        List<MethodNode> out = new ArrayList<>();
+        for (String raw : selectors) {
+            String name = extractInjectMethodName(raw);
+            int paren = raw.indexOf('(');
+            String desc = paren >= 0 ? raw.substring(paren).trim() : null;
+            for (MethodNode m : targetNode.methods) {
+                if (!m.name.equals(name)) {
+                    continue;
+                }
+                if (desc != null && !m.desc.equals(desc)) {
+                    continue;
+                }
+                if (!out.contains(m)) {
+                    out.add(m);
+                }
+            }
+        }
+        return out;
+    }
+
+    private static List<MethodInsnNode> findMatchingInvokes(String rawTarget, List<MethodNode> methods) {
+        if (rawTarget == null) {
+            return List.of();
+        }
+        String s = rawTarget.trim();
+        String wantOwner = null;
+        int semi = s.indexOf(';');
+        if (semi > 0 && s.startsWith("L")) {
+            wantOwner = s.substring(1, semi);
+            s = s.substring(semi + 1);
+        }
+        int paren = s.indexOf('(');
+        String wantName = paren >= 0 ? s.substring(0, paren) : s;
+        String wantDesc = paren >= 0 ? s.substring(paren) : null;
+        List<MethodInsnNode> out = new ArrayList<>();
+        for (MethodNode m : methods) {
+            for (AbstractInsnNode insn : m.instructions) {
+                if (insn instanceof MethodInsnNode mi
+                        && mi.name.equals(wantName)
+                        && (wantOwner == null || mi.owner.equals(wantOwner))
+                        && (wantDesc == null || mi.desc.equals(wantDesc))) {
+                    out.add(mi);
+                }
+            }
+        }
+        return out;
+    }
+
+    private static Set<Integer> coercedParamIndices(MethodNode handler) {
+        Set<Integer> out = new java.util.HashSet<>();
+        collectCoerced(handler.visibleParameterAnnotations, out);
+        collectCoerced(handler.invisibleParameterAnnotations, out);
+        return out;
+    }
+
+    private static void collectCoerced(List<AnnotationNode>[] paramAnns, Set<Integer> out) {
+        if (paramAnns == null) {
+            return;
+        }
+        for (int i = 0; i < paramAnns.length; i++) {
+            if (paramAnns[i] == null) {
+                continue;
+            }
+            for (AnnotationNode a : paramAnns[i]) {
+                if ("Lorg/spongepowered/asm/mixin/injection/Coerce;".equals(a.desc)) {
+                    out.add(i);
+                }
+            }
+        }
+    }
+
+    private static AnnotationNode findAnn(List<AnnotationNode> vis, List<AnnotationNode> invis, String desc) {
+        if (vis != null) {
+            for (AnnotationNode a : vis) {
+                if (desc.equals(a.desc)) {
+                    return a;
+                }
+            }
+        }
+        if (invis != null) {
+            for (AnnotationNode a : invis) {
+                if (desc.equals(a.desc)) {
+                    return a;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static Object getAttr(AnnotationNode a, String key) {
+        if (a == null || a.values == null) {
+            return null;
+        }
+        for (int i = 0; i < a.values.size(); i += 2) {
+            if (key.equals(a.values.get(i))) {
+                return a.values.get(i + 1);
+            }
+        }
+        return null;
+    }
+
+    private static String getStringAttr(AnnotationNode a, String key) {
+        Object v = getAttr(a, key);
+        return v instanceof String s ? s : null;
+    }
+
+    private static List<String> getStringListAttr(AnnotationNode a, String key) {
+        Object v = getAttr(a, key);
+        if (v instanceof List<?> l) {
+            List<String> out = new ArrayList<>();
+            for (Object e : l) {
+                if (e instanceof String s) {
+                    out.add(s);
+                }
+            }
+            return out;
+        }
+        return v instanceof String s ? List.of(s) : List.of();
+    }
+
+    private static List<AnnotationNode> getAnnListAttr(AnnotationNode a, String key) {
+        Object v = getAttr(a, key);
+        if (v instanceof List<?> l) {
+            List<AnnotationNode> out = new ArrayList<>();
+            for (Object e : l) {
+                if (e instanceof AnnotationNode an) {
+                    out.add(an);
+                }
+            }
+            return out;
+        }
+        return v instanceof AnnotationNode an ? List.of(an) : List.of();
     }
 
     /**

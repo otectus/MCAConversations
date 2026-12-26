@@ -32,9 +32,9 @@ dev.otectus.mcaconversations.chat                    28 files
 dev.otectus.mcaconversations.chat.group              5 files
 dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
-dev.otectus.mcaconversations.client.attention        5 files
+dev.otectus.mcaconversations.client.attention        6 files
 dev.otectus.mcaconversations.client.camera           4 files
-dev.otectus.mcaconversations.client.dialogue         41 files
+dev.otectus.mcaconversations.client.dialogue         43 files
 dev.otectus.mcaconversations.client.dialogue.cinematic 14 files
 dev.otectus.mcaconversations.client.dialogue.cinematic.crime 1 file
 dev.otectus.mcaconversations.client.dialogue.cinematic.quests 1 file
@@ -44,13 +44,13 @@ dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
 dev.otectus.mcaconversations.client.heartstead       4 files
 dev.otectus.mcaconversations.client.journal          3 files
-dev.otectus.mcaconversations.client.kingdoms         3 files
+dev.otectus.mcaconversations.client.kingdoms         4 files
 dev.otectus.mcaconversations.client.romantic         1 file
 dev.otectus.mcaconversations.client.socialexpansion  2 files
 dev.otectus.mcaconversations.client.speech           6 files
 dev.otectus.mcaconversations.client.townstead        10 files
-dev.otectus.mcaconversations.command                 12 files
-dev.otectus.mcaconversations.compat                  111 files
+dev.otectus.mcaconversations.command                 13 files
+dev.otectus.mcaconversations.compat                  112 files
 dev.otectus.mcaconversations.compat.capitals         3 files
 dev.otectus.mcaconversations.compat.crime            5 files
 dev.otectus.mcaconversations.compat.ecosystem        15 files
@@ -94,14 +94,14 @@ dev.otectus.mcaconversations.progress                13 files
 dev.otectus.mcaconversations.scene                   21 files
 dev.otectus.mcaconversations.season                  4 files
 dev.otectus.mcaconversations.social                  2 files
-dev.otectus.mcaconversations.social.activity         3 files
+dev.otectus.mcaconversations.social.activity         4 files
 dev.otectus.mcaconversations.social.ambition         4 files
 dev.otectus.mcaconversations.social.budget           2 files
 dev.otectus.mcaconversations.social.chronicle        2 files
 dev.otectus.mcaconversations.social.clock            3 files
 dev.otectus.mcaconversations.social.conflict         2 files
 dev.otectus.mcaconversations.social.correspondence   5 files
-dev.otectus.mcaconversations.social.dialogue         1 file
+dev.otectus.mcaconversations.social.dialogue         2 files
 dev.otectus.mcaconversations.social.economy          3 files
 dev.otectus.mcaconversations.social.emotion          5 files
 dev.otectus.mcaconversations.social.event            1 file
@@ -188,9 +188,14 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 
 
+
+
+
+
+
 ## Current focus
 
-2.1.2 (Forge `1.20.1`, **protocol 13** `SimpleChannel`, full feature parity with NeoForge `1.21.1` `2.1.2`). Built on Forge `47.4.10` (verified on `47.4.23`) and MCA Reborn `7.7.6+1.20.1`, verified across the 10-version MCA probe matrix (`7.6.20`–`7.7.6+1.20.1`), Townstead (`0.8.2+1.20.1` with MCA `7.7.5`/`7.7.6` and legacy `0.7.6+1.20.1` with MCA `7.6.26` + Architectury `9.2.14` + Patchouli), MCA: Kingdoms `0.6.2`, Heartstead, Vampirism & Werewolves, Romantic & Social Expansion, MobCompat `0.4.3`, MCA Capitals `1.3.6`, and updated compile-only sibling APIs (`mcaquests 2.0.6`, `mcareputation 0.7.3`, `mcacrime 1.0.6`). Ships the Living Social Journal overhaul (search/filter/sort, organic disclosures/letters/condolences, six-audience standing with settlement context, localized return cards, negative-heart role demotion, protocol 13 three-collection pagination inside `MAX_ENCODED_BYTES = 24,576`), promised supply-item gift fulfillment (`CommitmentObserver`), 61 expanded profession work scenes & 21 `pt_pt` personality overlays, Kingdoms Espionage/War Room/overhead attention/SPI providers, canonical MobCompat actor identity (`CanonicalActorIds`), and C01–C07 / J02 stability hardening (`TalkOwnershipCoordinator`, `InteractScreenLegacyTalkMixin`, `RpgDialogueHudCoordinator`, `TownsteadSpecialActionsClient`, `TownsteadDialogueGuiOverride`, `ClientDynamicAudienceState`, `/conversations client trace`).
+2.1.4 (Forge `1.20.1`, **protocol 13** `SimpleChannel`, full feature parity with NeoForge `1.21.1` `2.1.4`). Built on Forge `47.4.10` (verified on `47.4.23`) and MCA Reborn `7.7.7+1.20.1`, verified across the 11-version MCA probe matrix (`7.6.20`–`7.7.7+1.20.1`), Townstead (`0.8.3+1.20.1` paired with MCA `7.7.7+1.20.1`, `0.8.2+1.20.1` paired with MCA `7.7.5+1.20.1`, `0.8.0+1.20.1`, and legacy `0.7.6+1.20.1` paired with MCA `7.6.x`), MCA: Kingdoms `0.6.3`, MCA Capitals `1.3.7`, MCA: Romantic Expansion `1.0.6`, MCA: Mob Compatibility `0.4.3+`, Heartstead, Vampirism & Werewolves, Social Expansion, Effective Instruments, and compile-only sibling APIs (`mcaquests 2.0.6`, `mcareputation 0.7.3`, `mcacrime 1.0.6`). Ships playable shared activities, chess, dice, and invitation completion (`SharedActivityService`, `ActivityCommand`), rollback-safe monotonic social calendar offsets (`SocialClockSavedData`), style-independent dialogue recovery (`ConversationSettingsKeybind` `F9`, `NativeSettingsOverlay` on `MCA_ORIGINAL` `InteractScreen`, `PresentationSettings` `UpdateResult` + **Restore Cinematic**, `/conversations client [help|settings|style|menu]`, clean dialogue/camera/HUD release), atomic proactive greeting reservations with `+2.5`-block hysteresis and pre-emission `ChatDelivery` gate revalidation, cross-NPC `LineVoice` variant anti-repetition, domain-specific `ASK` passive-notice follow-ups, level-`0` `/conversations quiet` controls, Social Journal disabled/unavailable status & `[!]` `J`-conflict badge, exclusive `CompactKingdomsOverlay` modal + `AudienceTextSanitizer`, and `2.1.3` Townstead `0.7.6`–`0.8.2` multi-overload `McaAnimationBridge` + `@Pseudo` mixin descriptor hardening.
 
 ## History Summary (1.8.0 – 1.8.7)
 
@@ -346,9 +351,5 @@ generator reference to those files, only test fixtures that use the ids).
 ## Known issues
 
 - Capitals chronicle text quoted in gossip renders in the server's locale, not the player's.
-- `event_observed` commitment resolver is reserved and never resolves (no generic observer).
-- A refused first content load at server start leaves the mod with no dialogue until the broken pack is
-  fixed or removed and `/reload` is run (`ContentReloadCoordinator` retains the last valid bundle on
-  subsequent reloads).
 - The Portuguese family lines added in 1.8.0 (`checkin_child`, `their_children`, `ask_parent.close`)
   were written without a native speaker and could benefit from native review.

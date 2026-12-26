@@ -1,11 +1,13 @@
 package dev.otectus.mcaconversations.scene;
 
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.policy.AudienceNames;
 import dev.otectus.mcaconversations.context.ContextKeys;
 import dev.otectus.mcaconversations.context.ConversationContextSnapshot;
 import dev.otectus.mcaconversations.history.EpisodeRecord;
 import dev.otectus.mcaconversations.history.NarrativeValue;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -53,6 +55,13 @@ public final class SlotBinder {
      */
     public static Result bind(SceneDefinition scene, Optional<EpisodeRecord> episode,
                               ConversationContextSnapshot snapshot, ServerLevel level) {
+        return bind(scene, episode, snapshot, level, null);
+    }
+
+    /** Attempts to bind every slot {@code scene} declares, enforcing Persona privacy for {@code viewer}. */
+    public static Result bind(SceneDefinition scene, Optional<EpisodeRecord> episode,
+                              ConversationContextSnapshot snapshot, ServerLevel level,
+                              ServerPlayer viewer) {
         if (scene == null) {
             return Result.failure("");
         }
@@ -75,9 +84,9 @@ public final class SlotBinder {
             if (value == null || !type.accepts(value)) {
                 return Result.failure(name);
             }
-            if (type.needsLivenessCheck() && !isStillValid(value, level)) {
-                // A named person who has died or left is exactly the referent drift the design exists
-                // to prevent. The scene is ineligible; its fallback route says something honest.
+            if (type.needsLivenessCheck() && !isStillValid(value, level, viewer)) {
+                // A named person who has died, left, or is privacy-protected is ineligible;
+                // the scene's fallback route says something honest instead.
                 return Result.failure(name);
             }
             bound.put(name, value);
@@ -131,12 +140,15 @@ public final class SlotBinder {
      * <p>Checked against MCA's family tree, which knows about villagers whether or not they are
      * loaded — an unloaded neighbour is absent, not dead, and the two must not be confused.
      */
-    private static boolean isStillValid(NarrativeValue value, ServerLevel level) {
+    private static boolean isStillValid(NarrativeValue value, ServerLevel level, ServerPlayer viewer) {
         Optional<UUID> uuid = value.asUuid();
         if (uuid.isEmpty() || level == null) {
             return false;
         }
         if (McaCompat.isDeceased(level, uuid.get())) {
+            return false;
+        }
+        if (viewer != null && !AudienceNames.referenceable(viewer, level, uuid.get())) {
             return false;
         }
         // A person with no name in the tree cannot be spoken about by name, whatever else is true.

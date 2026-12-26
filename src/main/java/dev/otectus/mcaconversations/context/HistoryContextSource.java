@@ -105,7 +105,7 @@ public final class HistoryContextSource implements ConversationContextSource {
             return;
         }
         try {
-            long today = villager.level().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(villager.level());
             Optional<PairHistory> pair = History.pair(villager, player);
 
             putDays(builder, ContextKeys.TIME_DAYS_SINCE_LAST_TALK,

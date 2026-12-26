@@ -39,8 +39,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -99,6 +103,8 @@ public final class AttentionRenderer {
     static final float TEXT_SCALE = 0.8F;
     static final int PAD_X = 4;
     static final int PAD_Y = 3;
+    static final int ICON_SIDE_PAD_X = 3;
+    static final int ICON_SIDE_PAD_Y = 2;
     static final int TAIL = 3;
     private static final FormattedText ELLIPSIS = FormattedText.of("…");
 
@@ -117,6 +123,23 @@ public final class AttentionRenderer {
             new ResourceLocation(NAMESPACE, "textures/gui/conversation_signals/frame_contrast.png");
     private static final Set<UUID> LAST_VISIBLE = new HashSet<>();
     private static final Map<UUID, Layout> LAYOUTS = new HashMap<>();
+    private static final Map<UUID, CachedPlacement> PLACEMENT_CACHE = new HashMap<>();
+    private static final Map<Integer, long[]> NAMEPLATE_CACHE = new HashMap<>();
+    private static final Comparator<Visible> CANDIDATE_ORDER = Comparator
+            .<Visible>comparingInt(v -> v.line() != null ? 0 : 1)
+            .thenComparingInt(v -> v.looked() ? 0 : 1)
+            .thenComparingInt(v -> -v.urgency())
+            .thenComparingInt(v -> LAST_VISIBLE.contains(v.actor()) ? 0 : 1)
+            .thenComparingInt(v -> (int) (v.distance() / 2.0D))
+            .thenComparing(Visible::actor);
+    private static final Comparator<Prepared> DEPTH_ORDER = Comparator
+            .comparingDouble(Prepared::cameraDistance).reversed()
+            .thenComparing(p -> p.visible().actor());
+
+    private record CachedPlacement(long tick, Vec3 entityBase, Vec3 camPos, float unit,
+                                   float topOuterW, float topOuterH, boolean avoidCeiling,
+                                   BubblePlacement.Resolved resolved) {
+    }
 
     /** One axis-aligned balloon quad in local bubble pixel coordinates. */
     record BalloonQuad(float x0, float y0, float x1, float y1, int rgb) {
@@ -140,6 +163,11 @@ public final class AttentionRenderer {
                           int width) {
     }
 
+    /** A bubble with its layout, fade, world scale, and occlusion-resolved anchor computed once per frame. */
+    private record Prepared(Visible visible, Layout layout, float alpha, float unit,
+                            BubblePlacement.Resolved placement, double cameraDistance) {
+    }
+
     private AttentionRenderer() {
     }
 
@@ -147,6 +175,7 @@ public final class AttentionRenderer {
         if (ShaderRenderGuard.isRenderingShadowPass()
                 || dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.isAerialCameraActive()) {
             LAST_VISIBLE.clear();
+            BubblePlacement.forget();
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
@@ -156,11 +185,17 @@ public final class AttentionRenderer {
         boolean spoken = McaConversationsConfig.spokenLineBubbles();
         if (level == null || player == null || minecraft.options.hideGui || (!icons && !spoken)) {
             LAST_VISIBLE.clear();
+            BubblePlacement.forget();
+            PLACEMENT_CACHE.clear();
+            if (level == null) {
+                NAMEPLATE_CACHE.clear();
+            }
             return;
         }
         int cap = McaConversationsConfig.maxVisibleBubbles();
         if (cap <= 0) {
             LAST_VISIBLE.clear();
+            BubblePlacement.forget();
             return;
         }
         double range = McaConversationsConfig.bubbleDistance();
@@ -171,6 +206,7 @@ public final class AttentionRenderer {
                 || townsteadDialogue;
         if (townsteadDialogue) {
             LAST_VISIBLE.clear();
+            BubblePlacement.forget();
             return;
         }
         UUID partner = null;
@@ -261,91 +297,238 @@ public final class AttentionRenderer {
             }
         }
         List<Visible> candidates = new ArrayList<>(byActor.values());
-        candidates.sort(Comparator.<Visible>comparingInt(v -> v.line() != null ? 0 : 1)
-                .thenComparingInt(v -> v.looked() ? 0 : 1)
-                .thenComparingInt(v -> -v.urgency())
-                .thenComparingInt(v -> LAST_VISIBLE.contains(v.actor()) ? 0 : 1)
-                .thenComparingInt(v -> (int) (v.distance() / 2.0D))
-                .thenComparing(Visible::actor));
+        candidates.sort(CANDIDATE_ORDER);
         List<Visible> drawn = candidates.subList(0, Math.min(cap, candidates.size()));
         LAST_VISIBLE.clear();
         if (drawn.isEmpty()) {
+            BubblePlacement.forget();
+            PLACEMENT_CACHE.clear();
             return;
         }
         for (Visible visible : drawn) {
             LAST_VISIBLE.add(visible.actor());
         }
-        // Draw back-to-front so overlapping bubbles depth-cull and alpha-blend cleanly without sorting flip.
-        List<Visible> drawOrder = new ArrayList<>(drawn);
-        drawOrder.sort(Comparator.comparingDouble(Visible::cameraDistance).reversed()
-                .thenComparing(Visible::actor));
+        BubblePlacement.retainOnly(LAST_VISIBLE);
+        PLACEMENT_CACHE.keySet().retainAll(LAST_VISIBLE);
         MotionMode motion = McaConversationsConfig.motionMode();
         float opacity = (float) McaConversationsConfig.bubbleOpacity();
         float scale = (float) McaConversationsConfig.bubbleScale();
         boolean contrast = McaConversationsConfig.highContrastBubbles();
+        boolean avoidCeiling = McaConversationsConfig.bubbleAvoidCeiling();
         ResourceLocation frame = contrast ? FRAME_CONTRAST : FRAME;
         MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
         Font font = minecraft.font;
-        // Frames first (pushed slightly away from camera), then icons and text cleanly in front at z = 0.
-        for (int pass = 0; pass < 2; pass++) {
-            for (Visible visible : drawOrder) {
-                Layout layout = visible.line() == null ? null : layout(font, visible.line());
-                if (visible.line() != null && layout == null) {
-                    continue;
-                }
-                float entrance = motion == MotionMode.OFF ? 1.0F
-                        : Math.max(0.0F, Math.min(1.0F, (now - visible.appeared() + partialTick) / ENTRANCE_TICKS));
-                float alpha = opacity * entrance * (float) Math.max(0.0D, Math.min(1.0D,
-                        (visible.maxRange() - visible.distance()) / FADE));
-                if (visible.line() != null && motion != MotionMode.OFF) {
-                    float left = visible.line().expiresTick() - now - partialTick;
-                    alpha *= Math.max(0.0F, Math.min(1.0F, left / SpokenLines.FADE_OUT_TICKS));
-                }
-                if (alpha <= 0.02F) {
-                    continue;
-                }
-                float size = scale * (motion == MotionMode.FULL ? 0.85F + 0.15F * entrance : 1.0F);
-                if (visible.cameraDistance() < 2.0D) {
-                    // Never fill the screen with a bubble from a villager standing right in front of the camera.
-                    size *= (float) Math.max(0.5D, visible.cameraDistance() / 2.0D);
-                }
-                Vec3 base = visible.base();
-                pose.pushPose();
-                pose.translate(base.x - cameraPosition.x, base.y + visible.lift() - cameraPosition.y,
-                        base.z - cameraPosition.z);
-                pose.mulPose(camera.rotation());
-                if (pass == 0) {
-                    pose.translate(0.0F, 0.0F, backgroundDepthOffset(visible.cameraDistance()));
-                }
-                float unit = PIXEL * size * (layout == null ? 1.0F : TEXT_SCALE);
-                pose.scale(-unit, -unit, unit);
-                Matrix4f matrix = pose.last().pose();
-                int a = Math.round(alpha * 255.0F);
-                if (layout != null) {
-                    if (pass == 0) {
-                        balloon(buffers.getBuffer(RenderType.text(PIXEL_TEXTURE)), matrix, layout, font.lineHeight, a,
-                                contrast);
-                    } else {
-                        text(font, buffers, matrix, layout, a, contrast, now, partialTick, motion);
-                    }
-                } else if (pass == 0) {
-                    VertexConsumer consumer = buffers.getBuffer(RenderType.text(frame));
-                    quad(consumer, matrix, -FRAME_W / 2.0F, -FRAME_H, FRAME_W / 2.0F, 0.0F, a);
-                } else {
-                    VertexConsumer consumer = buffers.getBuffer(RenderType.textPolygonOffset(icon(visible.entry().category())));
-                    float top = -FRAME_H + 2.0F;
-                    quad(consumer, matrix, -ICON / 2.0F, top, ICON / 2.0F, top + ICON, a);
-                }
-                pose.popPose();
+        Vector3f camLeft = camera.getLeftVector();
+        Vector3f camUp = camera.getUpVector();
+        Vec3 right = new Vec3(-camLeft.x(), -camLeft.y(), -camLeft.z());
+        Vec3 up = new Vec3(camUp.x(), camUp.y(), camUp.z());
+        double rx = -camLeft.x();
+        double rz = -camLeft.z();
+        double rLen = Math.hypot(rx, rz);
+        Vec3 horizRight = rLen > 1.0E-5D ? new Vec3(rx / rLen, 0.0D, rz / rLen) : new Vec3(1.0D, 0.0D, 0.0D);
+        BubblePlacement.SpaceProbe spaceProbe = avoidCeiling ? new BubblePlacement.SpaceProbe() {
+            @Override
+            public boolean isClear(Vec3 from, Vec3 to) {
+                return level.clip(new ClipContext(from, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player))
+                        .getType() == HitResult.Type.MISS;
             }
-            buffers.endBatch();
+
+            @Override
+            public double ceilingY(double x, double startY, double z, double maxY) {
+                if (maxY <= startY) {
+                    return startY;
+                }
+                BlockHitResult hit = level.clip(new ClipContext(
+                        new Vec3(x, startY, z), new Vec3(x, maxY, z),
+                        ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
+                return hit.getType() == HitResult.Type.MISS ? maxY : hit.getLocation().y;
+            }
+        } : null;
+
+        List<Prepared> prepared = new ArrayList<>(drawn.size());
+        for (Visible visible : drawn) {
+            Layout layout = visible.line() == null ? null : layout(font, visible.line());
+            if (visible.line() != null && layout == null) {
+                continue;
+            }
+            float entrance = motion == MotionMode.OFF ? 1.0F
+                    : Math.max(0.0F, Math.min(1.0F, (now - visible.appeared() + partialTick) / ENTRANCE_TICKS));
+            float alpha = opacity * entrance * (float) Math.max(0.0D, Math.min(1.0D,
+                    (visible.maxRange() - visible.distance()) / FADE));
+            if (visible.line() != null && motion != MotionMode.OFF) {
+                float left = visible.line().expiresTick() - now - partialTick;
+                alpha *= Math.max(0.0F, Math.min(1.0F, left / SpokenLines.FADE_OUT_TICKS));
+            }
+            if (alpha <= 0.02F) {
+                continue;
+            }
+            float size = scale * (motion == MotionMode.FULL ? 0.85F + 0.15F * entrance : 1.0F);
+            if (visible.cameraDistance() < 2.0D) {
+                // Never fill the screen with a bubble from a villager standing right in front of the camera.
+                size *= (float) Math.max(0.5D, visible.cameraDistance() / 2.0D);
+            }
+            float unit = PIXEL * size * (layout == null ? 1.0F : TEXT_SCALE);
+            float topOuterW;
+            float topOuterH;
+            float sideOuterW;
+            float sideOuterH;
+            float sideInnerH;
+            if (layout != null) {
+                int textH = Math.max(1, layout.rows().size() * font.lineHeight - 1);
+                float innerW = layout.width() + 2 * PAD_X;
+                float innerH = textH + 2 * PAD_Y;
+                topOuterW = innerW + 2.0F;
+                topOuterH = innerH + TAIL + 1.0F;
+                sideOuterW = innerW + TAIL + 1.0F;
+                sideOuterH = innerH + 2.0F;
+                sideInnerH = innerH;
+            } else {
+                topOuterW = FRAME_W;
+                topOuterH = FRAME_H;
+                float innerW = ICON + 2 * ICON_SIDE_PAD_X;
+                float innerH = ICON + 2 * ICON_SIDE_PAD_Y;
+                sideOuterW = innerW + TAIL + 1.0F;
+                sideOuterH = innerH + 2.0F;
+                sideInnerH = innerH;
+            }
+            Entity anchorEntity = visible.entity();
+            BubblePlacement.Resolved placement = resolveCachedPlacement(
+                    visible.actor(), visible.base(), anchorEntity.getBbHeight(), anchorEntity.getBbWidth(),
+                    visible.lift(), unit, topOuterW, topOuterH, sideOuterW, sideOuterH, sideInnerH,
+                    cameraPosition, right, up, horizRight, now, avoidCeiling, spaceProbe);
+            double finalCameraDistance = cameraPosition.distanceTo(placement.anchor());
+            prepared.add(new Prepared(visible, layout, alpha, unit, placement, finalCameraDistance));
+        }
+        if (prepared.isEmpty()) {
+            return;
+        }
+        // Draw back-to-front so overlapping bubbles depth-cull and alpha-blend cleanly without sorting flip.
+        prepared.sort(DEPTH_ORDER);
+        // Frames first (pushed slightly away from camera), then icons and text cleanly in front at z = 0.
+        boolean usedPixelBg = false;
+        boolean usedFrameBg = false;
+        for (int pass = 0; pass < 2; pass++) {
+            for (Prepared item : prepared) {
+                Vec3 anchorPos = item.placement().anchor();
+                BubblePlacement.Side side = item.placement().side();
+                float shiftDownPx = item.placement().shiftDownPx();
+                pose.pushPose();
+                try {
+                    pose.translate(anchorPos.x - cameraPosition.x, anchorPos.y - cameraPosition.y,
+                            anchorPos.z - cameraPosition.z);
+                    pose.mulPose(camera.rotation());
+                    if (pass == 0) {
+                        pose.translate(0.0F, 0.0F, backgroundDepthOffset(item.cameraDistance()));
+                    }
+                    pose.scale(-item.unit(), -item.unit(), item.unit());
+                    Matrix4f matrix = pose.last().pose();
+                    int a = Math.round(item.alpha() * 255.0F);
+                    if (item.layout() != null) {
+                        if (pass == 0) {
+                            usedPixelBg = true;
+                            balloon(buffers.getBuffer(RenderType.text(PIXEL_TEXTURE)), matrix, item.layout(),
+                                    font.lineHeight, a, contrast, side, shiftDownPx);
+                        } else {
+                            text(font, buffers, matrix, item.layout(), a, contrast, now, partialTick, motion,
+                                    side, shiftDownPx);
+                        }
+                    } else if (side == BubblePlacement.Side.TOP) {
+                        if (pass == 0) {
+                            usedFrameBg = true;
+                            VertexConsumer consumer = buffers.getBuffer(RenderType.text(frame));
+                            quad(consumer, matrix, -FRAME_W / 2.0F, -FRAME_H, FRAME_W / 2.0F, 0.0F, a);
+                        } else {
+                            VertexConsumer consumer = buffers.getBuffer(
+                                    RenderType.textPolygonOffset(icon(item.visible().entry().category())));
+                            float top = -FRAME_H + 2.0F;
+                            quad(consumer, matrix, -ICON / 2.0F, top, ICON / 2.0F, top + ICON, a);
+                        }
+                    } else {
+                        if (pass == 0) {
+                            usedPixelBg = true;
+                            VertexConsumer consumer = buffers.getBuffer(RenderType.text(PIXEL_TEXTURE));
+                            for (BalloonQuad q : iconSideBalloonQuads(contrast, side, shiftDownPx)) {
+                                rect(consumer, matrix, q.x0(), q.y0(), q.x1(), q.y1(), q.rgb(), a);
+                            }
+                        } else {
+                            VertexConsumer consumer = buffers.getBuffer(
+                                    RenderType.textPolygonOffset(icon(item.visible().entry().category())));
+                            float boxW = ICON + 2 * ICON_SIDE_PAD_X;
+                            float boxH = ICON + 2 * ICON_SIDE_PAD_Y;
+                            float boxLeft = side == BubblePlacement.Side.SIDE_RIGHT ? TAIL : -TAIL - boxW;
+                            float clampedShift = BubblePlacement.clampSideShift(shiftDownPx, boxH);
+                            float boxTop = clampedShift - boxH * 0.5F;
+                            float iconLeft = boxLeft + ICON_SIDE_PAD_X;
+                            float iconTop = boxTop + ICON_SIDE_PAD_Y;
+                            quad(consumer, matrix, iconLeft, iconTop, iconLeft + ICON, iconTop + ICON, a);
+                        }
+                    }
+                } finally {
+                    pose.popPose();
+                }
+            }
+            if (pass == 0) {
+                if (usedPixelBg) {
+                    buffers.endBatch(RenderType.text(PIXEL_TEXTURE));
+                }
+                if (usedFrameBg) {
+                    buffers.endBatch(RenderType.text(frame));
+                }
+            } else {
+                buffers.endBatch();
+            }
         }
     }
 
+    private static BubblePlacement.Resolved resolveCachedPlacement(
+            UUID actor, Vec3 entityBase, double entityHeight, double entityWidth,
+            double topLift, float unit, float topOuterW, float topOuterH,
+            float sideOuterW, float sideOuterH, float sideInnerH,
+            Vec3 cameraPosition, Vec3 right, Vec3 up, Vec3 horizRight,
+            long nowTick, boolean avoidCeiling, BubblePlacement.SpaceProbe spaceProbe) {
+        if (!avoidCeiling || spaceProbe == null) {
+            PLACEMENT_CACHE.remove(actor);
+            return new BubblePlacement.Resolved(BubblePlacement.Side.TOP, entityBase.add(0.0D, topLift, 0.0D), 0.0F);
+        }
+        CachedPlacement cached = PLACEMENT_CACHE.get(actor);
+        if (cached != null && cached.tick() == nowTick
+                && cached.avoidCeiling() == avoidCeiling
+                && Math.abs(cached.unit() - unit) < 1.0E-4F
+                && Math.abs(cached.topOuterW() - topOuterW) < 0.5F
+                && Math.abs(cached.topOuterH() - topOuterH) < 0.5F
+                && cached.camPos().distanceToSqr(cameraPosition) < 0.0225D
+                && cached.entityBase().distanceToSqr(entityBase) < 0.0225D) {
+            // Translate cached relative offset onto the interpolated partialTick entity base.
+            Vec3 delta = entityBase.subtract(cached.entityBase());
+            BubblePlacement.Resolved r = cached.resolved();
+            return new BubblePlacement.Resolved(r.side(), r.anchor().add(delta), r.shiftDownPx());
+        }
+        BubblePlacement.Resolved resolved = BubblePlacement.resolve(
+                actor, entityBase, entityHeight, entityWidth, topLift, unit,
+                topOuterW, topOuterH, sideOuterW, sideOuterH, sideInnerH,
+                cameraPosition, right, up, horizRight, nowTick, true, spaceProbe);
+        PLACEMENT_CACHE.put(actor, new CachedPlacement(
+                nowTick, entityBase, cameraPosition, unit, topOuterW, topOuterH, true, resolved));
+        return resolved;
+    }
+
     private static double bubbleLift(Entity entity, boolean townstead) {
-        boolean hasNamePlate = entity.hasCustomName()
-                || dev.otectus.mcaconversations.compat.McaCompat.getVillagerName(entity)
+        boolean hasNamePlate = entity.hasCustomName();
+        if (!hasNamePlate) {
+            long tick = ClientAttentionState.clientTick();
+            int id = entity.getId();
+            long[] cached = NAMEPLATE_CACHE.get(id);
+            if (cached != null && Math.abs(tick - cached[0]) < 20L) {
+                hasNamePlate = cached[1] != 0L;
+            } else {
+                hasNamePlate = dev.otectus.mcaconversations.compat.McaCompat.getVillagerName(entity)
                         .filter(n -> !n.isBlank()).isPresent();
+                if (NAMEPLATE_CACHE.size() > 256) {
+                    NAMEPLATE_CACHE.clear();
+                }
+                NAMEPLATE_CACHE.put(id, new long[]{tick, hasNamePlate ? 1L : 0L});
+            }
+        }
         return entity.getBbHeight() + 0.3D
                 + (hasNamePlate ? 0.25D : 0.0D)
                 + (townstead ? 0.28D : 0.0D);
@@ -439,69 +622,162 @@ public final class AttentionRenderer {
         return built;
     }
 
-    /** Builds the disjoint pixel-art balloon quads so coplanar quads never Z-fight or double-blend. */
+    /** Builds the disjoint pixel-art balloon quads for overhead ({@link BubblePlacement.Side#TOP}) mode. */
     static List<BalloonQuad> balloonQuads(int textWidth, int rowCount, int lineHeight, boolean contrast) {
-        int outline = contrast ? CONTRAST_OUTLINE : INK;
-        int interior = contrast ? CONTRAST_INTERIOR : INTERIOR;
+        return balloonQuads(textWidth, rowCount, lineHeight, contrast, BubblePlacement.Side.TOP, 0.0F);
+    }
+
+    /** Builds the disjoint pixel-art balloon quads so coplanar quads never Z-fight or double-blend. */
+    static List<BalloonQuad> balloonQuads(int textWidth, int rowCount, int lineHeight, boolean contrast,
+                                          BubblePlacement.Side side, float shiftDownPx) {
         int rows = Math.max(1, rowCount);
         int textH = Math.max(1, rows * lineHeight - 1);
-        float left = -textWidth / 2.0F - PAD_X;
-        float right = textWidth / 2.0F + PAD_X;
-        float bottom = -TAIL;
-        float top = bottom - textH - 2 * PAD_Y;
-        float tailLeft = Math.max(left, -2.0F);
-        float tailRight = Math.min(right, 2.0F);
+        return buildBalloonQuads(textWidth, textH, PAD_X, PAD_Y, contrast, side, shiftDownPx);
+    }
+
+    /** Builds the disjoint pixel-art side balloon quads behind an attention icon when offset beside a villager. */
+    static List<BalloonQuad> iconSideBalloonQuads(boolean contrast, BubblePlacement.Side side, float shiftDownPx) {
+        return buildBalloonQuads(ICON, ICON, ICON_SIDE_PAD_X, ICON_SIDE_PAD_Y, contrast, side, shiftDownPx);
+    }
+
+    private static List<BalloonQuad> buildBalloonQuads(int contentW, int contentH, int padX, int padY,
+                                                       boolean contrast, BubblePlacement.Side side, float shiftDownPx) {
+        int outline = contrast ? CONTRAST_OUTLINE : INK;
+        int interior = contrast ? CONTRAST_INTERIOR : INTERIOR;
+        BubblePlacement.Side resolvedSide = side == null ? BubblePlacement.Side.TOP : side;
+
+        if (resolvedSide == BubblePlacement.Side.TOP) {
+            float left = -contentW / 2.0F - padX;
+            float right = contentW / 2.0F + padX;
+            float bottom = -TAIL;
+            float top = bottom - contentH - 2 * padY;
+            float tailLeft = Math.max(left, -2.0F);
+            float tailRight = Math.min(right, 2.0F);
+
+            List<BalloonQuad> quads = new ArrayList<>(12);
+            // Outer top, left, and right borders
+            quads.add(new BalloonQuad(left - 1.0F, top - 1.0F, right + 1.0F, top, outline));
+            quads.add(new BalloonQuad(left - 1.0F, top, left, bottom, outline));
+            quads.add(new BalloonQuad(right, top, right + 1.0F, bottom, outline));
+            // Interior fill and optional bottom parchment shade strip
+            if (contrast) {
+                quads.add(new BalloonQuad(left, top, right, bottom, interior));
+            } else {
+                quads.add(new BalloonQuad(left, top, right, bottom - 1.0F, interior));
+                quads.add(new BalloonQuad(left, bottom - 1.0F, right, bottom, SHADE));
+            }
+            // Bottom border split around the tail opening [-2, 2]
+            if (tailLeft > left - 1.0F) {
+                quads.add(new BalloonQuad(left - 1.0F, bottom, tailLeft, bottom + 1.0F, outline));
+            }
+            if (tailRight > tailLeft) {
+                quads.add(new BalloonQuad(tailLeft, bottom, tailRight, bottom + 1.0F, interior));
+            }
+            if (right + 1.0F > tailRight) {
+                quads.add(new BalloonQuad(tailRight, bottom, right + 1.0F, bottom + 1.0F, outline));
+            }
+            // Stepped tail rows below bottom + 1
+            quads.add(new BalloonQuad(-2.0F, bottom + 1.0F, -1.0F, bottom + 2.0F, outline));
+            quads.add(new BalloonQuad(-1.0F, bottom + 1.0F, 1.0F, bottom + 2.0F, interior));
+            quads.add(new BalloonQuad(1.0F, bottom + 1.0F, 2.0F, bottom + 2.0F, outline));
+            quads.add(new BalloonQuad(-1.0F, bottom + 2.0F, 1.0F, bottom + 3.0F, outline));
+            return quads;
+        }
+
+        float boxW = contentW + 2 * padX;
+        float boxH = contentH + 2 * padY;
+        float left = resolvedSide == BubblePlacement.Side.SIDE_RIGHT ? TAIL : -TAIL - boxW;
+        float right = left + boxW;
+        float clampedShift = BubblePlacement.clampSideShift(shiftDownPx, boxH);
+        float top = clampedShift - boxH * 0.5F;
+        float bottom = clampedShift + boxH * 0.5F;
+        float tailTop = Math.max(top, -2.0F);
+        float tailBottom = Math.min(bottom, 2.0F);
 
         List<BalloonQuad> quads = new ArrayList<>(12);
-        // Outer top, left, and right borders
+        // Outer top and bottom borders
         quads.add(new BalloonQuad(left - 1.0F, top - 1.0F, right + 1.0F, top, outline));
-        quads.add(new BalloonQuad(left - 1.0F, top, left, bottom, outline));
-        quads.add(new BalloonQuad(right, top, right + 1.0F, bottom, outline));
-        // Interior fill and optional bottom parchment shade strip
+        quads.add(new BalloonQuad(left - 1.0F, bottom, right + 1.0F, bottom + 1.0F, outline));
+        // Interior fill and optional bottom parchment shade strip (always horizontal at bottom)
         if (contrast) {
             quads.add(new BalloonQuad(left, top, right, bottom, interior));
         } else {
             quads.add(new BalloonQuad(left, top, right, bottom - 1.0F, interior));
             quads.add(new BalloonQuad(left, bottom - 1.0F, right, bottom, SHADE));
         }
-        // Bottom border split around the tail opening [-2, 2]
-        if (tailLeft > left - 1.0F) {
-            quads.add(new BalloonQuad(left - 1.0F, bottom, tailLeft, bottom + 1.0F, outline));
+        if (resolvedSide == BubblePlacement.Side.SIDE_RIGHT) {
+            // Solid outer right border
+            quads.add(new BalloonQuad(right, top, right + 1.0F, bottom, outline));
+            // Left border split around the tail opening [-2, 2]
+            if (tailTop > top) {
+                quads.add(new BalloonQuad(left - 1.0F, top, left, tailTop, outline));
+            }
+            if (tailBottom > tailTop) {
+                quads.add(new BalloonQuad(left - 1.0F, tailTop, left, tailBottom, interior));
+            }
+            if (bottom > tailBottom) {
+                quads.add(new BalloonQuad(left - 1.0F, tailBottom, left, bottom, outline));
+            }
+            // Stepped left-pointing tail toward x = 0
+            quads.add(new BalloonQuad(left - 2.0F, -2.0F, left - 1.0F, -1.0F, outline));
+            quads.add(new BalloonQuad(left - 2.0F, -1.0F, left - 1.0F, 1.0F, interior));
+            quads.add(new BalloonQuad(left - 2.0F, 1.0F, left - 1.0F, 2.0F, outline));
+            quads.add(new BalloonQuad(left - 3.0F, -1.0F, left - 2.0F, 1.0F, outline));
+        } else {
+            // Solid outer left border
+            quads.add(new BalloonQuad(left - 1.0F, top, left, bottom, outline));
+            // Right border split around the tail opening [-2, 2]
+            if (tailTop > top) {
+                quads.add(new BalloonQuad(right, top, right + 1.0F, tailTop, outline));
+            }
+            if (tailBottom > tailTop) {
+                quads.add(new BalloonQuad(right, tailTop, right + 1.0F, tailBottom, interior));
+            }
+            if (bottom > tailBottom) {
+                quads.add(new BalloonQuad(right, tailBottom, right + 1.0F, bottom, outline));
+            }
+            // Stepped right-pointing tail toward x = 0
+            quads.add(new BalloonQuad(right + 1.0F, -2.0F, right + 2.0F, -1.0F, outline));
+            quads.add(new BalloonQuad(right + 1.0F, -1.0F, right + 2.0F, 1.0F, interior));
+            quads.add(new BalloonQuad(right + 1.0F, 1.0F, right + 2.0F, 2.0F, outline));
+            quads.add(new BalloonQuad(right + 2.0F, -1.0F, right + 3.0F, 1.0F, outline));
         }
-        if (tailRight > tailLeft) {
-            quads.add(new BalloonQuad(tailLeft, bottom, tailRight, bottom + 1.0F, interior));
-        }
-        if (right + 1.0F > tailRight) {
-            quads.add(new BalloonQuad(tailRight, bottom, right + 1.0F, bottom + 1.0F, outline));
-        }
-        // Stepped tail rows below bottom + 1
-        quads.add(new BalloonQuad(-2.0F, bottom + 1.0F, -1.0F, bottom + 2.0F, outline));
-        quads.add(new BalloonQuad(-1.0F, bottom + 1.0F, 1.0F, bottom + 2.0F, interior));
-        quads.add(new BalloonQuad(1.0F, bottom + 1.0F, 2.0F, bottom + 2.0F, outline));
-        quads.add(new BalloonQuad(-1.0F, bottom + 2.0F, 1.0F, bottom + 3.0F, outline));
         return quads;
     }
 
     /** The balloon behind a spoken line: disjoint outline, interior, lower-edge shade, and tail quads. */
     private static void balloon(VertexConsumer consumer, Matrix4f matrix, Layout layout, int lineHeight, int alpha,
-                                boolean contrast) {
-        for (BalloonQuad q : balloonQuads(layout.width(), layout.rows().size(), lineHeight, contrast)) {
+                                boolean contrast, BubblePlacement.Side side, float shiftDownPx) {
+        for (BalloonQuad q : balloonQuads(layout.width(), layout.rows().size(), lineHeight, contrast, side, shiftDownPx)) {
             rect(consumer, matrix, q.x0(), q.y0(), q.x1(), q.y1(), q.rgb(), alpha);
         }
     }
 
     private static void text(Font font, MultiBufferSource buffers, Matrix4f matrix, Layout layout, int alpha,
-                             boolean contrast, long now, float partialTick, MotionMode motion) {
+                             boolean contrast, long now, float partialTick, MotionMode motion,
+                             BubblePlacement.Side side, float shiftDownPx) {
         int baseRgb = contrast ? 0x000000 : INK;
-        float textH = layout.rows().size() * font.lineHeight - 1;
-        float top = -TAIL - textH - PAD_Y;
+        float textH = Math.max(1, layout.rows().size() * font.lineHeight - 1);
+        float centerX;
+        float top;
+        if (side == BubblePlacement.Side.TOP || side == null) {
+            centerX = 0.0F;
+            top = -TAIL - textH - PAD_Y;
+        } else {
+            float boxW = layout.width() + 2 * PAD_X;
+            float boxH = textH + 2 * PAD_Y;
+            float boxLeft = side == BubblePlacement.Side.SIDE_RIGHT ? TAIL : -TAIL - boxW;
+            centerX = boxLeft + boxW * 0.5F;
+            float clampedShift = BubblePlacement.clampSideShift(shiftDownPx, boxH);
+            top = clampedShift - boxH * 0.5F + PAD_Y;
+        }
         float lineElapsedSeconds = Math.max(0.0F, (now - layout.line().receivedTick() + partialTick) / 20.0F);
         float timeSeconds = (now + partialTick) / 20.0F;
         List<EmotionLineLayout.Line> eLines = layout.emotionLayout().lines();
         for (int i = 0; i < eLines.size(); i++) {
             EmotionTextRenderer.drawLineInWorld(
                     font, buffers, matrix, eLines.get(i),
-                    -layout.widths()[i] / 2.0F, top + i * font.lineHeight,
+                    centerX - layout.widths()[i] / 2.0F, top + i * font.lineHeight,
                     baseRgb, alpha, lineElapsedSeconds, timeSeconds, motion);
         }
     }
@@ -655,5 +931,6 @@ public final class AttentionRenderer {
     public static void forget() {
         LAST_VISIBLE.clear();
         LAYOUTS.clear();
+        BubblePlacement.forget();
     }
 }

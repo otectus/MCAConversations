@@ -68,11 +68,14 @@ public final class ConversationsCommand {
         dispatcher.register(Commands.literal("conversations").then(SocialCommand.subtree()));
         // Operator-only tick cost, live counts and chunk tickets (feedback remediation WP0, WP-D1).
         dispatcher.register(Commands.literal("conversations").then(PerfCommand.subtree()));
-        // 1.8.3: villager gestures and attention signals (diagnostics level 2; snoozes are each player's own).
+        dispatcher.register(Commands.literal("conversations").then(TalkCommand.subtree()));
+        // 1.8.3: villager gestures and attention signals (diagnostics level 2; snoozes/quiet are each player's own).
         dispatcher.register(Commands.literal("conversations").then(PresentationCommand.expressions()));
         dispatcher.register(Commands.literal("conversations").then(PresentationCommand.attention()));
+        dispatcher.register(Commands.literal("conversations").then(PresentationCommand.quiet()));
         // 2.0.0: player-safe restrained journal command + op-only social diagnostics/repair tools.
         dispatcher.register(Commands.literal("conversations").then(Social20Command.journalSubtree()));
+        dispatcher.register(Commands.literal("conversations").then(ActivityCommand.subtree()));
         dispatcher.register(Commands.literal("conversations").then(Social20Command.subtree()));
     }
 
@@ -105,6 +108,7 @@ public final class ConversationsCommand {
     private static int setChat(CommandSourceStack source, boolean enabled) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         ConversationsCapabilities.getChatMode(player).ifPresent(state -> state.setEnabled(enabled));
+        dev.otectus.mcaconversations.chat.ChatModeDispatcher.setOptInCache(player.getUUID(), enabled);
         // Player-facing (no permission level), so translated like everything else a player reads.
         source.sendSuccess(() -> Component.translatable(enabled
                 ? "commands.mcaconversations.chat.enabled" : "commands.mcaconversations.chat.disabled"), false);

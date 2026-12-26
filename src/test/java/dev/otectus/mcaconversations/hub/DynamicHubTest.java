@@ -216,6 +216,41 @@ class DynamicHubTest {
                 "these topics can never be surfaced contextually: " + String.join(", ", orphans));
     }
 
+    @Test
+    @DisplayName("an announced passive notice surfaces a domain-specific ASK button only while its episode stays live")
+    void passiveNoticeFollowUpUsesReadableDomainAskSlotAndDropsExpiredEpisodes() {
+        UUID episodeId = UUID.randomUUID();
+        var notice = new dev.otectus.mcaconversations.social.journal.StateChangeNoticeLedger.DeliveredNotice(
+                "shared:village.festival_rain:village.festival:10",
+                "active",
+                VILLAGER,
+                episodeId,
+                "village",
+                "village",
+                10L,
+                17L,
+                false);
+
+        // When the episode is live, even if base hub had an unnamed MIND slot for the same topic,
+        // the announced notice upgrades it to a readable domain-specific ASK slot.
+        HubPlan baseWithMind = DynamicHub.build(List.of(),
+                List.of(episode("village.festival", PrivacyLevel.PUBLIC, 70, false)), PLAYER, 3);
+        assertEquals(HubSlot.Kind.MIND, baseWithMind.slots().get(0).kind());
+
+        HubPlan upgraded = DynamicHub.mergePassiveNoticeFollowUp(
+                baseWithMind, notice, id -> id.equals(episodeId), 3);
+        assertEquals(1, upgraded.slots().size());
+        assertEquals(HubSlot.Kind.ASK, upgraded.slots().get(0).kind(),
+                "already-announced notice must expose domain-specific ASK label rather than vague MIND");
+        assertEquals(HubDomain.VILLAGE, upgraded.slots().get(0).domain());
+        assertEquals("dynamic_ask_village", upgraded.slots().get(0).answerName());
+
+        // When the underlying episode is no longer live, the stale notice is NOT advertised.
+        HubPlan stale = DynamicHub.mergePassiveNoticeFollowUp(
+                HubPlan.EMPTY, notice, id -> false, 3);
+        assertTrue(stale.isEmpty(), "expired/removed episode must not advertise a dead follow-up button");
+    }
+
     private static JsonObject readLang(String locale) throws Exception {
         return JsonParser.parseString(Files.readString(Path.of(
                 "src/main/resources/assets/mcaconversations/lang/" + locale + ".json"))).getAsJsonObject();

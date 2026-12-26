@@ -18,10 +18,19 @@ src/generated/resources/.cache/
 .vscode/
 bin/
 
-# Build/run logs
+# Build/run logs and local crash dumps
 *.log
 *.log.gz
 logs/
+/crash-*.txt
+__pycache__/
+
+# Local audit/handoff/planning scratch notes (kept locally, not part of the published repo)
+/MCA_CONVERSATIONS_AUDIT_HANDOFF.md
+/MCA-Conversations-*.md
+/MCA-Crime-*.md
+/MCA_ Conversations 2.0 Overhaul Plan.md
+/TOWNSTEAD_INTEGRATION_SPEC.md
 
 # Bootstrap scratch (Forge MDK download used only to seed the Gradle wrapper)
 .bootstrap/

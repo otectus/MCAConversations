@@ -27,7 +27,6 @@ public final class ImmersiveCraftingBridge {
 
     public static List<IntegrationRegistry.Entry> probeAll() {
         List<IntegrationRegistry.Entry> out = new ArrayList<>();
-        anyCraftModLoaded = false;
         out.add(probeCraftMod("immersive_smithing", "immersive_smithing", "Immersive Smithing",
                 "com.otectus.immersivesmithing.api.ImmersiveSmithingAPI",
                 "com.otectus.immersivesmithing.quality.QualityData"));
@@ -45,6 +44,14 @@ public final class ImmersiveCraftingBridge {
         out.add(probeCraftMod("immersive_wool", "immersive_wool", "Immersive Wool",
                 "com.otectus.immersivewool.api.ImmersiveWoolAPI",
                 "com.otectus.immersivewool.api.WoolSpunEvent"));
+        boolean foundAny = false;
+        for (IntegrationRegistry.Entry entry : out) {
+            if (entry.status() != IntegrationStatus.ABSENT) {
+                foundAny = true;
+                break;
+            }
+        }
+        anyCraftModLoaded = foundAny;
         return List.copyOf(out);
     }
 
@@ -54,7 +61,6 @@ public final class ImmersiveCraftingBridge {
             return new IntegrationRegistry.Entry(id, modId, displayName,
                     IntegrationStatus.ABSENT, "Mod not installed.");
         }
-        anyCraftModLoaded = true;
         Optional<Class<?>> api = IntegrationRegistry.findClass(candidates);
         return api.map(c -> new IntegrationRegistry.Entry(id, modId, displayName,
                         IntegrationStatus.ACTIVE, "Bound craftsmanship API " + c.getSimpleName() + "."))

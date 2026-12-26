@@ -101,11 +101,11 @@ public final class TownsteadPoseRoute {
         observations++;
         HumanoidModel<?> model = currentModel;
         LivingEntity entity = currentEntity;
-        if (rig || model == null || entity == null || !VillagerExpressionController.any()
+        if (rig || !snapshotTaken || model == null || entity == null || !VillagerExpressionController.any()
                 || VillagerExpressionController.activeFor(entity).isEmpty()) {
             return;
         }
-        if (snapshotTaken && changedSinceSnapshot(model)) {
+        if (changedSinceSnapshot(model)) {
             yields++;
             return;
         }
@@ -157,11 +157,12 @@ public final class TownsteadPoseRoute {
             for (var method : bridge.getDeclaredMethods()) {
                 String name = method.getName();
                 apply |= name.equals("apply");
-                residue |= name.equals("clearStaleResidue") || name.equals("clearHostResidue");
+                residue |= name.equals("clearStaleResidue") || name.equals("clearHostResidue")
+                        || name.equals("clearStaleBend") || name.equals("clearRigResidue");
                 applyRig |= name.equals("applyRig");
             }
             if (!apply || !residue || !applyRig) {
-                throw new NoSuchMethodException("apply/applyRig/clearStaleResidue|clearHostResidue");
+                throw new NoSuchMethodException("apply/applyRig/clearStaleResidue|clearHostResidue|clearStaleBend");
             }
             return true;
         } catch (Throwable absent) {

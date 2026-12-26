@@ -176,10 +176,11 @@ public final class NoveltyLedger {
     public int forgetVillager(UUID villager) {
         int removed = 0;
         for (Book book : books.values()) {
-            if (book.pairs.remove(villager) != null) {
+            boolean removedPair = book.pairs.remove(villager) != null;
+            boolean removedMute = book.muted.remove(villager);
+            if (removedPair || removedMute) {
                 removed++;
             }
-            book.muted.remove(villager);
         }
         return removed;
     }

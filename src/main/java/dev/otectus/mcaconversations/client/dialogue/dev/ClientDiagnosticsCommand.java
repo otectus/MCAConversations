@@ -42,8 +42,26 @@ public final class ClientDiagnosticsCommand {
     public static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("conversations")
                 .then(Commands.literal("client")
+                        .executes(ClientDiagnosticsCommand::clientHelp)
+                        .then(Commands.literal("help").executes(ClientDiagnosticsCommand::clientHelp))
                         .then(Commands.literal("diagnose").executes(ClientDiagnosticsCommand::diagnose))
                         .then(Commands.literal("settings").executes(ClientDiagnosticsCommand::openSettings))
+                        .then(Commands.literal("style")
+                                .executes(ClientDiagnosticsCommand::styleStatus)
+                                .then(Commands.literal("restore")
+                                        .executes(ClientDiagnosticsCommand::restoreStyle))
+                                .then(Commands.literal("cinematic")
+                                        .executes(ctx -> setStyle(ctx,
+                                                McaConversationsConfig.DialogueMenuStyle.CINEMATIC)))
+                                .then(Commands.literal("responsive")
+                                        .executes(ctx -> setStyle(ctx,
+                                                McaConversationsConfig.DialogueMenuStyle.RESPONSIVE)))
+                                .then(Commands.literal("minimal")
+                                        .executes(ctx -> setStyle(ctx,
+                                                McaConversationsConfig.DialogueMenuStyle.MINIMAL)))
+                                .then(Commands.literal("mca_original")
+                                        .executes(ctx -> setStyle(ctx,
+                                                McaConversationsConfig.DialogueMenuStyle.MCA_ORIGINAL))))
                         .then(Commands.literal("menu")
                                 .executes(ClientDiagnosticsCommand::menuStatus)
                                 .then(Commands.literal("conversations")
@@ -63,11 +81,55 @@ public final class ClientDiagnosticsCommand {
                                 .then(Commands.literal("dump").executes(ClientDiagnosticsCommand::dumpDialogueTrace)))));
     }
 
+    private static int clientHelp(CommandContext<CommandSourceStack> ctx) {
+        String key = dev.otectus.mcaconversations.client.dialogue.ConversationSettingsKeybind.keyLabel();
+        sayComponent(Component.translatable("commands.mcaconversations.client.help.header", key));
+        sayComponent(Component.translatable("commands.mcaconversations.client.help.settings"));
+        sayComponent(Component.translatable("commands.mcaconversations.client.help.style"));
+        sayComponent(Component.translatable("commands.mcaconversations.client.help.menu"));
+        return Command.SINGLE_SUCCESS;
+    }
+
     private static int openSettings(CommandContext<CommandSourceStack> ctx) {
         Minecraft mc = Minecraft.getInstance();
-        mc.tell(() -> mc.setScreen(new dev.otectus.mcaconversations.client.dialogue
-                .ConversationsClientSettingsScreen(null)));
+        dev.otectus.mcaconversations.client.dialogue.ConversationsClientSettingsScreen
+                .openClosingActiveDialogue(mc, mc.screen);
         return Command.SINGLE_SUCCESS;
+    }
+
+    private static int styleStatus(CommandContext<CommandSourceStack> ctx) {
+        var settings = new dev.otectus.mcaconversations.client.dialogue.PresentationSettings(
+                dev.otectus.mcaconversations.client.dialogue.ConfigPresentationStore.INSTANCE);
+        if (settings.hasLegacyOverride()) {
+            sayComponent(Component.translatable("gui.mcaconversations.settings.style.legacy_active",
+                    dev.otectus.mcaconversations.client.dialogue.PresentationSettings
+                            .styleName(settings.configuredStyle()),
+                    dev.otectus.mcaconversations.client.dialogue.PresentationSettings
+                            .styleName(settings.effectiveStyle())));
+        } else {
+            sayComponent(Component.translatable("gui.mcaconversations.settings.style.active",
+                    dev.otectus.mcaconversations.client.dialogue.PresentationSettings
+                            .styleName(settings.effectiveStyle())));
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int setStyle(
+            CommandContext<CommandSourceStack> ctx,
+            McaConversationsConfig.DialogueMenuStyle wanted) {
+        var settings = new dev.otectus.mcaconversations.client.dialogue.PresentationSettings(
+                dev.otectus.mcaconversations.client.dialogue.ConfigPresentationStore.INSTANCE);
+        var res = settings.selectStyle(wanted);
+        sayComponent(res.statusMessage());
+        return res.saved() ? Command.SINGLE_SUCCESS : 0;
+    }
+
+    private static int restoreStyle(CommandContext<CommandSourceStack> ctx) {
+        var settings = new dev.otectus.mcaconversations.client.dialogue.PresentationSettings(
+                dev.otectus.mcaconversations.client.dialogue.ConfigPresentationStore.INSTANCE);
+        var res = settings.restoreDefaultStyle();
+        sayComponent(res.statusMessage());
+        return res.saved() ? Command.SINGLE_SUCCESS : 0;
     }
 
     private static int menuStatus(CommandContext<CommandSourceStack> ctx) {
@@ -83,15 +145,13 @@ public final class ClientDiagnosticsCommand {
     private static int setMenu(
             CommandContext<CommandSourceStack> ctx,
             dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice choice) {
-        dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.setChoice(choice);
-        var res = dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.resolveCurrent();
-        sayComponent(Component.translatable("commands.mcaconversations.client.menu.saved",
-                dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.choiceLabel(choice),
-                dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.choiceLabel(res.active())));
-        if (res.isFallback()) {
-            sayComponent(dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.fallbackNote(res));
-        }
-        return Command.SINGLE_SUCCESS;
+        var settings = new dev.otectus.mcaconversations.client.dialogue.PresentationSettings(
+                dev.otectus.mcaconversations.client.dialogue.ConfigPresentationStore.INSTANCE);
+        Minecraft mc = Minecraft.getInstance();
+        boolean open = mc != null && mc.screen != null;
+        var res = settings.selectMenuHost(choice, open);
+        sayComponent(res.statusMessage());
+        return res.saved() ? Command.SINGLE_SUCCESS : 0;
     }
 
     private static void sayComponent(Component message) {
@@ -138,6 +198,8 @@ public final class ClientDiagnosticsCommand {
     static List<String> report() {
         List<String> lines = new ArrayList<>();
         lines.add("MCA: Conversations client diagnose");
+        lines.add("  versions: " + dev.otectus.mcaconversations.compat.InstalledVersions.describe()
+                + " autoOpen=" + ClientChoiceController.cinematicAutoOpenDialogue());
         lines.add("  mca root=" + McaHandles.resolution().root() + " status=" + McaHandles.resolution().status()
                 + " speech-binding=" + McaHandles.Speech.resolution().status()
                 + (McaHandles.Speech.resolution().unresolvedRequired().isEmpty() ? ""

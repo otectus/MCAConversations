@@ -30,7 +30,10 @@ public final class DynamicAudienceService {
                                  KingdomAudienceBridge.PageView latestPage) {
     }
 
+    private static final long RATE_WINDOW_TICKS = 20L;
+    private static final int RATE_BURST_MAX = 10;
     private static final Map<UUID, ActiveSession> ACTIVE = new ConcurrentHashMap<>();
+    private static final Map<UUID, long[]> REQUEST_RATE = new ConcurrentHashMap<>();
 
     private DynamicAudienceService() {
     }
@@ -68,14 +71,47 @@ public final class DynamicAudienceService {
         if (existing != null && (ref == null || !ref.identified() || existing.sessionId().equals(ref.sessionId()))) {
             ACTIVE.remove(player.getUUID());
             KingdomAudienceBridge.close(player, existing.sessionId());
-            ConversationsNetwork.sendDynamicAudienceClear(player,
-                    new DynamicAudienceClearS2C(ref != null ? ref : new ConversationRef(existing.sessionId(), existing.villagerId()),
-                            existing.lastRevision(), reason == null ? "closed" : reason));
+            if (!player.hasDisconnected()) {
+                ConversationsNetwork.sendDynamicAudienceClear(player,
+                        new DynamicAudienceClearS2C(ref != null ? ref : new ConversationRef(existing.sessionId(), existing.villagerId()),
+                                existing.lastRevision(), reason == null ? "closed" : reason));
+            }
+        }
+    }
+
+    /** Clears active governance session and rate-limit state when a player disconnects. */
+    public static void onPlayerLogout(ServerPlayer player) {
+        if (player == null) return;
+        REQUEST_RATE.remove(player.getUUID());
+        ActiveSession existing = ACTIVE.remove(player.getUUID());
+        if (existing != null) {
+            KingdomAudienceBridge.close(player, existing.sessionId());
         }
     }
 
     public static void clearServerState() {
         ACTIVE.clear();
+        REQUEST_RATE.clear();
+    }
+
+    private static boolean allowRequest(ServerPlayer player) {
+        if (player == null || player.getServer() == null) {
+            return false;
+        }
+        long nowTick = dev.otectus.mcaconversations.util.WorldClock.gameTime(player.getServer());
+        long[] state = REQUEST_RATE.computeIfAbsent(player.getUUID(), k -> new long[]{nowTick, 0L});
+        synchronized (state) {
+            if (nowTick < state[0] || (nowTick - state[0]) >= RATE_WINDOW_TICKS) {
+                state[0] = nowTick;
+                state[1] = 1L;
+                return true;
+            }
+            if (state[1] >= RATE_BURST_MAX) {
+                return false;
+            }
+            state[1]++;
+            return true;
+        }
     }
 
     /** Server-side lookup of the player's latest active dynamic page (used by chat mode router). */
@@ -139,6 +175,9 @@ public final class DynamicAudienceService {
             onConversationClosed(player, ref, "client_close");
             return;
         }
+        if (!allowRequest(player)) {
+            return;
+        }
         if (HandleAuthority.judgeFor(player.getUUID(), ref.sessionId(), ref.villagerId()).stale()) {
             ConversationsNetwork.sendDynamicAudienceClear(player, new DynamicAudienceClearS2C(ref, 0L, "obsolete_handle"));
             return;
@@ -146,24 +185,29 @@ public final class DynamicAudienceService {
         ConversationHandle live = ConversationPresence.ofPlayer(player.getUUID()).orElse(null);
         ConversationRef effectiveRef = live != null ? ConversationRef.of(live) : ref;
         if (msg.action() == DynamicAudienceActionC2S.Action.CHECK) {
-            if (!KingdomAudienceBridge.isAvailable()) return;
+            if (!KingdomAudienceBridge.isAvailable() || live == null) return;
+            ActiveSession cur = ACTIVE.get(player.getUUID());
+            if (cur == null || cur.latestPage() == null || !cur.sessionId().equals(live.sessionId())) {
+                return;
+            }
             try {
                 UUID opId = UUID.fromString(msg.arg().trim());
+                UUID expectedOp = cur.latestPage().checkOperationId();
+                if (expectedOp != null && !expectedOp.equals(opId)) {
+                    return;
+                }
                 Map<String, Object> result = KingdomAudienceBridge.check(player, opId);
                 String summary = String.valueOf(result.getOrDefault("summary", ""));
                 if (!summary.isBlank()) {
-                    ActiveSession cur = ACTIVE.get(player.getUUID());
-                    if (cur != null && cur.latestPage() != null) {
-                        var p = cur.latestPage();
-                        KingdomAudienceBridge.PageView updated = new KingdomAudienceBridge.PageView(
-                                true, p.pageRevision(), p.activeCategoryId(), p.activeSubjectKey(),
-                                p.speakerLine(), summary, p.canBack(), p.backChoiceHandle(),
-                                p.acceptsInput(), p.inputHint(), p.categories(), "INFO", opId,
-                                p.handoffTarget(), p.handoffTaskId(), p.handoffPrefill(), "");
-                        ACTIVE.put(player.getUUID(), new ActiveSession(
-                                cur.sessionId(), cur.villagerId(), updated.pageRevision(), cur.contentGeneration(), updated));
-                        ConversationsNetwork.sendDynamicAudiencePage(player, DynamicAudiencePageS2C.fromBridge(effectiveRef, updated));
-                    }
+                    var p = cur.latestPage();
+                    KingdomAudienceBridge.PageView updated = new KingdomAudienceBridge.PageView(
+                            true, p.pageRevision(), p.activeCategoryId(), p.activeSubjectKey(),
+                            p.speakerLine(), summary, p.canBack(), p.backChoiceHandle(),
+                            p.acceptsInput(), p.inputHint(), p.categories(), "INFO", opId,
+                            p.handoffTarget(), p.handoffTaskId(), p.handoffPrefill(), "");
+                    ACTIVE.put(player.getUUID(), new ActiveSession(
+                            cur.sessionId(), cur.villagerId(), updated.pageRevision(), cur.contentGeneration(), updated));
+                    ConversationsNetwork.sendDynamicAudiencePage(player, DynamicAudiencePageS2C.fromBridge(effectiveRef, updated));
                 }
             } catch (IllegalArgumentException ignored) {
             }
@@ -222,6 +266,9 @@ public final class DynamicAudienceService {
 
     public static void handleSelect(ServerPlayer player, DynamicAudienceSelectC2S msg) {
         if (player == null || player.hasDisconnected() || !player.isAlive() || player.isSpectator()) {
+            return;
+        }
+        if (!allowRequest(player)) {
             return;
         }
         ConversationRef ref = msg.ref();
@@ -335,7 +382,7 @@ public final class DynamicAudienceService {
                 if (("petition".equals(kind) || "job".equals(kind)) && player.getServer() != null) {
                     try {
                         UUID refId = UUID.fromString(rawUuid);
-                        long today = player.getServer().overworld().getDayTime() / 24_000L;
+                        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(player.getServer());
                         History.promiseRealm(speaker, player, kind, refId, today, "job".equals(kind) ? 3L : 2L);
                     } catch (Throwable ignored) {
                     }

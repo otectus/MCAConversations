@@ -1,14 +1,18 @@
 # Configuration
 
-MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the exact same filenames, sections, keys, and defaults on Fabric via **Forge Config API Port**).
+## Upgrading to 2.1.4
+
+Update the server and clients together. Existing TOML files need no edits. Protocol 13 keeps the same packet layout. Activity buttons carry the displayed session UUID and progress step. The choice argument uses `<step>:<choice>` and Stop uses `<step>`. The server rejects old unscoped controls. Open the current activity to get fresh buttons.
+
+MCA: Conversations uses Forge (`ForgeConfigSpec` on **Forge `1.20.1`**) and NeoForge (`ModConfigSpec` on **NeoForge `1.21.1`**) TOML configuration specs with identical filenames, sections, keys, defaults, and value ranges on both loaders (**release `2.1.3`**, Protocol **`13`**).
 
 ## Config files and scopes
 
 | File | Location | Scope & Sync | Applies When |
 |---|---|---|---|
-| **Common** | `config/mcaconversations-common.toml` | Per installation; **not** synced over the network | Feature switches, integrations, gossip timings, expression/attention server policies, debug flags (on Fabric `1.20.1` `1.2.1`, gameplay chat/heart/RPG numbers also stay here) |
-| **Server** | `<world>/serverconfig/mcaconversations-server.toml` | Per world; **synced automatically to every client** on connect *(Forge/NeoForge `1.5.0+` and Fabric `26.2` `1.6.4`)* | Gameplay balance: chat radii, heart economy caps, distance limits & holds, social band thresholds, disposition multipliers, villager initiative limits, exhausted topic hiding, and history caps |
-| **Client** | `config/mcaconversations-client.toml` | Per player; client only | Card style, motion, shortcuts, UI sounds, portrait, line reveal, history drawer size, TTS speech, gesture amplitude, and overhead bubbles |
+| **Common** | `config/mcaconversations-common.toml` | Per installation; **not** synced over the network | Feature switches, integrations (`[townstead]`, `[capitals]`, `[mobcompat]`, `[heartstead]`, `[romantic_expansion]`, `[social_expansion]`, `[vampirism]`, `[werewolves]`), gossip timings, expression/attention server policies, debug flags |
+| **Server** | `<world>/serverconfig/mcaconversations-server.toml` | Per world; **synced automatically to every client** on connect | Gameplay balance: chat radii, heart economy caps, distance limits & holds, social band thresholds, disposition multipliers, villager initiative limits, exhausted topic hiding, history caps, and `[social20]` budgets |
+| **Client** | `config/mcaconversations-client.toml` | Per player; client only | Card style, Townstead dialogue menu host, motion, shortcuts, UI sounds, portrait, line reveal, history drawer size, TTS speech, gesture amplitude, overhead bubbles, `[camera]`, `[emotions]`, `[kingdoms]`, `[heartstead]`, `[romantic_expansion]`, `[social_expansion]`, `[accessibility]`, and `[journal]` |
 
 > [!TIP]
 > **Modpacks and dedicated servers:** To give every newly created world the same server settings automatically, place your preconfigured `mcaconversations-server.toml` inside your instance's `defaultconfigs/` folder. Most runtime toggles take effect immediately for the next interaction or sweep; options that gate datapack/content loading (`enableTopics`, `dynamic`, etc.) are safest to adjust before server start or followed by `/reload`.
@@ -102,8 +106,6 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | `chatModeLocalChat` | `false` | `true` / `false` | **Experimental:** restricts opted-in players' chat to `chatModeAddressedRadius` as unsigned local text |
 | `chatModeGreetOnApproach` | `true` | `true` / `false` | Allows passing approach greetings for opted-in players |
 | `chatModeTypingAttention` | `true` | `true` / `false` | Nearby villagers pause and face players whose chat input box is open |
-
-*(Note: on **Fabric `1.20.1` `1.2.1`**, `chatModeRadius`, `chatModeAddressedRadius`, `chatModeStickinessTicks`, `chatModeGreetChance`, `chatModeAttentionTicks`, `[conversation]` economy caps, and `[rpg]` multipliers also live in `mcaconversations-common.toml` rather than a separate server file.)*
 
 ### `[townstead]` *(1.8.0+; API v1 toggles 1.8.2+)*
 
@@ -290,7 +292,7 @@ Synced to every client on connect.
 | `confidantFamiliarity` | `40` | `0`–`100` | Familiarity needed for `confidant` |
 | `confidantDays` | `8` | `1`–`365` | Separate contact days needed for `confidant` |
 | `confidantTrustMargin` | `10` | `0`–`100` | Trust above resting baseline required for `confidant` |
-| `ambientPlayerCooldownTicks` | `200` | `0`–`24000` | Minimum ticks between passing greetings from any villagers to one player |
+| `ambientPlayerCooldownTicks` | `200` | `0`–`24000` | Shared per-recipient cooldown (ticks; `200` = 10s) enforced across ordinary passing greetings and unsolicited social initiatives in the world (`chatModeGreetChance` rolls once per game day per villager) |
 
 ### `[rpg]`, `[dynamic]`, `[topics]`, and `[history]`
 
@@ -317,6 +319,7 @@ Synced to every client on connect.
 
 | Key | Default | Values / Range | Effect |
 |---|---|---|---|
+| `enableSocialJournal` | `true` | `true` / `false` | *(2.1.2+)* Server-authoritative switch enabling the Social Journal, `/conversations journal`, and journal sync |
 | `enableSocialInitiative` | `true` | `true` / `false` | Allows NPCs to gently initiate greetings, news, and invitations when calm and the player is available |
 | `invitationFrequencyMultiplier` | `1.0` | `0.0`–`4.0` | Scale on NPC-issued social invitations (`0.0` silences unsolicited invitations) |
 | `emotionDecayMultiplier` | `1.0` | `0.1`–`4.0` | Scale on emotional state half-life decay rates toward mundane contentment |
@@ -345,8 +348,8 @@ Synced to every client on connect.
 
 | Key | Default | Values / Range | Effect |
 |---|---|---|---|
-| `numberedResponses` | `true` | `true` / `false` | Legacy switch: `false` always forces `MCA_ORIGINAL` style |
-| `dialogueMenuStyle` | `CINEMATIC` | `CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL` | Dialogue card appearance (`CINEMATIC` default since `2.0.0` with smooth over-the-shoulder speaker framing; `MINIMAL` flat card; `RESPONSIVE` full card with portrait; `MCA_ORIGINAL` native MCA screen) |
+| `numberedResponses` | `true` | `true` / `false` | Legacy switch: when `false`, the effective dialogue style is always `MCA_ORIGINAL` regardless of `dialogueMenuStyle` (keeps 1.5.1 behavior for players who opted out of custom cards) |
+| `dialogueMenuStyle` | `CINEMATIC` | `CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL` | Dialogue card appearance (`CINEMATIC` default since `2.0.0` with smooth over-the-shoulder speaker framing; `MINIMAL` flat card; `RESPONSIVE` full card with portrait; `MCA_ORIGINAL` native MCA screen). Configurable in `P` Presentation settings, `/conversations client settings`, Mod Config, or `mcaconversations-client.toml` |
 | `numericResponseShortcuts` | `true` | `true` / `false` | Enables `1`–`9` selection inside dialogue screens (and Townstead `0.8.0+`) |
 | `chatNumericShortcuts` | `true` | `true` / `false` | Enables `1`–`9` selection in an empty vanilla chat box during Chat Mode |
 | `showResponseControlHints` | `true` | `true` / `false` | Shows the keyboard/paging hint strip below responses |
@@ -354,9 +357,9 @@ Synced to every client on connect.
 | `uiSoundVolume` | `0.65` | `0.0`–`1.0` | Volume multiplier for card focus, paging, and confirmation sounds |
 | `speakerNameAccent` | `true` | `true` / `false` | Highlights unambiguous speaking villager names in bold accent color |
 | `showSpeakerPortrait` | `true` | `true` / `false` | Shows live villager portrait in `RESPONSIVE` style when screen size permits (`MINIMAL` omits it) |
-| `questionRevealMode` | `OFF` | `OFF`, `FAST` | Gradually reveals villager dialogue text (`FAST` skipped when `motionMode = OFF`) |
+| `questionRevealMode` | `OFF` | `OFF`, `NORMAL`, `FAST` | Gradually reveals villager dialogue text (`OFF` shows at once; `NORMAL` uses a steady narrative cadence; `FAST` reveals over a few ticks; ignored when `motionMode = OFF` or under `MCA_ORIGINAL`) |
 | `deliveredHistoryEntries` | `64` | `0`–`256` | In-memory capacity of the `H` Recent Lines drawer (`0` disables drawer; cleared on disconnect) |
-| `overrideTownsteadDialogueGui` | `true` | `true` / `false` | Client-only **Dialogue menu** setting (`MCA: Conversations` = `true`, `Townstead RPG` = `false`); configurable in Presentation (`P`), Mod Config (`ConversationsClientSettingsScreen`), and `/conversations client settings|menu`. Preserves Townstead gameplay/actions, `CostumeTalk`, and `[dialogue] useRpgDialogue` fallback notice *(2.0.1+; UI selector `2.0.3+`)* |
+| `overrideTownsteadDialogueGui` | `true` | `true` / `false` | Client-only **Dialogue menu** setting (`MCA: Conversations` = `true`, `Townstead RPG` = `false`); configurable in Presentation (`P`), Mod Config (`ConversationsClientSettingsScreen`), and `/conversations client settings\|menu`. Preserves Townstead gameplay/actions, `CostumeTalk`, and `[dialogue] useRpgDialogue` fallback notice *(2.0.1+; UI selector `2.0.3+`)* |
 
 ### `[speech]`, `[expressions]`, and `[signals]`
 
@@ -371,8 +374,8 @@ Synced to every client on connect.
 | `[signals] bubbleOpacity` | `1.0` | `0.2`–`1.0` | Opacity multiplier for bubbles *(1.8.3+)* |
 | `[signals] highContrast` | `false` | `true` / `false` | Uses the high-contrast white bubble frame *(1.8.3+)* |
 | `[signals] mutedCategories` | `[]` | List of category IDs | Hides specific signal categories (`warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general`) *(1.8.3+)* |
-| `[signals] spokenLineBubbles` | `true` | `true` / `false` | Displays ALL MCA villager messages (MCA: Conversations, MCA Reborn, Townstead, and other add-ons) in overhead speech bubbles instead of chat *(default `true` since 2.0.3)* |
-| `[signals] spokenLineTicks` | `120` | `40`–`400` | Base display duration (ticks) for spoken-line bubbles (longer lines extend slightly) *(1.8.3+)* |
+| `[signals] spokenLineBubbles` | `true` | `true` / `false` | Displays ALL MCA villager messages (MCA: Conversations, MCA Reborn, Townstead, Heartstead, and other add-ons) in overhead speech bubbles instead of chat *(default `true` since 2.0.3)* |
+| `[signals] spokenLineTicks` | `120` | `40`–`400` | Base display duration (ticks; `120` = 6 seconds) for spoken-line bubbles (longer lines extend automatically for readability) *(1.8.3+)* |
 
 ### `[camera]`, `[accessibility]`, and `[journal]` *(2.0.0+, Forge 1.20.1 & NeoForge 1.21.1)*
 
@@ -386,7 +389,7 @@ Synced to every client on connect.
 | `[camera] cinematicAutoOpenDialogue` | `true` | `true` / `false` | Automatically opens the villager's conversation choices when entering `CINEMATIC` mode |
 | `[camera] cinematicShowPortrait` | `true` | `true` / `false` | Shows the live villager bust portrait beside the speaker nameplate in `CINEMATIC` mode |
 | `[accessibility] dialogueScale` | `1.0` | `0.75`–`1.5` | Scale multiplier for conversation overlays where adjustable |
-| `[accessibility] textSpeedMultiplier` | `1.0` | `0.5`–`3.0` | Multiplier for question text reveal speed when `questionRevealMode = FAST` |
+| `[accessibility] textSpeedMultiplier` | `1.0` | `0.5`–`3.0` | Multiplier for question text reveal speed when `questionRevealMode` is `NORMAL` or `FAST` |
 | `[journal] socialJournalEnabled` | `true` | `true` / `false` | Client UI visibility toggle for opening the restrained Social Journal (default key `J`, or `/conversations journal`); never suppresses server-side Known Villagers recording or existing-save recovery |
 
 ### `[emotions]` *(2.0.1+, client-only — exposed in the in-game Presentation drawer)*
@@ -427,7 +430,7 @@ These client preferences control display only; server permissions, office eligib
 
 | Key | Default | Values | Effect |
 |---|---|---|---|
-| `showKingdomsCategories` | `true` | `true` / `false` | Displays conditional MCA: Kingdoms 0.6.0+ governance tabs (`Local Affairs`, `Politics`, `Diplomacy`, `Treasury`, `Justice`, `Defence`) in `CINEMATIC` dialogue and the compact **Kingdom Affairs** overlay in `RESPONSIVE` / `MINIMAL` / `MCA_ORIGINAL` styles |
+| `showKingdomsCategories` | `true` | `true` / `false` | Displays conditional MCA: Kingdoms `0.6.0+` / `0.6.2+` governance tabs (`Local Affairs`, `Politics`, `Diplomacy`, `Treasury`, `Justice`, `Defence`, `Espionage`) in `CINEMATIC` dialogue and the compact **Kingdom Affairs** overlay in `RESPONSIVE` / `MINIMAL` / `MCA_ORIGINAL` styles |
 | `showKingdomsBadges` | `true` | `true` / `false` | Displays unread/action badges on conditional MCA: Kingdoms governance tabs and options |
 
 ### Client diagnostic JVM properties *(2.1.2+)*

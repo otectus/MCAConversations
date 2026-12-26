@@ -263,6 +263,10 @@ public final class DialogueMenuResolver {
         return Optional.of(fallbackNote(resolution));
     }
 
+    public static void clearFallbackNoticeLatch() {
+        lastNotifiedFallbackKey = null;
+    }
+
     static void resetNoticeForTest() {
         lastNotifiedFallbackKey = null;
     }

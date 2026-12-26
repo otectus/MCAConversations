@@ -197,17 +197,19 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I can cover what they owe you.",
-                "pt": "Posso cobrir o que eles te devem."
+                "en": "I can cover it with an emerald.",
+                "pt": "Posso cobrir isso com uma esmeralda."
               },
               "phrases": [
                 "i can cover the coin you are owed",
-                "let me pay you the coin"
+                "let me pay you the coin",
+                "i can cover it with an emerald"
               ],
               "requires_any": [
                 "coin",
                 "cover",
-                "pay"
+                "pay",
+                "emerald"
               ],
               "disposition": {
                 "trust": 4,

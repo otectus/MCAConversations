@@ -35,7 +35,9 @@ public record DynamicAudienceClearS2C(
 
     public static void handle(DynamicAudienceClearS2C msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context context = ctx.get();
-        context.enqueueWork(() -> ConversationsNetwork.dynamicAudienceSink().onClear(msg));
+        context.enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> () -> ConversationsNetwork.dynamicAudienceSink().onClear(msg)));
         context.setPacketHandled(true);
     }
 }

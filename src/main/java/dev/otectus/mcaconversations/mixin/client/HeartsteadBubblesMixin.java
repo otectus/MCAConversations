@@ -26,7 +26,7 @@ public abstract class HeartsteadBubblesMixin {
         }
     }
 
-    @Inject(method = "showing", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "showing(I)Z", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onShowing(int entityId, CallbackInfoReturnable<Boolean> cir) {
         if (McaConversationsConfig.heartsteadEnabled()
                 && McaConversationsConfig.heartsteadSpeechBubbleOwner()

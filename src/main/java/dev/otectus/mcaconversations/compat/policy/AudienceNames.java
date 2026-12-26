@@ -97,7 +97,7 @@ public final class AudienceNames {
 
     /** The localized neutral reference used in place of a name that cannot be shown. */
     public static Component neutral() {
-        return Component.translatable("mcaconversations.townstead.someone");
+        return Component.translatableWithFallback("mcaconversations.townstead.someone", "someone");
     }
 
     private interface MaskSource {

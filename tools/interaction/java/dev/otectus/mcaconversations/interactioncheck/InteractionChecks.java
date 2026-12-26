@@ -38,6 +38,10 @@ public final class InteractionChecks {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
+        if (Boolean.getBoolean("interaction.remote")) {
+            opened = true; // the launcher connects to a server, see run_client.py --connect
+            mc.options.pauseOnLostFocus = false;
+        }
         if (!opened && (mc.screen instanceof TitleScreen || mc.screen instanceof AccessibilityOnboardingScreen)) {
             opened = true;
             mc.options.pauseOnLostFocus = false;
@@ -58,7 +62,7 @@ public final class InteractionChecks {
         }
         if (scenario == null) {
             mc.setScreen(null);
-            scenario = new InteractionScenario(id -> ModList.get().isLoaded(id), true, this::reopen);
+            scenario = new InteractionScenario(id -> ModList.get().isLoaded(id), mc.getSingleplayerServer() != null, this::reopen);
         }
         scenario.tick();
     }

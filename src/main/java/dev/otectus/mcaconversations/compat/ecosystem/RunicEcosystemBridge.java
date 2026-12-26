@@ -26,6 +26,11 @@ public final class RunicEcosystemBridge {
     private static volatile Optional<Class<?>> codexService = Optional.empty();
     private static volatile Method raceHelperGetRace;
     private static volatile Method godsGetDeity;
+    private static volatile Method skillsGetLevel;
+    private static volatile Method codexGetDiscovered;
+    private static volatile Method codexUnlockEntry;
+    private static final net.minecraft.resources.ResourceLocation LORE_INFO_SPI_ID =
+            net.minecraft.resources.ResourceLocation.tryParse("mcaconversations:rpg_lore_rumors");
 
     private RunicEcosystemBridge() {
     }
@@ -33,7 +38,12 @@ public final class RunicEcosystemBridge {
     public static List<IntegrationRegistry.Entry> probeAll() {
         List<IntegrationRegistry.Entry> list = new ArrayList<>();
         list.add(probeSingle("runic_skills", "runicskills", "Runic Skills",
-                c -> skillsCap = c,
+                c -> {
+                    skillsCap = c;
+                    skillsGetLevel = c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getSkillLevel", 2))
+                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getLevel", 2)))
+                            .orElse(null);
+                },
                 "com.otectus.runicskills.common.capability.SkillCapability",
                 "com.otectus.runicskills.common.capability.LazySkillCapability",
                 "com.otectus.runicskills.registry.RegistrySkills"));
@@ -44,21 +54,30 @@ public final class RunicEcosystemBridge {
         list.add(probeSingle("runic_races", "runic_races", "Runic Races & Roots",
                 c -> {
                     raceHelper = c;
-                    raceHelperGetRace = c.flatMap(cl -> IntegrationRegistry.findMethodByNameAndArity(cl, "getRaceId", 1))
-                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findMethodByNameAndArity(cl, "getRace", 1)))
+                    raceHelperGetRace = c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getRaceId", 1))
+                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getRace", 1)))
                             .orElse(null);
                 },
                 "com.otectus.runic_races.util.RaceHelper"));
         list.add(probeSingle("runic_gods", "runic_gods", "Runic Gods",
                 c -> {
                     godsApi = c;
-                    godsGetDeity = c.flatMap(cl -> IntegrationRegistry.findMethodByNameAndArity(cl, "getPlayerGodId", 1))
-                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findMethodByNameAndArity(cl, "getDeity", 1)))
+                    godsGetDeity = c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getPlayerGodId", 1))
+                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getDeity", 1)))
                             .orElse(null);
                 },
                 "com.otectus.runic_gods.compat.RunicGodsAPI"));
         list.add(probeSingle("rpg_lore", "rpg_lore", "RPG Lore (Lorecraft)",
-                c -> codexService = c,
+                c -> {
+                    codexService = c;
+                    codexGetDiscovered = c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getUnlockedEntries", 1))
+                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getDiscoveredEntries", 1)))
+                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "getDiscoveredLore", 1)))
+                            .orElse(null);
+                    codexUnlockEntry = c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "unlockEntry", 2))
+                            .or(() -> c.flatMap(cl -> IntegrationRegistry.findStaticMethodByNameAndArity(cl, "grantLore", 2)))
+                            .orElse(null);
+                },
                 "com.rpglore.codex.CodexService",
                 "com.rpglore.acquisition.LoreAcquisitionService"));
         return List.copyOf(list);
@@ -132,6 +151,14 @@ public final class RunicEcosystemBridge {
             return Optional.empty();
         }
         try {
+            if (skillsGetLevel != null) {
+                for (SkillVerbDiscipline d : SkillVerbDiscipline.values()) {
+                    Object res = skillsGetLevel.invoke(null, player, d.key());
+                    if (res instanceof Number num && num.intValue() > 0) {
+                        return Optional.of("skilled_" + d.key());
+                    }
+                }
+            }
             CompoundTag data = player.getPersistentData();
             if (data.contains("runicskills")) {
                 return Optional.of("skilled_adventurer");
@@ -149,12 +176,124 @@ public final class RunicEcosystemBridge {
         return codexService.isPresent();
     }
 
+    /** Queries discovered RPG Lore / Lorecraft codex entry ids reflectively when {@code rpg_lore} is installed. */
+    public static java.util.Set<String> playerDiscoveredLoreEntries(ServerPlayer player) {
+        if (player == null || codexService.isEmpty()) {
+            return java.util.Set.of();
+        }
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        try {
+            if (codexGetDiscovered != null) {
+                Object raw = codexGetDiscovered.invoke(null, player);
+                if (raw instanceof Iterable<?> iterable) {
+                    for (Object item : iterable) {
+                        if (item != null && !item.toString().isBlank() && out.size() < 64) {
+                            out.add(item.toString().trim());
+                        }
+                    }
+                }
+            }
+            if (out.isEmpty()) {
+                CompoundTag data = player.getPersistentData();
+                if (data.contains("rpglore", Tag.TAG_COMPOUND)) {
+                    CompoundTag sub = data.getCompound("rpglore");
+                    if (sub.contains("unlocked", Tag.TAG_LIST)) {
+                        var list = sub.getList("unlocked", Tag.TAG_STRING);
+                        for (int i = 0; i < list.size() && out.size() < 64; i++) {
+                            String v = list.getString(i).trim();
+                            if (!v.isEmpty()) {
+                                out.add(v);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return java.util.Set.copyOf(out);
+    }
+
+    /** Reflectively unlocks a regional Lorecraft entry when a scholar/villager shares lore. */
+    public static boolean tryUnlockRegionalLore(ServerPlayer player, String entryId) {
+        if (player == null || entryId == null || entryId.isBlank() || codexUnlockEntry == null) {
+            return false;
+        }
+        try {
+            Object res = codexUnlockEntry.invoke(null, player, entryId.trim());
+            return !(res instanceof Boolean b) || b;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** Registers a soft-coupled Lorecraft {@code InformationSourceProvider} when {@code rpg_lore} is active. */
+    public static void ensureLoreSpiRegistered() {
+        if (!hasCodexIntegration() || LORE_INFO_SPI_ID == null) {
+            return;
+        }
+        var reg = dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance();
+        boolean exists = reg.informationProviders().stream().anyMatch(p -> LORE_INFO_SPI_ID.equals(p.id()));
+        if (exists) {
+            return;
+        }
+        reg.registerInformationProvider(new dev.otectus.mcaconversations.api.v1.spi.InformationSourceProvider() {
+            @Override
+            public net.minecraft.resources.ResourceLocation id() {
+                return LORE_INFO_SPI_ID;
+            }
+
+            @Override
+            public List<dev.otectus.mcaconversations.api.v1.model.InformationView> collectInformation(
+                    net.minecraft.server.level.ServerLevel level, Optional<Integer> settlementId,
+                    java.util.UUID listenerVillagerId) {
+                if (level == null || level.getServer() == null) {
+                    return List.of();
+                }
+                long today = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.businessDay(level.getServer());
+                List<dev.otectus.mcaconversations.api.v1.model.InformationView> news = new ArrayList<>();
+                for (ServerPlayer p : level.players()) {
+                    for (String loreId : playerDiscoveredLoreEntries(p)) {
+                        net.minecraft.resources.ResourceLocation claim =
+                                net.minecraft.resources.ResourceLocation.tryParse(
+                                        loreId.contains(":") ? loreId : "rpg_lore:" + loreId);
+                        if (claim == null) {
+                            continue;
+                        }
+                        news.add(new dev.otectus.mcaconversations.api.v1.model.InformationView(
+                                java.util.UUID.nameUUIDFromBytes(("rpg_lore:" + loreId).getBytes(java.nio.charset.StandardCharsets.UTF_8)),
+                                dev.otectus.mcaconversations.api.v1.model.EpistemicLevel.RUMOR,
+                                LORE_INFO_SPI_ID,
+                                Optional.of(p.getUUID()),
+                                java.util.Set.of(p.getUUID()),
+                                settlementId,
+                                0.70F,
+                                today,
+                                today + 14L,
+                                false,
+                                claim,
+                                java.util.Map.of("lore_id", loreId)));
+                        if (news.size() >= 8) {
+                            return List.copyOf(news);
+                        }
+                    }
+                }
+                return List.copyOf(news);
+            }
+        });
+    }
+
     public static OptionalInt querySkillDisciplineLevel(ServerPlayer player, SkillVerbDiscipline discipline) {
         OptionalInt spiLevel = SkillVerbRegistry.highestLevel(player, discipline);
         if (spiLevel.isPresent() || player == null || discipline == null || skillsCap.isEmpty()) {
             return spiLevel;
         }
         try {
+            if (skillsGetLevel != null) {
+                Object res = skillsGetLevel.invoke(null, player, discipline.key());
+                if (res instanceof Number num && num.intValue() > 0) {
+                    return OptionalInt.of(num.intValue());
+                }
+            }
             CompoundTag data = player.getPersistentData();
             if (data.contains("runicskills", Tag.TAG_COMPOUND)) {
                 CompoundTag skills = data.getCompound("runicskills");

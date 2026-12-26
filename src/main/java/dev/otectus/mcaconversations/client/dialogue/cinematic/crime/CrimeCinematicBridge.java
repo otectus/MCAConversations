@@ -447,7 +447,7 @@ public final class CrimeCinematicBridge {
         }
         try {
             return Optional.ofNullable(invoke(target, method));
-        } catch (ReflectiveOperationException ignored) {
+        } catch (Throwable ignored) {
             return Optional.empty();
         }
     }

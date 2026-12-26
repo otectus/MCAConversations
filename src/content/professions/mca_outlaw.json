@@ -193,16 +193,18 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I can throw some coin at it.",
-                "pt": "Posso botar umas moedas nisso."
+                "en": "I can contribute an emerald toward it.",
+                "pt": "Posso contribuir com uma esmeralda."
               },
               "phrases": [
                 "i can put coin toward it",
-                "let me contribute coin"
+                "let me contribute coin",
+                "i can pitch in an emerald"
               ],
               "requires_any": [
                 "coin",
-                "contribute"
+                "contribute",
+                "emerald"
               ],
               "disposition": {
                 "trust": 4,
@@ -232,7 +234,7 @@
                     "Careful handing me coin in daylight. Neighbors here love assuming the worst. Hand me a coin or emerald with Gift within 4 days."
                   ],
                   "pt": [
-                    "Fechado. Vou riscar a conta com Presentear e você recebe cada moeda de volta.",
+                    "Fechado. Vou riscar a conta na bancada e você recebe cada moeda de volta. Me entrega uma moeda ou esmeralda com Presentear em até 4 dias.",
                     "Corta dois anos pra um. Não vou fazer cena, mas isso alivia demais. Me entrega uma moeda ou esmeralda com Presentear em até 4 dias.",
                     "Cuidado me passando moeda de dia. Os vizinhos daqui adoram pensar besteira. Me entrega uma moeda ou esmeralda com Presentear em até 4 dias."
                   ]

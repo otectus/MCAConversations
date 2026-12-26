@@ -137,4 +137,15 @@ class DynamicAudienceProtocolTest {
         ClientDynamicAudienceState.INSTANCE.onClear(new DynamicAudienceClearS2C(ref, 5L, "closed"));
         assertTrue(ClientDynamicAudienceState.pageFor(villager).isEmpty());
     }
+
+    @Test
+    void theInstallGuideNamesThisVersionAndProtocol() throws java.io.IOException {
+        var version = java.util.regex.Pattern.compile("(?m)^mod_version\\s*=\\s*(\\S+)")
+                .matcher(java.nio.file.Files.readString(dev.otectus.mcaconversations.support.TestPaths.of("gradle.properties")));
+        assertTrue(version.find());
+        String current = "| `" + version.group(1) + "` | `" + NetworkProtocol.version() + "` |";
+        long rows = java.nio.file.Files.readString(dev.otectus.mcaconversations.support.TestPaths.of("docs/GETTING_STARTED.md")).lines()
+                .filter(line -> line.contains(current)).count();
+        assertEquals(2, rows, "docs/GETTING_STARTED.md must list " + current + " for Forge and NeoForge");
+    }
 }

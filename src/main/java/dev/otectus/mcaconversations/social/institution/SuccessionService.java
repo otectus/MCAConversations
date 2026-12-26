@@ -132,6 +132,39 @@ public final class SuccessionService {
         return updated;
     }
 
+    public static final String LANTERN = "cinderbank:lantern_inn";
+
+    /** Called by the story owner when Nell gives Tamsin the key. Names and professions are never identity. */
+    public static void beginLanternRetirement(SiteInstitutionSavedData sites, UUID nell, UUID tamsin) {
+        SiteInstitutionSocialRecord site = sites.getSite(LANTERN).orElseThrow();
+        if (!site.activeProprietorUuid().filter(nell::equals).isPresent() || nell.equals(tamsin)
+                || site.handoverNotes().values().stream().anyMatch(v -> v.startsWith("nell_handover_"))) {
+            throw new IllegalStateException("Invalid Lantern retirement cast or stage");
+        }
+        Map<String, String> notes = new LinkedHashMap<>(site.handoverNotes());
+        notes.put("lantern_nell", nell.toString());
+        notes.put("lantern_tamsin", tamsin.toString());
+        sites.putSite(new SiteInstitutionSocialRecord(site.siteId(), site.settlementId(), site.buildingRole(),
+                site.activeProprietorUuid(), site.deputyUuid(), site.formerProprietors(), site.signatureMenuVariant(),
+                site.recordedRegulars(), notes, site.consentingContractIds(), site.schemaVersion()));
+    }
+
+    public static Set<String> lanternTopics(SiteInstitutionSocialRecord site, UUID speaker) {
+        if (site == null || !LANTERN.equals(site.siteId()) || speaker == null) return Set.of();
+        var notes = site.handoverNotes();
+        if (notes.values().stream().anyMatch(Set.of("nell_handover_tamsin_accepted", "nell_handover_tamsin_on_road",
+                "nell_handover_regular_recommended_tenant")::contains)) {
+            return !site.formerProprietors().isEmpty() && site.activeProprietorUuid().filter(speaker::equals).isPresent()
+                    && !site.formerProprietors().contains(speaker) ? Set.of("social20_lantern_counter_new_lease") : Set.of();
+        }
+        if (!site.activeProprietorUuid().map(UUID::toString).filter(id -> id.equals(notes.get("lantern_nell"))).isPresent()) {
+            return Set.of();
+        }
+        if (speaker.toString().equals(notes.get("lantern_nell"))) return Set.of("social20_lantern_nell_retirement");
+        if (speaker.toString().equals(notes.get("lantern_tamsin"))) return Set.of("social20_lantern_tamsin_decision");
+        return site.recordedRegulars().contains(speaker) ? Set.of("social20_lantern_regular_toast") : Set.of();
+    }
+
     /**
      * Applies one of the three authored Chapter 06 outcomes for <em>The Last Shift at the Lantern</em>.
      */

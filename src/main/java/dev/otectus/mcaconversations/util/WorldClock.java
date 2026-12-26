@@ -29,12 +29,18 @@ public final class WorldClock {
         return dayOf(level.getDayTime());
     }
 
-    /** Current world calendar day from the server's overworld. */
+    /**
+     * Current world calendar day, the one every stored date is written in. It follows the overworld
+     * day but never runs backwards, so {@code /time set} cannot push existing dates into the future.
+     * Days that pass while the server is empty count; {@link dev.otectus.mcaconversations.social.clock.SocialClockGovernor#businessDay}
+     * is the separate clock that pauses for them.
+     */
     public static long gameDay(MinecraftServer server) {
         if (server == null || server.overworld() == null) {
             return 0L;
         }
-        return dayOf(server.overworld().getDayTime());
+        return dev.otectus.mcaconversations.social.clock.SocialClockSavedData.get(server)
+                .calendarDay(dayOf(server.overworld().getDayTime()));
     }
 
     /** Current monotonic game time in ticks from the server's overworld (or fallback level). */

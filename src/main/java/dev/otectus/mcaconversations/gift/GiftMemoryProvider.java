@@ -13,11 +13,23 @@ import org.jetbrains.annotations.Nullable;
 public final class GiftMemoryProvider implements ICapabilityProvider, INBTSerializable<CompoundTag> {
 
     private final GiftMemoryData data = new GiftMemoryData();
-    private final LazyOptional<GiftMemoryData> optional = LazyOptional.of(() -> data);
+    private LazyOptional<GiftMemoryData> optional = LazyOptional.of(() -> data);
 
     @Override
     public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        return cap == ConversationsCapabilities.GIFT_MEMORY ? optional.cast() : LazyOptional.empty();
+        if (cap == ConversationsCapabilities.GIFT_MEMORY) {
+            return activeOptional().cast();
+        }
+        return LazyOptional.empty();
+    }
+
+    LazyOptional<GiftMemoryData> activeOptional() {
+        if (!optional.isPresent()) {
+            // Forge invalidates player capabilities before PlayerEvent.Clone; reviveCaps() only
+            // re-enables CapabilityProvider.valid, so recreate the LazyOptional on demand.
+            optional = LazyOptional.of(() -> data);
+        }
+        return optional;
     }
 
     public void invalidate() {

@@ -14,11 +14,23 @@ import org.jetbrains.annotations.Nullable;
 public final class ChatModePlayerStateProvider implements ICapabilityProvider, INBTSerializable<CompoundTag> {
 
     private final ChatModePlayerState data = new ChatModePlayerState();
-    private final LazyOptional<ChatModePlayerState> optional = LazyOptional.of(() -> data);
+    private LazyOptional<ChatModePlayerState> optional = LazyOptional.of(() -> data);
 
     @Override
     public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        return cap == ConversationsCapabilities.CHAT_MODE ? optional.cast() : LazyOptional.empty();
+        if (cap == ConversationsCapabilities.CHAT_MODE) {
+            return activeOptional().cast();
+        }
+        return LazyOptional.empty();
+    }
+
+    public LazyOptional<ChatModePlayerState> activeOptional() {
+        if (!optional.isPresent()) {
+            // Forge invalidates player capabilities before PlayerEvent.Clone; reviveCaps() only
+            // re-enables CapabilityProvider.valid, so recreate the LazyOptional on demand.
+            optional = LazyOptional.of(() -> data);
+        }
+        return optional;
     }
 
     public void invalidate() {

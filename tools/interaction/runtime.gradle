@@ -4,8 +4,20 @@ allprojects {
         sourceSets {
             interactionRuntime {
                 java.srcDir 'tools/interaction/java'
-                compileClasspath = sourceSets.main.compileClasspath
+                compileClasspath = sourceSets.main.compileClasspath + sourceSets.main.output.classesDirs
             }
+            journalRuntime {
+                java.srcDir 'tools/interaction/server'
+                compileClasspath = sourceSets.main.compileClasspath + sourceSets.main.output.classesDirs
+            }
+        }
+        tasks.register('journalRuntimeJar', Jar) {
+            dependsOn tasks.named('journalRuntimeClasses')
+            archiveFileName = 'mca-journal-checks-1.20.1.jar'
+            from sourceSets.journalRuntime.output
+            from('tools/interaction/resources')
+            exclude 'mcaconversations.refmap.json'
+            doFirst { manifest.attributes.remove('MixinConfigs') }
         }
         tasks.register('interactionRuntimeJar', Jar) {
             dependsOn tasks.named('interactionRuntimeClasses')
@@ -15,7 +27,11 @@ allprojects {
             exclude 'mcaconversations.refmap.json'
             doFirst { manifest.attributes.remove('MixinConfigs') }
         }
-        reobf { interactionRuntimeJar {} }
+        reobf {
+            interactionRuntimeJar {}
+            journalRuntimeJar {}
+        }
+        tasks.named('journalRuntimeJar').configure { finalizedBy 'reobfJournalRuntimeJar' }
         tasks.named('interactionRuntimeJar').configure { finalizedBy 'reobfInteractionRuntimeJar' }
     }
 }

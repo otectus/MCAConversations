@@ -260,8 +260,117 @@ public final class ReturnSummaryService {
                 .orElse("mcaconversations.townstead.someone");
     }
 
+    public static boolean isValidCardIdFormat(String cardId) {
+        if (cardId == null || cardId.isBlank()) {
+            return false;
+        }
+        String trimmed = cardId.trim();
+        if (trimmed.length() > 128) {
+            return false;
+        }
+        return trimmed.startsWith("letter:")
+                || trimmed.startsWith("invite:")
+                || trimmed.startsWith("site:")
+                || trimmed.startsWith("memory:")
+                || trimmed.startsWith("deceased:")
+                || trimmed.startsWith("milestone:");
+    }
+
+    /** Verifies {@code cardId} corresponds to a real return summary record belonging to {@code playerId}. */
+    public static boolean isDismissibleForPlayer(
+            SocialLifeSavedData life,
+            SocialMemorySavedData memories,
+            SiteInstitutionSavedData sites,
+            UUID playerId,
+            String cardId) {
+        if (life == null || playerId == null || !isValidCardIdFormat(cardId)) {
+            return false;
+        }
+        String trimmed = cardId.trim();
+        if (life.isReturnCardDismissed(playerId, trimmed)) {
+            return false;
+        }
+        if (trimmed.startsWith("letter:")) {
+            try {
+                UUID id = UUID.fromString(trimmed.substring("letter:".length()));
+                return life.letter(id)
+                        .filter(l -> playerId.equals(l.recipientPlayerId()) && l.delivered())
+                        .isPresent();
+            } catch (IllegalArgumentException ignored) {
+                return false;
+            }
+        }
+        if (trimmed.startsWith("invite:")) {
+            try {
+                UUID id = UUID.fromString(trimmed.substring("invite:".length()));
+                return life.invitation(id)
+                        .filter(inv -> inv.participantIds().contains(playerId))
+                        .isPresent();
+            } catch (IllegalArgumentException ignored) {
+                return false;
+            }
+        }
+        if (trimmed.startsWith("site:")) {
+            if (sites == null) return false;
+            for (SiteInstitutionSocialRecord site : sites.allSites()) {
+                if (!site.formerProprietors().isEmpty() && site.recordedRegulars().contains(playerId)) {
+                    String expected = "site:" + site.siteId() + ":"
+                            + site.activeProprietorUuid().map(UUID::toString).orElse("none");
+                    if (expected.equals(trimmed)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        if (trimmed.startsWith("memory:")) {
+            if (memories == null) return false;
+            try {
+                UUID memId = UUID.fromString(trimmed.substring("memory:".length()));
+                for (UUID villagerId : memories.villagerIds()) {
+                    for (SocialMemoryRecord rec : memories.rawMemories(villagerId)) {
+                        if (memId.equals(rec.memoryId())
+                                && rec.archetype() == MemoryArchetype.TURNING_POINT
+                                && !rec.privateToParticipants()
+                                && rec.otherParticipantId().map(playerId::equals).orElse(false)) {
+                            return true;
+                        }
+                    }
+                }
+            } catch (IllegalArgumentException ignored) {
+                return false;
+            }
+            return false;
+        }
+        if (trimmed.startsWith("deceased:")) {
+            try {
+                UUID villagerId = UUID.fromString(trimmed.substring("deceased:".length()));
+                return life.note(playerId, villagerId).filter(DisclosedNpcNote::deceased).isPresent();
+            } catch (IllegalArgumentException ignored) {
+                return false;
+            }
+        }
+        if (trimmed.startsWith("milestone:")) {
+            String rest = trimmed.substring("milestone:".length());
+            int sep = rest.indexOf(':');
+            if (sep <= 0 || sep + 1 >= rest.length()) {
+                return false;
+            }
+            try {
+                UUID villagerId = UUID.fromString(rest.substring(0, sep));
+                String milestone = rest.substring(sep + 1);
+                return life.note(playerId, villagerId)
+                        .filter(n -> !n.deceased() && n.milestoneKeys().contains(milestone))
+                        .isPresent();
+            } catch (IllegalArgumentException ignored) {
+                return false;
+            }
+        }
+        return false;
+    }
+
     public static boolean dismissCard(SocialLifeSavedData life, UUID playerId, String cardId) {
-        if (life == null || playerId == null || cardId == null || cardId.isBlank()) {
+        if (life == null || playerId == null || !isValidCardIdFormat(cardId)) {
             return false;
         }
         return life.dismissReturnCard(playerId, cardId);

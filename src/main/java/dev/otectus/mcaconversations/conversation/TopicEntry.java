@@ -50,7 +50,26 @@ public record TopicEntry(String id,
                          boolean socialExpansion,
                          Set<String> mobcompatSubRoles,
                          Set<String> mobcompatAdapters,
-                         boolean kingdomAudience) {
+                         boolean kingdomAudience,
+                         Optional<dev.otectus.mcaconversations.hub.HubDomain> hubDomain,
+                         Optional<String> subGate) {
+
+    /** Preserves 28-argument callers without explicit hub_domain or sub_gate metadata. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates,
+                      boolean heartstead, boolean vampirism, boolean werewolves,
+                      boolean romanticExpansion, boolean socialExpansion,
+                      Set<String> mobcompatSubRoles, Set<String> mobcompatAdapters, boolean kingdomAudience) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates,
+                heartstead, vampirism, werewolves, romanticExpansion, socialExpansion,
+                mobcompatSubRoles, mobcompatAdapters, kingdomAudience, Optional.empty(), Optional.empty());
+    }
 
     /** Preserves 27-argument callers without kingdomAudience gating. */
     public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
@@ -466,13 +485,38 @@ public record TopicEntry(String id,
             }
         }
 
+        Optional<dev.otectus.mcaconversations.hub.HubDomain> hubDomain = Optional.empty();
+        if (json.has("hub_domain")) {
+            JsonElement domainEl = json.get("hub_domain");
+            if (!domainEl.isJsonPrimitive() || !domainEl.getAsJsonPrimitive().isString()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-string \"hub_domain\"");
+            }
+            String rawDomain = domainEl.getAsString();
+            hubDomain = Optional.of(dev.otectus.mcaconversations.hub.HubDomain.byKey(rawDomain)
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "topic '" + id + "' has unknown hub_domain '" + rawDomain + "'")));
+        }
+
+        Optional<String> subGate = Optional.empty();
+        if (json.has("sub_gate")) {
+            JsonElement gateEl = json.get("sub_gate");
+            if (!gateEl.isJsonPrimitive() || !gateEl.getAsJsonPrimitive().isString()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-string \"sub_gate\"");
+            }
+            String normalizedGate = gateEl.getAsString().trim().toLowerCase(java.util.Locale.ROOT);
+            if (!normalizedGate.isEmpty()) {
+                subGate = Optional.of(normalizedGate);
+            }
+        }
+
         return new TopicEntry(id, entryQuestion, entryAnswer, depth, returnQuestion,
                 Set.copyOf(ages), Set.copyOf(families), chatRequired, arc,
                 Set.copyOf(milestones), Map.copyOf(exclusiveGroups), kingdomGate, civicContact, townstead,
                 repeatable, playerRole, family, realmContact,
                 Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates),
                 heartstead, vampirism, werewolves, romanticExpansion, socialExpansion,
-                Set.copyOf(mobcompatSubRoles), Set.copyOf(mobcompatAdapters), kingdomAudience);
+                Set.copyOf(mobcompatSubRoles), Set.copyOf(mobcompatAdapters), kingdomAudience,
+                hubDomain, subGate);
     }
 
     private static final Set<String> ALLOWED_SURRENDER_STATES = Set.of(

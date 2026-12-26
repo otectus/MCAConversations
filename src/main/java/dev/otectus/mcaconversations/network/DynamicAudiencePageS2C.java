@@ -250,14 +250,14 @@ public record DynamicAudiencePageS2C(
         UUID backHandle = ConversationRef.readOptionalUuid(buf);
         boolean acceptsInput = buf.readBoolean();
         String inputHint = buf.readUtf(128);
-        int catCount = Math.min(Math.max(0, buf.readVarInt()), MAX_CATEGORIES);
+        int catCount = readBoundedCount(buf, MAX_CATEGORIES, "categories");
         List<CategoryPayload> cats = new ArrayList<>(catCount);
         for (int i = 0; i < catCount; i++) {
             String cid = buf.readUtf(64);
             String titleKey = buf.readUtf(128);
             String badge = buf.readUtf(32);
             int sort = buf.readVarInt();
-            int optCount = Math.min(Math.max(0, buf.readVarInt()), MAX_OPTIONS);
+            int optCount = readBoundedCount(buf, MAX_OPTIONS, "options");
             List<OptionPayload> opts = new ArrayList<>(optCount);
             for (int j = 0; j < optCount; j++) {
                 UUID ch = buf.readUUID();
@@ -287,8 +287,19 @@ public record DynamicAudiencePageS2C(
 
     public static void handle(DynamicAudiencePageS2C msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context context = ctx.get();
-        context.enqueueWork(() -> ConversationsNetwork.dynamicAudienceSink().onPage(msg));
+        context.enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> () -> ConversationsNetwork.dynamicAudienceSink().onPage(msg)));
         context.setPacketHandled(true);
+    }
+
+    private static int readBoundedCount(FriendlyByteBuf buf, int max, String label) {
+        int count = buf.readVarInt();
+        if (count < 0 || count > max) {
+            throw new io.netty.handler.codec.DecoderException(
+                    "Invalid DynamicAudiencePageS2C " + label + " count: " + count);
+        }
+        return count;
     }
 
     private static void writeMap(FriendlyByteBuf buf, Map<String, String> map) {
@@ -300,7 +311,7 @@ public record DynamicAudiencePageS2C(
     }
 
     private static Map<String, String> readMap(FriendlyByteBuf buf) {
-        int n = Math.min(Math.max(0, buf.readVarInt()), MAX_PREFILL);
+        int n = readBoundedCount(buf, MAX_PREFILL, "prefill");
         if (n == 0) return Map.of();
         Map<String, String> out = new LinkedHashMap<>(n);
         for (int i = 0; i < n; i++) {

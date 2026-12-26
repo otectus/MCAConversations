@@ -46,7 +46,7 @@
       "weight": 14,
       "cooldown_days": 2,
       "entry_node": "start",
-      "priority_tier": "DISCOVERY_QUEST_NOTICE",
+      "priority_tier": "KNOWN_PUBLIC_DEVELOPMENT",
       "preserve_warm_greeting": true,
       "conditions": {
         "min_trust": 0.45,
@@ -121,7 +121,7 @@
       "weight": 13,
       "cooldown_days": 2,
       "entry_node": "start",
-      "priority_tier": "DISCOVERY_QUEST_NOTICE",
+      "priority_tier": "KNOWN_PUBLIC_DEVELOPMENT",
       "preserve_warm_greeting": false,
       "conditions": {
         "epistemic_requirement": "firsthand",
@@ -151,7 +151,7 @@
       "weight": 12,
       "cooldown_days": 2,
       "entry_node": "start",
-      "priority_tier": "RETURNING_PLAYER_SUMMARY",
+      "priority_tier": "RECENT_SHARED_EVENT",
       "preserve_warm_greeting": true,
       "conditions": {
         "cultural_clue_or_root": ["reedwater_hearth_grace"],

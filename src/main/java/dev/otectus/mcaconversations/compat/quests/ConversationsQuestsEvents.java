@@ -82,7 +82,7 @@ public final class ConversationsQuestsEvents {
             StateTracker.apply(target, player, StateRules.forQuest(completed));
             dev.otectus.mcaconversations.history.CommitmentObserver.onQuestOutcome(
                     target, player, questId, completed,
-                    Math.floorDiv(target.level().getDayTime(), 24_000L));
+                    dev.otectus.mcaconversations.util.WorldClock.gameDay(target.level()));
             // §30.4: with MCA: Reputation active, its named quest incident is the canonical story —
             // seeding the generic QUEST event as well would have villagers telling the same deed
             // twice in two voices. Memories and state above still apply either way.

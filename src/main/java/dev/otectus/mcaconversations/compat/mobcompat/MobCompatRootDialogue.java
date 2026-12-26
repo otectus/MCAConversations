@@ -41,7 +41,12 @@ public final class MobCompatRootDialogue {
     private static final int REDEEMED_BETRAYED_WEIGHT = 10100;
     private static final int SURRENDER_WEIGHT = 10200;
     private static final int SURRENDER_BETRAYED_WEIGHT = 10400;
-    private static final int SINK_WEIGHT = -5000;
+    /**
+     * What an unmet condition subtracts. It has to outweigh every weight above on its own: MCA adds the
+     * chances of all conditions that hold and rolls whatever is left above zero, so a smaller sink lets a
+     * greeting for a surrendered outlaw win on a villager who never was one.
+     */
+    static final int SINK_WEIGHT = -1_000_000;
 
     private static final Set<Object> EXTENDED_ANSWERS = Collections.synchronizedSet(
             Collections.newSetFromMap(new WeakHashMap<>()));

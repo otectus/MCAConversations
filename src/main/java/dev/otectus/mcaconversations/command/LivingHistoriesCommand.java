@@ -186,7 +186,7 @@ public final class LivingHistoriesCommand {
         if (history.isEmpty()) {
             return fail(source, "No history stored for this villager.");
         }
-        long today = source.getLevel().getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(source.getLevel());
         VillagerHistory record = history.get();
 
         say(source, "--- " + McaCompat.getVillagerName(villager).orElse("villager")

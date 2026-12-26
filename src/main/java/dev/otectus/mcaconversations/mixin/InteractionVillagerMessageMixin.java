@@ -33,7 +33,7 @@ public abstract class InteractionVillagerMessageMixin {
     @Final
     private UUID villagerUUID;
 
-    @Inject(method = "receive", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "receive(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$keepGuiOpenForCommand(ServerPlayer player, CallbackInfo ci) {
         if (NativeGuiIntegration.tryHandleVillagerCommand(player, villagerUUID, command)) {
             mcaconversations$recordCommandContact(player);
@@ -41,19 +41,19 @@ public abstract class InteractionVillagerMessageMixin {
         }
     }
 
-    @Inject(method = "receive", at = @At("RETURN"), require = 0)
+    @Inject(method = "receive(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("RETURN"), require = 0)
     private void mcaconversations$afterNativeVillagerCommand(ServerPlayer player, CallbackInfo ci) {
         mcaconversations$recordCommandContact(player);
     }
 
     @org.spongepowered.asm.mixin.Unique
     private void mcaconversations$recordCommandContact(ServerPlayer player) {
-        if (player == null || villagerUUID == null || command == null) {
+        if (player == null || villagerUUID == null || command == null || command.isBlank()) {
             return;
         }
         try {
             net.minecraft.world.entity.Entity villager = player.serverLevel().getEntity(villagerUUID);
-            if (villager != null) {
+            if (villager != null && dev.otectus.mcaconversations.compat.McaCompat.isMcaVillager(villager)) {
                 dev.otectus.mcaconversations.conversation.Relationships
                         .creditVillagerCommandContact(villager, player, command);
             }

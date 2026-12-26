@@ -108,4 +108,36 @@ class GreetOnApproachTest {
         assertEquals(1.0, GreetOnApproach.personalityWeight("witty"), 1e-9);
         assertEquals(1.0, GreetOnApproach.personalityWeight(""), 1e-9, "unknown/absent personality is neutral");
     }
+
+    @Test
+    void boundaryPacingHysteresisPreventsRepeatedCrowdReentryUntilTrueDeparture() {
+        double enterR2 = 12.0 * 12.0;
+        double keepR2 = (12.0 + GreetOnApproach.EXIT_HYSTERESIS_BLOCKS)
+                * (12.0 + GreetOnApproach.EXIT_HYSTERESIS_BLOCKS);
+
+        // Initial approach into a crowd: A and B at 11.8 blocks enter once.
+        GreetOnApproach.EdgeScanResult scan1 = GreetOnApproach.scanEdgesWithHysteresis(
+                null, java.util.Map.of(A, 11.8 * 11.8, B, 11.9 * 11.9, C, 13.5 * 13.5), enterR2, keepR2);
+        assertEquals(Set.of(A, B), scan1.newlyEntered());
+        assertEquals(Set.of(A, B), scan1.nextInside());
+
+        // Player steps slightly outside 12.0 blocks (to 12.6 blocks, still within 14.5 hysteresis band).
+        GreetOnApproach.EdgeScanResult scan2 = GreetOnApproach.scanEdgesWithHysteresis(
+                scan1.nextInside(), java.util.Map.of(A, 12.6 * 12.6, B, 13.1 * 13.1, C, 13.5 * 13.5), enterR2, keepR2);
+        assertTrue(scan2.newlyEntered().isEmpty());
+        assertEquals(Set.of(A, B), scan2.nextInside(), "villagers inside hysteresis band must stay latched");
+
+        // Player steps back inside 12.0 blocks (11.7 blocks): zero spurious re-entry burst!
+        GreetOnApproach.EdgeScanResult scan3 = GreetOnApproach.scanEdgesWithHysteresis(
+                scan2.nextInside(), java.util.Map.of(A, 11.7 * 11.7, B, 11.8 * 11.8), enterR2, keepR2);
+        assertTrue(scan3.newlyEntered().isEmpty(), "boundary pacing must not re-fire newlyEntered");
+
+        // Player genuinely leaves beyond keepRadius (> 14.5 blocks) and later returns inside 12.0 blocks.
+        GreetOnApproach.EdgeScanResult afterDeparture = GreetOnApproach.scanEdgesWithHysteresis(
+                scan3.nextInside(), java.util.Map.of(A, 15.2 * 15.2), enterR2, keepR2);
+        assertTrue(afterDeparture.nextInside().isEmpty());
+        GreetOnApproach.EdgeScanResult afterReturn = GreetOnApproach.scanEdgesWithHysteresis(
+                afterDeparture.nextInside(), java.util.Map.of(A, 11.4 * 11.4), enterR2, keepR2);
+        assertEquals(Set.of(A), afterReturn.newlyEntered(), "returning after genuine departure re-enters cleanly");
+    }
 }

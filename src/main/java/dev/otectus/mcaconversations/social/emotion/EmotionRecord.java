@@ -18,6 +18,15 @@ public final class EmotionRecord {
     public record Entry(float peakIntensity, long updatedTick, EmotionCause cause) {
 
         public float decayedIntensity(EmotionalState state, long gameTime) {
+            double decayScale = 1.0D;
+            try {
+                decayScale = Math.max(0.1D, dev.otectus.mcaconversations.McaConversationsConfig.emotionDecayMultiplier());
+            } catch (Throwable ignored) {
+            }
+            return decayedIntensity(state, gameTime, decayScale);
+        }
+
+        public float decayedIntensity(EmotionalState state, long gameTime, double decayScale) {
             if (peakIntensity <= 0.0F) {
                 return 0.0F;
             }
@@ -25,12 +34,8 @@ public final class EmotionRecord {
             if (elapsed == 0L) {
                 return Math.min(1.0F, peakIntensity);
             }
-            double decayScale = 1.0D;
-            try {
-                decayScale = Math.max(0.1D, dev.otectus.mcaconversations.McaConversationsConfig.emotionDecayMultiplier());
-            } catch (Throwable ignored) {
-            }
-            double halfLifeTicks = Math.max(1200.0D, state.halfLifeTicks() * decayScale);
+            double clampedScale = Math.max(0.1D, decayScale);
+            double halfLifeTicks = Math.max(1200.0D, state.halfLifeTicks() / clampedScale);
             double decayed = peakIntensity * Math.pow(0.5D, elapsed / halfLifeTicks);
             return decayed < PRUNE_EPSILON ? 0.0F : (float) Math.min(1.0D, decayed);
         }
@@ -95,9 +100,15 @@ public final class EmotionRecord {
     }
 
     public String dominantCauseKeyAt(long gameTime) {
-        EmotionalState dominant = dominantAt(gameTime);
-        Entry entry = entries.get(dominant);
-        if (entry == null || entry.decayedIntensity(dominant, gameTime) < MUNDANE_THRESHOLD || entry.cause() == null) {
+        return causeKeyFor(dominantAt(gameTime), gameTime);
+    }
+
+    public String causeKeyFor(EmotionalState state, long gameTime) {
+        if (state == null) {
+            return "";
+        }
+        Entry entry = entries.get(state);
+        if (entry == null || entry.decayedIntensity(state, gameTime) < MUNDANE_THRESHOLD || entry.cause() == null) {
             return "";
         }
         return entry.cause().causeId().toString();

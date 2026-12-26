@@ -43,6 +43,8 @@ def main():
     parser.add_argument('--styles', default='', help='comma separated dialogue styles; empty runs all of them')
     parser.add_argument('--world', type=Path, help='save made by an earlier run, to open instead of a new world')
     parser.add_argument('--property', action='append', default=[], help='extra -D system property, name=value')
+    parser.add_argument('--connect', help='host:port of a server to join instead of opening a world of its own')
+    parser.add_argument('--player', default='InteractQa', help='offline player name')
     parser.add_argument('--display', default=':98')
     parser.add_argument('--heap', default='2500M')
     parser.add_argument('--timeout', type=int, default=900)
@@ -77,7 +79,7 @@ def main():
     classpath = [str((install / 'libraries' / item['downloads']['artifact']['path']).resolve(strict=True))
                  for item in libraries.values() if item.get('downloads', {}).get('artifact')]
     classpath.append(str(install / 'versions' / args.minecraft / (args.minecraft + '.jar')))
-    player = 'InteractQa'
+    player = args.player
     values = {
         'auth_player_name': player, 'version_name': args.loader, 'game_directory': str(work),
         'assets_root': str(install / 'assets'), 'assets_index_name': vanilla['assetIndex']['id'],
@@ -106,6 +108,9 @@ def main():
                '-Dinteraction.styles=' + args.styles, *('-D' + item for item in args.property),
                *expand(vanilla['arguments']['jvm'] + loader['arguments']['jvm']), loader['mainClass'],
                *expand(vanilla['arguments']['game'] + loader['arguments']['game']), '--width', '1280', '--height', '800']
+    if args.connect:
+        command[2:2] = ['-Dinteraction.remote=true']
+        command += ['--quickPlayMultiplayer', args.connect]
     (work / 'launch-command.json').write_text(json.dumps(command, indent=2))
     environment = dict(os.environ, DISPLAY=args.display, LIBGL_ALWAYS_SOFTWARE='1', LP_NUM_THREADS='3')
     environment.pop('WAYLAND_DISPLAY', None)

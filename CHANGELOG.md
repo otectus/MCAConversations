@@ -3,6 +3,90 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
+## [2.1.4] - December 25th, 2026
+
+### Added
+
+- **Style-Independent Dialogue Settings, Native Recovery & Client Controls (`ConversationSettingsKeybind`, `NativeSettingsOverlay`, `ConversationsClientSettingsScreen`, `PresentationSettings`, `ClientDiagnosticsCommand`, `McaConversationsConfig`):**
+  - Added a rebindable **Conversation Settings** keybind (`F9` by default under `Options -> Controls -> Key Binds -> MCA: Conversations`) that opens `ConversationsClientSettingsScreen` outside dialogue or from any active presentation style (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, or `MCA_ORIGINAL`) while respecting chat, text inputs, and active menus.
+  - Added an unobtrusive, collision-avoiding **Settings** button and `P` in-place settings overlay (`NativeSettingsOverlay`, controlled by `[display] showNativeSettingsButton = true`) on native `MCA_ORIGINAL` `InteractScreen`s without replacing native MCA rendering or hiding the HUD, a one-click **Restore Cinematic** recovery button in `ConversationsClientSettingsScreen`, and player-facing local `/conversations client [help|settings|style <cinematic|current|minimal|mca_original|restore>|menu <conversations|townstead>]` commands (no operator permission required and never forwarded to servers).
+  - Added player-accessible `/conversations quiet [status|dnd on|off|nights on|off]` and `/conversations attention status` commands (permission level `0`, self-only) for inspecting and controlling unsolicited villager speech and quiet hours, plus zero-PII source, purpose, canonical speaker, and delivery commit/drop trace fields in `InitiativeGate`.
+
+- **Playable Shared Activities, Games & Invitations (`SharedActivityService`, `SocialActivityOrchestrator`, `InvitationManager`, `ActivityCommand`, `SocialJournalScreen`, `CinematicMenuModel`):**
+  - Accepted invitations can now be kept: meet the villager and begin from the Social Journal, the chat button, the Cinematic menu, or `/conversations activity begin`. Finishing the activity completes the invitation once; stopping early costs nothing.
+  - Chess and dice can be started from a nearby villager's journal page or `/conversations activity play chess|dice`, each once per villager and day. Chess now has an even chance of either side winning.
+  - With Heartstead active, dinners, fishing trips, walks, and sunset watches start the matching Heartstead outing when available.
+- **Performances Villagers Remember (`EffectiveInstrumentsBridge`):**
+  - Villagers near a mobile Effective Instruments performance now react to it and remember it, more strongly beside a lit campfire.
+- **Talk Diagnostics (`TalkCommand`, `ClientDiagnosticsCommand`):** Operators can use `/conversations talk status` and `/conversations talk inspect <villager>` to see whether the server can open conversations and what became of recent requests. `/conversations client diagnose` now lists the mod versions and how the last attempt to talk ended.
+
+### Changed
+
+- **MCA Reborn & Townstead Versions (`gradle.properties`, `build.yml`):** Built on MCA Reborn `7.7.7+1.20.1` (Forge) and `7.8.6+1.21.1` (NeoForge), and checked with Townstead `0.8.3` on both. Every build now also checks Townstead `0.8.3`, `0.8.2` and `0.7.6` from their published files.
+- **Heartstead Invitation Frequency (`McaConversationsConfig`, `OrganicSocialDirector`):**
+  - `[heartstead] autonomousFrequencyScale` now scales how often villagers offer invitations while Heartstead is active (`0.0` stops them), and the four `debugLogging` options that did nothing now log.
+- **Unified Presentation Persistence & Targeted Commitment Prompt Clarity (`PresentationSettings`, `DynamicHub`, `LineVoice`, `src/content/professions/`):**
+  - Unified all dialogue style and menu-host writes (`MCA: Conversations` vs `Townstead RPG`) through `PresentationSettings` (`UpdateResult` with automatic rollback if config persistence fails): explicitly choosing a custom card style clears a conflicting legacy `numberedResponses = false` override coherently, choosing `MCA_ORIGINAL` selects the explicit enum without forcing a permanent legacy override, and **Reset to recommended** preserves unrelated menu-host, TTS, expression, and HUD preferences.
+  - Replaced generic `"Something on your mind?"` passive-notice hub entries with readable domain-specific `ASK` prompts gated on live unresolved episodes, routed typed `"what's on your mind?"` to active notice follow-ups first, added bounded per-recipient cross-NPC variant anti-repetition in `LineVoice`, and clarified required supply items and day deadlines across `6` profession commitment choices (`mca_guard`, `mca_mercenary`, `mca_outlaw`, `minecraft_librarian`, `minecraft_none`, `vampirism_vampire_expert`) in `en_us`, `pt_br`, and `pt_pt`.
+
+### Fixed
+
+- The Social Journal now finds earlier disclosures by player UUID even if the old archive list lost the entry. Large servers can rotate more than 2,305 players through the journal without losing anyone's history.
+- Talk explains when an automatic opening is missing or broken. Once the pack is repaired, players can ask again from the same screen.
+- Restored the two Romantic Expansion and two Social Expansion conversations. All 57 bundled social topics now load. Invalid packs report the offending field or reference, and a rejected dialogue reload leaves the previous conversations available.
+- Reloading dialogue closes outdated choices. Courtship checks age, family, attraction and existing relationships again before applying a reply. Sincere romantic replies can now build interest. Named Lantern scenes follow the recorded cast and succession.
+- Old game controls can no longer stop a later activity or replay a move. Resigning on the last turn awards nothing. A full server leaves existing games running and explains why another cannot start.
+- Social dialogue reward cooldowns survive restarts. Talk diagnostics start fresh with each server.
+
+- **"Retry conversation" That Never Went Away (`TalkOwnershipCoordinator`, `TalkOpening`, `CinematicMenuModel`):**
+  - A villager who is busy, tired or fed up answers Talk with a line and offers no choices. The dialogue menu ignored that line, waited two seconds and showed only **Retry conversation**, every time you tried. It now shows what the villager said, with **Talk again** and **Close**. The other dialogue styles get MCA's own menu back instead of a line above an empty screen.
+  - A request that nobody answers is now explained in the same window: the character will not talk, is gone, has no dialogue in MCA, the server's dialogue data is missing, or something failed on the server. Before, each of these ended in the same **Retry conversation**.
+  - An answer that arrives after the wait has ended now opens the conversation instead of being thrown away, and the menu says whether a request got no answer, was never sent, or could not be sent because the villager's menu has no Talk option.
+  - Automatic opening waits up to three seconds for MCA's Talk button instead of using up its only attempt on a menu that is still loading. A Talk request is counted when MCA's network message really leaves the client, not when its button was pressed.
+- **Outlaw Greetings for Everyone (`MobCompatRootDialogue`):** The greetings meant for outlaws and other characters bridged by MCA: Mob Compatibility were chosen for almost every ordinary villager, with or without that mod, and crowded out MCA's own openings. Ordinary villagers greet you the way MCA intends again, which often means they say hello and wait for your greeting before the main menu appears.
+- **Answers on MCA `7.8.6` (`McaHandles`, `InteractionDialogueMessageMixin`):** MCA `7.8.6` accepts an answer only to a question the villager has asked. Conversations now asks its questions through MCA, so its menus stay answerable, and it no longer lets an answer through that MCA would refuse.
+- **Villagers Without an Age (`McaCompat`):** A grown villager to whom MCA has not assigned an age, such as one summoned with extra data on MCA `7.7` or older, now counts as an adult instead of being offered no topics.
+- **Social Time After Time Changes & Empty Servers (`SocialClockGovernor`, `SocialClockSavedData`, `WorldClock`):**
+  - Setting the time back no longer stops village news, letters, moods, and other daily social updates until the old day is reached again. Affected worlds recover on their own.
+  - Dates players are shown, invitations, and time-away checks now follow the world calendar, so letters from friends arrive again on servers that often stand empty, and daily limits can no longer be passed by mixing two day counts.
+- **Repeatable Conversation Rewards (`SocialDialogueRunner`):**
+  - Each reply in a multi-turn conversation now changes a relationship only the first time, so using **Back** or reopening the topic cannot repeat its effects.
+- **Heartstead Chat After an Old Conversation (`ChatModeSession`, `ChatModeDispatcher`):**
+  - A past conversation no longer keeps Heartstead's villager chat quiet after the chat follow-up window has ended.
+- **Integration Status & Documentation (`FutureSocialContracts`, `DATAPACK.md`, `docs/`):**
+  - `/conversations social20` diagnostics no longer report an MCA: Activities provider that is not installed.
+  - Corrected the social dialogue field names in the datapack guide, the version and protocol tables, and the MCA versions that work with Townstead `0.8.2` (`7.7.5+1.20.1`; `7.8.3+1.21.1` or `7.8.4+1.21.1`). Removed the claim that villagers hold mediation meals, which was never available.
+- **Dialogue Session, Camera & HUD Release on Recovery Transitions (`ConversationsClientSettingsScreen`, `InteractScreenChoiceMixin`, `CinematicDialogueGui`):**
+  - Closing an active dialogue into the full settings screen or switching effective dialogue style/menu host mid-session now cleanly releases active conversation holds, cinematic camera framing, Shoulder Surfing temporary first-person state, and HUD suppression while preserving pre-existing `F1` visibility and re-arming held-input guards (`StyleRecoveryTest`).
+- **Proactive Greeting Crowd Arbitration, Hysteresis & Pre-Emission Delivery Revalidation (`GreetOnApproach`, `InitiativePlanner`, `InitiativeGate`, `ChatDelivery`, `DeliveryIntent`, `ChatModeScheduler`, `ChatModeDispatcher`):**
+  - Unified `GreetOnApproach` onto `CanonicalActorIds` and the shared `InitiativeGate` cooldown, aborted immediately on failed reservation tokens, added `+2.5`-block exit-radius hysteresis (`scanEdgesWithHysteresis`) so pacing across an approach boundary cannot trigger greeting bursts, synchronized pair and recipient reservations atomically in `InitiativePlanner`, invoked drop cleanup on `ChatModeScheduler` cancellations, deferred `ChatModeDispatcher.proactiveGreet` sticky-partner mutations until actual delivery, and revalidated `DeliveryIntent` gates in `ChatDelivery` before `sendSystemMessage` so stale, replaced, out-of-range, or newly quieted queued lines never visibly speak or spend cooldowns (`InitiativeDeliveryTest`, `GreetOnApproachTest`).
+- **Social Journal Disabled/Unavailable States, Keybind Conflict Indicator & Canonical Upgrade Merge (`SocialJournalScreen`, `SocialJournalActionC2SPacket`, `SocialJournalService`):**
+  - Distinguished server-disabled (`[social20] enableSocialJournal = false`), client-disabled (`[journal] socialJournalEnabled = false`), and sync-unavailable Social Journal states from the `"You haven't gotten to know any villagers yet"` empty message, guarded `SocialJournalActionC2SPacket` `REQUEST_SYNC` when server-disabled, added a `[!]` keybind-conflict badge and tooltip in the journal header when `J` is shared with another mod (such as MCA: Quests), and verified canonical MobCompat proxy/character contact merging on legacy world upgrades (`SocialJournalRecoveryAndPaginationTest`).
+- **Kingdom Affairs Modal Rendering Exclusivity, Input Isolation & Responsive Layout (`CompactKingdomsOverlay`, `CompactKingdomsLayout`, `InteractScreenChoiceMixin`, `InteractScreenChoiceEvents`, `InteractScreenChoiceHost`, `ClientDynamicAudienceState`, `CinematicDialogueGui`):**
+  - Resolved the MCA villager interaction conflict where opening **Kingdom Affairs** left underlying MCA dialogue options, text (`DialogueChoiceRenderer` / MCA popups), widgets, tooltips, and controls painting over the panel and intercepting input; when Kingdom Affairs is open, `InteractScreenChoiceMixin` now cancels underlying `InteractScreen.render` at `HEAD`, clears hover/focus state, and renders `CompactKingdomsOverlay.renderExclusiveModal(...)` exclusively with a dimmed scrim and `GuiGraphics.flush()` framing.
+  - Added `EventPriority.HIGH` `ScreenEvent` interception (`MouseButtonPressed`, `MouseScrolled`, `KeyPressed`, `KeyReleased`, `CharacterTyped`, `MouseButtonReleased`, `MouseDragged`) paired with direct mixin interception so clicks, scrolling, numeric shortcuts (`1`–`9` / numpad), utility shortcuts (`H`/`P`/`Space`), and inline text input (including in `CinematicDialogueGui`) never leak into underlying MCA dialogue or widgets, and closing via `Escape` or `X` restores the previous `InteractScreen` cleanly without duplicating widgets.
+  - Added the pure `CompactKingdomsLayout` responsive layout engine (scissored scrollable speaker/status and options viewports, active-tab auto-scroll and clamping, `subtitle`/`badgeText`/disabled-reason rendering with post-scissor tooltips, collision-avoiding closed trigger placement against existing `InteractScreen` widgets), restored Kingdom Affairs trigger availability in `MCA_ORIGINAL` style and the native-overlay render path, preserved parent `InteractScreen` sessions across specialist handoffs (`WarRoomV2Screen` / `KingdomActionsScreen`), allowed equal-revision read-only `CHECK` status updates without clearing typed input, added `gui.mcaconversations.kingdoms.empty_category` across `en_us`/`pt_br`/`pt_pt`, and added unit (`CompactKingdomsOverlayTest`) and live packaged-client regression coverage.
+- **MCA: Kingdoms Dynamic Governance & Realm Dialogue Localization Defense (`AudienceTextSanitizer`, `CinematicLabelResolver`, `ClientDynamicAudienceState`, `KingdomsCinematicExtension`, `CompactKingdomsOverlay`, `DynamicAudienceChatRouter`, `RealmDialogue`):**
+  - Added side-safe `AudienceTextSanitizer` across cinematic dialogue, the compact Kingdom Affairs overlay, private governance chat routing, and `RealmDialogue` so standalone or embedded raw translation keys (such as `I'm afraid that won't work just yet—realm.mcakingdoms.petition.refused.no_hardship`, even when paired with older MCA: Kingdoms builds) resolve into natural, localized dialogue without exposing raw keys, ledger prefixes, or formatting errors on free text containing `%`.
+  - Localized previously hardcoded dynamic governance input hints (`gui.mcaconversations.kingdoms.input_hint`, `gui.mcaconversations.kingdoms.input_short`) across `en_us`, `pt_br`, and `pt_pt`.
+- **Social Journal Ambitions, Shared Recipe Notes & Dedicated-Server Fallbacks (`SocialActivityOrchestrator`, `RecipeNote`, `SocialJournalScreen`, `AudienceNames`, `MobCompatSurrenderDirector`, `TemplateContextFactory`, `en_us`, `pt_br`, `pt_pt`):**
+  - Added all `13` missing `mcaconversations.ambition.*` translations for `AmbitionKind` across `en_us`, `pt_br`, and `pt_pt` (`2,005` validated base keys per locale).
+  - Fixed cooking and shared-meal activities emitting `mcaconversations.recipe_note.*` instead of `mcaconversations.activity.recipe_note.*` and added automatic legacy NBT key normalization in `RecipeNote` so existing saves display localized recipe notes cleanly.
+  - Hardened `SocialJournalScreen` (`localizeComponent` / `localizeOrFormat`) so missing keys never render raw, and added English fallbacks to `AudienceNames.neutral()`, `MobCompatSurrenderDirector`, and `TemplateContextFactory` profession tiers so dedicated-server text resolution never leaks raw translation keys.
+  - Added automated regression validation in `LocalizationAuditTest` and `ClientDynamicAudienceStateTest`.
+
+## [2.1.3] - December 23rd, 2026
+
+### Fixed
+
+- **Townstead Villager Animation Bridge Integration (`TownsteadAnimationBridgeMixin`, `TownsteadPoseRoute`):**
+  - Fixed `TownsteadAnimationBridgeMixin` missing Townstead's 9-argument `McaAnimationBridge.apply(...)` implementation because Sponge Mixin's single-match `method = "apply"` selector stopped at the 7-argument wrapper; updated the bridge hooks to multi-match `apply*`.
+  - Added a post-`BendStateRegistry.clearEntity(UUID)` pre-sources snapshot hook and updated `TownsteadPoseRoute` verification to recognize Townstead `0.8.2`'s `clearStaleBend`/`clearRigResidue` layout so villager conversation gestures yield cleanly to Townstead's own poses on Townstead `0.7.6`–`0.8.2`.
+- **MCA Reborn & Townstead Mixin Signature Hardening (`MixinTargetPlugin`, `DialoguesMixin`, `TownsteadRpgDialogueScreenMixin`, and `@Pseudo` MCA/Townstead mixins):**
+  - Tightened `MixinTargetPlugin.followShape` to fail closed on non-void instance `followPlayer` overloads, tightened `hasButtonPressedMethod` to require a unique non-static `void` single-object-argument method, and made legacy Townstead `InteractScreenLegacyTalkMixin` gating fail closed when target class bytes cannot be read.
+  - Pinned `DialoguesMixin`'s `apply` hooks to the concrete `apply(Map, ResourceManager, ProfilerFiller)V` descriptor so Mixin cannot match `javac`'s synthetic `apply(Object, ...)V` bridge method.
+  - Added `@Final` to `TownsteadRpgDialogueScreenMixin`'s `villagerUUID` shadow to match Townstead's `final` field, and qualified vanilla/JDK-typed MCA and Townstead mixin selectors (including Forge SRG pairs and `VillagerMessageMixin`) with exact JVM descriptors to prevent overload-driven `InvalidInjectionException` failures.
+
 ## [2.1.2] - December 23rd, 2026
 
 ### Added

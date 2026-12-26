@@ -73,7 +73,7 @@
               "label": "mcaconversations.social20.mobcompat.witch.r.praise",
               "attitude": "friendly",
               "end": true,
-              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "deltas": { "trust": 0.04, "affection": 0.04 },
               "emotion": "contentment"
             }
           ]
@@ -101,7 +101,7 @@
               "label": "mcaconversations.social20.mobcompat.ribbit.r.join",
               "attitude": "friendly",
               "next": "jam",
-              "deltas": { "warmth": 0.05, "familiarity": 0.04 }
+              "deltas": { "affection": 0.05, "familiarity": 0.04 }
             }
           ]
         },
@@ -113,7 +113,7 @@
               "label": "mcaconversations.social20.mobcompat.ribbit.r.cheer",
               "attitude": "friendly",
               "end": true,
-              "deltas": { "trust": 0.04, "happiness": 0.05 },
+              "deltas": { "trust": 0.04, "affection": 0.05 },
               "emotion": "happiness"
             }
           ]
@@ -193,7 +193,7 @@
               "label": "mcaconversations.social20.mobcompat.goblin.r.shake",
               "attitude": "friendly",
               "end": true,
-              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "deltas": { "trust": 0.04, "affection": 0.04 },
               "emotion": "excitement"
             }
           ]
@@ -273,7 +273,7 @@
               "label": "mcaconversations.social20.mobcompat.seadweller.r.bless",
               "attitude": "friendly",
               "end": true,
-              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "deltas": { "trust": 0.04, "affection": 0.04 },
               "emotion": "contentment"
             }
           ]
@@ -313,7 +313,7 @@
               "label": "mcaconversations.social20.mobcompat.wanderer.r.wish",
               "attitude": "friendly",
               "end": true,
-              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "deltas": { "trust": 0.04, "affection": 0.04 },
               "emotion": "relief"
             }
           ]
@@ -381,7 +381,7 @@
               "label": "mcaconversations.social20.mobcompat.service.r.check",
               "attitude": "friendly",
               "next": "settled",
-              "deltas": { "warmth": 0.04 }
+              "deltas": { "affection": 0.04 }
             }
           ]
         },
@@ -433,7 +433,7 @@
               "label": "mcaconversations.social20.mobcompat.fantasy_faction.r.farewell",
               "attitude": "friendly",
               "end": true,
-              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "deltas": { "trust": 0.04, "affection": 0.04 },
               "emotion": "pride"
             }
           ]

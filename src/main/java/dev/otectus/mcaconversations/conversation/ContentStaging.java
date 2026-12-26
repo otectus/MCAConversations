@@ -23,6 +23,7 @@ import dev.otectus.mcaconversations.season.TownsteadHolidays;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialoguePack;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -592,6 +593,37 @@ public final class ContentStaging {
             return StagingResult.refused(problems);
         }
         return StagingResult.accepted(outcome.catalog(), problems);
+    }
+
+    static StagingResult<Map<String, NativeNpcDialoguePack>> supernaturalDialogues(List<StagedResource> documents) {
+        List<ContentProblem> problems = new ArrayList<>();
+        Map<String, NativeNpcDialoguePack> packs = new LinkedHashMap<>();
+        ContentSection section = ContentSection.SUPERNATURAL_DIALOGUES;
+        for (var doc : documents) {
+            JsonObject root = objectRoot(section, doc, problems);
+            if (root == null) continue;
+            if (!root.has("nodes") || !root.get("nodes").isJsonObject()) {
+                problems.add(ContentProblem.of(section, doc.origin(), "", "nodes", ContentSeverity.REFUSED,
+                        "section_wrong_shape", "Expected a nodes object"));
+                continue;
+            }
+            for (var entry : root.getAsJsonObject("nodes").entrySet()) {
+                if (!entry.getValue().isJsonObject()) {
+                    problems.add(ContentProblem.of(section, doc.origin(), entry.getKey(), "nodes." + entry.getKey(),
+                            ContentSeverity.REFUSED, "entry_not_an_object", "Expected a dialogue node"));
+                }
+            }
+            try {
+                var pack = NativeNpcDialoguePack.fromJson(root);
+                if (packs.putIfAbsent(pack.npcType(), pack) != null) {
+                    throw new IllegalArgumentException("Duplicate NPC type " + pack.npcType());
+                }
+            } catch (RuntimeException invalid) {
+                problems.add(ContentProblem.of(section, doc.origin(), "", "nodes", ContentSeverity.REFUSED,
+                        "invalid_native_dialogue", invalid.toString()));
+            }
+        }
+        return fatal(problems) ? StagingResult.refused(problems) : StagingResult.accepted(Map.copyOf(packs), problems);
     }
 
     private static JsonObject objectRoot(ContentSection section, StagedResource document,

@@ -334,13 +334,19 @@ public final class DynamicAudienceChatRouter {
             KingdomAudienceBridge.OptionView o = opts.get(i);
             MutableComponent row = Component.literal("  [" + (i + 1) + "] ")
                     .withStyle(o.requiresConfirmation() ? ChatFormatting.GOLD : ChatFormatting.AQUA)
-                    .append(Component.literal(o.label())
+                    .append(dev.otectus.mcaconversations.compat.AudienceTextSanitizer.toServerComponent(o.label())
+                            .copy()
                             .withStyle(o.enabled() ? ChatFormatting.WHITE : ChatFormatting.DARK_GRAY));
             if (!o.subtitle().isBlank()) {
-                row.append(Component.literal(" — " + o.subtitle()).withStyle(ChatFormatting.GRAY));
+                row.append(Component.literal(" — ").withStyle(ChatFormatting.GRAY))
+                        .append(dev.otectus.mcaconversations.compat.AudienceTextSanitizer.toServerComponent(o.subtitle())
+                                .copy().withStyle(ChatFormatting.GRAY));
             }
             if (!o.enabled() && !o.disabledReason().isBlank()) {
-                row.append(Component.literal(" (" + o.disabledReason() + ")").withStyle(ChatFormatting.RED));
+                row.append(Component.literal(" (").withStyle(ChatFormatting.RED))
+                        .append(dev.otectus.mcaconversations.compat.AudienceTextSanitizer.toServerComponent(o.disabledReason())
+                                .copy().withStyle(ChatFormatting.RED))
+                        .append(Component.literal(")").withStyle(ChatFormatting.RED));
             }
             player.sendSystemMessage(row);
         }
@@ -359,7 +365,8 @@ public final class DynamicAudienceChatRouter {
     }
 
     private static void sendPrivateLine(ServerPlayer player, Entity villager, String text) {
-        sendPrivateComponent(player, villager, Component.literal(text));
+        sendPrivateComponent(player, villager,
+                dev.otectus.mcaconversations.compat.AudienceTextSanitizer.toServerComponent(text));
     }
 
     private static void sendPrivateComponent(ServerPlayer player, Entity villager, Component content) {

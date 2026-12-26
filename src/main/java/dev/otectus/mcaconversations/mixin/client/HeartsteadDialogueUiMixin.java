@@ -23,7 +23,7 @@ import java.util.UUID;
 @Mixin(targets = "com.delirium.pueblovivo.client.DialogueUi", remap = false)
 public abstract class HeartsteadDialogueUiMixin {
 
-    @Inject(method = "frame", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "frame()V", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onFrame(CallbackInfo ci) {
         if (HeartsteadClientBridge.conversationsOwnsInteractUi()) {
             ci.cancel();
@@ -61,14 +61,14 @@ public abstract class HeartsteadDialogueUiMixin {
         }
     }
 
-    @Inject(method = "key", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "key(I)Ljava/lang/String;", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onKey(int keyCode, CallbackInfoReturnable<String> cir) {
         if (HeartsteadClientBridge.conversationsOwnsInteractUi()) {
             cir.setReturnValue(null);
         }
     }
 
-    @Inject(method = "hideHud", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "hideHud()Z", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onHideHud(CallbackInfoReturnable<Boolean> cir) {
         if (HeartsteadClientBridge.conversationsOwnsInteractUi()
                 || HeartsteadClientBridge.isInteractScreenInGiftMode()) {
@@ -76,14 +76,14 @@ public abstract class HeartsteadDialogueUiMixin {
         }
     }
 
-    @Inject(method = "zoom", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "zoom()D", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onZoom(CallbackInfoReturnable<Double> cir) {
         if (HeartsteadClientBridge.conversationsOwnsInteractUi()) {
             cir.setReturnValue(1.0D);
         }
     }
 
-    @Inject(method = "villagerId", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "villagerId()I", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onVillagerId(CallbackInfoReturnable<Integer> cir) {
         if (HeartsteadClientBridge.conversationsOwnsInteractUi()) {
             int activeId = HeartsteadClientBridge.activeConversationsVillagerId();
@@ -93,7 +93,7 @@ public abstract class HeartsteadDialogueUiMixin {
         }
     }
 
-    @Inject(method = "replies", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "replies(Ljava/util/List;)V", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onReplies(List<String> options, CallbackInfo ci) {
         HeartsteadClientBridge.receiveReplies(options);
         if (HeartsteadClientBridge.conversationsOwnsInteractUi()) {
@@ -101,7 +101,7 @@ public abstract class HeartsteadDialogueUiMixin {
         }
     }
 
-    @Inject(method = "villagerMessage", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "villagerMessage(Ljava/util/UUID;Lnet/minecraft/network/chat/Component;)V", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onVillagerMessage(UUID villagerUuid, Component line, CallbackInfo ci) {
         if (HeartsteadClientBridge.conversationsOwnsInteractUi()
                 && !McaConversationsConfig.heartsteadSyncFacialExpressions()) {

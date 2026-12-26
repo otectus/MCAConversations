@@ -29,11 +29,12 @@ and 7.6.20 (still supported at runtime).
 - Per-personality dialogue is gated client-side by `MCAClient.useExpandedPersonalityTranslations()`:
   off when an `MCAVoices` pack is active, when online TTS is enabled, or when the language is
   outside MCA's list. This mod widens the **language** part only for locales it ships complete
-  personality overlays for (`en_us`, `pt_br` in `OverlayLocales.WITH_PERSONALITY_OVERLAYS`), and
+  personality overlays for (`en_us`, `pt_br`, `pt_pt` in `OverlayLocales.WITH_PERSONALITY_OVERLAYS`), and
   scopes that widening strictly to keys covered by those overlays (`DialogueTypeOverlayScopeMixin` /
   `DialogueTypeGatedOverlayScopeMixin` via `OverlayLocales.activeKeyHasOverlay()`), so native MCA
-  dialogue falls back to base translations cleanly and `pt_pt` (`OverlayLocales.BASE_SHIPPED_LOCALES`)
-  uses the shipped base pool directly.
+  dialogue falls back to base translations cleanly while shipped overlays work for all three locales.
+  Add-on packs registering custom personalities can expose overlay prefixes via
+  `OverlayLocales.registerOverlayPrefix(String)`.
 - Within a result, each entry of `"conditions"` contributes `chance × conditionValue` to the
   result's score on top of `baseChance`; unknown condition keys are skipped with a log warning.
   Multiple condition keys inside one `{...}` entry are ANDed.
@@ -2274,6 +2275,118 @@ over the rules; a semantic goes through them. A beat contract may carry the same
 
 `datapack_samples/11-gestures-and-signals/` overrides one rule, retargets one signal and removes one
 rule.
+
+## Social 2.0 & 2.1.4 Datapack Extensions
+
+### Declarative multi-turn social dialogues (`data/<ns>/social_dialogues/*.json`)
+
+Datapacks can author multi-turn branching conversations directly under
+`data/<namespace>/social_dialogues/*.json` without wiring MCA question files. Entries are loaded and
+validated by `SocialDialogueCatalog` and executed server-side by `SocialDialogueRunner` over the
+Protocol 13 native dialogue UI transport (with full revision/distance/alive guards, back-navigation,
+relationship dimension deltas, cause-backed emotions, and verified social memories).
+
+A file holds one `topics` object, and each key in it is a topic id:
+
+<!-- social-dialogue-example -->
+```json
+{
+  "topics": {
+    "example_harvest_help": {
+      "domain": "village",
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.2,
+        "max_resentment": 0.3,
+        "professions": ["farmer"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "example.harvest.start",
+          "responses": [
+            {
+              "id": "offer_help",
+              "label": "example.harvest.r.help",
+              "attitude": "friendly",
+              "next": "thanks",
+              "deltas": { "trust": 0.04, "familiarity": 0.03 },
+              "emotion": "happiness",
+              "memory": "meaningful_conversation"
+            },
+            {
+              "id": "not_today",
+              "label": "example.harvest.r.not_today",
+              "attitude": "reserved",
+              "end": true
+            }
+          ]
+        },
+        "thanks": {
+          "phrase": "example.harvest.thanks",
+          "responses": [
+            { "id": "bye", "label": "example.harvest.r.bye", "end": true }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+- **Topic fields:** `domain` (`work` | `village` | `personal` | `everyday` | `family`),
+  `schema_version`, `weight`, `cooldown_days`, `conditions`, `entry_node` (default `start`), `nodes`
+  (required), plus optional `priority_tier` (`DialoguePriorityTier`) and `preserve_warm_greeting`
+  (bool).
+- **`conditions` fields** (all optional): `min_trust`, `min_familiarity`, `min_respect`,
+  `max_resentment`, `min_personality` (`{"<dimension>": f}`), the lists `emotions`, `roles`,
+  `hobbies`, `interests`, `professions`, `ages`, `cultures`, `required_integrations` and
+  `cultural_clue_or_root`, and `epistemic_requirement`, `audience_standing_check`,
+  `skill_verb_gate` and `item_provenance_check`.
+- **Node fields:** `phrase` (required translation key), `responses`, and optional `context_vars`
+  (list of template variables resolved into the prompt).
+- **Response fields:** `label` (required translation key), `id`, `attitude`, `next` (node id),
+  `deltas` (`{"<relationship dimension>": f}`), `emotion`, `memory`, and `end` (bool). A response
+  without `next` ends the conversation. Nodes may not lead back to an earlier node; the player's
+  **Back** button covers that.
+- **Effects apply once:** only the first answer to each node changes anything, and `cooldown_days`
+  starts with it, so going back or reopening the topic cannot repeat a reward.
+- **Triggers:** Eligible topics are proposed automatically in the Dynamic Hub (`DynamicHub`), can be
+  invoked explicitly from MCA dialogue via `"conversations_social_dialogue": "<topic_id>"` (or
+  `true` to auto-select the highest-fit eligible topic), or opened directly via
+  `/conversations social20 dialogue open [topic]`.
+
+### Additional registered conditions and actions (2.1.4)
+
+| Key | Kind | Value & behavior |
+|---|---|---|
+| `conversations_relationship_v2` | condition | `{"min": {"<dim>": f}, "max": {"<dim>": f}}` over `RelationshipDimension` (`trust`, `familiarity`, `affection`, `respect`, `reliability`, `resentment`, `rivalry`, `romantic_interest`, `professional_confidence`, `familial_bond`). Fail-closed: empty objects or unknown dimensions are rejected at parse. |
+| `conversations_role_v2` | condition | `"<role>"` or `{"any_of": [...], "not": [...]}` over `RelationshipRole`. Fail-closed on empty objects or unknown roles. |
+| `conversations_custom_condition` | condition | `{"id": "<ns:id>", "params": {...}}` delegating to SPI `RelationshipConditionProvider`. |
+| `conversations_custom_action` | action | `{"id": "<ns:id>", "params": {...}}` delegating to SPI `CustomDialogueActionProvider`. |
+| `conversations_consequence` | action | `{"id": "<ns:id>", "params": {...}}` delegating to SPI `ValidatedConsequenceHandler`. |
+| `conversations_social_dialogue` | action | `"<topic_id>"`, `true`, or `{"topic": "<topic_id>"}` launching `SocialDialogueRunner`. |
+
+### Catalog, interiority, reload safety & ecosystem variables
+
+- **`TopicEntry` (`conversation_catalog/*.json`):** Optional `"hub_domain"` (`work` | `village` |
+  `personal` | `everyday` | `family`) routes custom topics into the Dynamic Hub without editing Java.
+  Optional `"sub_gate"` (`heartstead:*`, `vampirism:*`, `social_expansion:repair`) attaches scoped
+  optional-mod sub-gates cleanly. Custom catalog-declared questions are automatically protected by
+  `ConversationGuard` while keeping native MCA questions (`main`, `greet`, `chat`, `joke`, `story`,
+  `rumor`, `flirt`, `hug`, `kiss`) unguarded.
+- **`InteriorityProfile` (`interiority/*.json`):** Optional `"voice_family"` (`plainspoken`,
+  `bright`, `warm`, `quiet`, `tender`, `settled`) overrides `VoiceFamily.of(...)`, and optional
+  `"personality_vector"` applies bounded `[-0.50..+0.50]` deltas per `PersonalityDimension` inside
+  `PersonalityVector.derive(...)`.
+- **First-load graceful fallback:** `[conversation] firstLoadGracefulFallback` (default `true`)
+  falls back to the bundled baseline content if a broken third-party datapack fails validation during
+  initial server boot, instead of leaving villagers without dialogue until `/reload`.
+- **Ecosystem template variables & context keys:** Seven Runecraft/ecosystem variables are available
+  to `conversations_say` / templates: `eco_runic_deity`, `eco_runic_race`, `eco_craft_recognition`,
+  `eco_skill_verbs`, `eco_market_cause`, `eco_warfare_status`, and `eco_council_debate` (alongside
+  pre-registered `mcaconversations:eco_*` `conversations_context` keys).
 
 ## Generated reports
 

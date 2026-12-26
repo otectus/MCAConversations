@@ -53,9 +53,10 @@ class TownsteadAnimationProbeTest {
             }
             boolean hasResidueClear = Arrays.stream(bridge.getDeclaredMethods())
                     .anyMatch(m -> m.getName().equals("clearStaleResidue")
-                            || m.getName().equals("clearHostResidue"));
+                            || m.getName().equals("clearHostResidue")
+                            || m.getName().equals("clearStaleBend"));
             if (!hasResidueClear) {
-                problems.add("clearStaleResidue/clearHostResidue is missing");
+                problems.add("clearStaleResidue/clearHostResidue/clearStaleBend is missing");
             }
             Method privateApply = Arrays.stream(bridge.getDeclaredMethods())
                     .filter(m -> m.getName().equals("apply") && m.getParameterCount() == 9).findFirst().orElse(null);
@@ -63,18 +64,73 @@ class TownsteadAnimationProbeTest {
                 problems.add("the nine-argument static apply is missing");
             }
             try (InputStream in = loader.getResourceAsStream(BRIDGE.replace('.', '/') + ".class")) {
-                String pool = new String(in.readAllBytes(), StandardCharsets.ISO_8859_1);
-                if (!pool.contains("clearStaleResidue") && !pool.contains("clearHostResidue")) {
-                    problems.add("constant pool no longer names clearStaleResidue or clearHostResidue");
+                org.objectweb.asm.tree.ClassNode node = new org.objectweb.asm.tree.ClassNode();
+                new org.objectweb.asm.ClassReader(in.readAllBytes()).accept(node, 0);
+                boolean invokedBeforeSources = false;
+                boolean invokedSync = false;
+                for (org.objectweb.asm.tree.MethodNode m : node.methods) {
+                    if (!"apply".equals(m.name)) {
+                        continue;
+                    }
+                    for (org.objectweb.asm.tree.AbstractInsnNode insn : m.instructions) {
+                        if (insn instanceof org.objectweb.asm.tree.MethodInsnNode mi) {
+                            if ("clearStaleResidue".equals(mi.name)
+                                    || "clearHostResidue".equals(mi.name)
+                                    || ("clearEntity".equals(mi.name) && "(Ljava/util/UUID;)V".equals(mi.desc))) {
+                                invokedBeforeSources = true;
+                            }
+                            if ("syncMcaDependentParts".equals(mi.name)) {
+                                invokedSync = true;
+                            }
+                        }
+                    }
                 }
-                for (String name : List.of("syncMcaDependentParts", "applyRig")) {
-                    if (!pool.contains(name)) problems.add("constant pool no longer names " + name);
+                if (!invokedBeforeSources) {
+                    problems.add("McaAnimationBridge.apply no longer invokes clearStaleResidue, clearHostResidue, "
+                            + "or clearEntity(UUID); TownsteadPoseRoute.beforeSources would never fire");
+                }
+                if (!invokedSync) {
+                    problems.add("McaAnimationBridge.apply no longer invokes syncMcaDependentParts");
                 }
             }
+            checkBridgeMixinUsesMultiMatchApply(problems);
         }
         System.out.println("[probe] Townstead animation bridge: " + (problems.isEmpty() ? "insertion point present"
                 : problems));
         assertTrue(problems.isEmpty(), String.join(System.lineSeparator(), problems));
+    }
+
+    private static void checkBridgeMixinUsesMultiMatchApply(List<String> problems) throws Exception {
+        String res = "dev/otectus/mcaconversations/mixin/client/TownsteadAnimationBridgeMixin.class";
+        try (InputStream in = TownsteadAnimationProbeTest.class.getClassLoader().getResourceAsStream(res)) {
+            if (in == null) {
+                problems.add("missing compiled " + res);
+                return;
+            }
+            org.objectweb.asm.tree.ClassNode mixin = new org.objectweb.asm.tree.ClassNode();
+            new org.objectweb.asm.ClassReader(in.readAllBytes()).accept(mixin, 0);
+            for (org.objectweb.asm.tree.MethodNode m : mixin.methods) {
+                if (m.visibleAnnotations == null) {
+                    continue;
+                }
+                for (org.objectweb.asm.tree.AnnotationNode a : m.visibleAnnotations) {
+                    if (!"Lorg/spongepowered/asm/mixin/injection/Inject;".equals(a.desc) || a.values == null) {
+                        continue;
+                    }
+                    for (int i = 0; i < a.values.size(); i += 2) {
+                        if ("method".equals(a.values.get(i)) && a.values.get(i + 1) instanceof List<?> targets) {
+                            for (Object target : targets) {
+                                if ("apply".equals(target)) {
+                                    problems.add("TownsteadAnimationBridgeMixin." + m.name
+                                            + " targets single-match 'apply' instead of multi-match 'apply*'; "
+                                            + "Mixin stops at the 7-arg wrapper and never reaches the 9-arg apply");
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private static List<Path> paths(String property) {

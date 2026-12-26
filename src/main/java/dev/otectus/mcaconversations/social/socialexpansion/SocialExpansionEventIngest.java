@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.social.socialexpansion;
 
+import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
@@ -85,6 +86,7 @@ public final class SocialExpansionEventIngest {
             if (ps.knownContact && !liveContacts.contains(villagerUuid)) {
                 if (data.purgePair(player.getUUID(), villagerUuid, lifeData, memData)) {
                     SocialExpansion.recordPurgedContact();
+                    debug("contact purged", player, villagerUuid);
                     SocialExpansion.invalidatePair(player.getUUID(), villagerUuid);
                 }
             } else if (missingOrDeceased && !ps.deceasedObserved && SocialExpansion.bridge().isDeceased(server, villagerUuid)) {
@@ -108,8 +110,10 @@ public final class SocialExpansionEventIngest {
             IngestOutcome out = ingestContactSnapshotPure(data, player.getUUID(), villagerUuid, snap);
             if (out.newCompletedExchange()) {
                 SocialExpansion.recordIngestedExchange();
+                debug("exchange ingested", player, villagerUuid);
             }
             if (out.newReconciliation()) {
+                debug("reconciliation ingested", player, villagerUuid);
                 SocialMemoryService.recordVerified(
                         player.serverLevel(),
                         villagerUuid,
@@ -138,6 +142,13 @@ public final class SocialExpansionEventIngest {
         }
     }
 
+    /** {@code [social_expansion] debugLogging}: ids only, never a message's text. */
+    private static void debug(String what, ServerPlayer player, UUID villagerUuid) {
+        if (McaConversationsConfig.socialExpansionDebugLogging()) {
+            McaConversations.LOGGER.info("Social Expansion {}: player={} villager={}", what, player.getUUID(), villagerUuid);
+        }
+    }
+
     public record IngestOutcome(boolean newCompletedExchange, boolean newReconciliation) {
     }
 
@@ -151,6 +162,7 @@ public final class SocialExpansionEventIngest {
             return new IngestOutcome(false, false);
         }
         SocialExpansionBridgeSavedData.PairState ps = data.getOrCreatePair(playerUuid, villagerUuid);
+        boolean changed = !ps.knownContact || ps.deceasedObserved;
         ps.knownContact = true;
         ps.deceasedObserved = false;
 
@@ -177,6 +189,7 @@ public final class SocialExpansionEventIngest {
                 ps.lastCompletedMessageId = msgId;
                 ps.lastCompletedChannel = snap.lastCompletedChannel();
                 newExchange = true;
+                changed = true;
             }
         }
 
@@ -186,9 +199,15 @@ public final class SocialExpansionEventIngest {
             ps.lastReconciledMomentTime = snap.lastReconciliationMomentTime();
             ps.reconciledCheckinPending = true;
             newReconcile = true;
+            changed = true;
         }
-        ps.lastConflictTime = snap.lastConflictTime();
-        data.markModified();
+        if (ps.lastConflictTime != snap.lastConflictTime()) {
+            ps.lastConflictTime = snap.lastConflictTime();
+            changed = true;
+        }
+        if (changed) {
+            data.markModified();
+        }
         return new IngestOutcome(newExchange, newReconcile);
     }
 

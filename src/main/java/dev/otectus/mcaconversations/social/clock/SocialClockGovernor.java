@@ -16,7 +16,8 @@ import java.util.UUID;
  * <p>Guarantees:
  * <ul>
  *   <li>Empty-server social pause by default ({@code pauseSocialClocksWhenServerEmpty = true})</li>
- *   <li>Monotonic business-day ledger immune to backward {@code /time set} commands</li>
+ *   <li>Monotonic business-day ledger: a backward {@code /time set} never repeats a day, and the next
+ *       new world day advances it again</li>
  *   <li>Single-pass sleep catch-up emitting each crossed day boundary at most once</li>
  *   <li>Clean separation of {@link DeadlineClockPolicy#WORLD_DEADLINE} and {@link DeadlineClockPolicy#PERSONAL_GRACE}</li>
  *   <li>Zero forced chunk tickets for distant simulation LODs</li>
@@ -66,9 +67,14 @@ public final class SocialClockGovernor {
         long rawDayTime = server.overworld().getDayTime();
         long rawGameTime = server.overworld().getGameTime();
         List<ServerPlayer> players = server.getPlayerList().getPlayers();
-        List<UUID> playerIds = new ArrayList<>(players.size());
-        for (ServerPlayer player : players) {
-            playerIds.add(player.getUUID());
+        List<UUID> playerIds;
+        if (players.isEmpty()) {
+            playerIds = List.of();
+        } else {
+            playerIds = new ArrayList<>(players.size());
+            for (ServerPlayer player : players) {
+                playerIds.add(player.getUUID());
+            }
         }
         return advancePure(
                 data,
@@ -114,7 +120,7 @@ public final class SocialClockGovernor {
             // Keep world clock anchors current so when a player returns, idle empty-server days do not
             // erupt as a catch-up flood. Never advance monotonicBusinessDay while paused.
             data.setLastObservedDayTime(rawDayTime);
-            data.setHighestSeenRawDay(rawDay);
+            data.advanceCalendar(rawDay);
             data.setLastProcessedGameTime(rawGameTime);
             return new TickAdvance(true, data.monotonicBusinessDay(), List.of(), backwardTimeSet, false);
         }
@@ -128,8 +134,9 @@ public final class SocialClockGovernor {
                 && (rawDayTime - data.lastObservedDayTime()) > SLEEP_JUMP_THRESHOLD_TICKS;
 
         List<Long> crossed = new ArrayList<>();
-        if (rawDay > data.highestSeenRawDay()) {
-            long deltaDays = Math.min(MAX_CATCHUP_DAYS_PER_TICK, rawDay - data.highestSeenRawDay());
+        long calendarDays = data.advanceCalendar(rawDay);
+        if (calendarDays > 0L) {
+            long deltaDays = Math.min(MAX_CATCHUP_DAYS_PER_TICK, calendarDays);
             if (deltaDays > 1L) {
                 sleepJump = true;
             }
@@ -140,7 +147,6 @@ public final class SocialClockGovernor {
                     crossed.add(assigned);
                 }
             }
-            data.setHighestSeenRawDay(rawDay);
         }
 
         data.setLastObservedDayTime(rawDayTime);

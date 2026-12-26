@@ -50,7 +50,8 @@ one you have trimmed by hand) picks up the new default.
 | `showSpeakerPortrait` | `true` | Show the speaking villager's portrait in the dialogue card header where the style supports it. The `MINIMAL` style intentionally omits the portrait; `RESPONSIVE` shows it when this is enabled and space allows; `MCA_ORIGINAL` follows MCA's own behavior |
 | `questionRevealMode` | `OFF` | How the villager's line appears: `OFF` shows it at once; `FAST` reveals it over a few ticks (ignored when `motionMode` is `OFF` and in `MCA_ORIGINAL` mode). Any input completes the reveal instantly |
 | `deliveredHistoryEntries` | `64` | How many delivered lines and sent responses the card's history drawer keeps in memory. The drawer is collapsed by default, holds only what this client actually received, is cleared on disconnect and world change, and is never written to disk or exported. `0` disables the drawer |
-| `overrideTownsteadDialogueGui` | `true` | *(2.0.1+, UI selector `Dialogue menu` in `2.0.3+`)* Single client source of truth for **Dialogue menu**: `true` = **MCA: Conversations** (overrides Townstead's RPG dialogue screen cleanly at the presentation layer without touching `townstead-client.toml`), `false` = **Townstead RPG** (yields ordinary villager dialogue — both MCA Talk and Townstead's Talk key `R` — to Townstead's `RpgDialogueScreen` whenever Townstead is installed, supported, and its `[dialogue] useRpgDialogue` is `true`; otherwise falls back safely with a clear localized reason while keeping `false` saved). Also configurable via Presentation settings (`P`), NeoForge/Forge Mod Config (`ConversationsClientSettingsScreen`), and `/conversations client settings|menu`. Townstead `CostumeTalk` and special interactions run unmodified in either mode |
+| `overrideTownsteadDialogueGui` | `true` | *(2.0.1+, UI selector `Dialogue menu` in `2.0.3+`)* Single client source of truth for **Dialogue menu**: `true` = **MCA: Conversations** (overrides Townstead's RPG dialogue screen cleanly at the presentation layer without touching `townstead-client.toml`), `false` = **Townstead RPG** (yields ordinary villager dialogue — both MCA Talk and Townstead's Talk key `R` — to Townstead's `RpgDialogueScreen` whenever Townstead is installed, supported, and its `[dialogue] useRpgDialogue` is `true`; otherwise falls back safely with a clear localized reason while keeping `false` saved). Also configurable via Conversation Settings (`F9`), Presentation settings (`P`), NeoForge/Forge Mod Config (`ConversationsClientSettingsScreen`), and `/conversations client settings|menu`. Townstead `CostumeTalk` and special interactions run unmodified in either mode |
+| `showNativeSettingsButton` | `true` | *(2.1.4+)* Shows a small, collision-avoiding **Settings** button on native MCA villager interaction screens when the effective style is `MCA_ORIGINAL` (including when forced by `numberedResponses = false`), opening an in-place presentation drawer without replacing native MCA dialogue rendering or hiding the HUD. Regardless of this toggle, `F9` (`Conversation Settings`), `P` on `InteractScreen`, Mod Config, and `/conversations client settings|style` remain available |
 
 #### The two card utilities
 
@@ -91,7 +92,9 @@ motionMode = "OFF"
 
 #### Interaction between `numberedResponses` and `dialogueMenuStyle`
 
-When `numberedResponses = false`, the effective dialogue style is always `MCA_ORIGINAL`, even if `dialogueMenuStyle` is set to `RESPONSIVE` or `MINIMAL`. This preserves compatibility for users who explicitly disabled numbered responses in 1.5.1 to restore MCA's native interface.
+When `numberedResponses = false`, the effective dialogue style is always `MCA_ORIGINAL`, even if `dialogueMenuStyle` is set to `CINEMATIC`, `RESPONSIVE`, or `MINIMAL`. This preserves compatibility for users who explicitly disabled numbered responses in 1.5.1 to restore MCA's native interface.
+
+Since **2.1.4**, explicitly selecting a custom style (`CINEMATIC`, `RESPONSIVE`, or `MINIMAL`) in Conversation Settings (`F9`), the `P` drawer (including on `MCA_ORIGINAL`), Mod Config, **Restore Cinematic**, or `/conversations client style <style|restore>` automatically re-enables `numberedResponses = true` so your chosen style takes effect immediately without editing `mcaconversations-client.toml`. Selecting `MCA_ORIGINAL` sets `dialogueMenuStyle = "MCA_ORIGINAL"` directly without forcing a permanent legacy override.
 
 #### Ignored settings by style
 
@@ -171,7 +174,8 @@ decides, and turning either off tells the server, which then stops sending it to
 | `[signals] highContrast` | `false` | The white, heavy-outlined bubble frame |
 | `[signals] mutedCategories` | `[]` | Categories never drawn on this client: `warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general` |
 | `[signals] spokenLineBubbles` | `true` | Displays ALL MCA villager messages (MCA: Conversations, MCA Reborn, Townstead, and other add-ons) as overhead speech bubbles instead of chat, while keeping interactive Chat Mode options, player chat, and system notices in chat; dialogue GUI lines stay on screen without duplicating to chat. Bubble lines wrap up to eight rows, scale duration gently for long replies, adapt dark-chat colors for parchment contrast, and are never narrated or re-spoken |
-| `[signals] spokenLineTicks` | `120` | Base duration a spoken-line bubble stays (40–400 client ticks); longer messages extend slightly automatically, and fade out over the last 10 ticks under `FULL` and `REDUCED` motion |
+| `[signals] spokenLineTicks` | `240` | Base duration a spoken-line bubble stays (40–1200 client ticks); messages over 40 characters automatically extend up to +360 ticks (+18s), and fade out over the last 20 ticks under `FULL` and `REDUCED` motion |
+| `[signals] bubbleAvoidCeiling` | `true` | Automatically detects when overhead blocks or overhangs obscure a villager's speech or attention bubble and shifts the bubble off to the villager's clearest side for readability indoors and under low roofs |
 
 ## `[emotions]` (client) — 2.0.1
 

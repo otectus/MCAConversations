@@ -418,4 +418,56 @@ class CinematicMenuModelTest {
         assertFalse(CinematicMenuModel.isChoreButtonFor("gui.button.harvesting", ""));
         assertFalse(CinematicMenuModel.isChoreButtonFor(null, "harvest"));
     }
+
+    @Test
+    void activeActivityScopesToHostShowsProgressAndStopAndResolvesAdapterTitle() {
+        dev.otectus.mcaconversations.social.heartstead.HeartsteadActivityAdapters.register();
+        UUID hostVillager = UUID.randomUUID();
+        UUID otherVillager = UUID.randomUUID();
+        UUID sessionId = UUID.randomUUID();
+        var hud = new dev.otectus.mcaconversations.network.SocialActivityHudS2CPacket(
+                sessionId,
+                "mcaconversations:heartstead_dine_out",
+                "active|" + hostVillager,
+                1,
+                3);
+
+        CinematicMenuModel.Snapshot otherSnap = CinematicMenuModel.build(new CinematicMenuModel.Input(
+                otherVillager, Component.literal("Bram"), "main", "", List.of(), null, null, Set.of(),
+                "", "", List.of(), List.of(), List.of(), List.of(), null, null, hud, false, false, null));
+        assertTrue(otherSnap.optionsFor(CinematicMenuModel.CAT_ACTIVITIES).isEmpty(),
+                "another villager's Cinematic menu must not list the active session's choices");
+
+        CinematicMenuModel.Snapshot hostSnap = CinematicMenuModel.build(new CinematicMenuModel.Input(
+                hostVillager, Component.literal("Ada"), "main", "", List.of(), null, null, Set.of(),
+                "", "", List.of(), List.of(), List.of(), List.of(), null, null, hud, false, false, null));
+        List<CinematicMenuModel.OptionEntry> opts = hostSnap.optionsFor(CinematicMenuModel.CAT_ACTIVITIES);
+        assertFalse(opts.isEmpty());
+        CinematicMenuModel.OptionEntry current = opts.get(0);
+        assertEquals("act:current", current.id());
+        assertTrue(current.badgeText().endsWith(" 2/3"), "expected step progress in badge, got: " + current.badgeText());
+        if (current.label().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc) {
+            assertEquals("activity.mcaconversations.heartstead.dine_out", tc.getKey());
+        }
+        assertTrue(opts.stream().anyMatch(o -> "act:stop:1".equals(o.id()) && hud.sessionId().equals(o.invitationId())),
+                "active Cinematic activity must include a Stop option");
+
+        // MobCompat proxy entity UUID + canonical body UUID matching for invitations and sessions
+        UUID proxyId = UUID.randomUUID();
+        UUID inviteId = UUID.randomUUID();
+        var sync = new dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket(
+                0, 0, 0, 0, 0, 0, 5L,
+                List.of(),
+                List.of(new dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket.InviteEntry(
+                        inviteId, hostVillager, "dinner", "accepted", "Oakhold", 1L, 5L, false, "")),
+                List.of());
+        CinematicMenuModel.Snapshot proxySnap = CinematicMenuModel.build(new CinematicMenuModel.Input(
+                proxyId, hostVillager, Component.literal("Ada"), "main", "", List.of(), null, null, Set.of(),
+                "", "", List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), null,
+                null, sync, null, false, false, null, false, false, null, false, null,
+                dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.IDLE));
+        assertTrue(proxySnap.optionsFor(CinematicMenuModel.CAT_ACTIVITIES).stream()
+                .anyMatch(o -> ("act:invite:begin:" + inviteId).equals(o.id())),
+                "MobCompat canonical speaker UUID must match accepted invitation issuer");
+    }
 }

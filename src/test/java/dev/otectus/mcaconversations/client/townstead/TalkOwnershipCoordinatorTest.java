@@ -178,10 +178,166 @@ class TalkOwnershipCoordinatorTest {
                 null, null, null, false, false, null, false, false, null, false, null,
                 TalkOwnershipCoordinator.TalkUiState.RETRY));
         List<CinematicMenuModel.OptionEntry> retryOpts = retrySnap.optionsFor(CinematicMenuModel.CAT_CONVERSATIONS);
-        assertEquals(1, retryOpts.size());
-        assertTrue(retryOpts.get(0).enabled(), "Retry row must be explicitly clickable");
-        assertEquals(CinematicMenuModel.ActionKind.START_TALK, retryOpts.get(0).actionKind());
-        assertEquals(1, retryOpts.get(0).shortcutNumber());
+        assertEquals(2, retryOpts.size());
+        assertTrue(retryOpts.get(0).informational(), "Retry must say why it is offered");
+        assertEquals(0, retryOpts.get(0).shortcutNumber());
+        assertTrue(retryOpts.get(1).enabled(), "Retry row must be explicitly clickable");
+        assertEquals(CinematicMenuModel.ActionKind.START_TALK, retryOpts.get(1).actionKind());
+        assertEquals(1, retryOpts.get(1).shortcutNumber());
+    }
+
+    /** MCA's "I'm busy" and "go away" are answers. The reported bug drew them as a failed request. */
+    @Test
+    void aLineWithoutAQuestionIsAnAnswerAndNeverARetry() {
+        Object host = new Object();
+        var ctx = ownHost(host);
+        send();
+        TalkOwnershipCoordinator.noteLineSpoken(host);
+        assertEquals(TalkOwnershipCoordinator.TalkState.AWAITING_RESPONSE, ctx.talkState());
+        assertFalse(TalkOwnershipCoordinator.settleWithoutQuestion(ctx), "a question may still be behind the line");
+
+        TalkOwnershipCoordinator.setTickForTest(100L + TalkOwnershipCoordinator.SPOKEN_SETTLE_TICKS);
+        assertTrue(TalkOwnershipCoordinator.settleWithoutQuestion(ctx));
+        assertEquals(TalkOwnershipCoordinator.TalkState.SPOKEN, ctx.talkState());
+        assertEquals(TalkOwnershipCoordinator.TalkUiState.SPOKEN, ctx.talkUiState(true, false));
+
+        TalkOwnershipCoordinator.setTickForTest(100L + 10L * TalkOwnershipCoordinator.TALK_RESPONSE_TIMEOUT_TICKS);
+        assertFalse(TalkOwnershipCoordinator.settleWithoutQuestion(ctx), "it stays answered");
+        assertEquals(TalkOwnershipCoordinator.TalkUiState.SPOKEN, ctx.talkUiState(true, false));
+
+        List<CinematicMenuModel.OptionEntry> rows = rows(TalkOwnershipCoordinator.TalkUiState.SPOKEN);
+        assertEquals(List.of(CinematicMenuModel.ActionKind.START_TALK, CinematicMenuModel.ActionKind.LAPSE_CLOSE),
+                rows.stream().map(CinematicMenuModel.OptionEntry::actionKind).toList());
+        assertTrue(rows.get(0).label().getString().contains("talk_again"), rows.get(0).label().getString());
+    }
+
+    @Test
+    void aLineFollowedByItsQuestionIsAnOpenConversation() {
+        Object host = new Object();
+        var ctx = ownHost(host);
+        send();
+        TalkOwnershipCoordinator.noteLineSpoken(host);
+        TalkOwnershipCoordinator.noteDialogueActive(host, UUID.randomUUID());
+        TalkOwnershipCoordinator.setTickForTest(1000L);
+        assertFalse(TalkOwnershipCoordinator.settleWithoutQuestion(ctx));
+        assertEquals(TalkOwnershipCoordinator.TalkState.ACTIVE, ctx.talkState());
+        assertEquals(1, ctx.initSentCount());
+    }
+
+    @Test
+    void aLateAnswerEndsTheRetryWhateverCameBefore() {
+        for (var failure : List.of(TalkOwnershipCoordinator.TalkState.TIMED_OUT,
+                TalkOwnershipCoordinator.TalkState.FAILED_PRE_SEND, TalkOwnershipCoordinator.TalkState.SPOKEN)) {
+            Object host = new Object();
+            var ctx = ownHost(host);
+            send();
+            TalkOwnershipCoordinator.noteLineSpoken(host);
+            switch (failure) {
+                case FAILED_PRE_SEND -> TalkOwnershipCoordinator.failForTest(ctx,
+                        TalkOwnershipCoordinator.PreSendFailure.PRESS_INTERCEPTED);
+                case SPOKEN -> {
+                    TalkOwnershipCoordinator.setTickForTest(100L + TalkOwnershipCoordinator.SPOKEN_SETTLE_TICKS);
+                    assertTrue(TalkOwnershipCoordinator.settleWithoutQuestion(ctx));
+                }
+                default -> {
+                    ctx = ownHost(host);
+                    send();
+                    TalkOwnershipCoordinator.setTickForTest(100L);
+                    assertFalse(TalkOwnershipCoordinator.settleWithoutQuestion(ctx));
+                    TalkOwnershipCoordinator.noteDialogueActive(new Object(), null);
+                }
+            }
+            if (failure == TalkOwnershipCoordinator.TalkState.TIMED_OUT) {
+                // The request is noticed on the host's next look; from there the wait is bounded.
+                TalkOwnershipCoordinator.pickUpSentForTest(ctx);
+                TalkOwnershipCoordinator.setTickForTest(100L + TalkOwnershipCoordinator.TALK_RESPONSE_TIMEOUT_TICKS);
+                assertTrue(TalkOwnershipCoordinator.settleWithoutQuestion(ctx));
+            }
+            assertEquals(failure, ctx.talkState());
+            TalkOwnershipCoordinator.noteDialogueActive(host, null);
+            assertEquals(TalkOwnershipCoordinator.TalkState.ACTIVE, ctx.talkState(), "after " + failure);
+            assertEquals(TalkOwnershipCoordinator.TalkUiState.IDLE, ctx.talkUiState(true, false));
+            assertEquals(TalkOwnershipCoordinator.PreSendFailure.NONE, ctx.preSendFailure());
+        }
+    }
+
+    @Test
+    void anAnswerForAnotherWindowDoesNotTouchThisOne() {
+        Object host = new Object();
+        var ctx = ownHost(host);
+        send();
+        TalkOwnershipCoordinator.pickUpSentForTest(ctx);
+        TalkOwnershipCoordinator.noteDialogueActive(new Object(), UUID.randomUUID());
+        TalkOwnershipCoordinator.noteLineSpoken(new Object());
+        assertEquals(TalkOwnershipCoordinator.TalkState.AWAITING_RESPONSE, ctx.talkState());
+        TalkOwnershipCoordinator.setTickForTest(100L + TalkOwnershipCoordinator.TALK_RESPONSE_TIMEOUT_TICKS);
+        assertTrue(TalkOwnershipCoordinator.settleWithoutQuestion(ctx));
+        assertEquals(TalkOwnershipCoordinator.TalkState.TIMED_OUT, ctx.talkState());
+    }
+
+    /** A press that raised no error is not a request. Only MCA handing its message to the network is. */
+    @Test
+    void aPressThatSendsNothingIsNotWaitedFor() {
+        var button = TalkOwnershipCoordinator.TalkDispatchPlan.MCA_BUTTON_WITH_SCOPED_OVERRIDE;
+        assertTrue(TalkOwnershipCoordinator.pressWasIntercepted(button, true, 0));
+        assertFalse(TalkOwnershipCoordinator.pressWasIntercepted(button, true, 1));
+        assertFalse(TalkOwnershipCoordinator.pressWasIntercepted(button, false, 0),
+                "without the hook the count proves nothing");
+        assertFalse(TalkOwnershipCoordinator.pressWasIntercepted(
+                TalkOwnershipCoordinator.TalkDispatchPlan.NATIVE_TOWNSTEAD_BUTTON, true, 0),
+                "Townstead opens its own screen instead");
+
+        Object host = new Object();
+        var ctx = ownHost(host);
+        TalkOwnershipCoordinator.failForTest(ctx, TalkOwnershipCoordinator.PreSendFailure.PRESS_INTERCEPTED);
+        assertEquals(TalkOwnershipCoordinator.TalkUiState.NOT_SENT, ctx.talkUiState(true, false));
+        TalkOwnershipCoordinator.failForTest(ctx, TalkOwnershipCoordinator.PreSendFailure.NO_BUTTON);
+        assertEquals(TalkOwnershipCoordinator.TalkUiState.NO_TALK_BUTTON, ctx.talkUiState(true, false));
+        assertEquals(0, ctx.initSentCount());
+    }
+
+    @Test
+    void autoTalkWaitsForItsButtonButNotForever() {
+        assertTrue(TalkOwnershipCoordinator.shouldAutoTalkNow(true, 0L));
+        assertFalse(TalkOwnershipCoordinator.shouldAutoTalkNow(false, 0L));
+        assertFalse(TalkOwnershipCoordinator.shouldAutoTalkNow(false,
+                TalkOwnershipCoordinator.BUTTON_READY_TIMEOUT_TICKS - 1L));
+        assertTrue(TalkOwnershipCoordinator.shouldAutoTalkNow(false,
+                TalkOwnershipCoordinator.BUTTON_READY_TIMEOUT_TICKS));
+    }
+
+    /** Every waiting state says what happened, and the failures are told apart. */
+    @Test
+    void eachStateHasItsOwnWords() {
+        java.util.Set<String> notices = new java.util.HashSet<>();
+        for (var state : List.of(TalkOwnershipCoordinator.TalkUiState.RETRY,
+                TalkOwnershipCoordinator.TalkUiState.NOT_SENT, TalkOwnershipCoordinator.TalkUiState.NO_TALK_BUTTON)) {
+            List<CinematicMenuModel.OptionEntry> rows = rows(state);
+            assertEquals(2, rows.size(), state.name());
+            assertTrue(rows.get(0).informational(), state.name());
+            assertTrue(notices.add(rows.get(0).id()), state.name());
+            assertEquals(CinematicMenuModel.ActionKind.START_TALK, rows.get(1).actionKind(), state.name());
+        }
+    }
+
+    private static TalkOwnershipCoordinator.HostContext ownHost(Object host) {
+        return TalkOwnershipCoordinator.createForTest(host, new Object(), OVERWORLD, UUID.randomUUID(), 7,
+                false, false, DialogueMenuResolver.Choice.CONVERSATIONS, 100L);
+    }
+
+    /** What MCA's network does when Talk is pressed. */
+    private static void send() {
+        final class InteractionDialogueInitMessage {
+        }
+        dev.otectus.mcaconversations.conversation.TalkInitDispatch.onSendToServer(new InteractionDialogueInitMessage());
+    }
+
+    private static List<CinematicMenuModel.OptionEntry> rows(TalkOwnershipCoordinator.TalkUiState state) {
+        return CinematicMenuModel.build(new CinematicMenuModel.Input(
+                UUID.randomUUID(), Component.literal("Nora"), "main", "", List.of(), null, null,
+                Set.of(), "", "", List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), null,
+                null, null, null, false, false, null, false, false, null, false, null,
+                state)).optionsFor(CinematicMenuModel.CAT_CONVERSATIONS);
     }
 
     @Test

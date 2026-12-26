@@ -86,15 +86,25 @@ public final class DialogueCardSkin implements DialogueSkin {
         }
     }
 
+    private static int cachedPanelTexResGen = Integer.MIN_VALUE;
+    private static boolean cachedPanelTexPresent;
+
     private static boolean hasCustomPanelTexture() {
+        int gen = dev.otectus.mcaconversations.client.ClientUiResourceGeneration.current();
+        if (cachedPanelTexResGen == gen) {
+            return cachedPanelTexPresent;
+        }
+        boolean present = false;
         try {
             Minecraft mc = Minecraft.getInstance();
-            return mc != null && mc.getResourceManager() != null
+            present = mc != null && mc.getResourceManager() != null
                     && STONEBORN_PANEL_TEXTURE != null
                     && mc.getResourceManager().getResource(STONEBORN_PANEL_TEXTURE).isPresent();
         } catch (Throwable ignored) {
-            return false;
         }
+        cachedPanelTexResGen = gen;
+        cachedPanelTexPresent = present;
+        return present;
     }
 
     /**

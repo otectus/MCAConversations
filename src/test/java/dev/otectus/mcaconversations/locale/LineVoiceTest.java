@@ -159,4 +159,40 @@ class LineVoiceTest {
         }
         assertFalse(widest > LineVoice.MAX_MASKED_POOL, "shipped pools must fit the mask");
     }
+
+    @Test
+    void repeatedPassesDoNotLockIntoAFixedCycle() {
+        // Without a per-pass counter, a 3-variant pool locked into a repeating cycle after pass 1.
+        List<Integer> said = walk(3, 18, 123456789L);
+        Set<List<Integer>> distinctPasses = new HashSet<>();
+        for (int p = 0; p < 6; p++) {
+            List<Integer> pass = said.subList(p * 3, (p + 1) * 3);
+            assertEquals(3, new HashSet<>(pass).size(), "each pass must visit all 3 variants: " + pass);
+            distinctPasses.add(List.copyOf(pass));
+        }
+        assertTrue(distinctPasses.size() >= 2,
+                "repeated passes should vary their permutation instead of locking into one cycle: " + said);
+    }
+
+    @Test
+    void consecutiveSpeakersPreferDistinctVariantsForTheSameRecipientPool() {
+        for (int pool = 2; pool <= LineVoice.MAX_MASKED_POOL; pool++) {
+            int recent = 0;
+            for (int npc = 0; npc < 30; npc++) {
+                long npcSeed = 7001L + npc * 97L + pool;
+                int chosen = LineVoice.chooseVariant(pool, 0, npcSeed, recent);
+                assertTrue(chosen >= 1 && chosen <= pool);
+                if (recent != 0) {
+                    assertNotEquals(recent, chosen,
+                            "fresh NPC speaking from pool " + pool + " must avoid the variant just heard (" + recent + ")");
+                }
+                recent = chosen;
+            }
+        }
+        // When only one unused variant remains in a speaker's pass and it happens to match recent,
+        // fallback cleanly picks that sole remaining variant rather than failing or skipping exhaustion.
+        int onlyVariant2Left = LineVoice.pack(0b101, 3, 0);
+        assertEquals(2, LineVoice.chooseVariant(3, onlyVariant2Left, 999L, 2),
+                "sole remaining variant in speaker's pass must still be allowed as fallback");
+    }
 }

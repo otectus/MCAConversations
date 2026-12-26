@@ -361,8 +361,10 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         screenShown = false;
         handleSessionId = null;
         handleVillagerId = null;
+        lapseLoggedFor = -1L;
         CLOSED.clear();
         connection = null;
+        dev.otectus.mcaconversations.conversation.TalkInitDispatch.reset();
         dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clear();
         dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.clearAll();
         dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.clearSessionState();
@@ -389,6 +391,7 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
             screenShown = false;
             handleSessionId = null;
             handleVillagerId = null;
+            lapseLoggedFor = -1L;
             // Handles are minted per server lifetime, so a new connection's cannot collide with the
             // old one's and there is nothing left to recognise.
             CLOSED.clear();
