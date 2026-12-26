@@ -126,7 +126,8 @@ public final class ChatDelivery {
         dev.otectus.mcaconversations.conversation.LineContext context =
                 dev.otectus.mcaconversations.conversation.LineContext.capture(villager, player, classified, intent);
         ChatModeScheduler.scheduleOrdered(player.getUUID(), now + delay,
-                () -> deliver(villager, player, rendered, spoken, publicReplies, radius, feedback, lineIndex, context));
+                () -> deliver(villager, player, rendered, spoken, publicReplies, radius, feedback, lineIndex, context),
+                intent == null ? null : intent::fireDropped);
     }
 
     /**
@@ -170,27 +171,78 @@ public final class ChatDelivery {
      * Bystanders are gated by the same policy one at a time, and a bystander who has walked off only
      * misses the overheard copy; the speaker's own delivery is what the result reports.
      */
+    /**
+     * Evaluates delivery-time revalidation gates BEFORE any visible line emission or feedback consumption.
+     * If any gate fails, {@code intent.fireDropped()} runs immediately and {@code false} is returned
+     * so late, expired, replaced, or newly-suppressed queue entries never visibly speak.
+     */
+    static boolean evaluateDeliveryAdmission(
+            boolean engagementOk,
+            boolean interactionGenericOk,
+            dev.otectus.mcaconversations.conversation.DeliveryIntent intent) {
+        if (!engagementOk || !interactionGenericOk) {
+            if (intent != null) {
+                intent.fireDropped();
+            }
+            return false;
+        }
+        if (intent != null && !intent.canDeliverNow()) {
+            intent.fireDropped();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Schedules a line through {@link ChatModeScheduler#scheduleOrdered} using the exact same
+     * pre-emission {@link #evaluateDeliveryAdmission} and {@link dev.otectus.mcaconversations.conversation.DeliveryIntent}
+     * settlement contract as {@link #deliver}, writing to {@code recipientSink} only when admitted.
+     */
+    public static void scheduleValidatedDelivery(
+            java.util.UUID recipientId,
+            long deliverAtTick,
+            Component rendered,
+            java.util.function.BooleanSupplier environmentOk,
+            dev.otectus.mcaconversations.conversation.DeliveryIntent intent,
+            java.util.function.Consumer<Component> recipientSink) {
+        ChatModeScheduler.scheduleOrdered(recipientId, deliverAtTick, () -> {
+            boolean envAllowed = environmentOk == null || environmentOk.getAsBoolean();
+            if (!evaluateDeliveryAdmission(envAllowed, true, intent)) {
+                return;
+            }
+            if (recipientSink != null) {
+                recipientSink.accept(rendered);
+            }
+            if (intent != null) {
+                intent.fireDelivered();
+            }
+        }, intent == null ? null : intent::fireDropped);
+    }
+
     private static boolean deliver(Entity villager, ServerPlayer speaker, Component rendered, Component spoken,
                                    boolean publicReplies, double radius, ChatModeSession.Scope feedback,
                                    int lineIndex, dev.otectus.mcaconversations.conversation.LineContext context) {
+        dev.otectus.mcaconversations.conversation.DeliveryIntent intent =
+                context == null ? null : context.intent();
         EngagementPolicy.Verdict verdict = EngagementPolicy.evaluate(speaker, villager, radius * radius);
         if (!verdict.ok()) {
             // Routine: players walk away mid-sentence. Never a warning.
             McaConversations.LOGGER.debug("chat-mode reply dropped before delivery: {}", verdict);
-            if (context != null && context.intent() != null) {
-                context.intent().fireDropped();
-            }
+            evaluateDeliveryAdmission(false, true, intent);
             return false;
         }
         // Re-read at delivery: a villager that became Townstead's (a Persona registered, a story was
         // offered, a form changed) since this line was scheduled is not spoken for. Nothing is
         // delivered, so no receipt, novelty or follow-up is paid either.
-        if (!dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(speaker, villager,
-                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.AMBIENT)) {
+        boolean genericOk = dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(speaker, villager,
+                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.AMBIENT);
+        if (!genericOk) {
             McaConversations.LOGGER.debug("chat-mode reply dropped before delivery: interaction now native");
-            if (context != null && context.intent() != null) {
-                context.intent().fireDropped();
-            }
+            evaluateDeliveryAdmission(true, false, intent);
+            return false;
+        }
+        if (!evaluateDeliveryAdmission(true, true, intent)) {
+            McaConversations.LOGGER.debug("chat-mode reply dropped before delivery: delivery gate refused");
             return false;
         }
         boolean lastLine = feedback != null && lineIndex == feedback.linesScheduled;

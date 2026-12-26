@@ -32,10 +32,12 @@ public final class EmotionEngine {
             return new EmotionalStateView(new UUID(0L, 0L), EmotionalState.CONTENTMENT.key(),
                     0.2F, Map.of(EmotionalState.CONTENTMENT.key(), 0.2F), "", 0L, false, false);
         }
-        long gameTime = WorldClock.gameTime(server != null ? server : villager.getServer());
-        long gameDay = WorldClock.dayOf(gameTime);
+        MinecraftServer resolvedServer = server != null ? server : villager.getServer();
+        long gameTime = WorldClock.gameTime(resolvedServer);
+        long gameDay = WorldClock.gameDay(resolvedServer);
         boolean panicking = McaCompat.isPanicking(villager);
         boolean grieving = McaCompat.isGrieving(villager);
+        boolean injured = villager instanceof LivingEntity living && living.getHealth() < living.getMaxHealth() * 0.5F;
 
         EmotionRecord stored = server == null ? null
                 : EmotionSavedData.get(server).peek(villager.getUUID()).orElse(null);
@@ -43,25 +45,15 @@ public final class EmotionEngine {
         if (stored != null) {
             active.putAll(stored.evaluateAt(gameTime));
         }
-        String primaryCause = stored == null ? "" : stored.dominantCauseKeyAt(gameTime);
 
         if (panicking) {
             active.merge(EmotionalState.FEAR, 0.90F, Math::max);
-            if (primaryCause.isEmpty()) {
-                primaryCause = "mca:panic";
-            }
         }
         if (grieving) {
             active.merge(EmotionalState.GRIEF, 0.85F, Math::max);
-            if (primaryCause.isEmpty()) {
-                primaryCause = "mca:grief";
-            }
         }
-        if (villager instanceof LivingEntity living && living.getHealth() < living.getMaxHealth() * 0.5F) {
+        if (injured) {
             active.merge(EmotionalState.CONCERN, 0.55F, Math::max);
-            if (primaryCause.isEmpty()) {
-                primaryCause = "minecraft:injured";
-            }
         }
 
         EmotionalState dominant = EmotionalState.CONTENTMENT;
@@ -75,6 +67,16 @@ public final class EmotionEngine {
                     topIntensity = best;
                 }
             }
+        }
+
+        // Derive primaryCause from whichever emotional state actually won dominance.
+        String primaryCause = stored == null ? "" : stored.causeKeyFor(dominant, gameTime);
+        if (dominant == EmotionalState.FEAR && panicking && (primaryCause.isEmpty() || topIntensity >= 0.90F)) {
+            primaryCause = "mca:panic";
+        } else if (dominant == EmotionalState.GRIEF && grieving && (primaryCause.isEmpty() || topIntensity >= 0.85F)) {
+            primaryCause = "mca:grief";
+        } else if (dominant == EmotionalState.CONCERN && injured && primaryCause.isEmpty()) {
+            primaryCause = "minecraft:injured";
         }
 
         Map<String, Float> byKey = new LinkedHashMap<>();
@@ -112,7 +114,7 @@ public final class EmotionEngine {
             return evaluate(server, loaded);
         }
         long gameTime = WorldClock.gameTime(server);
-        long gameDay = WorldClock.dayOf(gameTime);
+        long gameDay = WorldClock.gameDay(server);
         EmotionRecord stored = EmotionSavedData.get(server).peek(villagerId).orElse(null);
         if (stored == null) {
             return new EmotionalStateView(villagerId, EmotionalState.CONTENTMENT.key(), 0.2F,

@@ -132,7 +132,7 @@ public final class AttentionService {
         }
         wasEnabled = true;
         long now = server.overworld().getGameTime();
-        long today = server.overworld().getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
         try (ContentOperation ignored = ContentOperation.open()) {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 Viewer viewer = viewer(player.getUUID());
@@ -152,11 +152,13 @@ public final class AttentionService {
                     refresh(player, viewer, now);
                 }
             }
-            NoveltyLedgerSavedData data = NoveltyLedgerSavedData.get(server);
-            for (int i = 0; i < MAX_PAIRS_PER_TICK && !QUEUE.isEmpty(); i++) {
-                Pair pair = QUEUE.pollFirst();
-                QUEUED.remove(pair);
-                evaluate(server, data, pair, today, now);
+            if (!QUEUE.isEmpty()) {
+                NoveltyLedgerSavedData data = NoveltyLedgerSavedData.get(server);
+                for (int i = 0; i < MAX_PAIRS_PER_TICK && !QUEUE.isEmpty(); i++) {
+                    Pair pair = QUEUE.pollFirst();
+                    QUEUED.remove(pair);
+                    evaluate(server, data, pair, today, now);
+                }
             }
             flush(server);
         } catch (Throwable t) {
@@ -245,6 +247,11 @@ public final class AttentionService {
                 : Optional.of(new AttentionSelector.Shown(current.candidate().source(), current.candidate().revision(),
                 current.rule().category().rankClass(), current.since()));
         Optional<AttentionSelector.Ranked> chosen = AttentionSelector.choose(ranked, shown, now);
+        if (McaConversationsConfig.attentionDebug() && !candidates.isEmpty()) {
+            McaConversations.LOGGER.info("Attention: villager={} player={} candidates={} eligible={} chosen={}",
+                    villager.getUUID(), player.getUUID(), candidates.size(), ranked.size(),
+                    chosen.map(pick -> pick.candidate().provider() + "/" + pick.shown()).orElse("none"));
+        }
         if (chosen.isEmpty()) {
             remove(viewer, villager.getUUID(), sendToClient);
             return;
@@ -450,7 +457,7 @@ public final class AttentionService {
         }
         Entity villager = receipt.speaker();
         UUID player = receipt.recipient().getUUID();
-        long today = server.overworld().getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
         boolean changed = false;
         Optional<EpisodeRecord> episode = receipt.context().episode()
                 .flatMap(id -> History.of(villager).flatMap(history -> history.episode(id)));
@@ -614,7 +621,7 @@ public final class AttentionService {
         if (viewer(player.getUUID()) == null) {
             return;
         }
-        long today = server.overworld().getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
         evaluate(server, NoveltyLedgerSavedData.get(server), new Pair(player.getUUID(), villager.getUUID()), today, now);
     }
 
@@ -645,7 +652,7 @@ public final class AttentionService {
         }
         try (ContentOperation ignored = ContentOperation.open()) {
             long now = server.overworld().getGameTime();
-            long today = server.overworld().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
             evaluate(server, NoveltyLedgerSavedData.get(server), pair, today, now);
             Offer after = currentOffer(player.getUUID(), villager.getUUID()).orElse(null);
             if (after == null || !after.candidate().source().equals(before.candidate().source())) {
@@ -825,7 +832,7 @@ public final class AttentionService {
             return lines;
         }
         long now = server.overworld().getGameTime();
-        long today = server.overworld().getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
         try (ContentOperation ignored = ContentOperation.open()) {
             ConversationAvailabilityProbe.Reason reason = ConversationAvailabilityProbe.pair(villager, player,
                     McaConversationsConfig.attentionInterestDistance());

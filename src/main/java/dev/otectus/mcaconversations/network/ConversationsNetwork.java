@@ -342,13 +342,17 @@ public final class ConversationsNetwork {
     }
 
     private static void handleRouteQuery(InteractionRouteQueryC2S payload, IPayloadContext context) {
-        context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer sender && payload.dimension() != null
-                    && payload.runtimeId() >= 0 && payload.request() > 0) {
-                dev.otectus.mcaconversations.compat.TownsteadSpecialActions.onQuery(sender, payload.dimension(),
-                        payload.subject(), payload.runtimeId(), payload.request());
-            }
-        });
+        try {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer sender && payload.dimension() != null
+                        && payload.runtimeId() >= 0 && payload.request() > 0) {
+                    dev.otectus.mcaconversations.compat.TownsteadSpecialActions.onQuery(sender, payload.dimension(),
+                            payload.subject(), payload.runtimeId(), payload.request());
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("interaction route query handler failed; ignoring", t);
+        }
     }
 
     /** Client to server: one route query for the MCA screen that just opened. */
@@ -456,12 +460,15 @@ public final class ConversationsNetwork {
      * loses nothing the server is waiting on, because no villager is held pending an acknowledgement.
      */
     public static void sendClosed(ServerPlayer player, ConversationRef handle, CloseReason reason) {
-        if (player == null || player.hasDisconnected()) {
+        if (player == null) {
+            return;
+        }
+        dev.otectus.mcaconversations.conversation.DynamicAudienceService.onConversationClosed(
+                player, handle, reason == null ? "closed" : reason.name().toLowerCase(java.util.Locale.ROOT));
+        if (player.hasDisconnected()) {
             return;
         }
         PacketDistributor.sendToPlayer(player, new ConversationClosedS2C(handle, reason));
-        dev.otectus.mcaconversations.conversation.DynamicAudienceService.onConversationClosed(
-                player, handle, reason == null ? "closed" : reason.name().toLowerCase(java.util.Locale.ROOT));
     }
 
     /**

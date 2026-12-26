@@ -57,6 +57,12 @@ public enum HubDomain {
             return Optional.empty();
         }
         String normalized = topic.trim().toLowerCase(Locale.ROOT);
+        Optional<HubDomain> declared = dev.otectus.mcaconversations.conversation.ConversationCatalogLoader.active()
+                .topic(normalized)
+                .flatMap(dev.otectus.mcaconversations.conversation.TopicEntry::hubDomain);
+        if (declared.isPresent()) {
+            return declared;
+        }
         HubDomain builtIn = BY_TOPIC.get(normalized);
         if (builtIn != null) {
             return Optional.of(builtIn);

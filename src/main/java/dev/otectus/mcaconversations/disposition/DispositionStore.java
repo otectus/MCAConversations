@@ -83,6 +83,15 @@ public final class DispositionStore {
                                                Map<DispositionAxis, Integer> deltas,
                                                ToIntFunction<DispositionAxis> baselines, long now,
                                                int dailyCap, double gainMultiplier, double decayMultiplier) {
+        return apply(villager, player, topic, deltas, baselines, now, Math.floorDiv(now, 24_000L),
+                dailyCap, gainMultiplier, decayMultiplier);
+    }
+
+    /** Overload accepting explicit calendar {@code day} (from {@code WorldClock.gameDay}) so sleeping resets daily caps. */
+    public Map<DispositionAxis, Integer> apply(UUID villager, UUID player, String topic,
+                                               Map<DispositionAxis, Integer> deltas,
+                                               ToIntFunction<DispositionAxis> baselines, long now, long day,
+                                               int dailyCap, double gainMultiplier, double decayMultiplier) {
         if (retainedFutureTag != null) {
             return Map.of();
         }
@@ -99,7 +108,6 @@ public final class DispositionStore {
                     baselines.applyAsInt(axis), elapsed, decayMultiplier));
         }
 
-        long day = Math.floorDiv(now, 24_000L);
         int repeat = record.repeatCountToday(topic, day);
         Map<DispositionAxis, Integer> applied = new EnumMap<>(DispositionAxis.class);
         for (Map.Entry<DispositionAxis, Integer> entry : deltas.entrySet()) {

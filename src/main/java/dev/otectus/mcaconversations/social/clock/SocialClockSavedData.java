@@ -26,14 +26,21 @@ public final class SocialClockSavedData extends SavedData {
     public static final int SCHEMA_VERSION = 200;
     public static final int MAX_BOUNDARY_WINDOW = 256;
     public static final int MAX_TRACKED_PLAYERS = 2048;
+    private static final long CHECKPOINT_DIRTY_INTERVAL_TICKS = 1200L;
 
     private int schemaVersion = SCHEMA_VERSION;
     private boolean initialized;
     private long monotonicBusinessDay;
     private long lastObservedDayTime;
+    /** Raw world day the calendar was last anchored to; follows the raw day down after a rollback. */
     private long highestSeenRawDay;
+    /** Days added to the raw world day so the social calendar never runs backwards. */
+    private long calendarOffsetDays;
+    /** Unrepaid backward jump not yet committed to a new day-by-day timeline. */
+    private long pendingRollbackDays;
     private long lastProcessedGameTime;
     private long activePlayerTicks;
+    private transient long lastDirtyCheckpointGameTime = Long.MIN_VALUE;
     private final Map<UUID, Long> playerActiveDays = new LinkedHashMap<>();
     private final Map<UUID, Long> playerLastSeenBusinessDay = new LinkedHashMap<>();
     private final Set<Long> processedDayBoundaries = new LinkedHashSet<>();
@@ -74,6 +81,28 @@ public final class SocialClockSavedData extends SavedData {
         return highestSeenRawDay;
     }
 
+    public long calendarOffsetDays() {
+        return calendarOffsetDays;
+    }
+
+    /**
+     * The world day every stored date is written in: the raw day until time is set backwards, and
+     * from then on the raw day plus whatever permanent offset was locked in, so an older date never
+     * lies in the future and mid-tick reads before {@code advanceCalendar} agree with end-of-tick.
+     */
+    public long calendarDay(long rawDay) {
+        if (!initialized) {
+            return rawDay;
+        }
+        long base = highestSeenRawDay + calendarOffsetDays;
+        if (rawDay <= highestSeenRawDay) {
+            return base;
+        }
+        long delta = rawDay - highestSeenRawDay;
+        long repaid = delta == 1L ? 0L : Math.min(pendingRollbackDays, delta);
+        return base + (delta - repaid);
+    }
+
     public long lastProcessedGameTime() {
         return lastProcessedGameTime;
     }
@@ -104,34 +133,60 @@ public final class SocialClockSavedData extends SavedData {
         this.lastObservedDayTime = rawDayTime;
         this.highestSeenRawDay = rawDay;
         this.lastProcessedGameTime = rawGameTime;
+        this.lastDirtyCheckpointGameTime = rawGameTime;
         recordBoundary(this.monotonicBusinessDay);
         setDirty();
     }
 
     void setLastObservedDayTime(long rawDayTime) {
-        if (this.lastObservedDayTime != rawDayTime) {
-            this.lastObservedDayTime = rawDayTime;
-            setDirty();
-        }
+        this.lastObservedDayTime = rawDayTime;
     }
 
-    void setHighestSeenRawDay(long rawDay) {
-        if (rawDay > this.highestSeenRawDay) {
-            this.highestSeenRawDay = rawDay;
-            setDirty();
+    /**
+     * Moves the calendar to {@code rawDay} and returns how many days it advanced.
+     *
+     * <p>A backward change advances nothing and records a pending rollback, so an immediate forward
+     * restore ({@code /time set 0} then {@code /time set 100d}) pays it back without counting
+     * phantom days, while the first natural 1-day rollover commits the new timeline so future
+     * {@code /time add} multi-day jumps advance every added day.
+     */
+    long advanceCalendar(long rawDay) {
+        if (rawDay == highestSeenRawDay) {
+            return 0L;
         }
+        long delta = rawDay - highestSeenRawDay;
+        highestSeenRawDay = rawDay;
+        setDirty();
+        if (delta < 0L) {
+            calendarOffsetDays -= delta;
+            pendingRollbackDays -= delta;
+            return 0L;
+        }
+        if (delta == 1L) {
+            pendingRollbackDays = 0L;
+            return 1L;
+        }
+        long repaid = Math.min(pendingRollbackDays, delta);
+        calendarOffsetDays -= repaid;
+        pendingRollbackDays -= repaid;
+        return delta - repaid;
     }
 
     void setLastProcessedGameTime(long rawGameTime) {
         if (this.lastProcessedGameTime != rawGameTime) {
             this.lastProcessedGameTime = rawGameTime;
-            setDirty();
+            if (lastDirtyCheckpointGameTime == Long.MIN_VALUE
+                    || Math.abs(rawGameTime - lastDirtyCheckpointGameTime) >= CHECKPOINT_DIRTY_INTERVAL_TICKS) {
+                lastDirtyCheckpointGameTime = rawGameTime;
+                setDirty();
+            }
         }
     }
 
     long advanceBusinessDayOnce() {
         this.monotonicBusinessDay++;
         recordBoundary(this.monotonicBusinessDay);
+        lastDirtyCheckpointGameTime = this.lastProcessedGameTime;
         setDirty();
         return this.monotonicBusinessDay;
     }
@@ -139,7 +194,23 @@ public final class SocialClockSavedData extends SavedData {
     void addActivePlayerTicks(long deltaTicks) {
         if (deltaTicks > 0L) {
             this.activePlayerTicks += deltaTicks;
-            setDirty();
+        }
+    }
+
+    /** Forces persistence of the latest tick/day checkpoint before world save on server shutdown. */
+    public static void flushCheckpoint(MinecraftServer server) {
+        if (server == null || server.overworld() == null) {
+            return;
+        }
+        SocialClockSavedData data = server.overworld().getDataStorage().get(
+                new SavedData.Factory<>(
+                        SocialClockSavedData::new,
+                        (tag, registries) -> load(tag),
+                        null),
+                DATA_NAME);
+        if (data != null && data.isInitialized()) {
+            data.lastDirtyCheckpointGameTime = data.lastProcessedGameTime;
+            data.setDirty();
         }
     }
 
@@ -187,6 +258,8 @@ public final class SocialClockSavedData extends SavedData {
         root.putLong("business_day", monotonicBusinessDay);
         root.putLong("last_day_time", lastObservedDayTime);
         root.putLong("highest_raw_day", highestSeenRawDay);
+        root.putLong("calendar_offset_days", calendarOffsetDays);
+        root.putLong("pending_rollback_days", pendingRollbackDays);
         root.putLong("last_game_time", lastProcessedGameTime);
         root.putLong("active_player_ticks", activePlayerTicks);
 
@@ -218,6 +291,8 @@ public final class SocialClockSavedData extends SavedData {
         data.monotonicBusinessDay = Math.max(0L, root.getLong("business_day"));
         data.lastObservedDayTime = root.getLong("last_day_time");
         data.highestSeenRawDay = root.getLong("highest_raw_day");
+        data.calendarOffsetDays = Math.max(0L, root.getLong("calendar_offset_days"));
+        data.pendingRollbackDays = Math.max(0L, root.getLong("pending_rollback_days"));
         data.lastProcessedGameTime = root.getLong("last_game_time");
         data.activePlayerTicks = Math.max(0L, root.getLong("active_player_ticks"));
 

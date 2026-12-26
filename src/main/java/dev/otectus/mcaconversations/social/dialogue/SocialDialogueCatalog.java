@@ -133,6 +133,18 @@ public final class SocialDialogueCatalog {
         }
     }
 
+    public record Permissions(boolean romance, Set<String> lanternTopics) {
+        public static final Permissions NONE = new Permissions(false, Set.of());
+
+        public boolean allows(TopicEntry topic) {
+            if (topic.id().startsWith("social20_lantern_") && !lanternTopics.contains(topic.id())) return false;
+            if (romance) return true;
+            return !topic.domain().equals("romance") && !topic.id().equals("social20_romantic_courtship")
+                    && topic.nodes().values().stream().flatMap(n -> n.responses().stream()).noneMatch(r ->
+                    r.dimensionDeltas().containsKey("romantic_interest") || "romantic".equals(r.attitude()) || "flirt".equals(r.attitude()));
+        }
+    }
+
     public record EvaluationContext(
             float trust,
             float resentment,
@@ -152,7 +164,34 @@ public final class SocialDialogueCatalog {
             Map<String, String> audienceStandings,
             Map<String, Integer> skillDisciplines,
             boolean hasAuthenticCraftProvenance,
+            Set<String> unlockedCulturalClues,
+            Permissions permissions) {
+
+        public EvaluationContext(
+            float trust,
+            float resentment,
+            float familiarity,
+            float respect,
+            String emotion,
+            Set<String> roles,
+            Set<String> hobbies,
+            Set<String> interests,
+            String professionId,
+            String ageGroup,
+            String culturalBackground,
+            Set<String> activeIntegrations,
+            Map<String, Float> personality,
+            Set<String> recentTopicIds,
+            Optional<String> epistemicLevel,
+            Map<String, String> audienceStandings,
+            Map<String, Integer> skillDisciplines,
+            boolean hasAuthenticCraftProvenance,
             Set<String> unlockedCulturalClues) {
+            this(trust, resentment, familiarity, respect, emotion, roles, hobbies, interests,
+                    professionId, ageGroup, culturalBackground, activeIntegrations, personality,
+                    recentTopicIds, epistemicLevel, audienceStandings, skillDisciplines, hasAuthenticCraftProvenance,
+                    unlockedCulturalClues, Permissions.NONE);
+        }
 
         /** Backwards-compatible 14-arg constructor for pre-Runecraft-v2 callers. */
         public EvaluationContext(
@@ -264,6 +303,7 @@ public final class SocialDialogueCatalog {
         if (entry == null || ctx == null) {
             return Optional.of("missing_context");
         }
+        if (!ctx.permissions().allows(entry)) return Optional.of("ineligible_speaker_or_relationship");
         PredicateSpec p = entry.predicate();
         if (ctx.trust() < p.minTrust()) {
             return Optional.of("trust_below_min:" + p.minTrust());
@@ -332,10 +372,7 @@ public final class SocialDialogueCatalog {
             String disc = parts[0];
             int minLevel = 1;
             if (parts.length == 2) {
-                try {
-                    minLevel = Integer.parseInt(parts[1]);
-                } catch (NumberFormatException ignored) {
-                }
+                minLevel = Integer.parseInt(parts[1]);
             }
             int actualLevel = ctx.skillDisciplines() == null ? 0 : ctx.skillDisciplines().getOrDefault(disc, 0);
             if (actualLevel < minLevel) {
@@ -383,18 +420,15 @@ public final class SocialDialogueCatalog {
         for (Map.Entry<ResourceOrigin, JsonObject> doc : documents.entrySet()) {
             ResourceOrigin origin = doc.getKey();
             JsonObject root = doc.getValue();
-            if (root == null || !root.has("topics")) {
-                continue;
-            }
-            if (!root.get("topics").isJsonObject()) {
+            try {
+                SocialDialogueSchema.root(root);
+            } catch (IllegalArgumentException ex) {
                 problems.add(ContentProblem.of(ContentSection.SOCIAL_DIALOGUES, origin, "", "topics",
-                        ContentSeverity.REFUSED, "section_wrong_shape", "'topics' must be a JSON object"));
+                        ContentSeverity.REFUSED, root != null && root.has("topics") && !root.get("topics").isJsonObject()
+                                ? "section_wrong_shape" : "invalid_root", ex.getMessage()));
                 continue;
             }
             for (Map.Entry<String, JsonElement> entry : root.getAsJsonObject("topics").entrySet()) {
-                if (entry.getKey().startsWith("_")) {
-                    continue;
-                }
                 if (!entry.getValue().isJsonObject()) {
                     problems.add(ContentProblem.of(ContentSection.SOCIAL_DIALOGUES, origin, entry.getKey(),
                             "topics." + entry.getKey(), ContentSeverity.REFUSED, "entry_not_an_object",
@@ -409,10 +443,16 @@ public final class SocialDialogueCatalog {
                 }
                 if (!seenIds.add(topicId)) {
                     problems.add(ContentProblem.of(ContentSection.SOCIAL_DIALOGUES, origin, topicId, "",
-                            ContentSeverity.SKIPPED, "duplicate_topic_id", "Duplicate social dialogue topic ignored"));
+                            ContentSeverity.REFUSED, "duplicate_topic_id", "Duplicate social dialogue topic " + topicId));
                     continue;
                 }
-                parseTopic(origin, topicId, entry.getValue().getAsJsonObject(), parsed, problems);
+                try {
+                    SocialDialogueSchema.topic(entry.getKey(), entry.getValue().getAsJsonObject());
+                    parseTopic(origin, topicId, entry.getValue().getAsJsonObject(), parsed, problems);
+                } catch (IllegalArgumentException ex) {
+                    problems.add(ContentProblem.of(ContentSection.SOCIAL_DIALOGUES, origin, topicId,
+                            "topics." + topicId, ContentSeverity.REFUSED, "invalid_topic", ex.getMessage()));
+                }
             }
         }
         return new ParseOutcome(new SocialDialogueCatalog(parsed), List.copyOf(problems));
@@ -487,10 +527,10 @@ public final class SocialDialogueCatalog {
                 }
             }
         }
-        if (hasCycle(nodes, entryNode)) {
+        if (nodes.keySet().stream().anyMatch(id -> hasCycle(nodes, id))) {
             problems.add(ContentProblem.of(ContentSection.SOCIAL_DIALOGUES, origin, topicId, "nodes",
                     ContentSeverity.REFUSED, "cyclic_node_reference",
-                    "Detected cycle reachable from entry_node '" + entryNode + "'"));
+                    "Detected cycle in topic with entry_node '" + entryNode + "'"));
             return;
         }
         DialoguePriorityTier priorityTier = obj.has("priority_tier")
@@ -567,9 +607,9 @@ public final class SocialDialogueCatalog {
                 if (emotionShift.isPresent() && EmotionalState.byKey(emotionShift.get()).isEmpty()) {
                     problems.add(ContentProblem.of(ContentSection.SOCIAL_DIALOGUES, origin, topicId,
                             "nodes." + nodeId + ".responses." + rId + ".emotion",
-                            ContentSeverity.SKIPPED, "unknown_emotion",
-                            "Unknown emotional state '" + emotionShift.get() + "' ignored"));
-                    emotionShift = Optional.empty();
+                            ContentSeverity.REFUSED, "unknown_emotion",
+                            "Unknown emotional state '" + emotionShift.get() + "'"));
+                    return null;
                 }
                 Optional<String> memoryCategory = rObj.has("memory")
                         ? Optional.of(norm(rObj.get("memory").getAsString())).filter(s -> !s.isEmpty())
@@ -577,9 +617,9 @@ public final class SocialDialogueCatalog {
                 if (memoryCategory.isPresent() && !isValidMemoryCategory(memoryCategory.get())) {
                     problems.add(ContentProblem.of(ContentSection.SOCIAL_DIALOGUES, origin, topicId,
                             "nodes." + nodeId + ".responses." + rId + ".memory",
-                            ContentSeverity.SKIPPED, "unknown_memory_category",
-                            "Unknown memory category '" + memoryCategory.get() + "' ignored"));
-                    memoryCategory = Optional.empty();
+                            ContentSeverity.REFUSED, "unknown_memory_category",
+                            "Unknown memory category '" + memoryCategory.get() + "'"));
+                    return null;
                 }
                 responses.add(new ResponseSpec(rId, labelKey, attitude, nextNode,
                         Collections.unmodifiableMap(deltas), emotionShift, memoryCategory, ends || nextNode.isEmpty()));

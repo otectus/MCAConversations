@@ -34,6 +34,38 @@ public final class EcosystemContextSource implements ConversationContextSource {
 
     public static final String ID = "ecosystem";
 
+    // Pre-registered custom context keys so datapack conversations_context conditions resolve them
+    // cleanly at reload time before any villager conversation has triggered contribute().
+    public static final ContextKey<Boolean> ECO_QUESTS_ELIGIBLE = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_quests_eligible"), Boolean.class);
+    public static final ContextKey<String> ECO_POLITICAL_CLIMATE = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_political_climate"), String.class);
+    public static final ContextKey<String> ECO_REPUTATION_BAND = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_reputation_band"), String.class);
+    public static final ContextKey<String> ECO_CRIME_BAND = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_crime_band"), String.class);
+    public static final ContextKey<String> ECO_RUNIC_DEITY = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_runic_deity"), String.class);
+    public static final ContextKey<String> ECO_RUNIC_RACE = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_runic_race"), String.class);
+    public static final ContextKey<Boolean> ECO_PROVENANCE_AUTHENTIC = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_provenance_authentic"), Boolean.class);
+    public static final ContextKey<String> ECO_STANDING_SUMMARY = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_standing_summary"), String.class);
+    public static final ContextKey<String> ECO_SKILL_VERBS = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_skill_verbs"), String.class);
+    public static final ContextKey<String> ECO_MARKET_CAUSE = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_market_cause"), String.class);
+    public static final ContextKey<String> ECO_WARFARE_STATUS = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_warfare_status"), String.class);
+    public static final ContextKey<String> ECO_COUNCIL_DEBATE = ContextKey.custom(
+            ResourceLocation.tryBuild("mcaconversations", "eco_council_debate"), String.class);
+
+    /** Ensures built-in ecosystem custom keys exist in {@link ContextKey}'s registry before reload parsing. */
+    public static void registerBuiltInCustomKeys() {
+        // Triggering class initialization registers every static final ContextKey.custom constant above.
+    }
+
     private static final List<ContextKey<?>> DECLARES = List.of(
             ContextKeys.ECO_ACTIVE_INTEGRATIONS,
             ContextKeys.ECO_PLAYER_GUILD_ROLE,
@@ -77,31 +109,36 @@ public final class EcosystemContextSource implements ConversationContextSource {
                 activeIds.add(entry.id());
             }
         }
-        if (QuestsNarrativeBridge.hasEligibleOpportunity(request.player(), request.villager())) {
-            builder.put(ContextKey.custom(
-                    ResourceLocation.tryBuild("mcaconversations", "eco_quests_eligible"), Boolean.class), true);
+        if (QuestsNarrativeBridge.hasEligibleOpportunity(request.player(), request.villager())
+                || !QuestsNarrativeBridge.activeOffersForSettlement(level, Optional.empty()).isEmpty()) {
+            builder.put(ECO_QUESTS_ELIGIBLE, true);
         }
-        KingdomsSocialBridge.summarizePoliticalClimate(level.getServer()).ifPresent(climate -> builder.put(
-                ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_political_climate"), String.class),
-                climate));
-        ReputationSocialBridge.publicBandLabel(request.player(), request.villager()).ifPresent(band -> builder.put(
-                ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_reputation_band"), String.class),
-                band));
-        CrimeSocialBridge.legalBand(request.player()).ifPresent(band -> builder.put(
-                ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_crime_band"), String.class),
-                band));
-        RunicEcosystemBridge.playerDeityTag(request.player()).ifPresent(deity -> builder.put(
-                ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_runic_deity"), String.class),
-                deity));
+        KingdomsSocialBridge.summarizePoliticalClimate(level.getServer())
+                .ifPresent(climate -> builder.put(ECO_POLITICAL_CLIMATE, climate));
+        ReputationSocialBridge.publicBandLabel(request.player(), request.villager())
+                .ifPresent(band -> builder.put(ECO_REPUTATION_BAND, band));
+        CrimeSocialBridge.legalBand(request.player())
+                .ifPresent(band -> builder.put(ECO_CRIME_BAND, band));
+        dev.otectus.mcaconversations.compat.ecosystem.CrimeJusticeBridge.WitnessJusticeAssessment justice =
+                dev.otectus.mcaconversations.compat.ecosystem.CrimeJusticeBridge
+                        .assessForPlayer(request.player(), false, false);
+        if (!justice.refusedUnverifiedAccusation() && justice.narrativeKey().isPresent()
+                && !CrimeSocialBridge.legalBand(request.player()).isPresent()) {
+            builder.put(ECO_CRIME_BAND, justice.narrativeKey().get());
+        }
+        RunicEcosystemBridge.playerDeityTag(request.player())
+                .ifPresent(deity -> builder.put(ECO_RUNIC_DEITY, deity));
+        RunicEcosystemBridge.playerRaceTag(request.player())
+                .ifPresent(race -> builder.put(ECO_RUNIC_RACE, race));
         var richProv = ImmersiveCraftingBridge.inspectRichProvenance(level, request.player().getMainHandItem());
         if (richProv.isPresent()) {
             var rp = richProv.get();
-            craftRecognition = rp.makerName()
-                    .map(m -> rp.qualityTier() + " by " + m)
-                    .orElse(rp.qualityTier());
-            builder.put(ContextKey.custom(
-                    ResourceLocation.tryBuild("mcaconversations", "eco_provenance_authentic"), Boolean.class),
-                    rp.isAuthenticMasterwork());
+            var voices = dev.otectus.mcaconversations.social.economy.ThreeVoiceAttributionResolver
+                    .resolveFromProvenance(rp);
+            craftRecognition = !voices.isEmpty() && voices.get(0).actorName().isPresent()
+                    ? rp.qualityTier() + " (" + voices.get(0).voiceRole() + ": " + voices.get(0).actorName().get() + ")"
+                    : rp.makerName().map(m -> rp.qualityTier() + " by " + m).orElse(rp.qualityTier());
+            builder.put(ECO_PROVENANCE_AUTHENTIC, rp.isAuthenticMasterwork());
         } else {
             var craftProv = ImmersiveCraftingBridge.inspectProvenance(request.player().getMainHandItem());
             if (craftProv.isPresent()) {
@@ -114,20 +151,24 @@ public final class EcosystemContextSource implements ConversationContextSource {
                 .peek(request.villager().getUUID(), request.player().getUUID())
                 .orElse(null);
         var standingMap = SixAudienceStandingResolver.resolveAll(level, request.player(), Optional.empty(), rel);
-        builder.put(ContextKey.custom(
-                ResourceLocation.tryBuild("mcaconversations", "eco_standing_summary"), String.class),
+        builder.put(ECO_STANDING_SUMMARY,
                 standingMap.values().stream()
                         .map(v -> v.audience().key() + ":" + v.standingBandKey())
                         .collect(java.util.stream.Collectors.joining(",")));
         var unlockedVerbs = SkillVerbRegistry.collectUnlockedVerbs(request.player());
         if (!unlockedVerbs.isEmpty()) {
-            builder.put(ContextKey.custom(
-                    ResourceLocation.tryBuild("mcaconversations", "eco_skill_verbs"), String.class),
-                    String.join(",", unlockedVerbs));
+            builder.put(ECO_SKILL_VERBS, String.join(",", unlockedVerbs));
         }
-        MarketExplanationService.explainCommodity(level, "wheat", Optional.empty()).ifPresent(exp -> builder.put(
-                ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_market_cause"), String.class),
-                exp.causeTranslationKey()));
+        String commodity = commodityForVillager(request.villager());
+        MarketExplanationService.explainCommodity(level, commodity, Optional.empty())
+                .ifPresent(exp -> builder.put(ECO_MARKET_CAUSE, exp.causeTranslationKey()));
+        KingdomsSocialBridge.currentWarfareStatus(level, Optional.empty())
+                .filter(w -> w.activeHostilities() && w.alertLevelKey() != null && !w.alertLevelKey().isBlank())
+                .ifPresent(w -> builder.put(ECO_WARFARE_STATUS, w.alertLevelKey()));
+        var debates = KingdomsSocialBridge.activeCouncilDebates(level, Optional.empty());
+        if (!debates.isEmpty() && debates.get(0).motionKey() != null && !debates.get(0).motionKey().isBlank()) {
+            builder.put(ECO_COUNCIL_DEBATE, debates.get(0).motionKey());
+        }
 
         SocialExtensionRegistry reg = SocialExtensionRegistry.instance();
         for (GuildSocialProvider guildProvider : reg.guildProviders()) {
@@ -194,5 +235,20 @@ public final class EcosystemContextSource implements ConversationContextSource {
             builder.put(ContextKeys.ECO_CRAFT_RECOGNITION, craftRecognition);
         }
         builder.reportCapability(ContextCapabilities.Status.READY, "");
+    }
+
+    public static String commodityForVillager(net.minecraft.world.entity.Entity villager) {
+        String prof = dev.otectus.mcaconversations.compat.McaCompat.getProfessionId(villager)
+                .orElse("").toLowerCase(java.util.Locale.ROOT);
+        if (prof.contains("armorer") || prof.contains("weaponsmith") || prof.contains("toolsmith")) return "iron_ingot";
+        if (prof.contains("butcher")) return "beef";
+        if (prof.contains("fisherman")) return "cod";
+        if (prof.contains("librarian") || prof.contains("cartographer")) return "paper";
+        if (prof.contains("leatherworker")) return "leather";
+        if (prof.contains("shepherd")) return "wool";
+        if (prof.contains("mason")) return "stone";
+        if (prof.contains("fletcher")) return "flint";
+        if (prof.contains("cleric")) return "redstone";
+        return "wheat";
     }
 }

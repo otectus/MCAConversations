@@ -29,10 +29,15 @@ class MixinsJsonLintTest {
         mixins.forEach(e -> names.add(e.getAsString()));
         assertTrue(names.contains("BreedableRelationshipMixin"), "gift-detection mixin missing");
         assertTrue(names.contains("DialoguesMixin"), "chat-redirect mixin missing");
+        assertTrue(names.contains("InteractTaskMovementMixin"), "1-arg followPlayer movement mixin missing");
+        assertTrue(names.contains("InteractTaskMovementTimedMixin"), "2-arg followPlayer movement mixin missing");
         assertTrue(names.contains("InteractionDialogueMessageMixin"), "submission-guard mixin missing");
         assertTrue(names.contains("NetworkHandlerMixin"), "chat-mode delivery-redirect mixin missing");
         assertTrue(names.contains("PlayerLegacyDataMixin"), "ForgeCaps migration mixin missing");
         assertTrue(names.contains("QuestionMixin"), "hub-button visibility mixin missing");
+        assertEquals("dev.otectus.mcaconversations.compat.MixinTargetPlugin",
+                config.get("plugin").getAsString(),
+                "MixinTargetPlugin is required to gate shape-split mixins (InteractTaskMovement*, DialogueType*)");
 
         JsonArray clientMixins = config.getAsJsonArray("client");
         List<String> clientNames = new ArrayList<>();

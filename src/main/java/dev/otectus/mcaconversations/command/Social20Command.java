@@ -128,6 +128,12 @@ public final class Social20Command {
                 .then(Commands.literal("events").executes(ctx -> inspectEvents(ctx.getSource())))
                 .then(Commands.literal("perf").executes(ctx -> inspectPerf(ctx.getSource())))
                 .then(Commands.literal("trace").executes(ctx -> traceDialogue(ctx.getSource())))
+                .then(Commands.literal("dialogue")
+                        .then(Commands.literal("open")
+                                .executes(ctx -> openSocialDialogue(ctx.getSource(), Optional.empty()))
+                                .then(Commands.argument("topic", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .executes(ctx -> openSocialDialogue(ctx.getSource(),
+                                                Optional.of(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "topic")))))))
                 .then(Commands.literal("repair").executes(ctx -> repairState(ctx.getSource())))
                 .then(Commands.literal("terminate").executes(ctx -> terminateSessions(ctx.getSource())))
                 .then(Commands.literal("migrate").executes(ctx -> runMigration(ctx.getSource())))
@@ -397,27 +403,9 @@ public final class Social20Command {
             return 0;
         }
         Entity v = targetOpt.get();
-        RelationshipView rel = RelationshipService.inspect(source.getServer(), v, player);
-        EmotionalStateView em = EmotionEngine.evaluate(source.getServer(), v);
-        Optional<VillagerIdentityRecord> idOpt = Identity.of(v);
-        SocialDialogueCatalog.EvaluationContext ctx = new SocialDialogueCatalog.EvaluationContext(
-                rel.trust(),
-                rel.resentment(),
-                rel.familiarity(),
-                rel.respect(),
-                em.dominantEmotion(),
-                rel.activeRoles(),
-                new LinkedHashSet<>(idOpt.map(VillagerIdentityRecord::hobbies).orElse(Set.of())),
-                idOpt.map(VillagerIdentityRecord::interests).map(Set::copyOf).orElse(Set.of()),
-                McaCompat.getProfessionId(v).orElse("villager"),
-                McaCompat.getAgeGroup(v).orElse("adult"),
-                dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver.profileOf(v)
-                        .map(dev.otectus.mcaconversations.compat.mobcompat.MobCompatProfile::cultureId)
-                        .or(() -> idOpt.flatMap(VillagerIdentityRecord::culturalBackground))
-                        .orElse(""),
-                Set.of(),
-                Map.of(),
-                Set.of());
+        SocialDialogueCatalog.EvaluationContext ctx =
+                dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner
+                        .buildContext(source.getServer(), v, player);
         SocialDialogueCatalog catalog = SocialDialogueCatalog.active();
         Optional<SocialDialogueCatalog.TopicEntry> chosen = catalog.selectBest(ctx, WorldClock.gameDay(source.getServer()));
         source.sendSuccess(() -> Component.literal("[Dialogue Trace] total=" + catalog.size()
@@ -427,6 +415,23 @@ public final class Social20Command {
             if (reason.isPresent()) {
                 source.sendSuccess(() -> Component.literal("  REJECTED " + topic.id() + " -> " + reason.get()), false);
             }
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int openSocialDialogue(CommandSourceStack source, Optional<String> topicId)
+            throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        Optional<Entity> targetOpt = nearestVillager(player);
+        if (targetOpt.isEmpty()) {
+            source.sendFailure(Component.literal("No MCA villager nearby."));
+            return 0;
+        }
+        boolean opened = dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner
+                .tryOpen(targetOpt.get(), player, topicId);
+        if (!opened) {
+            source.sendFailure(Component.literal("No eligible Social 2.0 dialogue topic matched for that villager."));
+            return 0;
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -447,7 +452,8 @@ public final class Social20Command {
         ConversationSessions.close(player.getUUID(), CloseReason.DISCONNECTED);
         ChatModeSession.clear(player.getUUID(), CloseReason.DISCONNECTED);
         GroupConversationManager.leaveOrRemove(player.getUUID());
-        dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.onPlayerLogout(player.getUUID());
+        dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.onPlayerLogout(player.serverLevel(), player.getUUID());
+        dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner.close(player);
         source.sendSuccess(() -> Component.literal("[Social 2.0 Terminate] Cleared all active dialogue, group, and activity sessions for "
                 + player.getName().getString() + "."), true);
         return Command.SINGLE_SUCCESS;

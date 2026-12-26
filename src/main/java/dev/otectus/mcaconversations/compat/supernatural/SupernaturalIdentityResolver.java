@@ -210,7 +210,9 @@ public final class SupernaturalIdentityResolver {
                 return;
             }
             try {
-                if (Townstead.isLoaded()) {
+                boolean townsteadLoaded = net.neoforged.fml.ModList.get() != null
+                        && net.neoforged.fml.ModList.get().isLoaded("townstead");
+                if (townsteadLoaded) {
                     Class<?> wc = Class.forName(TOWNSTEAD_WILD_COSTUME, false,
                             SupernaturalIdentityResolver.class.getClassLoader());
                     wildCostumeHasMethod = wc.getMethod("has", Entity.class);

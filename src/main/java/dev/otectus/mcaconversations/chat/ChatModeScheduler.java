@@ -33,7 +33,8 @@ public final class ChatModeScheduler {
     private record Scheduled(long tick, long seq, java.util.UUID player,
                              dev.otectus.mcaconversations.conversation.ConversationHandle handle,
                              dev.otectus.mcaconversations.conversation.ConversationContentBundle bundle,
-                             Runnable task) {
+                             Runnable task,
+                             Runnable onCancelled) {
     }
 
     private static final PriorityQueue<Scheduled> QUEUE = new PriorityQueue<>(
@@ -59,8 +60,12 @@ public final class ChatModeScheduler {
      * its recipient is in at the moment it is queued.
      */
     public static void schedule(java.util.UUID player, long deliverAtTick, Runnable task) {
+        schedule(player, deliverAtTick, task, null);
+    }
+
+    public static void schedule(java.util.UUID player, long deliverAtTick, Runnable task, Runnable onCancelled) {
         QUEUE.add(new Scheduled(deliverAtTick, sequence++, player, currentHandle(player),
-                dev.otectus.mcaconversations.conversation.ContentOperation.bundle(), task));
+                dev.otectus.mcaconversations.conversation.ContentOperation.bundle(), task, onCancelled));
     }
 
     private static dev.otectus.mcaconversations.conversation.ConversationHandle currentHandle(
@@ -76,6 +81,12 @@ public final class ChatModeScheduler {
 
     /** Keeps a player's spoken turns in order even when a later, shorter line has less typing delay. */
     public static void scheduleOrdered(java.util.UUID playerId, long deliverAtTick, Runnable task) {
+        scheduleOrdered(playerId, deliverAtTick, task, null);
+    }
+
+    /** Keeps a player's spoken turns in order and notifies {@code onCancelled} if dropped before draining. */
+    public static void scheduleOrdered(java.util.UUID playerId, long deliverAtTick, Runnable task,
+                                       Runnable onCancelled) {
         Long previous = LAST_DELIVERY.get(playerId);
         long deadline = previous == null ? deliverAtTick : Math.max(deliverAtTick, previous + 1L);
         LAST_DELIVERY.put(playerId, deadline);
@@ -85,7 +96,7 @@ public final class ChatModeScheduler {
             } finally {
                 LAST_DELIVERY.remove(playerId, deadline);
             }
-        });
+        }, onCancelled);
     }
 
     /** Runs every task whose deadline is at or before {@code now}, in deadline order. */
@@ -97,6 +108,7 @@ public final class ChatModeScheduler {
                 dev.otectus.mcaconversations.conversation.ContentOperation.run(next.bundle(), next.task());
             } catch (Throwable t) {
                 McaConversations.LOGGER.debug("chat-mode scheduled delivery failed; dropping", t);
+                fireCancelled(next);
             }
         }
     }
@@ -121,9 +133,12 @@ public final class ChatModeScheduler {
             return;
         }
         java.util.List<Scheduled> survivors = new java.util.ArrayList<>(QUEUE.size());
+        java.util.List<Scheduled> cancelled = new java.util.ArrayList<>();
         for (Scheduled entry : QUEUE) {
             if (!player.equals(entry.player())) {
                 survivors.add(entry);
+            } else {
+                cancelled.add(entry);
             }
         }
         if (survivors.size() != QUEUE.size()) {
@@ -131,6 +146,9 @@ public final class ChatModeScheduler {
             QUEUE.addAll(survivors);
         }
         LAST_DELIVERY.remove(player);
+        for (Scheduled removed : cancelled) {
+            fireCancelled(removed);
+        }
     }
 
     /**
@@ -147,11 +165,14 @@ public final class ChatModeScheduler {
         }
         java.util.UUID player = handle.playerId();
         java.util.List<Scheduled> survivors = new java.util.ArrayList<>(QUEUE.size());
+        java.util.List<Scheduled> cancelled = new java.util.ArrayList<>();
         for (Scheduled entry : QUEUE) {
             boolean mine = player.equals(entry.player())
                     && (entry.handle() == null || handle.equals(entry.handle()));
             if (!mine) {
                 survivors.add(entry);
+            } else {
+                cancelled.add(entry);
             }
         }
         if (survivors.size() != QUEUE.size()) {
@@ -162,6 +183,18 @@ public final class ChatModeScheduler {
         // successor that already queued a line still needs it.
         if (pendingFor(player) == 0) {
             LAST_DELIVERY.remove(player);
+        }
+        for (Scheduled removed : cancelled) {
+            fireCancelled(removed);
+        }
+    }
+
+    private static void fireCancelled(Scheduled entry) {
+        if (entry != null && entry.onCancelled() != null) {
+            try {
+                entry.onCancelled().run();
+            } catch (Throwable ignored) {
+            }
         }
     }
 

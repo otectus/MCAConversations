@@ -20,6 +20,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public final class SocialExtensionRegistry {
 
+    public static final int MAX_ACTIVITY_ID_LENGTH = 128;
+
     private static final SocialExtensionRegistry INSTANCE = new SocialExtensionRegistry();
 
     private final Map<ResourceLocation, SocialContextProvider> contextProviders = new ConcurrentHashMap<>();
@@ -95,15 +97,21 @@ public final class SocialExtensionRegistry {
     public void registerActivityAdapter(SocialActivityAdapter adapter) {
         Objects.requireNonNull(adapter, "adapter");
         ResourceLocation id = Objects.requireNonNull(adapter.activityId(), "adapter.activityId()");
+        if (id.toString().length() > MAX_ACTIVITY_ID_LENGTH)
+            throw new IllegalArgumentException("Activity id exceeds HUD limit of " + MAX_ACTIVITY_ID_LENGTH + ": " + id);
         activityAdapters.put(id, adapter);
         if (adapter instanceof SocialGameAdapter gameAdapter) {
             gameAdapters.put(id, gameAdapter);
+        } else {
+            gameAdapters.remove(id);
         }
     }
 
     public void registerGameAdapter(SocialGameAdapter adapter) {
         Objects.requireNonNull(adapter, "adapter");
         ResourceLocation id = Objects.requireNonNull(adapter.activityId(), "adapter.activityId()");
+        if (id.toString().length() > MAX_ACTIVITY_ID_LENGTH)
+            throw new IllegalArgumentException("Activity id exceeds HUD limit of " + MAX_ACTIVITY_ID_LENGTH + ": " + id);
         activityAdapters.put(id, adapter);
         gameAdapters.put(id, adapter);
     }
@@ -228,6 +236,10 @@ public final class SocialExtensionRegistry {
 
     public Optional<SocialActivityAdapter> activityAdapter(ResourceLocation activityId) {
         return Optional.ofNullable(activityAdapters.get(activityId));
+    }
+
+    public Collection<SocialGameAdapter> gameAdapters() {
+        return Collections.unmodifiableCollection(gameAdapters.values());
     }
 
     public Collection<SocialActivityAdapter> activityAdapters() {

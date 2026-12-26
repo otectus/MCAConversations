@@ -245,3 +245,50 @@ jobs:
             run-server/logs/latest.log
           if-no-files-found: ignore
           retention-days: 14
+
+  townstead-bindings:
+    # Townstead is read by name, so only its real jars can show that a release moved something. Each run
+    # has one Townstead build and the MCA build it was published for, both pinned by hash or version.
+    # Add a row when Townstead ships a release; keep the newest one first.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - townstead: "0.8.3"
+            mca: "7.8.6+1.21.1"
+            url: https://cdn.modrinth.com/data/A4ZpjU2k/versions/NlXMZxFV/townstead-0.8.3%2B1.21.1.jar
+            sha256: a72bf15d446b8c91bd6422d6bc39afda55dad5c7f0cbbd7b1bedf1531968f500
+          - townstead: "0.8.2"
+            mca: "7.8.4+1.21.1"
+            url: https://cdn.modrinth.com/data/A4ZpjU2k/versions/WNJLLjUd/townstead-0.8.2%2B1.21.1.jar
+            sha256: dcb03e88b60c2011f68e43aca97a5489dc09ea051d5121d2cef2eb752ddf5a71
+          - townstead: "0.7.6"
+            mca: "7.7.36-beta.3+1.21.1"
+            url: https://cdn.modrinth.com/data/A4ZpjU2k/versions/UeECuHLT/townstead-0.7.6%2B1.21.1.jar
+            sha256: d8fe667d340e54dc7fd46bca762f8b5a0964a2bcce8a640dce3cd0370ebdbffe
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Fetch Townstead ${{ matrix.townstead }}
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/townstead.jar" "${{ matrix.url }}"
+          echo "${{ matrix.sha256 }}  $RUNNER_TEMP/townstead.jar" | sha256sum -c -
+
+      - name: Resolve every binding against it
+        run: >
+          ./gradlew --no-daemon townsteadProbeTest
+          "-PtownsteadJar=$RUNNER_TEMP/townstead.jar"
+          "-PtownsteadVersion=${{ matrix.townstead }}"
+          "-PtownsteadMcaVersion=${{ matrix.mca }}"
+          -PtownsteadLoader=neoforge

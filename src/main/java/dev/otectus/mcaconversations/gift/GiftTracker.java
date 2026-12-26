@@ -61,7 +61,44 @@ public final class GiftTracker {
         }
 
         recordGiftMemoryAndState(villager, player, stack, now);
-        dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+        try {
+            if (isCareRemedyGift(villager, stack) && player.getServer() != null) {
+                String itemId = String.valueOf(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+                dev.otectus.mcaconversations.social.progression.MedicineCareVisitService.recordCareVisitPure(
+                        dev.otectus.mcaconversations.social.relationship.RelationshipSavedData.get(player.getServer()),
+                        dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(player.getServer()),
+                        villager.getUUID(),
+                        player.getUUID(),
+                        itemId,
+                        today);
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("care visit recording failed; ignoring", t);
+        }
+        try {
+            dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("organic gift disclosure failed; ignoring", t);
+        }
+    }
+
+    private static boolean isCareRemedyGift(Entity villager, ItemStack stack) {
+        if (villager == null || stack == null || stack.isEmpty()) {
+            return false;
+        }
+        boolean needsCare = McaCompat.isGrieving(villager)
+                || (villager instanceof net.minecraft.world.entity.LivingEntity living
+                        && living.getHealth() < living.getMaxHealth());
+        if (!needsCare) {
+            return false;
+        }
+        if (stack.getItem() instanceof net.minecraft.world.item.PotionItem) {
+            return true;
+        }
+        String id = String.valueOf(BuiltInRegistries.ITEM.getKey(stack.getItem())).toLowerCase(java.util.Locale.ROOT);
+        return id.contains("potion") || id.contains("medicine") || id.contains("bandage")
+                || id.contains("remedy") || id.contains("salve") || id.contains("tonic")
+                || id.contains("golden_apple");
     }
 
     /**
@@ -78,7 +115,11 @@ public final class GiftTracker {
                 String.valueOf(BuiltInRegistries.ITEM.getKey(stack.getItem())));
         long now = WorldClock.gameTime(player.serverLevel());
         recordGiftMemoryAndState(villager, player, stack, now);
-        dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+        try {
+            dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("organic gift disclosure failed; ignoring", t);
+        }
     }
 
     private static void recordGiftMemoryAndState(Entity villager, ServerPlayer player, ItemStack stack, long now) {

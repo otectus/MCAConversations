@@ -6,6 +6,7 @@ import dev.otectus.mcaconversations.chat.ChatModeSession;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.history.History;
 import dev.otectus.mcaconversations.history.PairHistory;
+import dev.otectus.mcaconversations.social.CanonicalActorIds;
 import dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine;
 import dev.otectus.mcaconversations.social.journal.SocialJournalService;
 import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
@@ -68,12 +69,15 @@ public final class InitiativeGate {
                 }
             });
 
-    /** Bounded per-player diagnostic trace for {@code /conversations attention inspect}. */
+    /** Bounded per-player diagnostic trace for {@code /conversations attention inspect} and {@code /conversations quiet}. */
     public record TraceEntry(
             long gameTick,
             String source,
             String purpose,
+            String speakerShortId,
             boolean permitted,
+            boolean quietSuppressed,
+            String outcome,
             String reason) {
     }
 
@@ -94,12 +98,34 @@ public final class InitiativeGate {
 
     public static void recordTrace(UUID playerId, long tick, String source, String purpose,
                                    boolean permitted, String reason) {
+        String r = reason == null ? "" : reason;
+        recordTrace(
+                playerId,
+                tick,
+                source,
+                purpose,
+                null,
+                permitted,
+                r.contains("quiet"),
+                permitted ? ("delivered".equalsIgnoreCase(r) ? "DELIVERED" : "PERMITTED")
+                        : (r.startsWith("dropped") ? "DROPPED" : "SUPPRESSED"),
+                r);
+    }
+
+    public static void recordTrace(UUID playerId, long tick, String source, String purpose,
+                                   UUID canonicalSpeakerId, boolean permitted, boolean quietSuppressed,
+                                   String outcome, String reason) {
         if (playerId != null) {
+            String shortSpeaker = canonicalSpeakerId == null ? ""
+                    : canonicalSpeakerId.toString().substring(0, 8);
             LAST_TRACE.put(playerId, new TraceEntry(
                     tick,
                     source == null ? "" : source,
                     purpose == null ? "" : purpose,
+                    shortSpeaker,
                     permitted,
+                    quietSuppressed,
+                    outcome == null ? "" : outcome,
                     reason == null ? "" : reason));
         }
     }
@@ -118,7 +144,12 @@ public final class InitiativeGate {
         if (purpose != ScenePurpose.ACUTE && !McaConversationsConfig.enableSocialInitiative()) {
             return Decision.refuse("social initiative is disabled");
         }
-        int dailyCap = dailyCap();
+        double packMult = packInitiativeMultiplier(player.getServer());
+        if (purpose != ScenePurpose.ACUTE && packMult <= 0.0D) {
+            return Decision.refuse("pack policy disabled social initiative");
+        }
+        int baseCap = dailyCap();
+        int dailyCap = packMult == 1.0D ? baseCap : Math.max(0, (int) Math.round(baseCap * packMult));
         if (dailyCap <= 0) {
             return Decision.refuse("villager initiative is switched off");
         }
@@ -159,7 +190,7 @@ public final class InitiativeGate {
             return;
         }
         touch(villager, player, now);
-        recordPlayerAmbient(player.getUUID(), villager.getUUID(), now);
+        recordPlayerAmbient(player.getUUID(), CanonicalActorIds.of(villager), now);
         if (weight == Weight.FULL && purpose.countsAgainstDailyCap()) {
             try {
                 History.recordInitiative(villager, player, today);
@@ -197,6 +228,21 @@ public final class InitiativeGate {
 
     public static Optional<Long> lastPlayerAmbientTick(UUID playerId) {
         return playerId == null ? Optional.empty() : Optional.ofNullable(LAST_PLAYER_AMBIENT.get(playerId));
+    }
+
+    public static long sharedCooldownRemainingTicks(UUID playerId, long now) {
+        if (playerId == null) {
+            return 0L;
+        }
+        Long last = LAST_PLAYER_AMBIENT.get(playerId);
+        if (last == null || now < last) {
+            return 0L;
+        }
+        return Math.max(0L, sharedPlayerCooldownTicks() - (now - last));
+    }
+
+    public static boolean isQuietSuppressedFor(Entity villager, ServerPlayer player) {
+        return isQuietSuppressed(villager, player);
     }
 
     public static void clearPlayer(UUID playerId) {
@@ -259,6 +305,25 @@ public final class InitiativeGate {
         return McaConversationsConfig.maxInitiativesPerVillagerPlayerDay();
     }
 
+    private static double packInitiativeMultiplier(net.minecraft.server.MinecraftServer server) {
+        var providers = dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry
+                .instance().packPolicyProviders();
+        if (providers.isEmpty() || server == null) {
+            return 1.0D;
+        }
+        double mult = 1.0D;
+        for (var provider : providers) {
+            try {
+                var policy = provider.resolvePolicy(server);
+                if (policy != null && policy.socialInitiativeMultiplier().isPresent()) {
+                    mult *= Math.max(0.0D, Math.min(4.0D, policy.socialInitiativeMultiplier().get()));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return mult;
+    }
+
     private static boolean isMuted(Entity villager, ServerPlayer player, long now) {
         try {
             ChatModeSession.Session session = ChatModeSession.peek(player.getUUID());
@@ -316,7 +381,7 @@ public final class InitiativeGate {
     }
 
     private static String key(Entity villager, ServerPlayer player) {
-        return (villager == null ? "?" : villager.getUUID().toString()) + "/"
+        return (villager == null ? "?" : CanonicalActorIds.of(villager).toString()) + "/"
                 + (player == null ? "?" : player.getUUID().toString());
     }
 

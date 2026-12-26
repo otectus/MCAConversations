@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.client.dialogue.cinematic;
 
+import dev.otectus.mcaconversations.api.v1.model.ActivityMicroChoice;
 import dev.otectus.mcaconversations.api.v1.model.CinematicCategorySpec;
 import dev.otectus.mcaconversations.api.v1.model.CinematicExtensionContext;
 import dev.otectus.mcaconversations.api.v1.model.CinematicHeaderActionSpec;
@@ -15,6 +16,7 @@ import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser;
 import dev.otectus.mcaconversations.network.AttentionEntry;
 import dev.otectus.mcaconversations.network.SocialActivityHudS2CPacket;
 import dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket;
+import dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -63,6 +65,10 @@ public final class CinematicMenuModel {
         LAW_TEAL
     }
 
+    /** Option id prefix of a running activity's choices; the rest is the displayed step and choice id. */
+    public static final String ACTIVITY_CHOICE_PREFIX = "act:choice:";
+    public static final String ACTIVITY_STOP_ID = "act:stop";
+
     public enum ActionKind {
         DIALOGUE_CHOICE,
         MCA_DIALOGUE_ANSWER,
@@ -74,6 +80,9 @@ public final class CinematicMenuModel {
         OPEN_SOCIAL_JOURNAL,
         INVITATION_ACCEPT,
         INVITATION_DECLINE,
+        ACTIVITY_BEGIN,
+        ACTIVITY_CHOICE,
+        ACTIVITY_CANCEL,
         SPI_OPTION,
         CUSTOM_CALLBACK,
         LAPSE_RETURN,
@@ -180,6 +189,7 @@ public final class CinematicMenuModel {
 
     public record Input(
             UUID villagerId,
+            UUID canonicalVillagerId,
             Component villagerName,
             String activeLayout,
             String activeQuestionId,
@@ -213,6 +223,50 @@ public final class CinematicMenuModel {
             talkUiState = talkUiState == null
                     ? dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.IDLE
                     : talkUiState;
+        }
+
+        public boolean matchesSpeaker(UUID actorId) {
+            return actorId != null && (actorId.equals(villagerId) || actorId.equals(canonicalVillagerId));
+        }
+
+        /** Backward-compatible 29-arg constructor preserved for callers without explicit canonicalVillagerId. */
+        public Input(
+                UUID villagerId,
+                Component villagerName,
+                String activeLayout,
+                String activeQuestionId,
+                List<String> mcaDialogAnswers,
+                ClientChoiceState.ClientChoiceOffer offer,
+                ClientChoiceState.Lapse lapse,
+                Set<String> constraints,
+                String currentJob,
+                String moveState,
+                List<McaClientScreenBridge.McaButtonSpec> mainButtons,
+                List<McaClientScreenBridge.McaButtonSpec> interactButtons,
+                List<McaClientScreenBridge.McaButtonSpec> workButtons,
+                List<McaClientScreenBridge.McaButtonSpec> locationButtons,
+                List<McaClientScreenBridge.McaButtonSpec> professionButtons,
+                List<McaClientScreenBridge.McaButtonSpec> activeLayoutButtons,
+                Runnable returnToMainLayout,
+                EcosystemWidgetHarvester harvester,
+                SocialJournalSyncS2CPacket socialSync,
+                SocialActivityHudS2CPacket activeActivity,
+                boolean groupActive,
+                boolean socialJournalEnabled,
+                QuestCinematicBridge.Snapshot questSnapshot,
+                boolean questsModLoaded,
+                boolean hasReadyQuestBadge,
+                CrimeCinematicBridge.Snapshot crimeSnapshot,
+                boolean crimeModLoaded,
+                java.util.function.Function<String, Component> previewAnswerResolver,
+                dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState talkUiState) {
+            this(villagerId, null, villagerName, activeLayout, activeQuestionId, mcaDialogAnswers,
+                    offer, lapse, constraints, currentJob, moveState,
+                    mainButtons, interactButtons, workButtons, locationButtons, professionButtons,
+                    activeLayoutButtons, returnToMainLayout,
+                    harvester, socialSync, activeActivity, groupActive, socialJournalEnabled,
+                    questSnapshot, questsModLoaded, hasReadyQuestBadge, crimeSnapshot, crimeModLoaded,
+                    previewAnswerResolver, talkUiState);
         }
 
         /** Backward-compatible 28-arg constructor preserved for callers and tests without explicit talkUiState. */
@@ -428,37 +482,8 @@ public final class CinematicMenuModel {
                         i, 0, "", ansId, null, null, null, null, null, null,
                         i));
             }
-        } else if (in.talkUiState() == dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.LOADING) {
-            // Non-interactive loading placeholder while auto-Talk or manual Talk is in flight:
-            // never clickable and never assigned a numeric shortcut.
-            convOptions.add(informationalRow(
-                    "talk_loading",
-                    CAT_CONVERSATIONS,
-                    Component.translatable("gui.mcaconversations.cinematic.talk_loading"),
-                    CinematicTextures.Icon.CHAT_BUBBLES,
-                    1));
-        } else if (in.talkUiState() == dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.RETRY) {
-            convOptions.add(simpleAction(
-                    "start_talk",
-                    CAT_CONVERSATIONS,
-                    Component.translatable("gui.mcaconversations.cinematic.talk_retry"),
-                    CinematicTextures.Icon.CHAT_BUBBLES,
-                    OptionState.AVAILABLE,
-                    "",
-                    BadgeKind.NONE,
-                    ActionKind.START_TALK,
-                    -1, null, 1));
         } else {
-            convOptions.add(simpleAction(
-                    "start_talk",
-                    CAT_CONVERSATIONS,
-                    Component.translatable("gui.mcaconversations.cinematic.talk_start"),
-                    CinematicTextures.Icon.CHAT_BUBBLES,
-                    OptionState.AVAILABLE,
-                    "",
-                    BadgeKind.NONE,
-                    ActionKind.START_TALK,
-                    -1, null, 1));
+            addTalkRows(convOptions, in.talkUiState());
         }
 
         // 2. Actions category (Sub-layouts like Professions/Townstead More OR deduplicated MCA main + interact + locations)
@@ -630,24 +655,58 @@ public final class CinematicMenuModel {
         // 5. Activities category
         List<OptionEntry> activityOptions = byCategory.get(CAT_ACTIVITIES);
         int actOrder = 0;
-        if (in.activeActivity() != null && in.activeActivity().activityId() != null
-                && !in.activeActivity().activityId().isBlank()) {
+        boolean hasActiveActivity = in.activeActivity() != null && in.activeActivity().activityId() != null
+                && !in.activeActivity().activityId().isBlank();
+        boolean activeWithSpeaker = hasActiveActivity
+                && in.activeActivity().hostVillagerId().map(in::matchesSpeaker).orElse(true);
+        if (activeWithSpeaker) {
+            SocialActivityHudS2CPacket act = in.activeActivity();
+            String activeBadge = Component.translatable("gui.mcaconversations.cinematic.badge.active").getString();
+            if (act.targetSteps() > 0) {
+                int currentStep = Math.min(Math.max(1, act.progressSteps() + 1), act.targetSteps());
+                activeBadge = activeBadge + " " + currentStep + "/" + act.targetSteps();
+            }
             activityOptions.add(new OptionEntry(
                     "act:current",
                     CAT_ACTIVITIES,
-                    formatActivityLabel(in.activeActivity().activityId()),
+                    formatActivityLabel(act.activityId()),
                     null,
                     CinematicTextures.Icon.ACTIVITIES, Optional.empty(),
                     null, 0, 0, 16, 16,
                     OptionState.ACTIVE, false,
-                    Component.translatable("gui.mcaconversations.cinematic.badge.active").getString(),
+                    activeBadge,
                     BadgeKind.ACTIVE_GOLD, List.of(),
                     ActionKind.OPEN_SOCIAL_JOURNAL,
                     -1, 0, "", "", null, null, null, null, null, null, actOrder++));
+            for (ActivityMicroChoice choice : SocialActivityOrchestrator.availableMicroChoices(
+                    ResourceLocation.tryParse(act.activityId()))) {
+                activityOptions.add(new OptionEntry(
+                        ACTIVITY_CHOICE_PREFIX + act.progressSteps() + ":" + choice.choiceId(),
+                        CAT_ACTIVITIES,
+                        Component.translatable(choice.labelKey()),
+                        null,
+                        CinematicTextures.Icon.ACTIVITIES, Optional.empty(),
+                        null, 0, 0, 16, 16,
+                        OptionState.AVAILABLE, false,
+                        "", BadgeKind.NONE, List.of(),
+                        ActionKind.ACTIVITY_CHOICE,
+                        -1, 0, "", "", null, null, null, act.sessionId(), null, null, actOrder++));
+            }
+            activityOptions.add(new OptionEntry(
+                    ACTIVITY_STOP_ID + ":" + act.progressSteps(),
+                    CAT_ACTIVITIES,
+                    Component.translatable("mcaconversations.activity.button.stop"),
+                    null,
+                    CinematicTextures.Icon.VERB_DECLINE, Optional.empty(),
+                    null, 0, 0, 16, 16,
+                    OptionState.AVAILABLE, false,
+                    "", BadgeKind.NONE, List.of(),
+                    ActionKind.ACTIVITY_CANCEL,
+                    -1, 0, "", "", null, null, null, act.sessionId(), null, null, actOrder++));
         }
-        if (in.socialSync() != null && in.villagerId() != null) {
+        if (in.socialSync() != null && (in.villagerId() != null || in.canonicalVillagerId() != null)) {
             for (SocialJournalSyncS2CPacket.InviteEntry inv : in.socialSync().invitations()) {
-                if (!in.villagerId().equals(inv.issuerVillagerId())) {
+                if (!in.matchesSpeaker(inv.issuerVillagerId())) {
                     continue;
                 }
                 if ("pending".equals(inv.stateKey()) || "postponed".equals(inv.stateKey())) {
@@ -676,6 +735,19 @@ public final class CinematicMenuModel {
                             OptionState.AVAILABLE, false,
                             "", BadgeKind.NONE, List.of(),
                             ActionKind.INVITATION_DECLINE,
+                            -1, 0, "", "", null, null, null, inv.invitationId(), null, null, actOrder++));
+                } else if ("accepted".equals(inv.stateKey()) && !hasActiveActivity) {
+                    activityOptions.add(new OptionEntry(
+                            "act:invite:begin:" + inv.invitationId(),
+                            CAT_ACTIVITIES,
+                            Component.translatable("mcaconversations.journal.action.begin")
+                                    .append(": ").append(Component.translatable("mcaconversations.invitation." + inv.kindKey())),
+                            null,
+                            CinematicTextures.Icon.VERB_ACCEPT, Optional.empty(),
+                            null, 0, 0, 16, 16,
+                            OptionState.AVAILABLE, false,
+                            "", BadgeKind.NONE, List.of(),
+                            ActionKind.ACTIVITY_BEGIN,
                             -1, 0, "", "", null, null, null, inv.invitationId(), null, null, actOrder++));
                 }
             }
@@ -1108,6 +1180,52 @@ public final class CinematicMenuModel {
                 null, 0, 0, 16, 16, 16, 16, hasNew, sortOrder));
     }
 
+    /**
+     * What stands in for the choices while there is no question to answer. Each state says what
+     * happened before it offers the next step, so the same click is never offered twice for two
+     * different reasons.
+     */
+    private static void addTalkRows(
+            List<OptionEntry> rows,
+            dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState state) {
+        String notice = null;
+        String action = null;
+        switch (state) {
+            case LOADING -> notice = "talk_loading";
+            case RETRY -> {
+                notice = "talk_no_answer";
+                action = "talk_retry";
+            }
+            case NOT_SENT -> {
+                notice = "talk_not_sent";
+                action = "talk_retry";
+            }
+            case NO_TALK_BUTTON -> {
+                notice = "talk_no_button";
+                action = "talk_retry";
+            }
+            case SPOKEN -> action = "talk_again";
+            case IDLE -> action = "talk_start";
+        }
+        if (notice != null) {
+            rows.add(informationalRow(notice, CAT_CONVERSATIONS,
+                    Component.translatable("gui.mcaconversations.cinematic." + notice),
+                    CinematicTextures.Icon.CHAT_BUBBLES, 1));
+        }
+        if (action != null) {
+            rows.add(simpleAction("start_talk", CAT_CONVERSATIONS,
+                    Component.translatable("gui.mcaconversations.cinematic." + action),
+                    CinematicTextures.Icon.CHAT_BUBBLES, OptionState.AVAILABLE, "", BadgeKind.NONE,
+                    ActionKind.START_TALK, -1, null, 2));
+        }
+        if (state == dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.SPOKEN) {
+            rows.add(simpleAction("talk_leave", CAT_CONVERSATIONS,
+                    Component.translatable("gui.mcaconversations.responses.close"),
+                    CinematicTextures.Icon.CONVERSATIONS, OptionState.AVAILABLE, "", BadgeKind.NONE,
+                    ActionKind.LAPSE_CLOSE, -1, null, 3));
+        }
+    }
+
     private static OptionEntry informationalRow(
             String id, String categoryId, Component label, CinematicTextures.Icon icon, int sortOrder) {
         return new OptionEntry(id, categoryId, label, null, icon, Optional.empty(),
@@ -1214,6 +1332,15 @@ public final class CinematicMenuModel {
     private static Component formatActivityLabel(String activityId) {
         if (activityId.startsWith("mcaconversations.activity.")) {
             return Component.translatable(activityId);
+        }
+        ResourceLocation parsed = ResourceLocation.tryParse(activityId);
+        if (parsed != null) {
+            SocialExtensionRegistry reg = SocialExtensionRegistry.instance();
+            Optional<Component> adapterTitle = reg.activityAdapter(parsed).map(a -> a.spec().title())
+                    .or(() -> reg.gameAdapter(parsed).map(g -> g.spec().title()));
+            if (adapterTitle.isPresent()) {
+                return adapterTitle.get();
+            }
         }
         int colon = activityId.indexOf(':');
         String key = colon >= 0 ? activityId.substring(colon + 1) : activityId;

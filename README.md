@@ -1,24 +1,29 @@
-# MCA: Conversations
+# MCA: Conversations (NeoForge 1.21.1)
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green)
 ![NeoForge](https://img.shields.io/badge/NeoForge-21.1.x-orange)
+![Release](https://img.shields.io/badge/Release-2.1.3%20(Protocol%2013)-blue)
 ![Requires](https://img.shields.io/badge/Requires-MCA%20Reborn%207.7%20%E2%80%93%207.8-blue)
 ![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey)
-![Status](https://img.shields.io/badge/Status-alpha-red)
 
-Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Reborn**.
+Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Reborn** on **NeoForge `1.21.1`** (Java 21).
 
-Shared gameplay and content track the Forge 1.20.1 line at **2.1.2**. Start with the
+Shared gameplay and content track the Forge `1.20.1` line at **`2.1.3`** (Protocol **`13`**). Start with the
 [documentation hub](docs/README.md) or [Getting Started](docs/GETTING_STARTED.md) for player guides,
 [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [compatibility](docs/COMPATIBILITY.md),
 [pack authoring](docs/PACK_AUTHORS.md), and the [FAQ](docs/FAQ.md). The parity manifest for each release
 lives in `tools/parity/`.
 
+## Features (2.1.3)
+
+- **Townstead Animation Bridge Fix (`TownsteadAnimationBridgeMixin`, `TownsteadPoseRoute`, Protocol `13`).** Updated the Townstead animation bridge hooks to match all `McaAnimationBridge.apply*` overloads and added a post-`BendStateRegistry.clearEntity` pre-sources snapshot alongside Townstead `0.8.2`'s `clearStaleBend`/`clearRigResidue` detection so conversation gestures yield cleanly to Townstead's own villager animations and poses across Townstead `0.7.7`–`0.8.2`.
+- **MCA Reborn & Townstead Mixin Signature Hardening (`MixinTargetPlugin`, `DialoguesMixin`, `TownsteadRpgDialogueScreenMixin`, `@Pseudo` MCA/Townstead mixins).** Pinned `DialoguesMixin`'s `apply` hooks and MCA/Townstead `@Pseudo` mixin selectors to exact JVM descriptors, hardened `MixinTargetPlugin` probes to fail closed on mismatches, and added `@Final` alignment on `TownsteadRpgDialogueScreenMixin` to prevent startup crashes across mod versions.
+
 ## Features (2.1.2)
 
 - **Living Social Journal Overhaul, Six-Audience Standing & Promised Supply Fulfillment (Protocol `13`).** Upgrades the Social Journal with live People search, filters (**All**, **Friends**, **Family**, **In Memory**), sorting (**Recent**, **Name**, **Relationship**), three-collection pagination inside a measured 24,576-byte wire cap with monotonic `requestId` correlation, crisp NeoForge 1.21.1 rendering above the screen blur pass (`J01`), timed read-dwell marking, quiet-hours controls, organic journal disclosures/return letters/condolences (`OrganicSocialDirector`), live six-audience standing summaries with settlement context, localized return-summary cards, hostile/negative-heart relationship role demotion, and promised everyday supply-item gift fulfillment (`CommitmentObserver`).
 - **Expanded Profession Work Scenes, `pt_pt` Overlays & Kingdoms `0.6.2+` Governance Expansion.** Expands 36 profession packs with 61 interactive follow-up work scenes and clearer supply/deadline commitment prompts, adds European Portuguese (`pt_pt`) voice overlays across all 21 personality namespaces, and adds the Kingdoms **Espionage** tab, **Consult War Room Map** shortcut, **Kingdom & Civic** info drawer, overhead governance attention signals, scrollable Compact Kingdoms Overlay, and live council-debate/warfare SPI providers.
-- **Townstead `0.8.2` / `0.7.6`, MCA Reborn `7.8.5+1.21.1` & Companion Mod Hardening.** Coordinates Talk ownership (`TalkOwnershipCoordinator`, `InteractScreenLegacyTalkMixin`), scoped route grants, `RpgDialogueScreen` input/numbering/`F1` HUD restoration (`RpgDialogueHudCoordinator`), `ScreenEvent.Closing` child-screen restoration, tri-state `DispatchResult` native MCA safety, connection/session-scoped Kingdoms handoffs, canonical MobCompat actor identity (`CanonicalActorIds`), Heartstead wear-part sync, `/conversations client trace on|off|dump`, and updated sibling APIs (`MCA: Reputation 0.7.3`, `MCA: Crime 1.0.6`, `MCA: Quests 2.0.6`).
+- **Townstead `0.8.2` / `0.7.6`, MCA Reborn `7.8.5+1.21.1` & Companion Mod Hardening.** (Townstead `0.8.2` itself needs MCA `7.8.3+1.21.1` or `7.8.4+1.21.1`; see [Compatibility](docs/COMPATIBILITY.md).) Coordinates Talk ownership (`TalkOwnershipCoordinator`, `InteractScreenLegacyTalkMixin`), scoped route grants, `RpgDialogueScreen` input/numbering/`F1` HUD restoration (`RpgDialogueHudCoordinator`), `ScreenEvent.Closing` child-screen restoration, tri-state `DispatchResult` native MCA safety, connection/session-scoped Kingdoms handoffs, canonical MobCompat actor identity (`CanonicalActorIds`), Heartstead wear-part sync, `/conversations client trace on|off|dump`, and updated sibling APIs (`MCA: Reputation 0.7.3`, `MCA: Crime 1.0.6`, `MCA: Quests 2.0.6`).
 
 ## Features (2.1.0)
 
@@ -44,7 +49,7 @@ lives in `tools/parity/`.
   add-on villager lines into shader-safe parchment speech bubbles while keeping Chat Mode choices and TTS
   intact.
 - **Per-quest filtering, activity gating & screen stability.** Adds optional `"quest"` filtering on
-  `conversations_quest_completed`, defers initiatives while villagers are busy in `mcaactivities`, keeps
+  `conversations_quest_completed`, defers initiatives while villagers are busy in external activities, keeps
   conversations alive when opening companion quest/crime screens, fixes chore/location reply crashes in
   non-Cinematic styles, and exits the dialogue GUI cleanly on **Go Home** and **Other**
   (`mcamobcompat_other`).
@@ -139,8 +144,7 @@ lives in `tools/parity/`.
 
 ## Features (1.7.3)
 
-- **Topics that belong to a kingdom.** With MCA: Kingdoms installed (it has no NeoForge 1.21.1
-  build yet, so on this port the integration waits for it), a topic can be offered only to
+- **Topics that belong to a kingdom.** With MCA: Kingdoms installed (now supported on NeoForge 1.21.1, including `0.6.2+` conversational governance), a topic can be offered only to
   villagers of the right kingdom, judged by where they live or where they came from, and only while
   the player stands well enough with its faction. The restriction holds on every way into a
   conversation — the dialogue screen, a numbered reply, typed chat, the dynamic hub, a crafted packet —
@@ -276,108 +280,60 @@ lives in `tools/parity/`.
 
 ## Requirements
 
-Minecraft 1.21.1 · NeoForge 21.1.234+ · Java 21 · requires **MCA Reborn** for NeoForge (the exact
-build is `mca_version` in `gradle.properties`).
+Minecraft `1.21.1` · NeoForge `[21.1.234,21.2)` (built `21.1.268`) · **Java 21** · requires **MCA Reborn `[7.7.13,8)`** for NeoForge (`2.1.4` is built on `7.8.6+1.21.1`, probed across `7.7.13`–`7.8.6+1.21.1`).
 
-The MCA range is deliberately narrow (`mca_version_range` in `gradle.properties`). This mod mixes into MCA
-internals, so every release it claims to support has to be tested against, not assumed. If you are
-on a different 7.7.x build and want it supported, say so rather than editing the range yourself —
-a mixin that silently stops applying looks like a missing feature, not a version mismatch.
+In multiplayer, **both client and server** must install MCA: Conversations at matching **Protocol `13`** (`2.1.2`–`2.1.3`).
 
-> **This jar is for NeoForge only and will not load on Forge 1.20.1.** The 1.20.1 Forge line is a
-> separate download (`mcaconversations-<version>.jar`); this one is
-> `mcaconversations-neoforge-<version>+1.21.1.jar`. They are not interchangeable in either direction.
+> **Using Townstead on NeoForge `1.21.1`?** Each Townstead release names the exact MCA Reborn builds it accepts. The latest, `0.8.3+1.21.1`, takes MCA `7.8.3`–`7.8.6+1.21.1`; `0.8.2+1.21.1` takes only `7.8.3+1.21.1` or `7.8.4+1.21.1`.
+
+> **This jar is for NeoForge `1.21.1` only and will not load on Forge `1.20.1`.** The `1.20.1` Forge line is a
+> separate download (`mcaconversations-2.1.3.jar`); this one is
+> `mcaconversations-neoforge-2.1.3-1.21.1.jar`. They are not interchangeable in either direction.
 
 > **Back up your world before upgrading.** Conversations migrates its own player data
-> automatically (see below), but MCA 7.7.36 also changes how it persists personalities and traits
-> relative to older 7.7 builds, and that conversion is not ours to undo.
+> automatically (see below), but MCA `7.7.36+` also changes how it persists personalities and traits
+> relative to older `7.7` builds, and that conversion is not ours to undo.
 
-> **Architectury is not a dependency.** MCA's 1.21.1 NeoForge artifact dropped it entirely, and
+> **Architectury is not a dependency.** MCA's `1.21.1` NeoForge artifact dropped it entirely, and
 > Conversations has never referenced it.
 
 ### Upgrading a 1.20.1 world
 
-Your remembered gifts and your chat-mode choice were stored as Forge capabilities. NeoForge does
-not read those, so the first time each player loads, Conversations imports them from the old
-`ForgeCaps` block into the equivalent data attachment. It runs once per player, never overwrites
-data you have already made on 1.21.1, and logs one line per player when it fires.
+Your remembered gifts and your chat-mode choice were stored as Forge capabilities (`ForgeCaps`). NeoForge does
+not read those, so the first time each player loads, `PlayerLegacyDataMixin` / `ForgeCapsMigration` imports them from the old
+`ForgeCaps` block into the equivalent NeoForge data attachments (`neoforge:attachments`). It runs once per player, never overwrites
+data you have already made on `1.21.1`, and logs one line per player when it fires.
 
-The three world-level files — `mcaconversations_dispositions.dat`, `mcaconversations_gossip.dat`
-and `mcaconversations_progress.dat` — keep their names and their contents, so dispositions, gossip
-and conversation progress carry over untouched.
-
-MCA: Reputation integration is live on this loader again: this release compiles against the NeoForge
-1.21.1 build of that mod's 0.6.0 compile-only API jar. Without MCA: Reputation installed, every
-reputation-aware condition still scores zero and the reputation template variables fall back to their
-existing text, exactly as they do on an install without the mod. Nothing else changes.
+All `1.8.x` and `2.x` world-level `<world>/data/mcaconversations_*.dat` files keep compatible names and contents, so dispositions, gossip, living histories, relationships, memories, and Social Journals carry over cleanly.
 
 ### Languages
 
-**English (`en_us`)** and **Brazilian Portuguese (`pt_br`)** — both complete across UI strings,
-the full base dialogue pool, all 21 personality overlays, the age voices, and the Chat Mode
-vocabulary (40,939 key/value entries per locale across 23 namespaces, of which 15,099 are the base
-`mca_dialogue` pool). **European Portuguese (`pt_pt`)** is also completely translated across all UI
-strings, the full 15,099-key base `mca_dialogue` pool, Townstead emotions, Chronicle entries, and Chat
-Mode intents. MCA gates per-personality dialogue to `en_us`/`ru_ru`; a narrow client-only hook
-widens that gate to the locales this mod ships complete overlays for (`en_us`, `pt_br`) and scopes
-that widening strictly to overlay-covered keys so native MCA lines never lose their localization,
-while preserving MCA's voice-pack and online-TTS restrictions untouched.
+**English (`en_us`)**, **Brazilian Portuguese (`pt_br`)**, and **European Portuguese (`pt_pt`)** are all
+complete across UI strings, the Social Journal, the full base dialogue pool, all **21 personality
+overlays** (`mca_dialogue_*`, expanded to `pt_pt` in `2.1.2`), age voices, Townstead emotions,
+Chronicle entries, and Chat Mode vocabulary (**`49,071`** key/value entries per locale across **`23`**
+namespaces, including **`1,922`** keys in `mcaconversations`). MCA gates per-personality dialogue to
+`en_us`/`ru_ru`; a narrow client-only hook widens that gate to the locales this mod ships complete
+overlays for and scopes that widening strictly to overlay-covered keys so native MCA lines never lose
+their localization, while preserving MCA's voice-pack and online-TTS restrictions untouched.
 
-Optional: **MCA: Quests** `[0.8,)` (quest-aware lines), **MCA: Reputation** `[0.2,)` (public standing, villagers
-telling each other what you have done, and — from 0.6.0 — remarking on what *they* know you for),
-**MCA: Capitals** `[1.3,)` (villages that are capitals speak
-about their sovereign, heirs and court; court changes seed village gossip), **MCA: Kingdoms** `[0.1,)`,
-formerly Ultima Kingdoms (kingdom-gated topics, guild contacts, and `realm_court` petitions/work on 0.4.0+),
-**MCA: Crime** `[0.7,)` (wanted/heat/jail conditions, witnesses, and voiced guard lines),
-**MCA: Mob Compatibility** `0.3.4+` / `0.4.3+` (14 species/role archetypes including Fantasy Knights & Factions and Millager, surrender/redemption dialogue, unified portraits, and `mcamobcompat_hostile` guards — see [docs/MOBCOMPAT-0.4.3-COVERAGE.md](docs/MOBCOMPAT-0.4.3-COVERAGE.md)),
-**Townstead** `[0.7.5,0.9)` (needs, schedules, trades,
-life stages, roots, buildings, village spirit and calendar become conversation state, with a *Life here*
-topic category, reactions, gossip, and numbered choices in its RPG dialogue screen; supports both 0.7.x and 0.8.0+ public API; **Emotecraft** is needed for reactions to play), and **Serene Seasons** (real seasons; calendar fallback otherwise) — all soft
-dependencies; the mod works fully without any of them.
+Optional: **MCA: Quests** `[0.8,)` (`2.0.6`), **MCA: Reputation** `[0.2,)` (`0.7.3`), **MCA Capitals** `[1.3,)` (`1.3.5+`), **MCA: Kingdoms** `[0.1,)` (`0.6.2+` — kingdom-gated topics, guild contacts, `realm_court`, and `0.6.0+`/`0.6.2+` conversational governance + Espionage & War Room), **MCA: Crime** `[0.7,)` (`1.0.6`), **MCA: Mob Compatibility** `0.3.4+` / `0.4.3+` (14 species families including Fantasy Knights & Factions and Millager, 14 topics, surrender/redemption dialogue, canonical actor identity, and hostile exclusions — see [docs/MOBCOMPAT-0.4.3-COVERAGE.md](docs/MOBCOMPAT-0.4.3-COVERAGE.md)), **Heartstead (`pueblovivo`)** `1.27.0` / `1.27.2` (see [docs/HEARTSTEAD_INTEGRATION.md](docs/HEARTSTEAD_INTEGRATION.md)), **Townstead** `[0.7.5,0.9)` (`0.7.7`–`0.8.2` — see [docs/TOWNSTEAD.md](docs/TOWNSTEAD.md)), **Vampirism & Werewolves**, **MCA: Romantic Expansion** (`1.1.5`) & **MCA Social Expansion** (`1.0.1`), **Shoulder Surfing Reloaded**, **Runic Skills/Classes/Races/Gods & RPG Lore**, **Immersive Crafting**, **Effective Instruments**, **Serene Seasons**, and **Emotecraft** — all soft dependencies; the mod works fully without any of them.
+
 ## How it works
 
 MCA's dialogue system loads datapack JSON from any namespace and merges same-named questions, so
 most of Conversations is data: `data/mcaconversations/dialogues/*.json` adds new questions and extends MCA's
-`main`/`greet`. The Java side registers custom dialogue conditions/actions
+`main`/`greet`, alongside 16 owned datapack sections (`conversation_catalog`, `social_dialogues`, `chat_intents`, Living Histories templates, and cosmetic expression/attention rules). The Java side registers custom dialogue conditions/actions
 (`conversations_gossip`, `conversations_disposition`, `conversations_check`, `conversations_say`, ...) into
-MCA's public registries — no runtime patching of MCA except a set of small, narrowly scoped mixins,
-all but one `require = 0` (`mcaconversations.mixins.json`'s `defaultRequire`), so a target that
-stops matching a future MCA build is a startup warning, not a crash — the exception is the
-1.20.1-save import (`PlayerLegacyDataMixin`), pinned to vanilla's own `Player#readAdditionalSaveData`
-at `require = 1`. Nine apply to common code (`DialoguesMixin`, `BreedableRelationshipMixin`,
-`NetworkHandlerMixin`, `InteractionDialogueMessageMixin`, `QuestionMixin`, `McaInteractionCloseMixin`,
-`InteractTaskMovementMixin`, `InteractTaskMovementTimedMixin`, and `PlayerLegacyDataMixin`) and ten to
-the client (`ChatListenerSpeechMixin`, `ChatScreenChoiceMixin`, `HumanoidModelExpressionMixin`,
-`InteractScreenChoiceMixin`, `MCAClientMixin`, `TownsteadAnimationBridgeMixin`,
-`TownsteadChoicePanelMixin`, `TownsteadEmotionTagOverridesMixin`, `TownsteadRpgDialogueScreenMixin`,
-and `VillagerMessageSpeechMixin`). Chat mode's matcher is a
-second *frontend* to the same engine: free text resolves to the exact `(question, answer)` a GUI click
-would send, so parity is structural, not re-implemented; its intents live in
-`data/<any-namespace>/chat_intents/*.json` and are fully datapack-extensible (including synonym packs).
+MCA's public registries — no runtime patching of MCA except a set of narrowly scoped mixins (`36` total on NeoForge `1.21.1`: `15` common and `21` client), gated by `MixinTargetPlugin` and all soft-failing (`defaultRequire = 0`) except `PlayerLegacyDataMixin`, which hooks vanilla's `Player#readAdditionalSaveData` at `require = 1` for `ForgeCaps` migration. Chat mode's matcher is a second *frontend* to the same engine: free text resolves to the exact `(question, answer)` a GUI click would send, so parity is structural, not re-implemented; its intents live in `data/<any-namespace>/chat_intents/*.json` and are fully datapack-extensible.
 
-Client-side code is not limited to a typing ping: `client/` holds 42 files. The typing tracker
-(`ChatTypingTracker`) is still the only one that reports anything back to the server — it edge-detects
-the vanilla chat screen so nearby villagers can turn toward a typing player — but the rest render or
-read local state: `client/dialogue` (32 files) builds the three configurable dialogue styles
-(`RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL` — `McaConversationsConfig.DialogueMenuStyle`), with portrait
-rendering, paging, digit-key shortcuts, transition-only narrator output and a per-character text
-reveal; `client/dialogue/dev` (3 files) is a dev-only in-game preview screen and command for the
-dialogue card; `client/townstead` (4 files) let Townstead's own choice panel accept the same
-numbered-digit shortcuts without linking Townstead's classes in — through its public client API on
-Townstead 0.8.0 (Townstead draws the numbers; one key shim selects by the visible row's index), through
-the reflective panel adapter on 0.7.x — and index Conversations' emotion-tag sidecar for Townstead's
-typewriter.
+On the client, `client.dialogue` and `client.dialogue.cinematic` render the interaction-screen interface across four configurable styles (`CINEMATIC` default, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`), with head-centered portraits (`SpeakerPortraitRenderer`), expressive emotion markup (`client.dialogue.emotion`), paging, digit-key shortcuts, narrator announcements, optional per-character text reveal (`OFF` / `NORMAL` / `FAST`), and the Living Social Journal (`client.journal`, `J`), alongside `client.expression` (relocated `anim-core` gestures), `client.attention` (overhead speech and attention bubbles), `client.camera` (Cinematic & Shoulder Surfing framing), `client.kingdoms`, `client.heartstead`, and `client.townstead`.
 
-The relationship vector lives in its own versioned world save data and
-**never touches hearts**: MCA's hearts remain the only authoritative, visible relationship number,
-and every heart change still flows through MCA's own dialogue actions. See
-[DATAPACK.md](DATAPACK.md) for the full JSON vocabulary (datapack authors can build on it, including
-their own checked stances) and [CONFIG.md](CONFIG.md) for configuration.
+The relationship stores live in versioned world save data and **never override MCA hearts**: MCA's hearts remain the only authoritative, visible relationship number, and every heart change still flows through MCA's own dialogue actions. See [docs/PACK_AUTHORS.md](docs/PACK_AUTHORS.md) / [DATAPACK.md](DATAPACK.md) for the datapack vocabulary, [docs/CONFIGURATION.md](docs/CONFIGURATION.md) / [CONFIG.md](CONFIG.md) for configuration, and [docs/PUBLIC_API.md](docs/PUBLIC_API.md) for the standalone `api.v1` extension jar.
 
 ## Status
 
-Alpha. Pure logic (gossip log, diffing, templates, content lint, the player-data migration) is
-unit-tested, and the suite now runs with real Minecraft classes on the classpath.
+Actively maintained (**`2.1.3`** published on CurseForge for **NeoForge `1.21.1`** and **Forge `1.20.1`**). Pure logic (gossip log, diffing, templates, content lint, player-data migration, social stores, API isolation) and real-JAR binding probes are unit-tested with real Minecraft classes on the classpath.
 
 Unlike the 1.20.1 line, **`runClient` and `runServer` are valid tests of MCA integration**: MCA's
 1.21.1 NeoForge jar uses official Mojang names, so it loads as a normal mod in a development

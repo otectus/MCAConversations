@@ -478,7 +478,7 @@ public final class MobCompatSurrenderDirector {
             return;
         }
         long now = level.getGameTime();
-        long today = SocialClockGovernor.businessDay(level.getServer());
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(level.getServer());
         ServerPlayer targetPlayer = player != null ? player : nearestPlayer(level, subject);
         Component subjectName = Component.literal(displayNameOf(subject, subjectProfile));
 
@@ -647,7 +647,10 @@ public final class MobCompatSurrenderDirector {
                 return display;
             }
         }
-        return Component.translatable(profile.subRole().roleTitleKey()).getString();
+        String roleKey = profile.subRole().roleTitleKey();
+        String fallback = dev.otectus.mcaconversations.compat.AudienceTextSanitizer.humanizeKey(
+                profile.subRole().id(), false);
+        return Component.translatableWithFallback(roleKey, fallback).getString();
     }
 
     private static String normalizeReason(String triggerReason) {

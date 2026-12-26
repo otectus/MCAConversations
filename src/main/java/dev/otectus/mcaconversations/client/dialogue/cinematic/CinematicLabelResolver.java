@@ -19,6 +19,17 @@ public final class CinematicLabelResolver {
     private static final List<String> STRIP_PREFIXES = List.of(
             "mcaconversations.relationship.prose.",
             "mcaconversations.standing.audience.",
+            "mcaconversations.activity.recipe_note.",
+            "mcaconversations.ambition.",
+            "mcaconversations.tradition.",
+            "realm.mcakingdoms.petition.refused.",
+            "realm.mcakingdoms.petition.granted.",
+            "realm.mcakingdoms.",
+            "politics.mcakingdoms.",
+            "interaction.mcakingdoms.",
+            "civic.mcakingdoms.",
+            "warfare.mcakingdoms.",
+            "mcakingdoms.",
             "townstead.fisherman.blocked.",
             "townstead.producer.blocked.",
             "mcaconversations.invitation.",
@@ -58,6 +69,29 @@ public final class CinematicLabelResolver {
         } catch (Throwable ignored) {
             return false;
         }
+    }
+
+    /** Safe {@link I18n#get(String, Object...)} lookup that never throws in headless unit tests. */
+    public static String clientTranslate(@Nullable String key) {
+        if (key == null || key.isBlank()) {
+            return "";
+        }
+        try {
+            return I18n.get(key);
+        } catch (Throwable ignored) {
+            return key;
+        }
+    }
+
+    /**
+     * Resolves any standalone or embedded translation keys in dynamic audience / journal strings
+     * using client {@link I18n}, preventing raw keys from reaching players even across mixed mod versions.
+     */
+    public static String resolveAudienceText(@Nullable String raw) {
+        return dev.otectus.mcaconversations.compat.AudienceTextSanitizer.sanitize(
+                raw,
+                CinematicLabelResolver::clientHasTranslation,
+                CinematicLabelResolver::clientTranslate);
     }
 
     /** Converts a raw key, dotted identifier, or snake/camelCase token into Title Case text. */

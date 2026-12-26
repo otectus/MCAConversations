@@ -40,12 +40,14 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -136,10 +138,13 @@ public final class ConversationsEvents {
             dev.otectus.mcaconversations.expression.ExpressionDirector.playerLeft(player.getUUID());
             dev.otectus.mcaconversations.attention.AttentionService.playerLeft(player.getUUID());
             dev.otectus.mcaconversations.network.PresentationPreferences.forget(player.getUUID());
+            dev.otectus.mcaconversations.conversation.DynamicAudienceService.onPlayerLogout(player);
             dev.otectus.mcaconversations.social.flow.InterruptedConversationCache.clearPlayer(player.getUUID());
+            dev.otectus.mcaconversations.compat.ecosystem.EffectiveInstrumentsBridge.clearPlayer(player.getUUID());
             dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine.clearPlayer(player.getUUID());
             dev.otectus.mcaconversations.social.group.GroupConversationManager.leaveOrRemove(player.getUUID());
-            dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.onPlayerLogout(player.getUUID());
+            dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
+                    .onPlayerLogout(player.serverLevel(), player.getUUID());
             dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
                     .onPlayerLogout(player.getUUID());
             dev.otectus.mcaconversations.compat.RomanticExpansion.playerLoggedOut(player.getUUID());
@@ -147,8 +152,15 @@ public final class ConversationsEvents {
             dev.otectus.mcaconversations.chat.DynamicAudienceChatRouter.clearPlayer(player.getUUID());
             dev.otectus.mcaconversations.social.journal.SocialJournalService.clearPlayerPage(player.getUUID());
             dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket.clearPlayer(player.getUUID());
+            ChatModeDispatcher.clearOptInCache(player.getUUID());
             clearInteractObservationPlayer(player.getUUID());
         }
+    }
+
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.shutdown(event.getServer());
+        dev.otectus.mcaconversations.social.clock.SocialClockSavedData.flushCheckpoint(event.getServer());
     }
 
     /** Clear process-static references before another integrated world starts in the same JVM. */
@@ -171,6 +183,7 @@ public final class ConversationsEvents {
         resetMaintenance();
         PerfCounters.SERVER.reset();
         dev.otectus.mcaconversations.hub.DynamicHub.reset();
+        dev.otectus.mcaconversations.conversation.TalkOpening.reset();
         CapitalsBridge.Holder.clearCaches();
         // Releases Townstead's event subscriptions too: they are process-static on Townstead's side and
         // would otherwise deliver the next world's events to listeners built for this one.
@@ -199,8 +212,10 @@ public final class ConversationsEvents {
         dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine.reset();
         dev.otectus.mcaconversations.social.group.GroupConversationManager.reset();
         dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.reset();
+        dev.otectus.mcaconversations.compat.ecosystem.EffectiveInstrumentsBridge.reset();
         dev.otectus.mcaconversations.social.journal.SocialJournalService.reset();
         dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket.reset();
+        ChatModeDispatcher.resetOptInCache();
         resetInteractObservation();
         dev.otectus.mcaconversations.social.economy.ShareReservationCoordinator.reset();
         dev.otectus.mcaconversations.social.exploration.DiscoveryPublicationService.reset();
@@ -266,9 +281,16 @@ public final class ConversationsEvents {
                 dev.otectus.mcaconversations.history.CommitmentObserver::onSocialEvent);
         dev.otectus.mcaconversations.social.event.SocialEventBus.subscribeInternal(
                 dev.otectus.mcaconversations.social.ambition.AmbitionManager::onSocialEvent);
+        dev.otectus.mcaconversations.social.event.SocialEventBus.subscribeInternal(
+                ConversationsEvents::forwardHistoricEventsToChronicles);
         dev.otectus.mcaconversations.api.v1.McaConversationsApi.installBackend(
                 dev.otectus.mcaconversations.social.CoreApiBackend.INSTANCE);
         dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.registerBuiltInAdapters();
+        if (dev.otectus.mcaconversations.compat.ecosystem.KingdomsSocialBridge.hasPoliticalApis()
+                || dev.otectus.mcaconversations.compat.KingdomAudienceBridge.isAvailable()) {
+            dev.otectus.mcaconversations.compat.ecosystem.KingdomsSocialBridge.ensureSpiProvidersRegistered();
+        }
+        dev.otectus.mcaconversations.compat.ecosystem.RunicEcosystemBridge.ensureLoreSpiRegistered();
         dev.otectus.mcaconversations.social.migration.SocialMigrationManager.verifyOrMigrateAll(event.getServer());
 
         // Teardown stage 6 before stage 7: MCA's own interaction is closed first, then the client is
@@ -327,11 +349,12 @@ public final class ConversationsEvents {
             return;
         }
         McaCompat.syncPlayerFamilyName(player);
+        ChatModeDispatcher.syncOptInCache(player);
         dev.otectus.mcaconversations.social.journal.SocialJournalService.reconcilePlayerJournalIfNeeded(player);
-        dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.maybeSendReturnLetters(player);
-        dev.otectus.mcaconversations.social.journal.SocialJournalService.sendSyncTo(player);
         dev.otectus.mcaconversations.compat.RomanticExpansion.playerLoggedIn(player);
         dev.otectus.mcaconversations.compat.SocialExpansion.playerLoggedIn(player);
+        dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.maybeSendReturnLetters(player);
+        dev.otectus.mcaconversations.social.journal.SocialJournalService.sendSyncTo(player);
     }
 
     @SubscribeEvent
@@ -339,6 +362,8 @@ public final class ConversationsEvents {
         if (!McaBridge.isAvailable() || !(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+        dev.otectus.mcaconversations.attention.AttentionService.requestResync(player.getUUID());
+        ChatModeDispatcher.syncOptInCache(player);
         dev.otectus.mcaconversations.social.journal.SocialJournalService.sendSyncTo(player);
     }
 
@@ -355,7 +380,9 @@ public final class ConversationsEvents {
         Entity entity = event.getEntity();
         // Whatever was read about this UUID belongs to an earlier incarnation; it is pending until it
         // has ticked, because Townstead registers a new Persona only after inserting its entity.
-        dev.otectus.mcaconversations.compat.policy.PersonaAccess.onJoin(entity);
+        if (dev.otectus.mcaconversations.compat.policy.PersonaAccess.modern() && McaCompat.isMcaVillager(entity)) {
+            dev.otectus.mcaconversations.compat.policy.PersonaAccess.onJoin(entity);
+        }
         if (McaCompat.isMcaVillager(entity)) {
             // Seen again under its own UUID: a hold placed when it was discarded (costume revert) lifts.
             dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.villagerPresent(entity.getUUID());
@@ -377,7 +404,10 @@ public final class ConversationsEvents {
     @SubscribeEvent
     public static void onEntityLeaveLevel(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
         if (!event.getLevel().isClientSide()) {
-            dev.otectus.mcaconversations.compat.policy.PersonaAccess.onLeave(event.getEntity());
+            if (dev.otectus.mcaconversations.compat.policy.PersonaAccess.modern()
+                    && McaCompat.isMcaVillager(event.getEntity())) {
+                dev.otectus.mcaconversations.compat.policy.PersonaAccess.onLeave(event.getEntity());
+            }
             dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
                     .onEntityInvalidated(event.getEntity());
         }
@@ -385,19 +415,23 @@ public final class ConversationsEvents {
             return;
         }
         if (McaCompat.isMcaVillager(event.getEntity())) {
+            java.util.UUID vid = event.getEntity().getUUID();
             if (event.getEntity().getRemovalReason() == Entity.RemovalReason.DISCARDED
                     && dev.otectus.mcaconversations.compat.policy.PersonaAccess.modern()) {
                 // Townstead's costume revert discards a villager and dresses a new mob as it; the old
                 // UUID may come back. Its letters and invitations wait until it is seen again.
                 dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.villagerDiscarded(
-                        event.getEntity().getUUID(), event.getLevel().getGameTime());
+                        vid, event.getLevel().getGameTime());
             }
-            dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(event.getEntity().getUUID());
+            ConversationSessions.clearVillager(vid, CloseReason.ENTITY_UNLOADED);
+            VillagerAttention.release(vid);
+            dev.otectus.mcaconversations.compat.Townstead.invalidate(vid);
+            dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(vid);
             // 1.8.3: unloaded or removed — its gesture stops and its signals go; its novelty stays.
-            dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(event.getEntity().getUUID(),
+            dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(vid,
                     dev.otectus.mcaconversations.expression.ExpressionBackend.StopReason.REMOVED);
             dev.otectus.mcaconversations.attention.AttentionService.villagerGone(event.getEntity().getServer(),
-                    event.getEntity().getUUID(), false);
+                    vid, false);
         }
     }
 
@@ -443,16 +477,29 @@ public final class ConversationsEvents {
             // grant the client still holds for a villager that now belongs to Townstead; a grant
             // itself only ever comes as the reply to the client's own screen query.
             dev.otectus.mcaconversations.compat.TownsteadSpecialActions.revokeIfOwned(player, target);
+            dev.otectus.mcaconversations.social.heartstead.HeartsteadEventIngest
+                    .maybeJoinEncounterOnInteract(player, target);
         }
     }
 
     @SubscribeEvent
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID());
+            java.util.UUID pid = player.getUUID();
+            ChatModeSession.clear(pid, CloseReason.DIMENSION_CHANGED);
+            GreetOnApproach.clear(pid);
+            dev.otectus.mcaconversations.scene.InitiativePlanner.clearPlayer(pid);
+            dev.otectus.mcaconversations.hub.DynamicHub.clear(pid);
+            dev.otectus.mcaconversations.social.group.GroupConversationManager.leaveOrRemove(pid);
+            dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
+                    .onPlayerLogout(player.serverLevel(), pid);
+            dev.otectus.mcaconversations.chat.DynamicAudienceChatRouter.clearPlayer(pid);
+            dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                    .onPlayerLogout(pid);
+            dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(pid);
             // Attention notices the new dimension on its next tick and resnapshots; a gesture half
             // pending for this player must not join anything there.
-            dev.otectus.mcaconversations.expression.ExpressionDirector.conversationEnded(player.getUUID());
+            dev.otectus.mcaconversations.expression.ExpressionDirector.conversationEnded(pid);
             if (McaBridge.isAvailable()) {
                 dev.otectus.mcaconversations.social.journal.SocialJournalService.sendSyncTo(player);
             }
@@ -471,10 +518,18 @@ public final class ConversationsEvents {
                     .onEntityInvalidated(event.getEntity());
         }
         if (event.getEntity() instanceof ServerPlayer player) {
-            ChatModeSession.clear(player.getUUID(), CloseReason.PLAYER_LEFT);
-            GreetOnApproach.clear(player.getUUID());
-            dev.otectus.mcaconversations.hub.DynamicHub.clear(player.getUUID());
-            dev.otectus.mcaconversations.expression.ExpressionDirector.conversationEnded(player.getUUID());
+            java.util.UUID pid = player.getUUID();
+            ChatModeSession.clear(pid, CloseReason.PLAYER_LEFT);
+            GreetOnApproach.clear(pid);
+            dev.otectus.mcaconversations.scene.InitiativePlanner.clearPlayer(pid);
+            dev.otectus.mcaconversations.hub.DynamicHub.clear(pid);
+            dev.otectus.mcaconversations.social.group.GroupConversationManager.leaveOrRemove(pid);
+            dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
+                    .onPlayerLogout(player.serverLevel(), pid);
+            dev.otectus.mcaconversations.chat.DynamicAudienceChatRouter.clearPlayer(pid);
+            dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                    .onPlayerLogout(pid);
+            dev.otectus.mcaconversations.expression.ExpressionDirector.conversationEnded(pid);
         }
         if (!McaBridge.isAvailable() || event.getEntity().level().isClientSide()) {
             return;
@@ -488,6 +543,7 @@ public final class ConversationsEvents {
             }
             if (villager.getServer() != null) {
                 java.util.UUID canonicalId = dev.otectus.mcaconversations.social.CanonicalActorIds.of(villager);
+                dev.otectus.mcaconversations.social.group.GroupConversationManager.leaveOrRemove(canonicalId);
                 var life = dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(villager.getServer());
                 life.onVillagerRemoved(canonicalId);
                 for (ServerPlayer online : villager.getServer().getPlayerList().getPlayers()) {
@@ -497,13 +553,17 @@ public final class ConversationsEvents {
                     }
                 }
                 if (villager.level() instanceof net.minecraft.server.level.ServerLevel srvLevel) {
+                    dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
+                            .onVillagerRemoved(srvLevel, canonicalId);
                     dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onKnownContactDied(
                             villager.getServer(), srvLevel, canonicalId,
                             isMca ? McaCompat.getHomeVillageName(villager) : java.util.Optional.empty());
+                    handleInstitutionalSuccessionOnDeath(villager.getServer(), canonicalId);
                 }
             }
             if (isMca) {
                 ConversationSessions.clearVillager(villager.getUUID(), CloseReason.SPEAKER_DEAD);
+                VillagerAttention.release(villager.getUUID());
                 dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(villager.getUUID());
                 dev.otectus.mcaconversations.compat.Townstead.invalidate(villager.getUUID());
                 dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(villager.getUUID(),
@@ -511,6 +571,96 @@ public final class ConversationsEvents {
                 dev.otectus.mcaconversations.attention.AttentionService.villagerGone(villager.getServer(),
                         villager.getUUID(), true);
             }
+        }
+    }
+
+    private static void forwardHistoricEventsToChronicles(
+            net.minecraft.server.MinecraftServer server,
+            dev.otectus.mcaconversations.api.v1.event.SocialEventView event) {
+        if (server == null || event == null || event.type() == null) {
+            return;
+        }
+        var bridges = dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry
+                .instance().worldChronicleBridges();
+        if (bridges.isEmpty()) {
+            return;
+        }
+        var type = event.type();
+        if (type != dev.otectus.mcaconversations.api.v1.event.SocialEventType.FRIENDSHIP_MILESTONE_REACHED
+                && type != dev.otectus.mcaconversations.api.v1.event.SocialEventType.PERSONAL_MILESTONE_ACHIEVED
+                && type != dev.otectus.mcaconversations.api.v1.event.SocialEventType.RELATIONSHIP_RECONCILED) {
+            return;
+        }
+        java.util.UUID actorId = event.primaryActorId().orElse(null);
+        if (actorId == null) {
+            return;
+        }
+        var mems = dev.otectus.mcaconversations.social.memory.SocialMemoryService
+                .query(server, actorId, event.secondaryActorId(), 1);
+        dev.otectus.mcaconversations.api.v1.model.MemoryView mem = mems.isEmpty() ? null : mems.get(0);
+        for (var bridge : bridges) {
+            try {
+                bridge.recordHistoricSocialEvent(server, event, mem);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static void handleInstitutionalSuccessionOnDeath(
+            net.minecraft.server.MinecraftServer server, java.util.UUID deceasedVillagerId) {
+        try {
+            var sites = dev.otectus.mcaconversations.social.institution.SiteInstitutionSavedData.get(server);
+            long day = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.businessDay(server);
+            for (var site : sites.allSites()) {
+                if (site.activeProprietorUuid().filter(deceasedVillagerId::equals).isPresent()
+                        && site.deputyUuid().isPresent()) {
+                    dev.otectus.mcaconversations.social.institution.SuccessionService.executeSiteSuccession(
+                            sites,
+                            dev.otectus.mcaconversations.social.relationship.RelationshipSavedData.get(server),
+                            dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(server),
+                            site.siteId(),
+                            deceasedVillagerId,
+                            site.deputyUuid().get(),
+                            site.signatureMenuVariant(),
+                            site.consentingContractIds(),
+                            "proprietor_passing_handover",
+                            day);
+                }
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Institutional succession check failed on death", t);
+        }
+    }
+
+    /** Handles villager zombification or non-villager conversion cleanly without dangling sessions. */
+    @SubscribeEvent
+    public static void onLivingConversion(LivingConversionEvent.Post event) {
+        Entity original = event.getEntity();
+        if (original == null || original.level().isClientSide() || !McaBridge.isAvailable()) {
+            return;
+        }
+        if (!McaCompat.isMcaVillager(original)) {
+            return;
+        }
+        Entity outcome = event.getOutcome();
+        if (outcome != null && McaCompat.isMcaVillager(outcome)) {
+            return;
+        }
+        java.util.UUID vid = original.getUUID();
+        ConversationSessions.clearVillager(vid, CloseReason.SPEAKER_UNAVAILABLE);
+        VillagerAttention.release(vid);
+        dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(vid);
+        dev.otectus.mcaconversations.compat.Townstead.invalidate(vid);
+        dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(vid,
+                dev.otectus.mcaconversations.expression.ExpressionBackend.StopReason.REMOVED);
+        dev.otectus.mcaconversations.attention.AttentionService.villagerGone(original.getServer(), vid, false);
+        dev.otectus.mcaconversations.social.group.GroupConversationManager.leaveOrRemove(vid);
+        if (original.level() instanceof net.minecraft.server.level.ServerLevel srvLevel) {
+            dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
+                    .onVillagerRemoved(srvLevel, vid);
+        }
+        if (!MobCompatPersons.isNonSocialPerson(original)) {
+            scheduleDeathPrune(original);
         }
     }
 
@@ -605,20 +755,7 @@ public final class ConversationsEvents {
      */
     @SubscribeEvent
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
-        Entity target = event.getEntity();
-        interruptOnDamage(target);
-        if (!McaBridge.isAvailable() || target.level().isClientSide()
-                || !McaConversationsConfig.COMMON.enableStates.get()) {
-            return;
-        }
-        if (McaCompat.isMcaVillager(target) && !MobCompatPersons.isNonSocialPerson(target)
-                && event.getSource().getEntity() instanceof ServerPlayer player) {
-            StateTracker.apply(target, player, ConversationState.ANNOYED);
-            if (McaConversationsConfig.relationshipAwareDialogue()) {
-                dev.otectus.mcaconversations.social.conflict.ConflictService.recordConflict(target, player,
-                        dev.otectus.mcaconversations.social.conflict.ConflictSeverity.MINOR_DISAGREEMENT, "hurt");
-            }
-        }
+        interruptOnDamage(event.getEntity());
     }
 
     /**
@@ -632,6 +769,27 @@ public final class ConversationsEvents {
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent.Pre event) {
         interruptOnDamage(event.getEntity());
+    }
+
+    /** Confirmed post-mitigation hit: applies ANNOYED/conflict only when damage actually landed. */
+    @SubscribeEvent
+    public static void onLivingDamagePost(LivingDamageEvent.Post event) {
+        if (event.getNewDamage() <= 0.0F) {
+            return;
+        }
+        Entity target = event.getEntity();
+        if (!McaBridge.isAvailable() || target.level().isClientSide()
+                || !McaConversationsConfig.COMMON.enableStates.get()) {
+            return;
+        }
+        if (McaCompat.isMcaVillager(target) && !MobCompatPersons.isNonSocialPerson(target)
+                && event.getSource().getEntity() instanceof ServerPlayer player) {
+            StateTracker.apply(target, player, ConversationState.ANNOYED);
+            if (McaConversationsConfig.relationshipAwareDialogue()) {
+                dev.otectus.mcaconversations.social.conflict.ConflictService.recordConflict(target, player,
+                        dev.otectus.mcaconversations.social.conflict.ConflictSeverity.MINOR_DISAGREEMENT, "hurt");
+            }
+        }
     }
 
     /** The half both damage events share: one incident, one interruption, one re-open delay. */
@@ -701,6 +859,9 @@ public final class ConversationsEvents {
             long tick = server.getTickCount();
             long started = PerfCounters.start();
             ChatModeScheduler.drain(gameTime);
+                if ((tick % dev.otectus.mcaconversations.compat.ecosystem.EffectiveInstrumentsBridge.SAMPLE_INTERVAL_TICKS) == 60L) {
+                    dev.otectus.mcaconversations.compat.ecosystem.EffectiveInstrumentsBridge.tick(server, gameTime);
+                }
             perf.end(PerfCounters.Section.CHAT_DRAIN, started);
 
             started = PerfCounters.start();
@@ -717,6 +878,8 @@ public final class ConversationsEvents {
             dev.otectus.mcaconversations.social.event.SocialEventBus.drain(
                     server, McaConversationsConfig.socialEventBudgetPerTick());
             if (!clockAdvance.newlyCrossedDayBoundaries().isEmpty()) {
+                dev.otectus.mcaconversations.social.relationship.RelationshipSavedData.get(server)
+                        .expireDialogue(dev.otectus.mcaconversations.util.WorldClock.gameDay(server));
                 for (long crossedDay : clockAdvance.newlyCrossedDayBoundaries()) {
                     if (clockAdvance.sleepJumpDetected()) {
                         dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
@@ -1150,19 +1313,23 @@ public final class ConversationsEvents {
      */
     private static void pruneLivingHistory(net.minecraft.server.MinecraftServer server) {
         try {
-            long today = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.businessDay(server);
+            // Histories are dated in world days; memories and the social network in business days.
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
+            long businessDay = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.businessDay(server);
             if (!HISTORY_PRUNE.inPass()) {
                 if (today == historyPassDay) {
                     return;
                 }
                 historyPassDay = today;
+                dev.otectus.mcaconversations.social.network.SocialNetworkSavedData.get(server)
+                        .markStaleDormant(businessDay, 14L);
             }
             java.util.List<java.util.UUID> batch = HISTORY_PRUNE.next(
                     () -> dev.otectus.mcaconversations.history.History.villagerIds(server),
                     MaintenanceSchedule.HISTORY_PRUNE_BATCH);
             PerfCounters.SERVER.count(PerfCounters.Count.HISTORY_VILLAGERS_EXAMINED, batch.size());
             dev.otectus.mcaconversations.history.History.prune(server, today, batch);
-            dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(server).pruneExpired(today);
+            dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(server).pruneExpired(businessDay);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("living-history prune failed; ignoring", t);
         }
@@ -1177,7 +1344,7 @@ public final class ConversationsEvents {
      */
     private static void spreadVillageTalk(net.minecraft.server.MinecraftServer server) {
         try {
-            long today = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.businessDay(server);
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
             dev.otectus.mcaconversations.history.RumourPropagation.sweep(server, today);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("rumour sweep failed; ignoring", t);
@@ -1215,8 +1382,6 @@ public final class ConversationsEvents {
         dev.otectus.mcaconversations.compat.RomanticExpansion.onReload();
         dev.otectus.mcaconversations.compat.SocialExpansion.onReload();
         event.addListener(dev.otectus.mcaconversations.conversation.ContentReloadCoordinator.begin());
-        event.addListener(dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueRegistry
-                .reloadListener());
     }
 
     /** Observe completion after MCA's NORMAL-priority listener has had its apply turn. */

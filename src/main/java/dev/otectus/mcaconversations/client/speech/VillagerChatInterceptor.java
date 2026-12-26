@@ -199,11 +199,15 @@ public final class VillagerChatInterceptor {
         }
         UUID speaker = pending.speaker();
         boolean activeGui = pending.fromDialogueGui() || isActiveDialoguePartner(speaker);
-        if (!activeGui && speaker != null) {
-            Component bubbleContent = pending.content() != null ? pending.content() : message;
-            if (ClientPresentation.spokenExternalOrTaggedLine(speaker, bubbleContent)) {
-                ClientDiagnostics.recordBubbleIntercepted();
+        if (!activeGui) {
+            if (speaker == null || !isWithinBubbleRange(speaker)) {
+                return Result.PASS;
             }
+            Component bubbleContent = pending.content() != null ? pending.content() : message;
+            if (!ClientPresentation.spokenExternalOrTaggedLine(speaker, bubbleContent)) {
+                return Result.PASS;
+            }
+            ClientDiagnostics.recordBubbleIntercepted();
         }
         ClientDiagnostics.recordChatSuppressed();
         return Result.SUPPRESS;
@@ -218,8 +222,11 @@ public final class VillagerChatInterceptor {
         ledger.record(id, carrier, ClientUtteranceLedger.Surface.CHAT, tick);
 
         boolean activeGui = isActiveDialoguePartner(id.speaker());
-        if (bubblesEnabled && !activeGui && ClientPresentation.spokenLine(id, carrier)) {
+        boolean bubbleShown = false;
+        if (bubblesEnabled && !activeGui && isWithinBubbleRange(id.speaker())
+                && ClientPresentation.spokenLine(id, carrier)) {
             ClientDiagnostics.recordBubbleIntercepted();
+            bubbleShown = true;
         }
         if (McaConversationsConfig.chatModeSpeech() && ChatModeSpeech.speakable(id) && !townsteadScreenOpen()) {
             if (ledger.claimSpeech(id, carrier, tick)) {
@@ -231,6 +238,12 @@ public final class VillagerChatInterceptor {
 
         Optional<UtteranceTag.Located> feedback = UtteranceTag.locateFeedback(message);
         Result decision = decideTagged(bubblesEnabled, primary, feedback.orElse(null));
+        // If this was an ordinary NPC line outside a dialogue GUI and no visible bubble could be
+        // displayed (speaker out of range / unloaded / cap rejected), fall back to chat rather than
+        // silently dropping the villager's message.
+        if (decision.suppressChat() && !activeGui && id.kind() == UtteranceTag.Kind.NPC_LINE && !bubbleShown) {
+            return Result.PASS;
+        }
         if (decision.suppressChat()) {
             ClientDiagnostics.recordChatSuppressed();
             if (feedback.isPresent() && !VillagerChatParser.containsClickEvent(feedback.get().carrier())) {
@@ -266,12 +279,35 @@ public final class VillagerChatInterceptor {
         }
         UUID speaker = matched.get().uuid();
         if (!isActiveDialoguePartner(speaker)) {
-            if (ClientPresentation.spokenExternalOrTaggedLine(speaker, parsed.get().body())) {
-                ClientDiagnostics.recordBubbleIntercepted();
+            if (!isWithinBubbleRange(speaker)
+                    || !ClientPresentation.spokenExternalOrTaggedLine(speaker, parsed.get().body())) {
+                return Result.PASS;
             }
+            ClientDiagnostics.recordBubbleIntercepted();
         }
         ClientDiagnostics.recordChatSuppressed();
         return Result.SUPPRESS;
+    }
+
+    private static boolean isWithinBubbleRange(@Nullable UUID speaker) {
+        if (speaker == null || McaConversationsConfig.maxVisibleBubbles() <= 0) {
+            return false;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null || mc.level == null || mc.player == null) {
+            return false;
+        }
+        Entity entity = ClientPresentation.findLoadedEntity(mc.level, speaker);
+        if (entity == null || !entity.isAlive() || entity.isRemoved()) {
+            return false;
+        }
+        Entity visible = MobCompatClientBridge.visibleBodyOf(entity);
+        Entity anchor = visible != null && visible.isAlive() && !visible.isRemoved() ? visible : entity;
+        if (anchor.isInvisibleTo(mc.player)) {
+            return false;
+        }
+        double spokenRange = Math.max(McaConversationsConfig.bubbleDistance(), 24.0D);
+        return anchor.distanceToSqr(mc.player) <= spokenRange * spokenRange;
     }
 
     private static void showHeartOverlay(@Nullable UUID speaker, Component fullMessage, Component feedbackCarrier) {

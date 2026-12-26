@@ -177,13 +177,7 @@ public final class AttentionProviders {
                 any = true;
             }
         }
-        Map<String, List<String>> topicsByArc = new LinkedHashMap<>();
-        List<TopicEntry> ordered = new ArrayList<>(ConversationCatalogLoader.active().topics());
-        ordered.sort(java.util.Comparator.comparing(TopicEntry::id));
-        for (TopicEntry entry : ordered) {
-            entry.arc().ifPresent(arc -> topicsByArc.computeIfAbsent(arc.id(), ignored -> new ArrayList<>())
-                    .add(entry.id()));
-        }
+        Map<String, List<String>> topicsByArc = ConversationCatalogLoader.active().topicsByArc();
         for (Map.Entry<String, List<String>> arc : topicsByArc.entrySet()) {
             if (!any && !wanted.contains(arc.getKey())) {
                 continue;

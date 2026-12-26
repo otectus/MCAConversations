@@ -25,10 +25,12 @@ run-gametest/
 .vscode/
 bin/
 
-# Build/run logs
+# Build/run logs and local crash dumps
 *.log
 *.log.gz
 logs/
+/crash-*.txt
+__pycache__/
 
 # Bootstrap scratch (Forge MDK download used only to seed the Gradle wrapper)
 .bootstrap/

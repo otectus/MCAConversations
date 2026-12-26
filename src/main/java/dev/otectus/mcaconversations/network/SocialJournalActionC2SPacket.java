@@ -5,15 +5,17 @@ import dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge;
 import dev.otectus.mcaconversations.conversation.ConversationHandle;
 import dev.otectus.mcaconversations.conversation.ConversationPresence;
 import dev.otectus.mcaconversations.social.CanonicalActorIds;
+import dev.otectus.mcaconversations.social.activity.SharedActivityService;
 import dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator;
 import dev.otectus.mcaconversations.social.chronicle.ReturnSummaryService;
-import dev.otectus.mcaconversations.social.clock.SocialClockGovernor;
 import dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager;
 import dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine;
+import dev.otectus.mcaconversations.social.institution.SiteInstitutionSavedData;
 import dev.otectus.mcaconversations.social.invitation.InvitationManager;
 import dev.otectus.mcaconversations.social.invitation.InvitationState;
 import dev.otectus.mcaconversations.social.journal.SocialJournalService;
 import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
+import dev.otectus.mcaconversations.social.memory.SocialMemorySavedData;
 import dev.otectus.mcaconversations.social.relationship.RelationshipSavedData;
 import dev.otectus.mcaconversations.social.standing.GuarantorVouchInteraction;
 import net.minecraft.network.FriendlyByteBuf;
@@ -46,10 +48,16 @@ public record SocialJournalActionC2SPacket(
             StreamCodec.of(SocialJournalActionC2SPacket::encode, SocialJournalActionC2SPacket::decode);
 
     public static final int MAX_ARGUMENT_LENGTH = 128;
+    /** {@link Action#ACTIVITY_STEP} arguments that start something: the target is an invitation, or a villager. */
+    public static final String STEP_BEGIN = "begin";
+    public static final String STEP_PLAY_CHESS = "play:chess";
+    public static final String STEP_PLAY_DICE = "play:dice";
     public static final int MAX_OBLIGATION_KEY_LENGTH = 64;
     public static final long SYNC_IDENTICAL_MIN_TICKS = 10L;
     public static final long SYNC_BURST_WINDOW_TICKS = 20L;
     public static final int SYNC_BURST_MAX = 6;
+    public static final long ACTION_BURST_WINDOW_TICKS = 20L;
+    public static final int ACTION_BURST_MAX = 8;
     public static final long VOUCH_MIN_INTERVAL_TICKS = 20L;
     public static final double VOUCH_MAX_DISTANCE_SQ = 100.0D;
     private static final int MAX_TRACKED_PLAYERS = 512;
@@ -60,6 +68,14 @@ public record SocialJournalActionC2SPacket(
             new LinkedHashMap<>(64, 0.75F, true) {
                 @Override
                 protected boolean removeEldestEntry(Map.Entry<UUID, SyncRateState> eldest) {
+                    return size() > MAX_TRACKED_PLAYERS;
+                }
+            };
+
+    private static final Map<UUID, long[]> ACTION_RATE_STATE =
+            new LinkedHashMap<>(64, 0.75F, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<UUID, long[]> eldest) {
                     return size() > MAX_TRACKED_PLAYERS;
                 }
             };
@@ -92,6 +108,7 @@ public record SocialJournalActionC2SPacket(
         }
         synchronized (RATE_LOCK) {
             SYNC_RATE_STATE.remove(playerId);
+            ACTION_RATE_STATE.remove(playerId);
             LAST_VOUCH_TICK.remove(playerId);
         }
     }
@@ -99,7 +116,32 @@ public record SocialJournalActionC2SPacket(
     public static void reset() {
         synchronized (RATE_LOCK) {
             SYNC_RATE_STATE.clear();
+            ACTION_RATE_STATE.clear();
             LAST_VOUCH_TICK.clear();
+        }
+    }
+
+    /** Shared per-player burst limiter covering all mutating journal/social C2S actions. */
+    public static boolean allowMutatingAction(UUID playerId, long nowTick) {
+        if (playerId == null) {
+            return false;
+        }
+        synchronized (RATE_LOCK) {
+            long[] state = ACTION_RATE_STATE.get(playerId);
+            if (state == null) {
+                ACTION_RATE_STATE.put(playerId, new long[]{nowTick, 1L});
+                return true;
+            }
+            if (nowTick < state[0] || (nowTick - state[0]) >= ACTION_BURST_WINDOW_TICKS) {
+                state[0] = nowTick;
+                state[1] = 1L;
+                return true;
+            }
+            if (state[1] >= ACTION_BURST_MAX) {
+                return false;
+            }
+            state[1]++;
+            return true;
         }
     }
 
@@ -238,7 +280,8 @@ public record SocialJournalActionC2SPacket(
             throw new IllegalArgumentException("action required");
         }
         targetId = targetId == null ? Optional.empty() : targetId;
-        argument = argument == null ? "" : (argument.length() <= MAX_ARGUMENT_LENGTH ? argument : argument.substring(0, MAX_ARGUMENT_LENGTH));
+        argument = argument == null ? "" : argument;
+        DialogueLimits.check("journal action argument", argument, MAX_ARGUMENT_LENGTH);
     }
 
     @Override
@@ -265,10 +308,16 @@ public record SocialJournalActionC2SPacket(
         if (sender == null || message == null || sender.getServer() == null) {
             return false;
         }
+        long nowTick = dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer());
+        if (message.action() != Action.REQUEST_SYNC && !allowMutatingAction(sender.getUUID(), nowTick)) {
+            return false;
+        }
         return switch (message.action()) {
             case REQUEST_SYNC -> {
+                if (!dev.otectus.mcaconversations.McaConversationsConfig.enableSocialJournal()) {
+                    yield false;
+                }
                 SyncRequest req = parseSyncRequest(message.argument());
-                long nowTick = dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer());
                 if (!allowSyncRequest(sender.getUUID(), req, nowTick)) {
                     yield false;
                 }
@@ -280,7 +329,10 @@ public record SocialJournalActionC2SPacket(
             }
             case INVITATION_ACCEPT -> message.targetId().map(id -> {
                 boolean ok = InvitationManager.respond(sender, id, InvitationState.ACCEPTED);
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) {
+                    SocialJournalService.markPlayerDirty(sender.getUUID());
+                    SharedActivityService.offerBegin(sender, id);
+                }
                 return ok;
             }).orElse(false);
             case INVITATION_DECLINE -> message.targetId().map(id -> {
@@ -289,30 +341,34 @@ public record SocialJournalActionC2SPacket(
                         || existing.map(inv -> inv.state() == InvitationState.ACCEPTED).orElse(false);
                 boolean ok = InvitationManager.respond(sender, id,
                         cancel ? InvitationState.CANCELLED : InvitationState.DECLINED);
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) SocialJournalService.markPlayerDirty(sender.getUUID());
                 return ok;
             }).orElse(false);
             case INVITATION_POSTPONE -> message.targetId().map(id -> {
                 boolean ok = InvitationManager.respond(sender, id, InvitationState.POSTPONED);
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) SocialJournalService.markPlayerDirty(sender.getUUID());
                 return ok;
             }).orElse(false);
             case LETTER_MARK_READ -> message.targetId().map(id -> {
                 boolean ok = CorrespondenceManager.markRead(sender, id);
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) SocialJournalService.markPlayerDirty(sender.getUUID());
                 return ok;
             }).orElse(false);
             case LETTER_REPLY -> message.targetId().map(id -> {
                 boolean ok = CorrespondenceManager.replyToLetter(sender, id, message.argument());
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) SocialJournalService.markPlayerDirty(sender.getUUID());
                 return ok;
             }).orElse(false);
-            case ACTIVITY_STEP -> message.targetId()
-                    .flatMap(id -> SocialActivityOrchestrator.advanceStep(sender.serverLevel(), id, sender))
-                    .isPresent();
-            case ACTIVITY_CANCEL -> message.targetId()
-                    .map(id -> SocialActivityOrchestrator.cancelSession(sender.getServer(), id, sender.getUUID()))
-                    .orElse(false);
+            // The start requests travel as steps so protocol 13 keeps its action list.
+            case ACTIVITY_STEP -> message.targetId().map(id -> switch (message.argument()) {
+                case STEP_BEGIN -> SharedActivityService.begin(sender, id) == SharedActivityService.Outcome.STARTED;
+                case STEP_PLAY_CHESS -> SharedActivityService.play(sender, id, SharedActivityService.CHESS)
+                        == SharedActivityService.Outcome.STARTED;
+                case STEP_PLAY_DICE -> SharedActivityService.play(sender, id, SharedActivityService.DICE)
+                        == SharedActivityService.Outcome.STARTED;
+                default -> false;
+            }).orElse(false);
+            case ACTIVITY_CANCEL -> SharedActivityService.handleAction(sender, message.targetId(), message.argument(), true);
             case INITIATIVE_RESPOND -> message.targetId().map(villagerId -> {
                 SocialInitiativeEngine.PlayerDecision choice;
                 try {
@@ -325,12 +381,12 @@ public record SocialJournalActionC2SPacket(
                         villagerId,
                         sender.getUUID(),
                         choice,
-                        dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer()),
+                        nowTick,
                         dev.otectus.mcaconversations.util.WorldClock.gameDay(sender.getServer()));
             }).orElse(false);
             case LETTER_CLAIM_ATTACHMENT -> message.targetId().map(id -> {
                 boolean ok = CorrespondenceManager.claimAttachments(sender, id, message.argument()).isPresent();
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) SocialJournalService.markPlayerDirty(sender.getUUID());
                 return ok;
             }).orElse(false);
             case LETTER_LATE_PIVOT -> message.targetId().map(id -> {
@@ -338,39 +394,40 @@ public record SocialJournalActionC2SPacket(
                 var rels = RelationshipSavedData.get(sender.getServer());
                 boolean ok = CorrespondenceManager.respondToLateLetterPure(
                         life, rels, sender.getUUID(), id, message.argument(),
-                        SocialClockGovernor.businessDay(sender.getServer()),
-                        dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer()),
+                        dev.otectus.mcaconversations.util.WorldClock.gameDay(sender.getServer()),
+                        nowTick,
                         dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy.gate(sender.getServer()));
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) SocialJournalService.markPlayerDirty(sender.getUUID());
                 return ok;
             }).orElse(false);
-            case ACTIVITY_MICRO_CHOICE -> message.targetId().map(sessionId -> {
-                boolean ok = SocialActivityOrchestrator.selectMicroChoice(
-                        sender.serverLevel(), sessionId, sender, message.argument()).isPresent();
-                if (ok) SocialJournalService.sendSyncTo(sender);
-                return ok;
-            }).orElse(false);
+            case ACTIVITY_MICRO_CHOICE -> SharedActivityService.handleAction(sender, message.targetId(), message.argument(), false);
             case QUIET_PREF_UPDATE -> {
                 var life = SocialLifeSavedData.get(sender.getServer());
                 String arg = message.argument().trim().toLowerCase(java.util.Locale.ROOT);
                 if ("toggle_dnd".equals(arg)) {
                     var cur = life.quietPreferences().get(sender.getUUID());
                     life.setQuietPreferences(sender.getUUID(), life.quietPreferences().setDoNotDisturb(sender.getUUID(), !cur.doNotDisturb()));
-                    SocialJournalService.sendSyncTo(sender);
+                    SocialJournalService.markPlayerDirty(sender.getUUID());
                     yield true;
                 }
                 if ("toggle_quiet_hours".equals(arg)) {
                     var cur = life.quietPreferences().get(sender.getUUID());
                     life.setQuietPreferences(sender.getUUID(), life.quietPreferences().setQuietHoursOnly(sender.getUUID(), !cur.quietHoursOnly()));
-                    SocialJournalService.sendSyncTo(sender);
+                    SocialJournalService.markPlayerDirty(sender.getUUID());
                     yield true;
                 }
                 yield false;
             }
             case RETURN_SUMMARY_DISMISS -> {
                 var life = SocialLifeSavedData.get(sender.getServer());
+                var memories = SocialMemorySavedData.get(sender.getServer());
+                var sites = SiteInstitutionSavedData.get(sender.getServer());
+                if (!ReturnSummaryService.isDismissibleForPlayer(
+                        life, memories, sites, sender.getUUID(), message.argument())) {
+                    yield false;
+                }
                 boolean ok = ReturnSummaryService.dismissCard(life, sender.getUUID(), message.argument());
-                if (ok) SocialJournalService.sendSyncTo(sender);
+                if (ok) SocialJournalService.markPlayerDirty(sender.getUUID());
                 yield ok;
             }
             case GUARANTOR_VOUCH_REQUEST -> message.targetId().map(npcId -> {
@@ -378,7 +435,6 @@ public record SocialJournalActionC2SPacket(
                 if (obligationOpt.isEmpty()) {
                     return false;
                 }
-                long nowTick = dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer());
                 if (!allowVouchRequest(sender.getUUID(), nowTick)) {
                     return false;
                 }
@@ -387,7 +443,8 @@ public record SocialJournalActionC2SPacket(
                 }
                 String obligationKey = obligationOpt.get();
                 var life = SocialLifeSavedData.get(sender.getServer());
-                if (life.markActionProcessedOrDuplicate(sender.getUUID(), "vouch:" + npcId + ":" + obligationKey)) {
+                String actionKey = "vouch:" + npcId + ":" + obligationKey;
+                if (life.idempotencyBuffer().contains(sender.getUUID(), actionKey)) {
                     return false;
                 }
                 var res = GuarantorVouchInteraction.requestGuarantorVouch(
@@ -395,8 +452,11 @@ public record SocialJournalActionC2SPacket(
                         npcId,
                         sender.getUUID(),
                         obligationKey,
-                        SocialClockGovernor.businessDay(sender.getServer()));
-                if (res.approved()) SocialJournalService.sendSyncTo(sender);
+                        dev.otectus.mcaconversations.util.WorldClock.gameDay(sender.getServer()));
+                if (res.approved()) {
+                    life.markActionProcessedOrDuplicate(sender.getUUID(), actionKey);
+                    SocialJournalService.markPlayerDirty(sender.getUUID());
+                }
                 return res.approved();
             }).orElse(false);
         };

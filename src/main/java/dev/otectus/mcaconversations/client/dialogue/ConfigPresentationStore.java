@@ -85,6 +85,16 @@ public final class ConfigPresentationStore implements PresentationSettings.Store
     }
 
     @Override
+    public void clearLegacyOverride() {
+        write(() -> McaConversationsConfig.CLIENT.numberedResponses.set(true));
+    }
+
+    @Override
+    public void legacyOverride(boolean active) {
+        write(() -> McaConversationsConfig.CLIENT.numberedResponses.set(!active));
+    }
+
+    @Override
     public boolean townsteadPresent() {
         return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver
                 .resolveCurrent().isTownsteadActive();
@@ -283,9 +293,20 @@ public final class ConfigPresentationStore implements PresentationSettings.Store
 
     @Override
     public void save() {
-        write(McaConversationsConfig.CLIENT_SPEC::save);
+        trySave();
+    }
+
+    @Override
+    public boolean trySave() {
+        try {
+            McaConversationsConfig.CLIENT_SPEC.save();
+        } catch (Throwable t) {
+            McaConversations.LOGGER.warn("presentation setting could not be saved: {}", t.toString());
+            return false;
+        }
         // The server skips gestures and signals this client says it will not draw.
         dev.otectus.mcaconversations.client.ClientPresentation.sendCapabilities();
+        return true;
     }
 
     private static void write(Runnable action) {

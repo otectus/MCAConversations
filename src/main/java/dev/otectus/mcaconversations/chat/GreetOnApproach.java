@@ -10,6 +10,7 @@ import dev.otectus.mcaconversations.personality.Personalities;
 import dev.otectus.mcaconversations.scene.InitiativeGate;
 import dev.otectus.mcaconversations.scene.InitiativePlanner;
 import dev.otectus.mcaconversations.scene.ScenePurpose;
+import dev.otectus.mcaconversations.social.CanonicalActorIds;
 import dev.otectus.mcaconversations.state.MemoryIds;
 import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.MinecraftServer;
@@ -41,6 +42,13 @@ public final class GreetOnApproach {
     /** Half a Minecraft day, matching the checkin cooldown convention in {@code greet.json}. */
     private static final long GREET_MEMORY_TICKS = 12000L;
 
+    /**
+     * Exit-radius hysteresis beyond {@code chatModeRadius} so pacing back and forth across a
+     * boundary never repeatedly re-triggers {@code newlyEntered} for the same crowd.
+     */
+    public static final double EXIT_HYSTERESIS_BLOCKS = 2.5D;
+    private static final int MAX_TRACKED_PLAYERS = 512;
+
     /** Outgoing personalities greet more, reserved ones less (multiplier on {@code chatModeGreetChance}). */
     private static final Map<String, Double> PERSONALITY_WEIGHT = Map.ofEntries(
             Map.entry("friendly", 1.5),
@@ -59,11 +67,11 @@ public final class GreetOnApproach {
             Map.entry("odd", 0.5),
             Map.entry("anxious", 0.5));
 
-    /** Villagers each player was already near at the previous scan (edge-detection baseline). */
+    /** Villagers each player was already near at the previous scan (hysteresis edge-detection baseline). */
     private static final Map<UUID, Set<UUID>> INSIDE_LAST_SCAN = new ConcurrentHashMap<>();
 
-    /** Kept in sync with {@link InitiativeGate} shared per-recipient cooldown. */
-    private static final Map<UUID, Long> LAST_AMBIENT_GREET = new ConcurrentHashMap<>();
+    public record EdgeScanResult(Set<UUID> nextInside, Set<UUID> newlyEntered) {
+    }
 
     private GreetOnApproach() {
     }
@@ -92,37 +100,51 @@ public final class GreetOnApproach {
 
     private static void scanPlayer(ServerPlayer player, double radius, long now) {
         UUID playerId = player.getUUID();
-        List<VillagerCandidate> candidates = VillagerFinder.candidates(player, radius);
-        Set<UUID> current = new HashSet<>(candidates.size());
-        for (VillagerCandidate c : candidates) {
-            current.add(c.entity().getUUID());
+        double enterRadius = Math.max(1.0D, radius);
+        double keepRadius = enterRadius + EXIT_HYSTERESIS_BLOCKS;
+        double enterRadiusSqr = enterRadius * enterRadius;
+        double keepRadiusSqr = keepRadius * keepRadius;
+
+        List<VillagerCandidate> outerCandidates = VillagerFinder.candidates(player, keepRadius);
+        Map<UUID, Double> distancesByCanonical = new java.util.LinkedHashMap<>(outerCandidates.size());
+        List<VillagerCandidate> withinEnterRadius = new ArrayList<>(outerCandidates.size());
+        for (VillagerCandidate c : outerCandidates) {
+            UUID canonicalId = CanonicalActorIds.of(c.entity());
+            distancesByCanonical.merge(canonicalId, c.distSqr(), Math::min);
+            if (c.distSqr() <= enterRadiusSqr) {
+                withinEnterRadius.add(c);
+            }
         }
-        Set<UUID> entered = newlyEntered(INSIDE_LAST_SCAN.get(playerId), current);
-        INSIDE_LAST_SCAN.put(playerId, current);
+        EdgeScanResult edge = scanEdgesWithHysteresis(
+                INSIDE_LAST_SCAN.get(playerId), distancesByCanonical, enterRadiusSqr, keepRadiusSqr);
+        if (INSIDE_LAST_SCAN.size() >= MAX_TRACKED_PLAYERS && !INSIDE_LAST_SCAN.containsKey(playerId)) {
+            INSIDE_LAST_SCAN.clear();
+        }
+        INSIDE_LAST_SCAN.put(playerId, edge.nextInside());
+        Set<UUID> entered = edge.newlyEntered();
         if (entered.isEmpty()) {
             return;
         }
 
         // Single shared gate before inspecting any crowd candidate: if this player already has an
         // unsolicited line in flight or heard one inside ambientPlayerCooldownTicks, stay quiet.
-        if (!McaConversationsConfig.enableSocialInitiative()) {
-            InitiativeGate.recordTrace(playerId, now, "approach", "all", false, "enableSocialInitiative=false");
+        if (!McaConversationsConfig.enableSocialInitiative() || !packAllowsAmbientGreetings(player.getServer())) {
+            InitiativeGate.recordTrace(playerId, now, "approach", "all", null,
+                    false, false, "SUPPRESSED", "enableSocialInitiative=false");
             return;
         }
         if (InitiativePlanner.hasPlayerPendingReservation(playerId, now)
                 || InitiativeGate.isPlayerOnSharedCooldown(playerId, now)) {
-            InitiativeGate.recordTrace(playerId, now, "approach", "all", false, "shared_player_cooldown_or_pending");
-            return;
-        }
-        Long lastGreet = LAST_AMBIENT_GREET.get(playerId);
-        if (lastGreet != null && now >= lastGreet && now - lastGreet < McaConversationsConfig.ambientPlayerCooldownTicks()) {
-            InitiativeGate.recordTrace(playerId, now, "approach", "all", false, "ambient_player_cooldown");
+            InitiativeGate.recordTrace(playerId, now, "approach", "all", null,
+                    false, false, "SUPPRESSED", "shared_player_cooldown_or_pending");
             return;
         }
 
+        Set<UUID> seenCanonical = new HashSet<>();
         List<VillagerCandidate> eligible = new ArrayList<>();
-        for (VillagerCandidate c : candidates) {
-            if (!entered.contains(c.entity().getUUID())) {
+        for (VillagerCandidate c : withinEnterRadius) {
+            UUID canonicalId = CanonicalActorIds.of(c.entity());
+            if (!entered.contains(canonicalId) || !seenCanonical.add(canonicalId)) {
                 continue;
             }
             if (!dev.otectus.mcaconversations.compat.Townstead.canTalk(c.entity())) {
@@ -146,13 +168,13 @@ public final class GreetOnApproach {
             return;
         }
 
-        // Fair rotation + stable tie-break: prefer speakers other than the last one who spoke,
-        // then nearest distance, then UUID order.
+        // Fair rotation + stable tie-break: prefer speakers other than the last canonical speaker,
+        // then nearest distance, then canonical UUID order.
         UUID lastSpeaker = InitiativeGate.lastSpeakerFor(playerId).orElse(null);
         eligible.sort(Comparator
-                .comparing((VillagerCandidate c) -> c.entity().getUUID().equals(lastSpeaker))
+                .comparing((VillagerCandidate c) -> CanonicalActorIds.of(c.entity()).equals(lastSpeaker))
                 .thenComparingDouble(c -> c.entity().distanceToSqr(player))
-                .thenComparing(c -> c.entity().getUUID()));
+                .thenComparing(c -> CanonicalActorIds.of(c.entity())));
 
         long gameDay = WorldClock.gameDay(player.level());
 
@@ -180,12 +202,13 @@ public final class GreetOnApproach {
             return;
         }
 
-        // Pass 2: ordinary approach greeting (at most one speaker, atomic reservation on delivery).
+        // Pass 2: ordinary approach greeting (at most one speaker, atomic reservation + delivery revalidation).
         if (!McaConversationsConfig.COMMON.chatModeGreetOnApproach.get()) {
             return;
         }
         double baseChance = McaConversationsConfig.chatModeGreetChance();
         for (VillagerCandidate c : eligible) {
+            UUID canonicalSpeaker = CanonicalActorIds.of(c.entity());
             String memoryId = MemoryIds.playerScoped(GREET_MEMORY, playerId);
             if (McaCompat.hasMemory(c.entity(), memoryId)) {
                 continue;
@@ -201,7 +224,7 @@ public final class GreetOnApproach {
                                     McaConversationsConfig.socialThresholds(),
                                     McaConversationsConfig.relationshipAwareDialogue()),
                             dev.otectus.mcaconversations.conversation.SocialPolicy.contact(facts));
-            if (!rollGreet(c.entity().getUUID(), playerId, gameDay, baseChance * weight)) {
+            if (!rollGreet(canonicalSpeaker, playerId, gameDay, baseChance * weight)) {
                 continue;
             }
             TownsteadChatPolicy.Greeting greeting =
@@ -212,33 +235,66 @@ public final class GreetOnApproach {
             InitiativeGate.Decision gateDecision = InitiativeGate.decide(c.entity(), player, ScenePurpose.GREETING,
                     false, InitiativeGate.Weight.BARK, gameDay, now);
             if (gateDecision.refused()) {
-                InitiativeGate.recordTrace(playerId, now, "greeting", "greeting", false, gateDecision.reason());
+                InitiativeGate.recordTrace(playerId, now, "greeting", "greeting", canonicalSpeaker,
+                        false, InitiativeGate.isQuietSuppressedFor(c.entity(), player),
+                        "SUPPRESSED", gateDecision.reason());
                 continue;
             }
 
-            // Reserve atomically before enqueueing; commit memory & cooldown ONLY on actual delivery.
-            String pairKey = c.entity().getUUID() + "|" + playerId;
-            long token = InitiativePlanner.reserve(pairKey, playerId, now);
-            Runnable onDelivered = () -> {
-                if (!InitiativePlanner.consumeReservation(pairKey, playerId, token)) {
-                    return;
+            // Reserve atomically before enqueueing; abort if either slot is already taken.
+            String pairKey = InitiativePlanner.pairKeyFor(canonicalSpeaker, playerId);
+            long token = InitiativePlanner.reserve(pairKey, canonicalSpeaker, playerId, ScenePurpose.GREETING, now);
+            if (token < 0L) {
+                return;
+            }
+            java.util.function.BooleanSupplier deliveryGate = () -> {
+                if (!c.entity().isAlive() || c.entity().isRemoved()
+                        || player.hasDisconnected() || !player.isAlive() || player.isSpectator()
+                        || c.entity().level() != player.level()
+                        || !ChatModeDispatcher.isOptedIn(player)) {
+                    return false;
                 }
                 long deliveredAt = player.getServer() == null ? now
                         : player.getServer().overworld().getGameTime();
                 long deliveredDay = player.getServer() == null ? gameDay
                         : WorldClock.gameDay(player.getServer());
-                LAST_AMBIENT_GREET.put(playerId, deliveredAt);
+                if (!InitiativePlanner.isReservationValid(pairKey, playerId, token, deliveredAt)) {
+                    return false;
+                }
+                if (!dev.otectus.mcaconversations.compat.Townstead.canTalk(c.entity())) {
+                    return false;
+                }
+                if (TownsteadChatPolicy.greeting(TownsteadChatPolicy.Facts.of(c.entity(), player))
+                        == TownsteadChatPolicy.Greeting.SUPPRESS) {
+                    return false;
+                }
+                return InitiativeGate.decide(c.entity(), player, ScenePurpose.GREETING,
+                        false, InitiativeGate.Weight.BARK, deliveredDay, deliveredAt).allowed();
+            };
+            Runnable onDelivered = () -> {
+                long deliveredAt = player.getServer() == null ? now
+                        : player.getServer().overworld().getGameTime();
+                if (!InitiativePlanner.consumeReservation(pairKey, playerId, token, deliveredAt)) {
+                    return;
+                }
+                long deliveredDay = player.getServer() == null ? gameDay
+                        : WorldClock.gameDay(player.getServer());
                 InitiativeGate.record(c.entity(), player, ScenePurpose.GREETING,
                         InitiativeGate.Weight.BARK, deliveredDay, deliveredAt);
                 McaCompat.remember(c.entity(), memoryId, GREET_MEMORY_TICKS);
-                InitiativeGate.recordTrace(playerId, deliveredAt, "greeting", "greeting", true, "delivered");
+                InitiativeGate.recordTrace(playerId, deliveredAt, "greeting", "greeting", canonicalSpeaker,
+                        true, false, "DELIVERED", "delivered");
             };
             Runnable onDropped = () -> {
                 InitiativePlanner.releaseReservation(pairKey, playerId, token);
-                InitiativeGate.recordTrace(playerId, now, "greeting", "greeting", false, "dropped_before_delivery");
+                long droppedAt = player.getServer() == null ? now
+                        : player.getServer().overworld().getGameTime();
+                InitiativeGate.recordTrace(playerId, droppedAt, "greeting", "greeting", canonicalSpeaker,
+                        false, InitiativeGate.isQuietSuppressedFor(c.entity(), player),
+                        "DROPPED", "dropped_before_delivery");
             };
             ChatModeDispatcher.proactiveGreet(c, player, now, greeting == TownsteadChatPolicy.Greeting.BRIEF,
-                    onDelivered, onDropped);
+                    deliveryGate, onDelivered, onDropped);
             return;
         }
     }
@@ -286,6 +342,41 @@ public final class GreetOnApproach {
         return unit < effectiveChance;
     }
 
+    /**
+     * Pure edge detector with exit-radius hysteresis: actors inside {@code enterRadiusSqr} enter
+     * {@code nextInside} (and {@code newlyEntered} if absent from {@code previousInside}), while
+     * actors already in {@code previousInside} stay in {@code nextInside} until they move beyond
+     * {@code keepRadiusSqr}.
+     */
+    public static EdgeScanResult scanEdgesWithHysteresis(
+            Set<UUID> previousInside,
+            Map<UUID, Double> distancesSqr,
+            double enterRadiusSqr,
+            double keepRadiusSqr) {
+        if (distancesSqr == null || distancesSqr.isEmpty()) {
+            return new EdgeScanResult(Set.of(), Set.of());
+        }
+        Set<UUID> prev = previousInside == null ? Set.of() : previousInside;
+        Set<UUID> nextInside = new HashSet<>(distancesSqr.size());
+        Set<UUID> entered = new HashSet<>();
+        for (Map.Entry<UUID, Double> e : distancesSqr.entrySet()) {
+            UUID id = e.getKey();
+            Double d2 = e.getValue();
+            if (id == null || d2 == null) {
+                continue;
+            }
+            if (d2 <= enterRadiusSqr) {
+                nextInside.add(id);
+                if (!prev.contains(id)) {
+                    entered.add(id);
+                }
+            } else if (d2 <= keepRadiusSqr && prev.contains(id)) {
+                nextInside.add(id);
+            }
+        }
+        return new EdgeScanResult(Set.copyOf(nextInside), Set.copyOf(entered));
+    }
+
     /** Pure edge detection: ids in {@code current} not present in {@code previous}. */
     static Set<UUID> newlyEntered(Set<UUID> previous, Set<UUID> current) {
         if (current.isEmpty()) {
@@ -305,11 +396,29 @@ public final class GreetOnApproach {
 
     public static void reset() {
         INSIDE_LAST_SCAN.clear();
-        LAST_AMBIENT_GREET.clear();
     }
 
     public static void clear(UUID playerId) {
-        INSIDE_LAST_SCAN.remove(playerId);
-        LAST_AMBIENT_GREET.remove(playerId);
+        if (playerId != null) {
+            INSIDE_LAST_SCAN.remove(playerId);
+        }
+    }
+
+    private static boolean packAllowsAmbientGreetings(MinecraftServer server) {
+        var providers = dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry
+                .instance().packPolicyProviders();
+        if (providers.isEmpty() || server == null) {
+            return true;
+        }
+        for (var provider : providers) {
+            try {
+                var policy = provider.resolvePolicy(server);
+                if (policy != null && policy.ambientGreetingsEnabled().filter(enabled -> !enabled).isPresent()) {
+                    return false;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return true;
     }
 }

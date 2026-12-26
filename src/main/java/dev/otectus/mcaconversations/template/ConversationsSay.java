@@ -25,14 +25,17 @@ public final class ConversationsSay {
         if (directive.contextVars().isEmpty() || villager == null || player == null) {
             return java.util.List.of();
         }
-        var snapshot = dev.otectus.mcaconversations.context.ContextSources.capture(
-                dev.otectus.mcaconversations.context.ContextRequest.of(
-                        villager, player, dev.otectus.mcaconversations.context.ContextRequest.PURPOSE_TOPIC));
+        var snapshot = dev.otectus.mcaconversations.conversation.ConversationSessions.raw(player.getUUID())
+                .filter(s -> villager.getUUID().equals(s.villagerId()))
+                .flatMap(dev.otectus.mcaconversations.conversation.ConversationSession::snapshot)
+                .orElseGet(() -> dev.otectus.mcaconversations.context.ContextSources.capture(
+                        dev.otectus.mcaconversations.context.ContextRequest.of(
+                                villager, player, dev.otectus.mcaconversations.context.ContextRequest.PURPOSE_TOPIC)));
         java.util.List<net.minecraft.network.chat.Component> out =
                 new java.util.ArrayList<>(directive.contextVars().size());
         for (String keyId : directive.contextVars()) {
             net.minecraft.network.chat.Component resolved = dev.otectus.mcaconversations.context.ContextKey.byId(keyId)
-                    .flatMap(key -> renderContextValue(snapshot.value(key)))
+                    .flatMap(key -> renderContextValue(snapshot.value(key), player))
                     .orElse(null);
             out.add(resolved);
         }
@@ -40,7 +43,7 @@ public final class ConversationsSay {
     }
 
     private static java.util.Optional<net.minecraft.network.chat.Component> renderContextValue(
-            java.util.Optional<?> valueOpt) {
+            java.util.Optional<?> valueOpt, ServerPlayer viewer) {
         if (valueOpt == null || valueOpt.isEmpty()) {
             return java.util.Optional.empty();
         }
@@ -52,37 +55,42 @@ public final class ConversationsSay {
             java.util.List<String> parts = new java.util.ArrayList<>();
             for (Object item : col) {
                 if (item != null) {
-                    parts.add(item.toString());
+                    dev.otectus.mcaconversations.compat.policy.AudienceNames.forViewer(
+                                    viewer, item.toString())
+                            .filter(s -> !s.isBlank())
+                            .ifPresent(parts::add);
                 }
             }
             return parts.isEmpty()
                     ? java.util.Optional.empty()
                     : java.util.Optional.of(net.minecraft.network.chat.Component.literal(String.join(", ", parts)));
         }
-        return java.util.Optional.of(net.minecraft.network.chat.Component.literal(raw.toString()));
+        String text = raw.toString();
+        if (text.startsWith("mcaconversations.") || text.startsWith("mcareputation.")
+                || text.startsWith("mcaquests.") || text.startsWith("mcacrime.")
+                || text.startsWith("townstead.")) {
+            return java.util.Optional.of(net.minecraft.network.chat.Component.translatable(text));
+        }
+        return dev.otectus.mcaconversations.compat.policy.AudienceNames.forViewer(viewer, text)
+                .filter(s -> !s.isBlank())
+                .map(net.minecraft.network.chat.Component::literal);
     }
 
-    /**
-     * Renders the line's declared slots from the frozen plan.
-     *
-     * <p>Reads the plan rather than the world: the values were pinned when the scene was chosen, and
-     * re-deriving them now is how a sentence ends up naming a different field than the one the player
-     * was told about two lines ago (spec §7.4).
-     */
     private static java.util.List<net.minecraft.network.chat.Component> resolveSlots(
             SayDirective directive, Entity villager, ServerPlayer player) {
-        if (directive.slots().isEmpty()) {
+        if (directive.slots().isEmpty() || player == null) {
             return java.util.List.of();
         }
         java.util.List<net.minecraft.network.chat.Component> out = new java.util.ArrayList<>();
         var plan = dev.otectus.mcaconversations.conversation.ConversationSessions.raw(player.getUUID())
+                .filter(s -> villager == null || villager.getUUID().equals(s.villagerId()))
                 .flatMap(dev.otectus.mcaconversations.conversation.ConversationSession::plan);
         net.minecraft.server.level.ServerLevel level =
                 villager != null && villager.level() instanceof net.minecraft.server.level.ServerLevel sl
                         ? sl : null;
         for (String slot : directive.slots()) {
             out.add(plan.flatMap(p -> p.slot(slot))
-                    .map(value -> SlotRenderer.render(value, level, slot))
+                    .map(value -> SlotRenderer.render(value, level, slot, player))
                     .orElseGet(() -> SlotRenderer.fallbackFor(slot)));
         }
         return out;

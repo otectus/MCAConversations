@@ -116,7 +116,14 @@ public final class CommitmentObserver {
                 heldStack.shrink(1);
             }
             dev.otectus.mcaconversations.gift.GiftTracker.recordPromisedGiftFulfilled(villager, player, delivered);
-            dev.otectus.mcaconversations.compat.mca.McaHandles.rewardHearts(villager, player, 4);
+            double heartMult = dev.otectus.mcaconversations.McaConversationsConfig.conversationHeartMultiplier();
+            int scaledHearts = heartMult <= 0.0D ? 0 : Math.max(1, (int) Math.round(4.0D * heartMult));
+            if (scaledHearts > 0) {
+                int measured = dev.otectus.mcaconversations.compat.McaCompat.rewardHearts(villager, player, scaledHearts);
+                if (measured != 0) {
+                    dev.otectus.mcaconversations.conversation.ConversationOutcomes.markHeartChangeNow(villager, measured);
+                }
+            }
             net.minecraft.network.chat.Component itemName = delivered.getHoverName();
             int variant = Math.floorMod(villager.getUUID().hashCode() ^ (int) today, 4);
             net.minecraft.network.chat.Component ack = net.minecraft.network.chat.Component.translatable(
@@ -155,6 +162,9 @@ public final class CommitmentObserver {
                     History.settle(villager, player, commitment.id(),
                                     CommitmentRecord.State.KEPT, today)
                             .ifPresent(settled::add);
+                    if (!settled.isEmpty()) {
+                        break;
+                    }
                 }
             }
             return List.copyOf(settled);

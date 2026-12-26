@@ -150,7 +150,26 @@ public final class IntegrationRegistry {
             return Optional.empty();
         }
         for (Method m : owner.getMethods()) {
-            if (m.getName().equals(name) && m.getParameterCount() == paramCount) {
+            if (m.getName().equals(name) && m.getParameterCount() == paramCount && !m.isBridge()) {
+                try {
+                    m.setAccessible(true);
+                    return Optional.of(m);
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    static Optional<Method> findStaticMethodByNameAndArity(Class<?> owner, String name, int paramCount) {
+        if (owner == null || name == null) {
+            return Optional.empty();
+        }
+        for (Method m : owner.getMethods()) {
+            if (java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                    && !m.isBridge()
+                    && m.getName().equals(name)
+                    && m.getParameterCount() == paramCount) {
                 try {
                     m.setAccessible(true);
                     return Optional.of(m);

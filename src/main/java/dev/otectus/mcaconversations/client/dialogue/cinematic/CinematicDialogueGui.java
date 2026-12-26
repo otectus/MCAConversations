@@ -240,6 +240,7 @@ public final class CinematicDialogueGui {
 
     private Component pendingTooltip;
     private List<Component> pendingTooltipLines;
+    private int activeOpenOffsetY;
 
     public void reset() {
         harvester.reset();
@@ -289,6 +290,7 @@ public final class CinematicDialogueGui {
         cachedGiftWidth = 0;
         giftQuestionLayout = EmotionLineLayout.empty(EmotionProfile.SurfaceTone.LIGHT);
         giftReactionStartTicks = 0;
+        activeOpenOffsetY = 0;
         QuestCinematicBridge.onCategoryDeactivated();
         CrimeCinematicBridge.onCategoryDeactivated();
     }
@@ -452,8 +454,18 @@ public final class CinematicDialogueGui {
             }
         }
 
+        UUID canonicalSpeakerId = null;
+        if (in.speaker() != null) {
+            net.minecraft.world.entity.Entity visibleBody =
+                    dev.otectus.mcaconversations.client.speech.MobCompatClientBridge.visibleBodyOf(in.speaker());
+            if (visibleBody != null) {
+                canonicalSpeakerId = visibleBody.getUUID();
+            }
+        }
+
         CinematicMenuModel.Snapshot snapshot = CinematicMenuModel.build(new CinematicMenuModel.Input(
                 in.villagerId(),
+                canonicalSpeakerId,
                 profile.name() != null && !profile.name().getString().isBlank() ? profile.name() : in.speakerName(),
                 currentMcaLayout,
                 in.activeQuestionId(),
@@ -583,17 +595,21 @@ public final class CinematicDialogueGui {
         float openAlpha = motion.openAlpha(partialTick, motionSpec);
         int openOffsetY = motion.openOffsetY(partialTick, motionSpec);
 
+        activeOpenOffsetY = openOffsetY;
         graphics.pose().pushPose();
-        graphics.pose().translate(0.0F, openOffsetY, 0.0F);
+        try {
+            graphics.pose().translate(0.0F, openOffsetY, 0.0F);
 
-        drawParchmentDialogue(graphics, font, layout, displayName, in.speaker(),
-                motionSpec, openAlpha, partialTick, mouseX, mouseY, snapshot);
-        drawNotifications(graphics, font, layout, snapshot, openAlpha, partialTick);
-        drawLowerPanel(graphics, font, layout, snapshot, activeOptions,
-                motionSpec, openAlpha, partialTick, mouseX, mouseY, mouseMoved);
-        drawHintsBar(graphics, font, layout.hintsBar(), activeOptions, openAlpha);
-
-        graphics.pose().popPose();
+            drawParchmentDialogue(graphics, font, layout, displayName, in.speaker(),
+                    motionSpec, openAlpha, partialTick, mouseX, mouseY, snapshot);
+            drawNotifications(graphics, font, layout, snapshot, openAlpha, partialTick);
+            drawLowerPanel(graphics, font, layout, snapshot, activeOptions,
+                    motionSpec, openAlpha, partialTick, mouseX, mouseY, mouseMoved);
+            drawHintsBar(graphics, font, layout.hintsBar(), activeOptions, openAlpha);
+        } finally {
+            activeOpenOffsetY = 0;
+            graphics.pose().popPose();
+        }
 
         lastMouseX = mouseX;
         lastMouseY = mouseY;
@@ -801,7 +817,7 @@ public final class CinematicDialogueGui {
         }
         float timeSeconds = motion.now(partialTick) / 20.0F;
 
-        g.enableScissor(body.x(), body.y(), body.x() + body.width(), body.y() + body.height());
+        g.enableScissor(body.x(), body.y() + activeOpenOffsetY, body.x() + body.width(), body.y() + body.height() + activeOpenOffsetY);
         try {
             EmotionTextRenderer.drawLines(
                     g, font, questionLayout,
@@ -1139,7 +1155,7 @@ public final class CinematicDialogueGui {
         int maxCatScroll = Math.max(0, categoriesDocHeight - pane.height());
         categoryScroll = Math.max(0, Math.min(maxCatScroll, categoryScroll));
 
-        g.enableScissor(pane.x(), pane.y(), pane.x() + pane.width(), pane.y() + pane.height());
+        g.enableScissor(pane.x(), pane.y() + activeOpenOffsetY, pane.x() + pane.width(), pane.y() + pane.height() + activeOpenOffsetY);
         try {
             int y = pane.y() - categoryScroll;
             for (int i = 0; i < categories.size(); i++) {
@@ -1311,7 +1327,7 @@ public final class CinematicDialogueGui {
         }
 
         // Render rows scissored inside optionsViewport
-        g.enableScissor(vp.x(), vp.y(), vp.x() + vp.width(), vp.y() + vp.height());
+        g.enableScissor(vp.x(), vp.y() + activeOpenOffsetY, vp.x() + vp.width(), vp.y() + vp.height() + activeOpenOffsetY);
         try {
             CinematicOptionArt.UniqueResolver resolver = new CinematicOptionArt.UniqueResolver();
             int y = vp.y() - optionsScroll;
@@ -1525,7 +1541,7 @@ public final class CinematicDialogueGui {
         int maxScroll = Math.max(0, drawerDocHeight - body.height());
         drawerScroll = Math.max(0, Math.min(maxScroll, drawerScroll));
 
-        g.enableScissor(body.x(), body.y(), body.x() + body.width(), body.y() + body.height());
+        g.enableScissor(body.x(), body.y() + activeOpenOffsetY, body.x() + body.width(), body.y() + body.height() + activeOpenOffsetY);
         try {
             CinematicOptionArt.UniqueResolver drawerResolver = new CinematicOptionArt.UniqueResolver();
             for (int i = 0; i < entries.size(); i++) {
@@ -2182,6 +2198,12 @@ public final class CinematicDialogueGui {
                 }
             }));
         }
+        out.add(DrawerEntry.action(Component.translatable("gui.mcaconversations.settings.open_full"), null, () -> {
+            Screen host = lastInput == null ? null : lastInput.hostScreen();
+            closeUtilityDrawer();
+            dev.otectus.mcaconversations.client.dialogue.ConversationsClientSettingsScreen
+                    .openClosingActiveDialogue(Minecraft.getInstance(), host);
+        }));
         out.add(DrawerEntry.action(Component.translatable("gui.mcaconversations.settings.reset"), null, () -> {
             List<Component> changes = settings.recommendedChanges();
             if (changes.isEmpty()) {
@@ -2617,9 +2639,22 @@ public final class CinematicDialogueGui {
             var dynPage = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
                     .pageFor(lastInput.villagerId()).orElse(null);
             if (dynPage != null && dynPage.acceptsInput()) {
+                boolean ctrl = (modifiers & GLFW.GLFW_MOD_CONTROL) != 0;
+                if (keyCode == GLFW.GLFW_KEY_V && ctrl) {
+                    Minecraft mc = Minecraft.getInstance();
+                    if (mc != null && mc.keyboardHandler != null) {
+                        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                                .pasteInput(mc.keyboardHandler.getClipboard());
+                    }
+                    return true;
+                }
                 if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
                     if (!dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.inputBuffer().isEmpty()) {
-                        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.backspaceInput();
+                        if (ctrl) {
+                            dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clearInput();
+                        } else {
+                            dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.backspaceInput();
+                        }
                     }
                     return true;
                 }
@@ -2640,10 +2675,11 @@ public final class CinematicDialogueGui {
                     }
                     return true;
                 }
-                // Let printable keys reach charTyped without triggering I/H/P/E/Q/1-9/Space shortcuts.
+                // Consume all non-navigation keys so printable characters never leak to MCA's
+                // InteractScreen (GLFW dispatches charTyped independently of keyPressed).
                 if (keyCode != GLFW.GLFW_KEY_TAB && keyCode != GLFW.GLFW_KEY_LEFT && keyCode != GLFW.GLFW_KEY_RIGHT
                         && keyCode != GLFW.GLFW_KEY_PAGE_UP && keyCode != GLFW.GLFW_KEY_PAGE_DOWN) {
-                    return false;
+                    return true;
                 }
             }
         }
@@ -2656,22 +2692,25 @@ public final class CinematicDialogueGui {
             return true;
         }
 
-        // Utility hotkeys
-        if (keyCode == GLFW.GLFW_KEY_I) {
-            toggleUtilityDrawer(UtilityDrawer.INFO);
-            return true;
-        }
-        if (keyCode == GLFW.GLFW_KEY_H) {
-            toggleUtilityDrawer(UtilityDrawer.HISTORY);
-            return true;
-        }
-        if (keyCode == GLFW.GLFW_KEY_P) {
-            toggleUtilityDrawer(UtilityDrawer.SETTINGS);
-            return true;
-        }
-
+        // Rebindable navigation/action keybinds take precedence over hardcoded I/H/P utility keys
+        // so players who rebind Select/Back/Nav to I/H/P are never hijacked by utility drawers.
         if (activeDrawer != UtilityDrawer.NONE) {
-            return handleDrawerKey(keyCode, scanCode);
+            if (handleDrawerKey(keyCode, scanCode)) {
+                return true;
+            }
+            if (keyCode == GLFW.GLFW_KEY_I) {
+                toggleUtilityDrawer(UtilityDrawer.INFO);
+                return true;
+            }
+            if (keyCode == GLFW.GLFW_KEY_H) {
+                toggleUtilityDrawer(UtilityDrawer.HISTORY);
+                return true;
+            }
+            if (keyCode == GLFW.GLFW_KEY_P) {
+                toggleUtilityDrawer(UtilityDrawer.SETTINGS);
+                return true;
+            }
+            return false;
         }
 
         // Numeric shortcuts 1-9 for actionable options in any active category
@@ -2746,7 +2785,20 @@ public final class CinematicDialogueGui {
             }
             return true;
         }
-        return true;
+        // Utility hotkeys (only if not claimed by a rebound dialogue key above)
+        if (keyCode == GLFW.GLFW_KEY_I) {
+            toggleUtilityDrawer(UtilityDrawer.INFO);
+            return true;
+        }
+        if (keyCode == GLFW.GLFW_KEY_H) {
+            toggleUtilityDrawer(UtilityDrawer.HISTORY);
+            return true;
+        }
+        if (keyCode == GLFW.GLFW_KEY_P) {
+            toggleUtilityDrawer(UtilityDrawer.SETTINGS);
+            return true;
+        }
+        return false;
     }
 
     public boolean charTyped(char codePoint, int modifiers) {
@@ -2859,7 +2911,7 @@ public final class CinematicDialogueGui {
             }
             return true;
         }
-        return true;
+        return false;
     }
 
     private int settingsRowIndexForDrawerSelection() {
@@ -3082,6 +3134,23 @@ public final class CinematicDialogueGui {
         return Component.translatable("gui.mcaconversations.cinematic.cat.activities");
     }
 
+    public boolean toggleSettingsDrawer() {
+        toggleUtilityDrawer(UtilityDrawer.SETTINGS);
+        return true;
+    }
+
+    public boolean isDynamicInputFocused() {
+        if (lastInput == null || lastInput.inGiftMode() || activeDrawer != UtilityDrawer.NONE) {
+            return false;
+        }
+        if (!isDynamicAudienceCategory(lastInput.villagerId(), selectedCategoryId)) {
+            return false;
+        }
+        var dynPage = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                .pageFor(lastInput.villagerId()).orElse(null);
+        return dynPage != null && dynPage.acceptsInput();
+    }
+
     private void toggleUtilityDrawer(UtilityDrawer drawer) {
         if (activeDrawer == drawer) {
             closeUtilityDrawer();
@@ -3160,14 +3229,8 @@ public final class CinematicDialogueGui {
             case START_TALK -> {
                 DialogueUiSounds.focus();
                 if (lastInput.hostScreen() != null) {
-                    if (dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
-                            .contextFor(lastInput.hostScreen()) != null) {
-                        dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
-                                .requestManualTalk(lastInput.hostScreen());
-                    } else {
-                        McaClientScreenBridge.pressLayoutButtonById(
-                                lastInput.hostScreen(), "main", "gui.button.talk");
-                    }
+                    dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                            .requestManualTalk(lastInput.hostScreen(), lastInput.speaker());
                 }
             }
             case MCA_BUTTON, OPEN_FAMILY_TREE -> {
@@ -3220,6 +3283,29 @@ public final class CinematicDialogueGui {
                             SocialJournalActionC2SPacket.Action.INVITATION_DECLINE,
                             Optional.of(opt.invitationId()), ""));
                 }
+            }
+            case ACTIVITY_BEGIN -> {
+                if (opt.invitationId() != null) {
+                    DialogueUiSounds.page();
+                    ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                            SocialJournalActionC2SPacket.Action.ACTIVITY_STEP,
+                            Optional.of(opt.invitationId()), SocialJournalActionC2SPacket.STEP_BEGIN));
+                }
+            }
+            case ACTIVITY_CHOICE -> {
+                if (opt.invitationId() != null) {
+                    DialogueUiSounds.focus();
+                    ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                            SocialJournalActionC2SPacket.Action.ACTIVITY_MICRO_CHOICE,
+                            Optional.of(opt.invitationId()),
+                            opt.id().substring(CinematicMenuModel.ACTIVITY_CHOICE_PREFIX.length())));
+                }
+            }
+            case ACTIVITY_CANCEL -> {
+                DialogueUiSounds.focus();
+                ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                        SocialJournalActionC2SPacket.Action.ACTIVITY_CANCEL,
+                        Optional.ofNullable(opt.invitationId()), opt.id().substring(CinematicMenuModel.ACTIVITY_STOP_ID.length() + 1)));
             }
             case SPI_OPTION -> {
                 if (opt.spiExtensionId() != null && opt.spiOptionId() != null) {

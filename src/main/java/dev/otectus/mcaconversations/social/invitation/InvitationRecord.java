@@ -67,6 +67,9 @@ public record InvitationRecord(
     }
 
     public InvitationRecord postponed(long extraDays, long extraTicks) {
+        long safeExtraDays = Math.max(0L, extraDays);
+        long safeExtraTicks = Math.max(0L, extraTicks);
+        long nextExpiry = expiryDay > Long.MAX_VALUE - safeExtraDays ? Long.MAX_VALUE : expiryDay + safeExtraDays;
         return new InvitationRecord(
                 invitationId,
                 issuerVillagerId,
@@ -78,10 +81,10 @@ public record InvitationRecord(
                 settlementName,
                 issuedGameDay,
                 windowStartTick,
-                windowEndTick.map(end -> end + extraTicks),
+                windowEndTick.map(end -> end > Long.MAX_VALUE - safeExtraTicks ? Long.MAX_VALUE : end + safeExtraTicks),
                 strictCommitment,
                 noteKey,
-                expiryDay + extraDays);
+                nextExpiry);
     }
 
     public CompoundTag save() {

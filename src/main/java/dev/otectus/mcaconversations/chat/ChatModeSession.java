@@ -119,6 +119,27 @@ public final class ChatModeSession {
         return SESSIONS.get(playerId);
     }
 
+    /**
+     * Thread-safe check for whether {@code playerId} currently has a live chat sticky target or an
+     * unconsumed dialogue choice offer (safe to call from off-thread {@code ServerChatEvent} hooks).
+     * A sticky target counts only within the stickiness window, as it does when a message is routed.
+     */
+    public static boolean hasActiveStickyOrOffer(UUID playerId, long now, int stickinessTicks) {
+        if (playerId == null) {
+            return false;
+        }
+        if (currentQuestion(playerId) != null) {
+            return true;
+        }
+        Session s = SESSIONS.get(playerId);
+        return s != null && s.villagerId != null && !stickinessLapsed(s, now, stickinessTicks);
+    }
+
+    /** Whether the last exchange is too old for its villager to stay the default target; 0 never lapses. */
+    static boolean stickinessLapsed(Session session, long now, int stickinessTicks) {
+        return stickinessTicks > 0 && now - session.lastExchangeGameTime >= stickinessTicks;
+    }
+
     /** Records a successful exchange so the villager stays the sticky default target. */
     public static void recordExchange(UUID playerId, UUID villagerId, long gameTime) {
         Session s = get(playerId);

@@ -15,6 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import org.lwjgl.glfw.GLFW;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -55,7 +56,7 @@ import java.util.UUID;
 @Mixin(targets = "com.aetherianartificer.townstead.client.gui.dialogue.RpgDialogueScreen", remap = false)
 public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScreen {
 
-    @Shadow(remap = false) private UUID villagerUUID;
+    @Shadow(remap = false) @Final private UUID villagerUUID;
     @Shadow(remap = false) private boolean userInitiatedClose;
     @Shadow(remap = false)
     private void closeByUser() {
@@ -91,12 +92,12 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
         }
     }
 
-    @Inject(method = "init", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "init()V", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$onInit(CallbackInfo ci) {
         mcaconversations$reconcileOwnership();
     }
 
-    @Inject(method = "tick", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "tick()V", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$onTick(CallbackInfo ci) {
         mcaconversations$reconcileOwnership();
     }
@@ -147,7 +148,7 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
                 "villager=" + DialogueTraceLog.shortUuid(villagerUUID));
     }
 
-    @Inject(method = "onClose", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "onClose()V", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$onClose(CallbackInfo ci) {
         if (!userInitiatedClose && !mcaconversations$closedByServer) {
             return;
@@ -156,7 +157,7 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
         mcaconversations$releaseScreen();
     }
 
-    @Inject(method = "removed", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "removed()V", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$onRemoved(CallbackInfo ci) {
         if (!userInitiatedClose && !mcaconversations$closedByServer) {
             return;
@@ -204,7 +205,7 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
                         + " serverClosed=" + mcaconversations$closedByServer);
     }
 
-    @Inject(method = "keyPressed", at = @At("HEAD"),
+    @Inject(method = "keyPressed(III)Z", at = @At("HEAD"),
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$numberedChoice(int keyCode, int scanCode, int modifiers,
                                                 CallbackInfoReturnable<Boolean> cir) {

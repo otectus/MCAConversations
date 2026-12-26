@@ -1,10 +1,16 @@
 package dev.otectus.mcaconversations.social.journal;
 
 import net.minecraft.core.HolderLookup;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.LinkedHashMap;
@@ -31,22 +37,55 @@ public final class PlayerJournalArchiveSavedData extends SavedData {
         return PREFIX + playerId.toString().replace("-", "");
     }
 
-    private static SavedData.Factory<PlayerJournalArchiveSavedData> factory() {
-        return new SavedData.Factory<>(
-                PlayerJournalArchiveSavedData::new,
-                (tag, registries) -> load(tag),
-                null);
+    // The UUID filename is the durable index, including shards omitted by old bounded manifests.
+    // DimensionDataStorage retains every lookup for the server lifetime, even negative lookups.
+    static Path path(Path directory, UUID id) {
+        return directory.resolve(dataName(id) + ".dat");
     }
 
-    public static PlayerJournalArchiveSavedData get(MinecraftServer server, UUID playerId) {
-        return server.overworld().getDataStorage().computeIfAbsent(factory(), dataName(playerId));
-    }
-
-    public static PlayerJournalArchiveSavedData peek(MinecraftServer server, UUID playerId) {
-        if (server == null || server.overworld() == null || playerId == null) {
+    static CompoundTag read(Path directory, UUID id) {
+        Path file = path(directory, id);
+        if (Files.notExists(file)) {
             return null;
         }
-        return server.overworld().getDataStorage().get(factory(), dataName(playerId));
+        try {
+            CompoundTag root = NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.create(64L << 20));
+            CompoundTag data = root.getCompound("data");
+            if (!(data.get("notes") instanceof ListTag list)
+                    || (!list.isEmpty() && list.getElementType() != Tag.TAG_COMPOUND)
+                    || (data.contains("player") && (!data.hasUUID("player") || !id.equals(data.getUUID("player"))))
+                    || data.getList("notes", Tag.TAG_COMPOUND).size() != load(data).notes.size()) {
+                throw new IOException("Invalid journal or mismatched player");
+            }
+            return data;
+        } catch (IOException e) {
+            // An unreadable shard must never be mistaken for an empty journal.
+            throw new UncheckedIOException("Cannot read journal " + file, e);
+        }
+    }
+
+    static void write(Path directory, UUID id, Map<UUID, DisclosedNpcNote> notes, long day, CompoundTag metadata) {
+        Path file = path(directory, id);
+        var shard = new PlayerJournalArchiveSavedData();
+        shard.store(notes, day);
+        CompoundTag data = shard.save(new CompoundTag());
+        data.putUUID("player", id);
+        data.put("metadata", metadata);
+        CompoundTag root = new CompoundTag();
+        root.put("data", data);
+        NbtUtils.addCurrentDataVersion(root);
+        try {
+            Files.createDirectories(directory);
+            Path tmp = Files.createTempFile(directory, dataName(id), ".tmp");
+            try {
+                NbtIo.writeCompressed(root, tmp);
+                Files.move(tmp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } finally {
+                Files.deleteIfExists(tmp);
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot archive journal " + file, e);
+        }
     }
 
     public Map<UUID, DisclosedNpcNote> notes() {

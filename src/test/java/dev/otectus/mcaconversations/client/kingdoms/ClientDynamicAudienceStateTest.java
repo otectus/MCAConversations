@@ -98,4 +98,44 @@ class ClientDynamicAudienceStateTest {
         assertNull(ClientDynamicAudienceState.currentPageForTest());
         assertEquals("", ClientDynamicAudienceState.inputBuffer());
     }
+
+    @Test
+    void reportedRawKingdomsPetitionKeyIsResolvedIntoNaturalSpokenDialogue() {
+        Map<String, String> enLang = Map.of(
+                "realm.mcakingdoms.petition.refused.no_hardship",
+                "Refused: the records show no hardship that would justify lower taxes.",
+                "realm.mcakingdoms.petition.granted.lower_tax",
+                "Granted: the ruler adopts a relief budget from tomorrow.");
+        String rawScreenshotLine = "I'm afraid that won't work just yet\u2014realm.mcakingdoms.petition.refused.no_hardship";
+        String resolvedEn = dev.otectus.mcaconversations.compat.AudienceTextSanitizer.sanitize(
+                rawScreenshotLine, enLang::containsKey, enLang::get);
+        assertEquals(
+                "I'm afraid that won't work just yet\u2014the records show no hardship that would justify lower taxes.",
+                resolvedEn);
+
+        Map<String, String> ptLang = Map.of(
+                "realm.mcakingdoms.petition.refused.no_hardship",
+                "Recusada: os registros n\u00e3o mostram dificuldade que justifique impostos menores.");
+        String resolvedPt = dev.otectus.mcaconversations.compat.AudienceTextSanitizer.sanitize(
+                rawScreenshotLine, ptLang::containsKey, ptLang::get);
+        assertEquals(
+                "I'm afraid that won't work just yet\u2014os registros n\u00e3o mostram dificuldade que justifique impostos menores.",
+                resolvedPt);
+
+        // Even without any loaded translation table (e.g. headless client / older Kingdoms jar),
+        // ClientDynamicAudienceState.spokenPromptFor must never surface a raw dotted translation key.
+        Object conn = new Object();
+        UUID session = UUID.randomUUID();
+        UUID villager = UUID.randomUUID();
+        ConversationRef ref = new ConversationRef(session, villager);
+        var cat = new DynamicAudiencePageS2C.CategoryPayload("mcakingdoms:politics", "t", "", 82, List.of());
+        var rawKeyPage = new DynamicAudiencePageS2C(
+                ref, 1L, "mcakingdoms:politics", "root", rawScreenshotLine, "",
+                false, null, false, "", List.of(cat), "REFUSED", null, "", "", Map.of());
+        assertTrue(ClientDynamicAudienceState.onPageForTest(
+                conn, ref, true, false, 1_000L, rawKeyPage, null));
+        String displayed = ClientDynamicAudienceState.spokenPromptFor(villager, "mcakingdoms:politics").orElseThrow();
+        assertFalse(displayed.contains("realm.mcakingdoms."),
+                "Client dynamic audience prompt leaked raw key: " + displayed);
+    }
 }

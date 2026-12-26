@@ -49,6 +49,15 @@ public final class PresentationSettings {
         /** True while the deprecated {@code numberedResponses=false} override is in force. */
         boolean legacyOverride();
 
+        /** Clears the deprecated {@code numberedResponses=false} override when restoring custom styles. */
+        default void clearLegacyOverride() {
+            legacyOverride(false);
+        }
+
+        /** Updates the deprecated {@code numberedResponses=false} override state explicitly. */
+        default void legacyOverride(boolean active) {
+        }
+
         /** True when Townstead is present and owns a dialogue presentation of its own. */
         boolean townsteadPresent();
 
@@ -188,6 +197,23 @@ public final class PresentationSettings {
 
         /** Persists whatever was changed. */
         void save();
+
+        /** Persists whatever was changed, returning false if disk persistence failed. */
+        default boolean trySave() {
+            save();
+            return true;
+        }
+    }
+
+    /** Outcome of a style or dialogue-host mutation, re-read from authoritative store state after save. */
+    public record UpdateResult(
+            boolean changed,
+            boolean saved,
+            DialogueMenuStyle configuredStyle,
+            DialogueMenuStyle effectiveStyle,
+            boolean legacyOverride,
+            dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Resolution menuResolution,
+            Component statusMessage) {
     }
 
     static final double[] EMOTION_DURATION_PRESETS = {0.0D, 3.0D, 6.0D, 10.0D, 15.0D, 30.0D};
@@ -220,6 +246,154 @@ public final class PresentationSettings {
                 dialogueMenuResolution().configured());
     }
 
+    public DialogueMenuStyle configuredStyle() {
+        return store.style();
+    }
+
+    public DialogueMenuStyle effectiveStyle() {
+        return ClientChoiceController.resolve(!store.legacyOverride(), store.style());
+    }
+
+    public boolean hasLegacyOverride() {
+        return store.legacyOverride() && store.style() != DialogueMenuStyle.MCA_ORIGINAL;
+    }
+
+    /**
+     * Single point of truth for setting the dialogue presentation style across config screens,
+     * card drawers, native settings overlay, and client commands.
+     *
+     * <p>Choosing any custom style clears a conflicting legacy {@code numberedResponses=false}
+     * override coherently; choosing {@link DialogueMenuStyle#MCA_ORIGINAL} selects the explicit
+     * enum without inventing a permanent legacy override trap. Rolls back in-memory state if disk
+     * persistence fails.
+     */
+    public UpdateResult selectStyle(DialogueMenuStyle wanted) {
+        DialogueMenuStyle target = wanted == null ? McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE : wanted;
+        DialogueMenuStyle prevConfigured = store.style();
+        boolean prevLegacy = store.legacyOverride();
+        DialogueMenuStyle prevEffective = ClientChoiceController.resolve(!prevLegacy, prevConfigured);
+
+        boolean needsWrite = prevConfigured != target || (prevLegacy && target != DialogueMenuStyle.MCA_ORIGINAL);
+        if (!needsWrite) {
+            return new UpdateResult(
+                    false,
+                    true,
+                    prevConfigured,
+                    prevEffective,
+                    prevLegacy,
+                    dialogueMenuResolution(),
+                    Component.translatable("gui.mcaconversations.settings.style.unchanged",
+                            styleName(prevEffective)));
+        }
+
+        store.style(target);
+        if (prevLegacy && target != DialogueMenuStyle.MCA_ORIGINAL) {
+            store.clearLegacyOverride();
+        }
+        if (!store.trySave()) {
+            store.style(prevConfigured);
+            store.legacyOverride(prevLegacy);
+            return new UpdateResult(
+                    false,
+                    false,
+                    store.style(),
+                    effectiveStyle(),
+                    store.legacyOverride(),
+                    dialogueMenuResolution(),
+                    Component.translatable("gui.mcaconversations.settings.save_failed"));
+        }
+
+        DialogueMenuStyle nowConfigured = store.style();
+        DialogueMenuStyle nowEffective = effectiveStyle();
+        return new UpdateResult(
+                nowEffective != prevEffective || nowConfigured != prevConfigured || store.legacyOverride() != prevLegacy,
+                true,
+                nowConfigured,
+                nowEffective,
+                store.legacyOverride(),
+                dialogueMenuResolution(),
+                Component.translatable("gui.mcaconversations.settings.style.saved", styleName(nowEffective)));
+    }
+
+    /**
+     * Single-purpose recovery action: restores the default {@link DialogueMenuStyle#CINEMATIC}
+     * style (and clears any legacy override) without resetting unrelated motion, TTS, menu host,
+     * expression, or HUD preferences.
+     */
+    public UpdateResult restoreDefaultStyle() {
+        DialogueMenuStyle defaultStyle = McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE;
+        if (effectiveStyle() == defaultStyle && configuredStyle() == defaultStyle && !store.legacyOverride()) {
+            return new UpdateResult(
+                    false,
+                    true,
+                    configuredStyle(),
+                    effectiveStyle(),
+                    false,
+                    dialogueMenuResolution(),
+                    Component.translatable("gui.mcaconversations.settings.style.already_default",
+                            styleName(defaultStyle)));
+        }
+        UpdateResult res = selectStyle(defaultStyle);
+        if (!res.saved()) {
+            return res;
+        }
+        return new UpdateResult(
+                true,
+                true,
+                res.configuredStyle(),
+                res.effectiveStyle(),
+                res.legacyOverride(),
+                res.menuResolution(),
+                Component.translatable("gui.mcaconversations.settings.style.restored",
+                        styleName(res.effectiveStyle())));
+    }
+
+    /**
+     * Single point of truth for selecting the dialogue menu host ({@code MCA: Conversations} vs
+     * {@code Townstead RPG}). Rolls back on save failure and reports effective fallback honestly.
+     */
+    public UpdateResult selectMenuHost(
+            dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice choice,
+            boolean dialogueOpen) {
+        var target = choice == null
+                ? dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice.CONVERSATIONS
+                : choice;
+        boolean prevOverride = store.overrideTownsteadDialogueGui();
+        boolean wantedOverride = target
+                == dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice.CONVERSATIONS;
+        store.overrideTownsteadDialogueGui(wantedOverride);
+        if (!store.trySave()) {
+            store.overrideTownsteadDialogueGui(prevOverride);
+            return new UpdateResult(
+                    false,
+                    false,
+                    configuredStyle(),
+                    effectiveStyle(),
+                    store.legacyOverride(),
+                    dialogueMenuResolution(),
+                    Component.translatable("gui.mcaconversations.settings.save_failed"));
+        }
+        dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.clearFallbackNoticeLatch();
+        var resolution = dialogueMenuResolution();
+        Component status;
+        if (resolution.isFallback()) {
+            status = dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.fallbackNote(resolution);
+        } else if (dialogueOpen) {
+            status = Component.translatable("gui.mcaconversations.settings.dialogue_menu.saved_next",
+                    dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.choiceLabel(resolution.active()));
+        } else {
+            status = Component.translatable("gui.mcaconversations.settings.dialogue_menu.saved");
+        }
+        return new UpdateResult(
+                prevOverride != wantedOverride,
+                true,
+                configuredStyle(),
+                effectiveStyle(),
+                store.legacyOverride(),
+                resolution,
+                status);
+    }
+
     public List<Row> rows() {
         List<Row> rows = new ArrayList<>(6);
         var menuResolution = dialogueMenuResolution();
@@ -233,7 +407,8 @@ public final class PresentationSettings {
                     Component.translatable("gui.mcaconversations.settings.dialogue_menu.tooltip")));
         }
         rows.add(new Row("style", Component.translatable("gui.mcaconversations.settings.style"),
-                styleValue()));
+                styleValue(),
+                Component.translatable("gui.mcaconversations.settings.style.tooltip")));
         rows.add(new Row("motion", Component.translatable("gui.mcaconversations.settings.motion"),
                 motionName(store.motion())));
         rows.add(new Row("reveal", Component.translatable("gui.mcaconversations.settings.reveal"),
@@ -263,7 +438,7 @@ public final class PresentationSettings {
                         onOff(store.emotionPacing())));
             }
         }
-        if (store.style() == DialogueMenuStyle.CINEMATIC) {
+        if (effectiveStyle() == DialogueMenuStyle.CINEMATIC) {
             rows.add(new Row("cinematic_camera", Component.translatable("gui.mcaconversations.settings.cinematic_camera"),
                     onOff(store.cinematicCamera())));
             rows.add(new Row("cinematic_hide_hud", Component.translatable("gui.mcaconversations.settings.cinematic_hide_hud"),
@@ -323,8 +498,17 @@ public final class PresentationSettings {
             return false;
         }
         switch (rows().get(rowIndex).id()) {
-            case "dialogue_menu" -> store.overrideTownsteadDialogueGui(!store.overrideTownsteadDialogueGui());
-            case "style" -> store.style(next(DialogueMenuStyle.values(), store.style(), direction));
+            case "dialogue_menu" -> {
+                var current = dialogueMenuResolution().configured();
+                var wanted = current == dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice.TOWNSTEAD_RPG
+                        ? dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice.CONVERSATIONS
+                        : dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice.TOWNSTEAD_RPG;
+                return selectMenuHost(wanted, true).saved();
+            }
+            case "style" -> {
+                DialogueMenuStyle nextStyle = next(DialogueMenuStyle.values(), effectiveStyle(), direction);
+                return selectStyle(nextStyle).saved();
+            }
             case "motion" -> store.motion(next(MotionMode.values(), store.motion(), direction));
             case "reveal" -> store.reveal(next(QuestionReveal.values(), store.reveal(), direction));
             case "text_speed" -> {
@@ -381,8 +565,7 @@ public final class PresentationSettings {
                 return false;
             }
         }
-        store.save();
-        return true;
+        return store.trySave();
     }
 
     public static Component gesturesName(McaConversationsConfig.VillagerGestures gestures) {
@@ -400,8 +583,10 @@ public final class PresentationSettings {
      */
     public List<Component> recommendedChanges() {
         List<Component> changes = new ArrayList<>(5);
-        if (store.style() != McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE) {
-            changes.add(change("gui.mcaconversations.settings.style", styleName(store.style()),
+        if (effectiveStyle() != McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE
+                || store.style() != McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE
+                || store.legacyOverride()) {
+            changes.add(change("gui.mcaconversations.settings.style", styleValue(),
                     styleName(McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE)));
         }
         if (store.motion() != McaConversationsConfig.DEFAULT_MOTION_MODE) {
@@ -457,6 +642,7 @@ public final class PresentationSettings {
             return false;
         }
         store.style(McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE);
+        store.clearLegacyOverride();
         store.motion(McaConversationsConfig.DEFAULT_MOTION_MODE);
         store.reveal(QuestionReveal.OFF);
         store.hints(true);
@@ -468,8 +654,7 @@ public final class PresentationSettings {
         store.emotionIntensity(1.0D);
         store.emotionDurationSeconds(6.0D);
         store.emotionPacing(true);
-        store.save();
-        return true;
+        return store.trySave();
     }
 
     public static Component emotionDurationValue(double seconds) {

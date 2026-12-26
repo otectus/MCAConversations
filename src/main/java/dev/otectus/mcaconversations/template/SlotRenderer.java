@@ -1,11 +1,13 @@
 package dev.otectus.mcaconversations.template;
 
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.policy.AudienceNames;
 import dev.otectus.mcaconversations.history.NarrativeValue;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 
 import java.util.Map;
@@ -70,6 +72,13 @@ public final class SlotRenderer {
      * @param slotName the slot this value was bound to, or {@code ""} when the caller has no name
      */
     public static Component render(NarrativeValue value, ServerLevel level, String slotName) {
+        return render(value, level, slotName, null);
+    }
+
+    /**
+     * Renders one bound value for a specific viewer, applying Persona surname masking for person slots.
+     */
+    public static Component render(NarrativeValue value, ServerLevel level, String slotName, ServerPlayer viewer) {
         if (value == null || value.isEmpty()) {
             return fallback(slotName);
         }
@@ -78,7 +87,7 @@ public final class SlotRenderer {
                 case TOKEN, ENUM_TOKEN -> Component.translatable(TOKEN_PREFIX + value.raw());
                 case LITERAL -> literalName(value, slotName);
                 case REGISTRY_ID -> registryName(value.raw());
-                case UUID_REF -> personName(value, level);
+                case UUID_REF -> personName(value, level, viewer);
                 case BAND -> Component.translatable(TOKEN_PREFIX + "band."
                         + bandToken(value.asBand().orElse(0)));
                 case DAY -> Component.literal(Long.toString(value.asDay().orElse(0L)));
@@ -125,24 +134,36 @@ public final class SlotRenderer {
         }
         Optional<Item> item = BuiltInRegistries.ITEM.getOptional(location);
         return item.<Component>map(value -> Component.translatable(value.getDescriptionId()))
-                .orElseGet(() -> Component.translatable(TOKEN_PREFIX + location.getPath()));
+                .orElseGet(() -> Component.translatableWithFallback(
+                        TOKEN_PREFIX + location.getPath(), humanizePath(location.getPath())));
+    }
+
+    private static String humanizePath(String path) {
+        if (path == null || path.isBlank()) {
+            return "something";
+        }
+        return path.replace('_', ' ').replace('-', ' ').trim();
     }
 
     /**
-     * A person slot as their current name.
-     *
-     * <p>Read fresh from MCA's family tree at render time rather than cached, so a name that changed
-     * is spoken correctly — and a person who has died or vanished renders as the neutral fallback
-     * rather than as a ghost the villager keeps naming (spec §2.4).
+     * A person slot as their current name, masked for {@code viewer} under Townstead Persona privacy.
      */
-    private static Component personName(NarrativeValue value, ServerLevel level) {
+    private static Component personName(NarrativeValue value, ServerLevel level, ServerPlayer viewer) {
         Optional<UUID> uuid = value.asUuid();
         if (uuid.isEmpty() || level == null || McaCompat.isDeceased(level, uuid.get())) {
             return Component.translatable(FALLBACK_KEY);
         }
+        if (viewer != null && !AudienceNames.referenceable(viewer, level, uuid.get())) {
+            return AudienceNames.neutral();
+        }
         return McaCompat.familyTreeName(level, uuid.get())
                 .filter(name -> !name.isBlank())
-                .<Component>map(Component::literal)
+                .<Component>map(name -> viewer != null
+                        ? AudienceNames.forViewer(viewer, name)
+                                .filter(s -> !s.isBlank())
+                                .<Component>map(Component::literal)
+                                .orElseGet(AudienceNames::neutral)
+                        : Component.literal(name))
                 .orElseGet(() -> Component.translatable(FALLBACK_KEY));
     }
 

@@ -26,6 +26,7 @@ import dev.otectus.mcaconversations.history.PrivacyLevel;
 import dev.otectus.mcaconversations.hub.DynamicHub;
 import dev.otectus.mcaconversations.hub.HubDomain;
 import dev.otectus.mcaconversations.locale.VariantPools;
+import dev.otectus.mcaconversations.social.CanonicalActorIds;
 import dev.otectus.mcaconversations.social.journal.SocialJournalService;
 import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
 import dev.otectus.mcaconversations.social.journal.StateChangeNoticeLedger;
@@ -70,28 +71,39 @@ public final class InitiativePlanner {
     static final int MAX_PENDING = 1024;
 
     private static final AtomicLong NEXT_TOKEN = new AtomicLong(1L);
+    private static final Object RESERVATION_LOCK = new Object();
 
-    /** Reservation entry pairing a monotonic token with its expiry tick. */
-    record Reservation(long token, long expiresAtTick) {
+    /** Reservation entry pairing a monotonic token with canonical speaker, recipient, purpose, and expiry tick. */
+    public record Reservation(
+            long token,
+            String pairKey,
+            UUID canonicalSpeakerId,
+            UUID recipientId,
+            ScenePurpose purpose,
+            long createdAtTick,
+            long expiresAtTick) {
     }
 
-    /** villager|player -> active reservation (transient, bounded). */
-    private static final Map<String, Reservation> PENDING = Collections.synchronizedMap(
-            new LinkedHashMap<>(16, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Reservation> eldest) {
-                    return size() > MAX_PENDING;
-                }
-            });
+    /** canonicalVillager|player -> active reservation (transient, bounded, guarded by {@link #RESERVATION_LOCK}). */
+    private static final Map<String, Reservation> PENDING = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Reservation> eldest) {
+            return size() > MAX_PENDING;
+        }
+    };
 
     /** player -> active player-wide reservation so two villagers never queue simultaneously for one player. */
-    private static final Map<UUID, Reservation> PLAYER_PENDING = Collections.synchronizedMap(
-            new LinkedHashMap<>(16, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<UUID, Reservation> eldest) {
-                    return size() > MAX_PENDING;
-                }
-            });
+    private static final Map<UUID, Reservation> PLAYER_PENDING = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<UUID, Reservation> eldest) {
+            return size() > MAX_PENDING;
+        }
+    };
+
+    public static String pairKeyFor(UUID canonicalSpeakerId, UUID playerId) {
+        return (canonicalSpeakerId == null ? "?" : canonicalSpeakerId) + "|"
+                + (playerId == null ? "?" : playerId);
+    }
 
     private InitiativePlanner() {
     }
@@ -420,7 +432,9 @@ public final class InitiativePlanner {
                     : SocialLifeSavedData.get(player.getServer()).factMentions();
             boolean hasTension = rel != null && rel.resentment() >= 0.35F;
             Optional<ScenePurpose> winner = dev.otectus.mcaconversations.social.flow.DialoguePriorityArbitrator
-                    .arbitrate(arbCandidates, rel, hasTension, tracker, canonicalSpeaker, player.getUUID(), today, false)
+                    .arbitrate(arbCandidates, rel, hasTension, tracker, canonicalSpeaker, player.getUUID(),
+                            today, dev.otectus.mcaconversations.social.information.FactMentionTracker.DEFAULT_COOLDOWN_DAYS,
+                            false, false)
                     .map(open -> purposeById.get(open.leadClause().candidateId()));
             if (winner.isEmpty()) {
                 winner = InitiativeGate.mostImportant(candidates);
@@ -447,10 +461,11 @@ public final class InitiativePlanner {
         }
         try {
             UUID playerId = player.getUUID();
-            String pendingKey = villager.getUUID() + "|" + playerId;
+            UUID canonicalSpeaker = CanonicalActorIds.of(villager);
+            String pendingKey = pairKeyFor(canonicalSpeaker, playerId);
             if (pending(pendingKey, now) || hasPlayerPendingReservation(playerId, now)) {
-                InitiativeGate.recordTrace(playerId, now, "initiative", "pending", false,
-                        "another unsolicited line is already in flight");
+                InitiativeGate.recordTrace(playerId, now, "initiative", "pending", canonicalSpeaker,
+                        false, false, "SUPPRESSED", "another unsolicited line is already in flight");
                 return false;
             }
             Optional<Opening> openingOpt = find(villager, player, today);
@@ -462,33 +477,78 @@ public final class InitiativePlanner {
             InitiativeGate.Decision decision = InitiativeGate.decide(
                     villager, player, purpose, false, InitiativeGate.Weight.FULL, today, now);
             if (decision.refused()) {
-                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), false, decision.reason());
+                boolean quiet = InitiativeGate.isQuietSuppressedFor(villager, player);
+                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), canonicalSpeaker,
+                        false, quiet, "SUPPRESSED", decision.reason());
                 return false;
             }
 
-            long token = reserve(pendingKey, playerId, now);
+            long token = reserve(pendingKey, canonicalSpeaker, playerId, purpose, now);
             if (token < 0L) {
                 return false;
             }
-            Runnable onDelivered = () -> {
-                if (!consumeReservation(pendingKey, playerId, token)) {
-                    return; // Stale or replaced receipt: do not commit twice.
+            java.util.function.BooleanSupplier deliveryGate = () -> {
+                if (!villager.isAlive() || villager.isRemoved()
+                        || player.hasDisconnected() || !player.isAlive() || player.isSpectator()
+                        || villager.level() != player.level()) {
+                    return false;
                 }
                 long deliveredAt = villager.getServer() == null ? now
                         : villager.getServer().overworld().getGameTime();
                 long deliveredDay = villager.getServer() == null ? today
                         : WorldClock.gameDay(villager.getServer());
+                if (!isReservationValid(pendingKey, playerId, token, deliveredAt)) {
+                    return false;
+                }
+                if (InitiativeGate.decide(villager, player, purpose, false,
+                        InitiativeGate.Weight.FULL, deliveredDay, deliveredAt).refused()) {
+                    return false;
+                }
+                if (purpose == ScenePurpose.STATE_CHANGE && opening.stateChange().isPresent()) {
+                    StateChangeCandidate sc = opening.stateChange().get();
+                    boolean stillLive = History.of(villager)
+                            .flatMap(h -> h.episode(sc.episodeId()))
+                            .filter(ep -> ep.isLive(deliveredDay))
+                            .isPresent();
+                    if (!stillLive) {
+                        return false;
+                    }
+                    if (villager.getServer() != null) {
+                        StateChangeNoticeLedger ledger =
+                                SocialLifeSavedData.get(villager.getServer()).stateChangeNotices();
+                        if (ledger.hasDelivered(playerId, sc.sourceEventKey(), sc.revision())
+                                || ledger.hasDeliveredForEpisode(playerId, canonicalSpeaker, sc.episodeId(), sc.revision())) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            };
+            Runnable onDelivered = () -> {
+                long deliveredAt = villager.getServer() == null ? now
+                        : villager.getServer().overworld().getGameTime();
+                if (!consumeReservation(pendingKey, playerId, token, deliveredAt)) {
+                    return; // Stale or replaced receipt: do not commit twice.
+                }
+                long deliveredDay = villager.getServer() == null ? today
+                        : WorldClock.gameDay(villager.getServer());
                 commit(villager, player, opening, deliveredDay, deliveredAt);
-                InitiativeGate.recordTrace(playerId, deliveredAt, "initiative", purpose.key(), true, "delivered");
+                InitiativeGate.recordTrace(playerId, deliveredAt, "initiative", purpose.key(), canonicalSpeaker,
+                        true, false, "DELIVERED", "delivered");
             };
             Runnable onDropped = () -> {
                 releaseReservation(pendingKey, playerId, token);
-                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), false, "dropped_before_delivery");
+                long droppedAt = villager.getServer() == null ? now
+                        : villager.getServer().overworld().getGameTime();
+                InitiativeGate.recordTrace(playerId, droppedAt, "initiative", purpose.key(), canonicalSpeaker,
+                        false, InitiativeGate.isQuietSuppressedFor(villager, player),
+                        "DROPPED", "dropped_before_delivery");
             };
 
-            if (!speak(villager, player, opening, onDelivered, onDropped)) {
+            if (!speak(villager, player, opening, deliveryGate, onDelivered, onDropped)) {
                 releaseReservation(pendingKey, playerId, token);
-                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), false, "no_line_resolved");
+                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), canonicalSpeaker,
+                        false, false, "DROPPED", "no_line_resolved");
                 return false;
             }
             return true;
@@ -503,13 +563,23 @@ public final class InitiativePlanner {
      * Returns a positive token on success, or {@code -1L} if either slot is already reserved.
      */
     public static long reserve(String pairKey, UUID playerId, long now) {
-        synchronized (PENDING) {
-            if ((pairKey != null && pending(pairKey, now))
-                    || (playerId != null && hasPlayerPendingReservation(playerId, now))) {
+        return reserve(pairKey, null, playerId, null, now);
+    }
+
+    /**
+     * Reserves pair and player slots atomically with full speaker/purpose metadata.
+     * Returns a positive token on success, or {@code -1L} if either slot is already reserved.
+     */
+    public static long reserve(String pairKey, UUID canonicalSpeakerId, UUID playerId,
+                               ScenePurpose purpose, long now) {
+        synchronized (RESERVATION_LOCK) {
+            if ((pairKey != null && pendingLocked(pairKey, now))
+                    || (playerId != null && hasPlayerPendingLocked(playerId, now))) {
                 return -1L;
             }
             long token = NEXT_TOKEN.incrementAndGet();
-            Reservation res = new Reservation(token, now + PENDING_TTL_TICKS);
+            Reservation res = new Reservation(
+                    token, pairKey, canonicalSpeakerId, playerId, purpose, now, now + PENDING_TTL_TICKS);
             if (pairKey != null) {
                 PENDING.put(pairKey, res);
             }
@@ -520,39 +590,117 @@ public final class InitiativePlanner {
         }
     }
 
-    /** Consumes a reservation iff {@code token} still matches (guards against duplicate/stale receipts). */
-    public static boolean consumeReservation(String pairKey, UUID playerId, long token) {
-        boolean matched = false;
-        synchronized (PENDING) {
-            Reservation cur = pairKey == null ? null : PENDING.get(pairKey);
-            if (cur != null && cur.token() == token) {
-                PENDING.remove(pairKey);
-                matched = true;
-            }
+    /**
+     * True iff {@code token} is positive, unexpired at {@code now}, and currently owns BOTH required
+     * {@code pairKey} and {@code playerId} reservation slots.
+     */
+    public static boolean isReservationValid(String pairKey, UUID playerId, long token, long now) {
+        if (token <= 0L) {
+            return false;
         }
-        synchronized (PLAYER_PENDING) {
-            Reservation cur = playerId == null ? null : PLAYER_PENDING.get(playerId);
-            if (cur != null && cur.token() == token) {
-                PLAYER_PENDING.remove(playerId);
-                matched = true;
+        synchronized (RESERVATION_LOCK) {
+            if (pairKey != null) {
+                Reservation pairRes = PENDING.get(pairKey);
+                if (pairRes == null || pairRes.token() != token) {
+                    return false;
+                }
+                if (now >= pairRes.expiresAtTick()) {
+                    PENDING.remove(pairKey);
+                    return false;
+                }
             }
+            if (playerId != null) {
+                Reservation playerRes = PLAYER_PENDING.get(playerId);
+                if (playerRes == null || playerRes.token() != token) {
+                    return false;
+                }
+                if (now >= playerRes.expiresAtTick()) {
+                    PLAYER_PENDING.remove(playerId);
+                    return false;
+                }
+            }
+            return pairKey != null || playerId != null;
         }
-        return matched;
     }
 
-    /** Releases a failed or dropped reservation without spending any budget or notice. */
+    /** Consumes a reservation atomically iff {@code token} still owns all required slots. */
+    public static boolean consumeReservation(String pairKey, UUID playerId, long token) {
+        return consumeReservation(pairKey, playerId, token, -1L);
+    }
+
+    /**
+     * Consumes a reservation atomically iff {@code token} still owns all required slots and
+     * (when {@code now >= 0}) has not expired. Never disturbs a newer replacement token.
+     */
+    public static boolean consumeReservation(String pairKey, UUID playerId, long token, long now) {
+        if (token <= 0L) {
+            return false;
+        }
+        synchronized (RESERVATION_LOCK) {
+            Reservation pairRes = pairKey == null ? null : PENDING.get(pairKey);
+            Reservation playerRes = playerId == null ? null : PLAYER_PENDING.get(playerId);
+            boolean pairMatches = pairKey == null
+                    || (pairRes != null && pairRes.token() == token && (now < 0L || now < pairRes.expiresAtTick()));
+            boolean playerMatches = playerId == null
+                    || (playerRes != null && playerRes.token() == token && (now < 0L || now < playerRes.expiresAtTick()));
+            if (!pairMatches || !playerMatches || (pairKey == null && playerId == null)) {
+                // Clean up any half-leftover matching ONLY this old token, never a newer replacement.
+                if (pairKey != null && pairRes != null && pairRes.token() == token) {
+                    PENDING.remove(pairKey);
+                }
+                if (playerId != null && playerRes != null && playerRes.token() == token) {
+                    PLAYER_PENDING.remove(playerId);
+                }
+                return false;
+            }
+            if (pairKey != null) {
+                PENDING.remove(pairKey);
+            }
+            if (playerId != null) {
+                PLAYER_PENDING.remove(playerId);
+            }
+            return true;
+        }
+    }
+
+    /** Releases a failed or dropped reservation matching {@code token} without disturbing newer tokens. */
     public static void releaseReservation(String pairKey, UUID playerId, long token) {
-        consumeReservation(pairKey, playerId, token);
+        if (token <= 0L) {
+            return;
+        }
+        synchronized (RESERVATION_LOCK) {
+            if (pairKey != null) {
+                Reservation cur = PENDING.get(pairKey);
+                if (cur != null && cur.token() == token) {
+                    PENDING.remove(pairKey);
+                }
+            }
+            if (playerId != null) {
+                Reservation cur = PLAYER_PENDING.get(playerId);
+                if (cur != null && cur.token() == token) {
+                    PLAYER_PENDING.remove(playerId);
+                }
+            }
+        }
     }
 
     /** True while an initiative for this pair is queued and not yet delivered or lapsed. */
     static boolean pending(String key, long now) {
+        if (key == null) {
+            return false;
+        }
+        synchronized (RESERVATION_LOCK) {
+            return pendingLocked(key, now);
+        }
+    }
+
+    private static boolean pendingLocked(String key, long now) {
         Reservation res = PENDING.get(key);
         if (res == null) {
             return false;
         }
         if (now >= res.expiresAtTick()) {
-            PENDING.remove(key, res);
+            PENDING.remove(key);
             return false;
         }
         return true;
@@ -563,12 +711,18 @@ public final class InitiativePlanner {
         if (playerId == null) {
             return false;
         }
+        synchronized (RESERVATION_LOCK) {
+            return hasPlayerPendingLocked(playerId, now);
+        }
+    }
+
+    private static boolean hasPlayerPendingLocked(UUID playerId, long now) {
         Reservation res = PLAYER_PENDING.get(playerId);
         if (res == null) {
             return false;
         }
         if (now >= res.expiresAtTick()) {
-            PLAYER_PENDING.remove(playerId, res);
+            PLAYER_PENDING.remove(playerId);
             return false;
         }
         return true;
@@ -578,17 +732,19 @@ public final class InitiativePlanner {
         if (playerId == null) {
             return;
         }
-        PLAYER_PENDING.remove(playerId);
         String suffix = "|" + playerId;
-        synchronized (PENDING) {
+        synchronized (RESERVATION_LOCK) {
+            PLAYER_PENDING.remove(playerId);
             PENDING.keySet().removeIf(k -> k.endsWith(suffix));
         }
     }
 
     /** Test seam and server-stop path. */
     public static void resetPending() {
-        PENDING.clear();
-        PLAYER_PENDING.clear();
+        synchronized (RESERVATION_LOCK) {
+            PENDING.clear();
+            PLAYER_PENDING.clear();
+        }
     }
 
     /** Backwards-compatible commit helper. */
@@ -612,11 +768,14 @@ public final class InitiativePlanner {
         if (villager.getServer() != null) {
             SocialLifeSavedData life = SocialLifeSavedData.get(villager.getServer());
             UUID canonicalSpeaker = SocialJournalService.resolveCanonicalCharacterId(villager);
-            life.factMentions().recordMention(
+            life.recordFactMention(
                     canonicalSpeaker, player.getUUID(),
                     "initiative:" + purpose.key(), deliveredDay, 0);
             if (purpose == ScenePurpose.STATE_CHANGE && opening.stateChange().isPresent()) {
                 StateChangeCandidate sc = opening.stateChange().get();
+                life.recordFactMention(
+                        canonicalSpeaker, player.getUUID(),
+                        sc.sourceEventKey(), deliveredDay, sc.revision().hashCode());
                 life.recordStateChangeNoticeDelivered(player.getUUID(),
                         new StateChangeNoticeLedger.DeliveredNotice(
                                 sc.sourceEventKey(),
@@ -634,9 +793,10 @@ public final class InitiativePlanner {
     }
 
     private static boolean speak(Entity villager, ServerPlayer player, Opening opening,
+                                 java.util.function.BooleanSupplier deliveryGate,
                                  Runnable onDelivered, Runnable onDropped) {
         List<Object> args = new ArrayList<>(1);
-        opening.slot().ifPresent(value -> args.add(render(value, villager)));
+        opening.slot().ifPresent(value -> args.add(render(value, villager, player)));
         Optional<Component> line = McaCompat
                 .getDialogueLine(villager, player, opening.phrase(), args.toArray())
                 .map(built -> (Component) built);
@@ -651,7 +811,7 @@ public final class InitiativePlanner {
                 : null;
         ChatDelivery.villagerSays(villager, player, finalLine, 0,
                 audience,
-                DeliveryIntent.initiative(onDelivered, onDropped));
+                DeliveryIntent.initiative(deliveryGate, onDelivered, onDropped));
         return true;
     }
 
@@ -746,9 +906,9 @@ public final class InitiativePlanner {
         return villager.level() instanceof ServerLevel level ? level.getGameTime() : 0L;
     }
 
-    private static Component render(NarrativeValue value, Entity villager) {
+    private static Component render(NarrativeValue value, Entity villager, ServerPlayer player) {
         ServerLevel level = villager.level() instanceof ServerLevel serverLevel ? serverLevel : null;
-        return SlotRenderer.render(value, level);
+        return SlotRenderer.render(value, level, "", player);
     }
 
     private static void attend(Entity villager, ServerPlayer player, long now) {

@@ -108,6 +108,6 @@ class OverlayLocalesTest {
         assertFalse(OverlayLocales.shipsBaseLocale(null));
 
         assertTrue(OverlayLocales.shipsPersonalityOverlays("pt_br"));
-        assertFalse(OverlayLocales.shipsPersonalityOverlays("pt_pt"));
+        assertTrue(OverlayLocales.shipsPersonalityOverlays("pt_pt"));
     }
 }

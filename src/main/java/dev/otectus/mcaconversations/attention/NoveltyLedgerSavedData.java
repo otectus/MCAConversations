@@ -51,7 +51,7 @@ public final class NoveltyLedgerSavedData extends SavedData {
     }
 
     private static long today(MinecraftServer server) {
-        return server.overworld().getDayTime() / 24000L;
+        return dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
     }
 
     public NoveltyLedger ledger() {

@@ -1011,6 +1011,14 @@ public final class DialogueChoiceRenderer {
         return utility.isOpen();
     }
 
+    /** Toggles the card's in-place presentation settings drawer when a card is active. */
+    public boolean toggleSettingsUtility() {
+        if (card == null) {
+            return false;
+        }
+        return openUtility(DialogueUtilityState.Utility.SETTINGS);
+    }
+
     /** Test and preview seam: which utility is open, and where the keyboard came from. */
     public DialogueUtilityState utilityState() {
         return utility;

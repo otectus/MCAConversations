@@ -56,6 +56,7 @@ public final class ConversationsClient {
     @net.neoforged.bus.api.SubscribeEvent
     public static void onRegisterKeyMappings(
             net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        dev.otectus.mcaconversations.client.dialogue.ConversationSettingsKeybind.registerMappings(event);
         dev.otectus.mcaconversations.client.journal.SocialJournalKeybind.registerMappings(event);
         dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicDialogueKeybinds.registerMappings(event);
     }

@@ -245,7 +245,7 @@ public final class LivingHistoriesRegistrar {
                         if (query == null || !query.isValid() || player == null) {
                             return 0.0f;
                         }
-                        return query.matches(planOf(player).orElse(null)) ? 1.0f : 0.0f;
+                        return query.matches(planOf(player, villager).orElse(null)) ? 1.0f : 0.0f;
                     } catch (Throwable t) {
                         McaConversations.LOGGER.debug("conversations_scene failed; defaulting 0", t);
                         return 0.0f;
@@ -297,7 +297,7 @@ public final class LivingHistoriesRegistrar {
                             return;
                         }
                         long today = dayOf(villager);
-                        Optional<UUID> episodeId = planOf(player).flatMap(ConversationPlan::episodeId);
+                        Optional<UUID> episodeId = planOf(player, villager).flatMap(ConversationPlan::episodeId);
                         if (directive.op() == HistoryDirective.Commitment.Op.MAKE) {
                             History.promise(villager, player, directive.id(), episodeId, today);
                         } else {
@@ -383,7 +383,7 @@ public final class LivingHistoriesRegistrar {
 
     private static Optional<dev.otectus.mcaconversations.history.EpisodeRecord> episodeForAction(
             Entity villager, ServerPlayer player, String kind, long today) {
-        Optional<UUID> bound = planOf(player).flatMap(ConversationPlan::episodeId);
+        Optional<UUID> bound = planOf(player, villager).flatMap(ConversationPlan::episodeId);
         if (bound.isPresent()) {
             // A remembered scene acts on its pinned episode, including SUCCEEDED -> REMEMBERED.
             // If the bound episode has a different kind, fall back to the live episode of the requested kind.
@@ -401,7 +401,7 @@ public final class LivingHistoriesRegistrar {
                                     ServerPlayer player) {
         long today = dayOf(villager);
         if (directive.op() == HistoryDirective.Thread.Op.OPEN) {
-            Optional<UUID> episodeId = planOf(player).flatMap(ConversationPlan::episodeId);
+            Optional<UUID> episodeId = planOf(player, villager).flatMap(ConversationPlan::episodeId);
             History.openThread(villager, player, directive.templateId(), episodeId, today)
                     .filter(thread -> !directive.obligation().isEmpty())
                     .ifPresent(thread -> History.updateThread(villager, player, directive.templateId(),
@@ -414,13 +414,14 @@ public final class LivingHistoriesRegistrar {
             // `lastOutcome` were written empty when the thread was opened and stayed empty for the
             // life of the save: two schema fields that could never hold a value, and two callbacks
             // that could never be written.
-            Optional<ConversationSession> session = ConversationSessions.raw(player.getUUID());
+            Optional<ConversationSession> session = ConversationSessions.raw(player.getUUID())
+                    .filter(live -> villager == null || villager.getUUID().equals(live.villagerId()));
             String stance = session.flatMap(ConversationSession::lastPlayerStance)
                     .map(StanceFamily::key).orElse("");
             String outcome = session.flatMap(ConversationSession::lastOutcome)
                     .map(OutcomeFamily::key).orElse("");
             History.updateThread(villager, player, directive.templateId(), record -> record.played(
-                    planOf(player).map(ConversationPlan::sceneId).orElse(record.lastScene()),
+                    planOf(player, villager).map(ConversationPlan::sceneId).orElse(record.lastScene()),
                     outcome.isEmpty() ? record.lastOutcome() : outcome,
                     stance.isEmpty() ? record.playerStance() : stance,
                     today, directive.cooldownDays()));
@@ -437,7 +438,7 @@ public final class LivingHistoriesRegistrar {
     }
 
     private static void clarifyClaim(Entity villager, ServerPlayer player, String type, long today) {
-        if (villager == null || villager.getServer() == null) {
+        if (!History.enabled() || villager == null || villager.getServer() == null) {
             return;
         }
         UUID playerId = player.getUUID();
@@ -457,7 +458,7 @@ public final class LivingHistoriesRegistrar {
      */
     private static void applyOpinion(HistoryDirective.Opinion directive, Entity villager,
                                      ServerPlayer player) {
-        Optional<UUID> target = planOf(player)
+        Optional<UUID> target = planOf(player, villager)
                 .flatMap(plan -> plan.slot(directive.targetSlot()))
                 .flatMap(dev.otectus.mcaconversations.history.NarrativeValue::asUuid);
         if (target.isEmpty()) {
@@ -492,7 +493,7 @@ public final class LivingHistoriesRegistrar {
      */
     private static void applyRole(HistoryDirective.Role directive, Entity villager,
                                   ServerPlayer player) {
-        Optional<UUID> target = planOf(player)
+        Optional<UUID> target = planOf(player, villager)
                 .flatMap(plan -> plan.slot(directive.targetSlot()))
                 .flatMap(dev.otectus.mcaconversations.history.NarrativeValue::asUuid);
         if (target.isEmpty()) {
@@ -541,8 +542,10 @@ public final class LivingHistoriesRegistrar {
         return captured;
     }
 
-    private static Optional<ConversationPlan> planOf(ServerPlayer player) {
-        return ConversationSessions.raw(player.getUUID()).flatMap(ConversationSession::plan);
+    private static Optional<ConversationPlan> planOf(ServerPlayer player, Entity villager) {
+        return ConversationSessions.raw(player.getUUID())
+                .filter(live -> villager == null || villager.getUUID().equals(live.villagerId()))
+                .flatMap(ConversationSession::plan);
     }
 
     private static boolean isFamilyMember(Entity villager, UUID otherId) {
@@ -571,7 +574,7 @@ public final class LivingHistoriesRegistrar {
 
     /** Exposed for the trace: the live episode a scene is bound to, if any. */
     public static Optional<EpisodeRecord> episodeFor(Entity villager, ServerPlayer player) {
-        return planOf(player)
+        return planOf(player, villager)
                 .flatMap(ConversationPlan::episodeId)
                 .flatMap(id -> History.of(villager).flatMap(history -> history.episode(id)));
     }

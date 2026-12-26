@@ -202,8 +202,9 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
             StagingResult<dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog> socialDialogues =
                     ContentStaging.socialDialogues(docs(documents, ContentSection.SOCIAL_DIALOGUES));
 
+            var nativeDialogues = ContentStaging.supernaturalDialogues(docs(documents, ContentSection.SUPERNATURAL_DIALOGUES));
             List<StagingResult<?>> sections = List.of(intents, topics, beats, professions, interiority,
-                    identity, scenes, culture, narrative, holidays, expressions, attention, socialDialogues);
+                    identity, scenes, culture, narrative, holidays, expressions, attention, socialDialogues, nativeDialogues);
             sections.forEach(section -> attempt.record(section.problems()));
 
             DialogueResourceIndex dialogues = DialogueResourceIndex.read(manager, excludedPacks);
@@ -218,7 +219,7 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
                     intents.value(), topics.value(), beats.value(), professions.value(),
                     interiority.value(), identity.value(), scenes.value(), culture.value(),
                     narrative.value(), holidays.value(), expressions.value(), attention.value(),
-                    socialDialogues.value(), dialogues,
+                    socialDialogues.value(), nativeDialogues.value(), dialogues,
                     Map.of(), false, List.of());
 
             attempt.stageVariantPools(dev.otectus.mcaconversations.locale.VariantPools.stage(manager));
@@ -461,6 +462,11 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
         // Only after the assignment: cancelling before it would tear a conversation down over a
         // publication that had not happened yet. An open offer is left standing on purpose, so the
         // player's next click is refused with the truthful reload outcome instead of vanishing.
+        var activeServer = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        if (activeServer != null) {
+            dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner.contentPublished(activeServer);
+            dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService.contentPublished(activeServer);
+        }
         int cancelled = 0;
         try {
             cancelled = ConversationSessions.closeForContentReload();

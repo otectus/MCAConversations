@@ -106,7 +106,8 @@ public final class ContentSources {
                                 + resource.sourcePackId()));
             }
             try (BufferedReader reader = resource.openAsReader()) {
-                JsonElement json = GsonHelper.fromJson(GSON, reader, JsonElement.class);
+                JsonElement json = section == ContentSection.SOCIAL_DIALOGUES || section == ContentSection.SUPERNATURAL_DIALOGUES
+                        ? readDialogueDocument(reader) : GsonHelper.fromJson(GSON, reader, JsonElement.class);
                 if (json == null || json.isJsonNull()) {
                     problems.add(ContentProblem.of(section, origin, "", "", ContentSeverity.REFUSED,
                             "resource_empty", "the file parsed to nothing"));
@@ -167,6 +168,48 @@ public final class ContentSources {
         /** True when a file in this directory could not be read or parsed at all. */
         public boolean fatal() {
             return problems.stream().anyMatch(p -> p.severity().fatal());
+        }
+    }
+
+    // A JsonObject alone cannot detect duplicate members because Gson keeps only the last one.
+    static JsonElement readDialogueDocument(java.io.Reader input) throws java.io.IOException {
+        try {
+            return parseDialogue(input);
+        } catch (com.google.gson.stream.MalformedJsonException | java.io.EOFException malformed) {
+            throw new JsonParseException(malformed);
+        }
+    }
+
+    private static JsonElement parseDialogue(java.io.Reader input) throws java.io.IOException {
+        var reader = new com.google.gson.stream.JsonReader(input);
+        JsonElement value = readElement(reader, "$", 0);
+        if (reader.peek() != com.google.gson.stream.JsonToken.END_DOCUMENT) throw new JsonParseException("Trailing input");
+        return value;
+    }
+
+    private static JsonElement readElement(com.google.gson.stream.JsonReader reader, String path, int depth)
+            throws java.io.IOException {
+        if (depth > 32) throw new JsonParseException("Excessive nesting at " + path);
+        switch (reader.peek()) {
+            case BEGIN_OBJECT -> {
+                var object = new com.google.gson.JsonObject();
+                reader.beginObject();
+                while (reader.hasNext()) {
+                    String key = reader.nextName();
+                    if (object.has(key)) throw new JsonParseException("Duplicate key " + path + "." + key);
+                    object.add(key, readElement(reader, path + "." + key, depth + 1));
+                }
+                reader.endObject();
+                return object;
+            }
+            case BEGIN_ARRAY -> {
+                var array = new com.google.gson.JsonArray();
+                reader.beginArray();
+                while (reader.hasNext()) array.add(readElement(reader, path + "[" + array.size() + "]", depth + 1));
+                reader.endArray();
+                return array;
+            }
+            default -> { return com.google.gson.JsonParser.parseReader(reader); }
         }
     }
 }

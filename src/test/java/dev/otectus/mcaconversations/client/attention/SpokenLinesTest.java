@@ -120,12 +120,16 @@ class SpokenLinesTest {
 
         assertFalse(SpokenLines.offerExternal(speaker, Component.literal("   "), 12, 120L, 120));
 
-        assertEquals(120, SpokenLines.durationTicks(120, Component.literal("Short greeting.")));
-        int longTicks = SpokenLines.durationTicks(120, Component.literal(
+        assertEquals(240, SpokenLines.durationTicks(240, Component.literal("Short greeting.")));
+        assertEquals(280, SpokenLines.durationTicks(240, Component.literal("A".repeat(80))),
+                "80-character lines extend beyond base duration");
+        int longTicks = SpokenLines.durationTicks(240, Component.literal(
                 "<happy>" + "A".repeat(200) + "</happy>"));
-        assertEquals(180, longTicks);
-        int cappedTicks = SpokenLines.durationTicks(120, Component.literal("B".repeat(1000)));
-        assertEquals(320, cappedTicks);
+        assertEquals(400, longTicks, "markup tags must be stripped before measuring reading length");
+        int cappedTicks = SpokenLines.durationTicks(240, Component.literal("B".repeat(1000)));
+        assertEquals(600, cappedTicks, "extra reading time must cap cleanly at base + 360 ticks");
+        assertEquals(280, SpokenLines.durationTicks(120, Component.literal("C".repeat(200))),
+                "custom base duration still scales proportionally with message length");
     }
 
     @Test
@@ -209,6 +213,79 @@ class SpokenLinesTest {
                 }
             }
         }
+    }
+
+    @Test
+    void sideBalloonQuadsAreDisjointWithSideTailsAndHorizontalBottomShade() {
+        int lineHeight = 9;
+        BubblePlacement.Side[] sides = {BubblePlacement.Side.SIDE_RIGHT, BubblePlacement.Side.SIDE_LEFT};
+        float[] shifts = {0.0F, 12.0F, 200.0F};
+        for (BubblePlacement.Side side : sides) {
+            for (boolean contrast : new boolean[]{false, true}) {
+                for (float shift : shifts) {
+                    var quads = AttentionRenderer.balloonQuads(120, 4, lineHeight, contrast, side, shift);
+                    assertDisjointBalloonQuads(quads, 120 + 2 * AttentionRenderer.PAD_X,
+                            (4 * lineHeight - 1) + 2 * AttentionRenderer.PAD_Y);
+
+                    int outline = contrast ? 0x000000 : 0x2B2B33;
+                    int interior = contrast ? 0xFFFFFF : 0xF2EFE6;
+                    int shade = contrast ? interior : 0xD6D0C2;
+                    float boxW = 120 + 2 * AttentionRenderer.PAD_X;
+                    float boxH = (4 * lineHeight - 1) + 2 * AttentionRenderer.PAD_Y;
+                    float clampedShift = BubblePlacement.clampSideShift(shift, boxH);
+                    float top = clampedShift - boxH * 0.5F;
+                    float bottom = clampedShift + boxH * 0.5F;
+
+                    if (side == BubblePlacement.Side.SIDE_RIGHT) {
+                        assertEquals(outline, colorAt(quads, 0.5F, 0.0F), "right-bubble left-pointing tail tip");
+                        assertEquals(interior, colorAt(quads, 1.5F, 0.0F), "right-bubble tail interior");
+                        assertEquals(interior, colorAt(quads, 2.5F, 0.0F), "right-bubble tail opening");
+                        assertEquals(outline, colorAt(quads, AttentionRenderer.TAIL + boxW + 0.5F, clampedShift),
+                                "right-bubble outer right outline");
+                        assertEquals(shade, colorAt(quads, AttentionRenderer.TAIL + boxW * 0.5F, bottom - 0.5F),
+                                "bottom shade stays horizontal at bottom edge");
+                        assertEquals(outline, colorAt(quads, AttentionRenderer.TAIL + boxW * 0.5F, top - 0.5F),
+                                "top outline");
+                    } else {
+                        assertEquals(outline, colorAt(quads, -0.5F, 0.0F), "left-bubble right-pointing tail tip");
+                        assertEquals(interior, colorAt(quads, -1.5F, 0.0F), "left-bubble tail interior");
+                        assertEquals(interior, colorAt(quads, -2.5F, 0.0F), "left-bubble tail opening");
+                        assertEquals(outline, colorAt(quads, -AttentionRenderer.TAIL - boxW - 0.5F, clampedShift),
+                                "left-bubble outer left outline");
+                        assertEquals(shade, colorAt(quads, -AttentionRenderer.TAIL - boxW * 0.5F, bottom - 0.5F),
+                                "bottom shade stays horizontal at bottom edge");
+                        assertEquals(outline, colorAt(quads, -AttentionRenderer.TAIL - boxW * 0.5F, top - 0.5F),
+                                "top outline");
+                    }
+                }
+
+                var iconQuads = AttentionRenderer.iconSideBalloonQuads(contrast, side, 0.0F);
+                assertDisjointBalloonQuads(iconQuads,
+                        AttentionRenderer.ICON + 2 * AttentionRenderer.ICON_SIDE_PAD_X,
+                        AttentionRenderer.ICON + 2 * AttentionRenderer.ICON_SIDE_PAD_Y);
+            }
+        }
+    }
+
+    private static void assertDisjointBalloonQuads(java.util.List<AttentionRenderer.BalloonQuad> quads,
+                                                   int boxW, int boxH) {
+        assertFalse(quads.isEmpty());
+        double totalArea = 0.0D;
+        for (int i = 0; i < quads.size(); i++) {
+            AttentionRenderer.BalloonQuad a = quads.get(i);
+            assertTrue(a.x1() > a.x0(), "positive quad width");
+            assertTrue(a.y1() > a.y0(), "positive quad height");
+            totalArea += (a.x1() - a.x0()) * (a.y1() - a.y0());
+            for (int j = i + 1; j < quads.size(); j++) {
+                AttentionRenderer.BalloonQuad b = quads.get(j);
+                boolean disjoint = Math.min(a.x1(), b.x1()) <= Math.max(a.x0(), b.x0())
+                        || Math.min(a.y1(), b.y1()) <= Math.max(a.y0(), b.y0());
+                assertTrue(disjoint, "quads " + a + " and " + b + " must not overlap");
+            }
+        }
+        double expectedBoxArea = (boxW + 2.0D) * (boxH + 2.0D);
+        assertEquals(expectedBoxArea + 6.0D, totalArea, 1.0E-4D,
+                "disjoint quads must tile exact outer box + 6-pixel tail without gaps or double-blend");
     }
 
     @Test

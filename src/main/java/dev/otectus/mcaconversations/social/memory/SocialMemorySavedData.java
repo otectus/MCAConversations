@@ -259,6 +259,7 @@ public final class SocialMemorySavedData extends SavedData {
 
     public int pruneExpired(long today) {
         int removedTotal = 0;
+        boolean mutated = false;
         double retentionMult = Math.max(0.25D, McaConversationsConfig.memoryRetentionMultiplier());
         var it = byVillager.entrySet().iterator();
         while (it.hasNext()) {
@@ -272,6 +273,7 @@ public final class SocialMemorySavedData extends SavedData {
                         && today > rec.graceEndDay().get()) {
                     list.set(i, rec.withPromiseResolution(
                             PromiseState.EXPIRED_CONDENSED, "expired_past_grace", today));
+                    mutated = true;
                     continue;
                 }
                 if (rec.archetype() == MemoryArchetype.IMPRESSION && rec.tier() != MemoryTier.LONG_TERM) {
@@ -280,6 +282,7 @@ public final class SocialMemorySavedData extends SavedData {
                         list.remove(i);
                     } else if (Math.abs(w - rec.decayedWeight()) > 0.01F) {
                         list.set(i, rec.withDecayedWeight(w));
+                        mutated = true;
                     }
                     continue;
                 }
@@ -292,7 +295,7 @@ public final class SocialMemorySavedData extends SavedData {
                 it.remove();
             }
         }
-        if (removedTotal > 0) {
+        if (removedTotal > 0 || mutated) {
             setDirty();
         }
         return removedTotal;

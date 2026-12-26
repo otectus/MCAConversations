@@ -62,7 +62,7 @@ public abstract class McaInteractionCloseMixin {
     @Final
     private UUID villagerUUID;
 
-    @Inject(method = "handleServer", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "handleServer(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$guardTokenlessClose(ServerPlayer player, CallbackInfo ci) {
         if (player == null || villagerUUID == null) {
             return;

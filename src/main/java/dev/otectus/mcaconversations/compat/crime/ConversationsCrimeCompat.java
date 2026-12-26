@@ -31,9 +31,19 @@ public final class ConversationsCrimeCompat implements CrimeBridge.CrimeQueries 
      * bridge reports as an incompatible build.
      */
     public static void register() {
-        CrimeBridge.setQueries(new ConversationsCrimeCompat());
-        NeoForge.EVENT_BUS.register(new ConversationsCrimeEvents());
-        CrimeDialogueHooks.addResolver(McaConversations.MOD_ID, new CrimeVoiceResolver());
+        ConversationsCrimeEvents events = new ConversationsCrimeEvents();
+        try {
+            CrimeDialogueHooks.addResolver(McaConversations.MOD_ID, new CrimeVoiceResolver());
+            NeoForge.EVENT_BUS.register(events);
+            CrimeBridge.setQueries(new ConversationsCrimeCompat());
+        } catch (Throwable t) {
+            try {
+                NeoForge.EVENT_BUS.unregister(events);
+            } catch (Throwable ignored) {
+            }
+            CrimeBridge.setQueries(null);
+            throw t;
+        }
         McaConversations.LOGGER.info("MCA: Crime integration: registered the legal-state queries, the witness "
                 + "memory subscriber and the guard voice resolver.");
     }

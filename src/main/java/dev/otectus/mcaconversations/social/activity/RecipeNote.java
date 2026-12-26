@@ -14,11 +14,25 @@ public record RecipeNote(
         Optional<String> partnerName,
         long learnedDay) {
 
+    private static final String LEGACY_NOTE_PREFIX = "mcaconversations.recipe_note.";
+    private static final String CANONICAL_NOTE_PREFIX = "mcaconversations.activity.recipe_note.";
+
     public RecipeNote {
         recipeId = recipeId == null ? "" : recipeId.trim();
-        noteKey = noteKey == null ? "" : noteKey.trim();
+        noteKey = normalizeNoteKey(noteKey);
         partnerName = partnerName == null ? Optional.empty() : partnerName;
         learnedDay = Math.max(0L, learnedDay);
+    }
+
+    public static String normalizeNoteKey(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String trimmed = raw.trim();
+        if (trimmed.startsWith(LEGACY_NOTE_PREFIX)) {
+            return CANONICAL_NOTE_PREFIX + trimmed.substring(LEGACY_NOTE_PREFIX.length());
+        }
+        return trimmed;
     }
 
     public CompoundTag save() {

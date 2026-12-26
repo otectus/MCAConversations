@@ -145,6 +145,6 @@ public final class ContextSources {
     }
 
     private static long gameDay(Entity villager) {
-        return villager == null || villager.level() == null ? 0L : villager.level().getDayTime() / 24000L;
+        return villager == null || villager.level() == null ? 0L : dev.otectus.mcaconversations.util.WorldClock.gameDay(villager.level());
     }
 }

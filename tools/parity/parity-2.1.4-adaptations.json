@@ -1,0 +1,1808 @@
+{
+  "release": "2.1.4",
+  "protocol": "13",
+  "target_mc": "1.21.1",
+  "target_loader": "neoforge-21.1.268",
+  "summary": {
+    "identical_files": 3150,
+    "adapted_or_split_entries": 359,
+    "unexplained_main_java_or_content_diffs": []
+  },
+  "files": {
+    "datapack_samples/02-new-category/data/sample_pastimes/dialogues/pastimes.games.respond.json": {
+      "forge": "7ec55a8ebefff6b3b69ed16cd27cb9969fd1a4376dcfebba58a01a3de6509091",
+      "neoforge": "d0cdfa3a51fb102fe9238653b7d9762caec084a969a3afba60ca348069fe1f3c",
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
+    },
+    "datapack_samples/03-checks-and-dispositions/assets/mca_dialogue_confident/lang/en_us.json": {
+      "forge": "4ecda72a6f0961c684104d5b2e99c3095a118072aed76e2a2bfc49dd2df32def",
+      "neoforge": null,
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
+    },
+    "datapack_samples/03-checks-and-dispositions/assets/mca_dialogue_extroverted/lang/en_us.json": {
+      "forge": null,
+      "neoforge": "770318a80c2742f7f9f243b6d438104caeecf54e18113c7b369e7e37dc9def51",
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34) and MCA 1.21.1 personality IDs."
+    },
+    "datapack_samples/03-checks-and-dispositions/data/sample_courage/interiority/sample_courage.json": {
+      "forge": "51c898ef7f9a87a41280e89d30b9f859f36b6a85eb1506e7415af898084909bd",
+      "neoforge": "0a960eccb42d29dd3d574f28cbb861e0f2b29967e0d0241d2d20880f74cc66a8",
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
+    },
+    "datapack_samples/04-arcs-and-promises/data/sample_ledger/dialogues/ledger.respond.json": {
+      "forge": "fdbafd84c52810699729a22776bbcdee6bd4ee2decc27920699693d31e33a31c",
+      "neoforge": "c5c95baeca2beaa62f685a300a0b11bbb0df5fced569b0cadc693f0476d80713",
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
+    },
+    "datapack_samples/06-village-culture/data/sample_commons/identity_tokens/sample_commons.json": {
+      "forge": "5657073c3415153198a515ab35d41a6e2c79eab140d596ededa3e14dddb866ec",
+      "neoforge": "a150b685b246437ed5ad8aeb68f581ca5024e547c5e8a768fa4f9bdeb113c3d8",
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
+    },
+    "datapack_samples/08-profession-pack/data/sample_chandler/dialogues/chandler.respond.json": {
+      "forge": "39809fef7f61e3975fdee6b1147a66e422e85ec9ce00cd666762eb2407bd74bf",
+      "neoforge": "9fc395472071979914f2e2cb236e854eea05709f13cfbe038f5cfd5e4bf6dd0f",
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/FeatureId.java": {
+      "forge": "fc6ec0ee0ffb7063f6f95cf6958bff46ee25b29badfe4b4fab6a13ed9a2551e1",
+      "neoforge": "1bc286836287e073b8124eb9b70a0caaa8143eeb9940df0db44992dd5391838a",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/McaConversations.java": {
+      "forge": "9e972c0a7c7ce498e1c6e539f1bdc70f3257d1551c4d7de5314eeb9e5263f96a",
+      "neoforge": "113508464ced24d057d9d463cdd68f93edcaa67fbf0f7453168f2030cb6cd0db",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/McaConversationsConfig.java": {
+      "forge": "5932d623b9d1cf403a70833e67cdfb688e6fcdbc3a9cd24689e6a4dd1cb62eb7",
+      "neoforge": "5c01908b0e151fa4a2b76211dbbeb3aae8f21419734dab6be735741ffdf9594d",
+      "reason": "ForgeConfigSpec vs NeoForge ModConfigSpec client/common/server configuration (including 2.1.4 showNativeSettingsButton)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/api/v1/event/SocialEventPostedEvent.java": {
+      "forge": "cc2a94ed0ed00366e6691a75f75369731103c0f3427717b62f04aca322b3fea1",
+      "neoforge": "3a0a60d87e26e99df64e5b9fade747a72f8b1df3e44654694e885320af3ac3e8",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/attention/AttentionService.java": {
+      "forge": "87d2175722485ac273651fdfccd8a1b83054aa093e1644f6f92e97a0638e33f3",
+      "neoforge": "d26bd3695896e43b5b70a337e4e35d8974ab6ef9324d457f84bcaabf53770261",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/attention/NoveltyLedgerSavedData.java": {
+      "forge": "ba291e783e022f1e2b8c8e276e02e9d3fb9bdf8823f2e5e24e933c7b3fb46a56",
+      "neoforge": "82576fdc97dc5bf306c7144f8272886c058c265fc3a0959f77f6d84fc45afc0f",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/AcceptedChat.java": {
+      "forge": "a2f6a8839cc268ca84e6aa785dddc21d8bb8d6ed48fe9c4bba92b417a4ecd8a6",
+      "neoforge": "51fe4edf5b35a942b444be54944a5acf04561d1036ecb20c1e6017a57abe9397",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatDelivery.java": {
+      "forge": "092390572ae2fb620b122c9e7a0f7dd3a0933eba82d25b930e1c1fe045636c80",
+      "neoforge": "2456578dfef58ea6fafdb8b46b18a2284b1c96a4d0664d9d10a74caec2d04fa5",
+      "reason": "Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation with shared 2.1.4 pre-emission delivery revalidation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModeDispatcher.java": {
+      "forge": "9453a1a88565593273cc42dfbb3e9e75c5231c49fdceec45c363dcacb439d36d",
+      "neoforge": "b8a154190311e7ae2c59761e45e2d173b98431ef447361274b6c386e4c4c151b",
+      "reason": "Forge ConversationsCapabilities + player.getLanguage() vs NeoForge ConversationsAttachments + clientInformation().language()."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModePlayerState.java": {
+      "forge": "69dad0d8ea8fe42c0d3616ac79939c792222249ed42471038b681a3adad2c754",
+      "neoforge": "a1918b661302f04e97c5dba2d4be0d8fb158d6a2dda9ae548784d0fa3e49e2b7",
+      "reason": "NeoForge AttachmentType system replacing Forge Capabilities."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModePlayerStateProvider.java": {
+      "forge": "867dc868684cc7ea5497fa1ab89e34501f9e09abd4baffb2904676af3d3a5b0b",
+      "neoforge": null,
+      "reason": "NeoForge AttachmentType system replacing Forge Capabilities."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModeSession.java": {
+      "forge": "22122897e51af0b8189bce5817a6916f38788af1843df26e573895f01f200158",
+      "neoforge": "3141cae9903eacb40f206c7cb4a55bfacb90552a7c78dcead2e404c0c42d9eb4",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/VillagerFinder.java": {
+      "forge": "25ecc5d9b4e7687a7ef18feb2712da3e160eba39ee2dbe1e973d57b7c8685ff2",
+      "neoforge": "6fc815770fe090c5fbdb8dea2e987c8590e858e293e60cc353eda81ead5a072b",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ChatTypingTracker.java": {
+      "forge": "5656b5fc69b50bdb38ac39817dbdc7a0c32874e40bcc6beaa5e04cad55c3aa35",
+      "neoforge": "74f95dcb447154b0c956b1a4f8954a67062085a8d4d0d7a9e1a8ae7780f625d3",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ClientPresentation.java": {
+      "forge": "3d9e1eb480943d9b4f8670d66801a69cb0efaff30a26d173d798f3d067081807",
+      "neoforge": "0e5e9b2d703b14c6a7d64af7dc233ca8937b9fdb0079ec6347edc9f74bca4b7e",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ClientSocialSink.java": {
+      "forge": "826a8fec497f6272398471e6e2f658a2ad72ead3bf57ba71df545ad1217bff27",
+      "neoforge": "2718f66bf2ab2054f742b79c3e2510836f5f6e9795786da738dfa4760ba0287a",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ClientUiResourceGeneration.java": {
+      "forge": "2d41ba488aaa7713815cc3e80c4b8736a1e77a5709f2f640cba9ba6e0e957c80",
+      "neoforge": "e4cb7f3e2a36c6f3cecf710cf391b81dd7d2ce90c9cccb4a0e73dc70db94a3bd",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ConversationPresenceTracker.java": {
+      "forge": "3e3500d55547eef4d9d3812982c53981dfda94b949b69f89efdc500ee6fe3fa8",
+      "neoforge": "a43e486af88c6c7807482f1f350fcbaf4375013b9f72d2fcb0d4bc14ae55d399",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ConversationsClient.java": {
+      "forge": "71a69f8cbe64386c35a14602b870e63c655007d1a70bb1a7bced5abbdfb712b2",
+      "neoforge": "f49e7be3d8301b45d07bfbf30c9e9e6ab0888c4f5733c8197da179e34e10eb4e",
+      "reason": "Forge FMLJavaModLoadingContext + ConfigScreenHandler vs NeoForge @EventBusSubscriber + IConfigScreenFactory + ConversationSettingsKeybind registration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/attention/AttentionRenderer.java": {
+      "forge": "7678cc1a9b9fe3801ce2263d26c50710cd6593fc92479c3f9df132e0215e4e23",
+      "neoforge": "550e05af07fefc80cb3548a02f1cc7861c7e12c3981b5bea4039e2d68a875e89",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/attention/SignalGlyphs.java": {
+      "forge": "c9e6954b3de47687c3da548ac32b011813c6fca70342a7d96801202d117be50d",
+      "neoforge": "f8f6c3f4d97f05c15ad3b143a8623ba36282623ae8f903c24acd105fbd58c4ab",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/camera/ConversationCameraController.java": {
+      "forge": "f59637f6b293f1e9d049791bc26e0e3f47afe0d81932b93db6208d303b929b72",
+      "neoforge": "9cf391531aad40663aaae77b7c29c0b9950587c58a0d45d4c7ec835681a5fe21",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/camera/DialogueShoulderSurfingHandler.java": {
+      "forge": "65e2fe485444d8dbaea802b8ada17c039d987ee5aac2beab76bc9018e2dda7a2",
+      "neoforge": "96f75e94b80697de7895c41b9a13278b8a2308e0a7af095f7ef6e8c51302e316",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/camera/ShoulderSurfingBridge.java": {
+      "forge": "661c54d70b7a2e41da3090a4adf053d22c1dfd9f33b9770c7da40570a552e9b9",
+      "neoforge": "44618e00c012e1ac9de6d14f2bf2d57f02b607580619e02620466368d42a06da",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/ClientChoiceController.java": {
+      "forge": "ad0ac9a9b6b0f2b12f0336b9046643ccb1d7f0b404028019e7f5a606a9ddd3bc",
+      "neoforge": "e5e89068336cb57b1d43d74d5bb27333e86bb08a2a70368506ba9d698cff1d22",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/ConfigPresentationStore.java": {
+      "forge": "5078e7733f2dc5de396c8b196c83da3fb83133c0804042684394ad3f2f418c77",
+      "neoforge": "7c9715b554e800ad8c5bdf0e268ee6dce23ff4b6357771a0e4e3e4b44b1a942e",
+      "reason": "ForgeConfigSpec vs NeoForge ModConfigSpec runtime client preference store with 2.1.4 legacy-override clearing and trySave rollback."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/ConversationSettingsKeybind.java": {
+      "forge": "cdc72136905250449b9cead4ccdbcdca78ef2d99c0be8cdc3f117db031c8ad36",
+      "neoforge": "87eb0466b54010c5a5ecb5c8a49f86b316e24b3d5ed2a184d44715503707bfff",
+      "reason": "Forge @Mod.EventBusSubscriber + TickEvent.ClientTickEvent vs NeoForge @EventBusSubscriber + ClientTickEvent.Post for 2.1.4 Conversation Settings keybind (F9)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/ConversationsClientSettingsScreen.java": {
+      "forge": "c900904fb8f19fca955b321b0bcd2974d5ccee526ed68974c22e33169f85b787",
+      "neoforge": "4300342f162e9f4af6c1c678c92572685638dd3221090d792dd3b44192fd248a",
+      "reason": "Forge 1.20.1 3-arg mouseScrolled + explicit renderBackground vs NeoForge 1.21.1 4-arg mouseScrolled + single-pass Screen.render blur order."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/DialogueCardSkin.java": {
+      "forge": "8bc3723419bbabd7c83db65e992830b898b5a4f43d2d6480319b9b314ee1096c",
+      "neoforge": "93fb65d400f2a3885815ebd9a9f4c344cd2e5dc8d8ec772ecc656b4b9d97926c",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/DialogueChoiceNarrator.java": {
+      "forge": "cb43dbe6bc9c343f7bc43db36d16c02d7b15fcfc02b371087961118e3853ed69",
+      "neoforge": "b9f60ae94190c1d9716822a7059479da0d417805048f67a1e7c2a131be202d1d",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/InteractScreenChoiceEvents.java": {
+      "forge": "654efdab921ed6fc50dd77b62afff9ee38763d08c517a4ba60b0ce6a414db09a",
+      "neoforge": "6a18f9bb4cc18a962e7117f2f507710c23d4c6a1f33a0c4e46dd8537f755df4c",
+      "reason": "Forge @Mod.EventBusSubscriber + ScreenEvent.getScrollDelta vs NeoForge @EventBusSubscriber + ScreenEvent.getScrollDeltaY for Kingdom Affairs and Native Settings modals."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/NativeNpcDialogueScreen.java": {
+      "forge": "233a0afb819618341c47c469707ac39d97228e386999185f6d662f2808d2f09c",
+      "neoforge": "075251d3cc1e52653495f6ab502c20ebff462afa3b5683702aea8ecb86558ea0",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/SpeakerPortraitRenderer.java": {
+      "forge": "aa757050b687adb772da53d01366a1615d68d067818d7fde57064170bbf89505",
+      "neoforge": "9e8ae0bce7d63bc879b68dbdb723d1f2d48d5b6121d7d4f6d40453e88e39f652",
+      "reason": "2.0.4/2.1.0 NeoForge 1.21.1 loader, Mojmap/codec, or MCA 7.8.x adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicDialogueGui.java": {
+      "forge": "c07cc2a8e19ed817bfed8a704ff8d897dbb237ceb1189c5845e356df5fdcb533",
+      "neoforge": "c8d05fae12acc3de0fd0328ec46212afc81e67542888b05efadd624c30cd8a48",
+      "reason": "Forge 1.20.1 vs NeoForge 1.21.1 equivalent method/renderBackground/scroll adaptation with 2.1.4 Full Settings drawer action and input-focus query."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicDialogueKeybinds.java": {
+      "forge": "1c5a6a18c56e762f63ad623658d8184fe309805dee6ef2f205a61b33c1550dc6",
+      "neoforge": "197c3f26c13ec18da0031405f76340ef61b744e6d8b13c467e3537c230f3a93d",
+      "reason": "NeoForge 1.21.1 RegisterKeyMappingsEvent and KeyConflictContext package imports."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicHudSuppressor.java": {
+      "forge": "afb9f2c460f690c09875736006de315ba11e64491bda927e9eeb1a2a2b978355",
+      "neoforge": "cce266c338ba8a2d5ad9e04e3b2585cf9fc8ca320661fc8c7fcf4b663aefe194",
+      "reason": "NeoForge 1.21.1 EventBusSubscriber and RenderGuiLayerEvent.Pre replacing Forge RenderGuiOverlayEvent.Pre."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicMenuModel.java": {
+      "forge": "fa5b984f4450943da53fc955da91f4b49ea810e3b8cd8075fbc9a190864be0a0",
+      "neoforge": "8099d7cf423f83c01f11c2ec6241d429ef659f2598ff2e9836ad09514eb299e3",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicPalette.java": {
+      "forge": "cb2b34e05f1c575fd3e879d386422c492715e918f955da16ae22843e2fac82dd",
+      "neoforge": "733e5f1570f42639febadffb1272f9cddc76a1ae8c308868aca40bc5a47af9d9",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicTextures.java": {
+      "forge": "96f7342c28a1a666bedd2b600562250edc12a81570e9329e9e4c0cd3a3c7dad0",
+      "neoforge": "9247c7ad3cdbf920a4cbd1c8dbd873ae9671a041bdf83455cf76a0421eccdbeb",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/McaClientScreenBridge.java": {
+      "forge": "0007cd0b58c7b8f8e3bf1ce676ce8f6a7b3e401b348bd12dafb7c126882d06a9",
+      "neoforge": "9c98fc163556a2978e3f6f82d517d3a9cab4c82f3177d36f15e28bedf66af220",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/MobCompatClientRoleBridge.java": {
+      "forge": "15a4a1ee7cbe9674ab9b4508109d20a8ed39668dfcb060cedd6c0caf001bce62",
+      "neoforge": "9bdb3552e63fdcd7aaecf1f58420e36b2c1ab53fa3e103521ec98545baa9aeca",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/crime/CrimeCinematicBridge.java": {
+      "forge": "c4e3df5df940cea6c9031ce23edda03546f93a9685dd9ec5ce2f3005f6d87895",
+      "neoforge": "8a497155534615a4a538b611fa515d745b464e9a3e3ecae47d3fa2554092603c",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/quests/QuestCinematicBridge.java": {
+      "forge": "385d8e2981552a4e3956b2477281adddd9aeda376e81cf8755ae5168a3c974ec",
+      "neoforge": "9800c0d6c0f6b6123fd9dcb1da7a39aadd622de8c3a5fab7d4bb132e90bc1c5c",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/ClientDiagnosticsCommand.java": {
+      "forge": "075d7eb29d4734b3da27ed172dfef1c31392d752cda4ba500f6d84ecb88d27ae",
+      "neoforge": "b8e278197ea14e571a6e37dba686fe93a17ffc83f7b448b94f0e5a666033f6e9",
+      "reason": "Forge vs NeoForge RegisterClientCommandsEvent subscriber with 2.1.4 local /conversations client help, settings, style, and menu recovery commands."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/DialogueCardPreviewScreen.java": {
+      "forge": "ef3af6bf79a115f009aefaa0d0d4585341689d6c1798d67f49b60e8daa82114d",
+      "neoforge": "a249996afae5bd1df5cd1e24ec6c4f752f7775b1a9bb2eba0bc218c1f206fb0a",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/DialoguePreviewCommand.java": {
+      "forge": "4c4a4cb3c24fe734655e0680df455d645b4a30058332b1f22dbb63b3c335707e",
+      "neoforge": "cbd48a55c11922ddd30dd3f796618add371301e5e9f7485e5e62444477691b73",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/emotecraft/EmotecraftClipImport.java": {
+      "forge": "7f9871984b7ec4ae79d92d8490865d855c6f89ee1599b55c90d1b1b07c30b38c",
+      "neoforge": "8fb260975ee1235a1a715c3f0208d9f334610b8ac3ea54633e961ba8334ce963",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/expression/AnimationAssets.java": {
+      "forge": "4ad5ad41524fa2ed013ff426f8648c6e57a3ba2d0e5ba6716d636abb29b6aae0",
+      "neoforge": "ed8a92f85d1a070c8011d6f69cf89b6ac81d71ee4e440ddf46aacfc2eded6796",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/expression/McaPoseAdapter.java": {
+      "forge": "80be4d18aeb028cc321c505efd29b2170d25a39d086d83d91b3387fce59c9e73",
+      "neoforge": "13c44be8cc99df121adf89a6ff863c940a117718c349349539db127359201043",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/expression/TownsteadPoseRoute.java": {
+      "forge": "fa8e9221ac8113579f4497478da5c37b806cf1eecc504b84c2c5b8f1e3f7aae3",
+      "neoforge": "4510944c46a86d99f921bcf5811b8838429b385a8e98b4bc299682477c047edf",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/heartstead/HeartsteadClientBridge.java": {
+      "forge": "069690bb5fc5ebe59529d3c339e98ef108155919c14bfeb9434c82c80d2f39d8",
+      "neoforge": "29f751b9b96e43ec9234bb38ad1a039b0b522db6ce926d6d0e0f692b0f04b058",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/heartstead/HeartsteadPoseRoute.java": {
+      "forge": "bd86de76290321933dd8d898883e107a3f812a6087f4fcde0e34192cf663be6f",
+      "neoforge": "455611b21e930c9568618faf35acd12bb9ef1006e0b7997ed6dbc2162e6a27bb",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/journal/SocialJournalKeybind.java": {
+      "forge": "90ec191b2c296d5d559bca50c7b7ffdc3817033cd10b1c600fda037cfc65e2b0",
+      "neoforge": "cabe271188172444c4659560a77f3c5e6c0bced5d4b4962790e418c4c5196b46",
+      "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/journal/SocialJournalScreen.java": {
+      "forge": "0af117e59cdaad23dc2ee3dfa34fe7156930a91c632d94c87e7a4304fc5617c4",
+      "neoforge": "203780146227ebc7defb7c3160fc759e6afffd9591f71b0e4dccf71cf604f893",
+      "reason": "NeoForge 1.21.1 single-pass renderBackground + 4-arg mouseScrolled vs Forge 1.20.1 3-arg mouseScrolled, with shared 2.1.4 disabled-journal messaging and key-conflict badge."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/kingdoms/ClientDynamicAudienceState.java": {
+      "forge": "f6f054dc6b431fdc1d2b88ccf2372d84171f84611929a0062e1c1436e1598cce",
+      "neoforge": "9ab6457b9c9cfced3db1d08898fb01a33d3072ce359cb3de4db55747a81a3f83",
+      "reason": "Forge @Mod.EventBusSubscriber + Forge ClientPlayerNetworkEvent/ScreenEvent imports vs NeoForge @EventBusSubscriber + NeoForge event imports."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/kingdoms/KingdomsCinematicExtension.java": {
+      "forge": "9a2a9936fecc0c26430125324afe9fab6016613874a849212c6dce1848e98001",
+      "neoforge": "01c80a5dedf6954eff9f884a62a80dddbecebe3f991202d2d0e14ed82118aab1",
+      "reason": "1.21.1 ResourceLocation.fromNamespaceAndPath adaptation (Forge 1.20.1 uses tryBuild)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/romantic/RomanticExpansionClientBridge.java": {
+      "forge": "a77068356a16a01d871e9a7bfd6f4ab5f84d4675dc5dd43bb99baefaac9d7c03",
+      "neoforge": "4d605a02bd21adac13c0843a3a68c2e8bc04130c800a53f35a31d927aba32e30",
+      "reason": "NeoForge 1.21.1 vs Forge 1.20.1 platform API adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/socialexpansion/SocialExpansionClientBridge.java": {
+      "forge": "7f0cd92f29e644c5cf9acd747528cf72527a2c4d0e27969492d9e0faf27529ad",
+      "neoforge": "2b6ef7adc60f55ca16e94cbc7717d3f21037f2f36d918a4c98fabdc3c6ae3091",
+      "reason": "NeoForge 1.21.1 SocialAccess.contacts/data Optional API + CustomPacketPayload vs Forge Capability/SimpleChannel."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/speech/MobCompatClientBridge.java": {
+      "forge": "5004290f96a6d2b1022c77b656499b8ec9010a54a0b5b9fac110fb430a27ab2f",
+      "neoforge": "c00365559ccdbdc2ce8bc950a60872360b8fdedd1efe8e3d060b2fdbd951e162",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/speech/VillagerChatInterceptor.java": {
+      "forge": "6c717cdcb08079affa0c5f95d2742261da79b22b256f4f2a480be8f6f15b4667",
+      "neoforge": "c7fdfc3fccc8fa40a04827a29156c78fbc8e2af46363f08a34ca4fa3aae72ab2",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/speech/VillagerChatParser.java": {
+      "forge": "6a6751d2baa2cbabad0d70d3b1ba62efab81108ffa29a639baace566e00685c4",
+      "neoforge": "658ec2ef65b22af0d3825b8cbc86cd7e65fd7fd1ba1402d9f28382a77108f8f5",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/townstead/DialogueMenuResolver.java": {
+      "forge": "6b801067d3fef68c147e6b81834d7b1aedf3f2c688b46a006b2514e53d9f8a37",
+      "neoforge": "0d4fd6c99edb61929e68fc5ed32a9dd7c45608574ead0f2e02e54fa76c703c5a",
+      "reason": "Forge vs NeoForge ModList lookup with shared 2.1.4 fallback-notice latch reset."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/townstead/TownsteadClientV1.java": {
+      "forge": "fab34a1d6363d7b919979759ff72b6155dd5d1021ec4e05d26ff8c4be69cfbd3",
+      "neoforge": "1c874c7cc9954fd16a38f3e896a7ef3817d4779e8215cc045325acf0b287000d",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/townstead/TownsteadDialogueGuiOverride.java": {
+      "forge": "5919365274f167e9b161be47c36ba06ba5646114453764e538ae8d85721ab48b",
+      "neoforge": "3505b3d57d76d7f31b877212be3ac5ff6bb3340d201f404310a05cc2face39af",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/townstead/TownsteadSpecialActionsClient.java": {
+      "forge": "ff1c07b49419f0e93cf6f08052e02e556b8f39eae7385ac555338eafcc223751",
+      "neoforge": "adb683d7291ba07939cbe8b68a3ff1435bcfc9c2a2f67dc2f091a91d0eea778d",
+      "reason": "2.0.4/2.1.0 NeoForge 1.21.1 loader, Mojmap/codec, or MCA 7.8.x adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/command/ConversationsCommand.java": {
+      "forge": "7a408fbf51187d2de6d700b74d135de80c2fd767170e65b44041d119fa4f6663",
+      "neoforge": "00b7f8d56e89ca7b2ae0b438aade8c20f342a18ffbe876cd8685b280bdff7cfd",
+      "reason": "Forge ConversationsCapabilities vs NeoForge ConversationsAttachments with shared 2.1.4 /conversations quiet registration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/command/HeartsteadCommand.java": {
+      "forge": "4d93d202ced8e9c05571d426994c6eea7056f6a6abd5ccda2ddde98defb1a8db",
+      "neoforge": "9340163a3fb751dd80744c1a37b59e0b5da0a1e2a7dcf5c7a9063feff28875f7",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/command/TownsteadCommand.java": {
+      "forge": "68a3e94eef803cc0556a9372f614da2804f639c732e8f4484829ab3926f54c1c",
+      "neoforge": "74b9e663ef57078064c97587373e903d7a87dbf564cfababf7b4fac5d5f53752",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/CapitalsCompat.java": {
+      "forge": "d2f062884fdc6cfb385c29aed3d0583044a2d18fc373511c9d7e07896627d56d",
+      "neoforge": "701aac4f0002caf7febad406211cbab723a85b22b065f3b33ba7688632482210",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/CrimeBridge.java": {
+      "forge": "4a6b4ff0f587637abb5e654c49f085ab8ebf3744e6c01b82b6711dc72827d9bb",
+      "neoforge": "bb3259e26b5f4aa59c01346ec532c328a28c626494706be1338136cb428fa871",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/HeartsteadCompat.java": {
+      "forge": "eefe2638eaa2d19afdcd2086adab178dfa7518b79834568abf2dc9044be3fc29",
+      "neoforge": "e9ba068a4652361e0d63fef298e3f9e5bada33860c45a17438871299cee1f704",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/InstalledVersions.java": {
+      "reason": "ModList import: net.minecraftforge.fml vs net.neoforged.fml.",
+      "forge": "e08adf5b041119e03d70912893985847197cef71ccadeacc3f03c0ad09484572",
+      "neoforge": "46e521ab341990683bd8a9bc28ff5831ecefcd9919ff3516e60bb4928c50f73c"
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/KingdomAudienceBridge.java": {
+      "forge": "60d454e3c5ee72f3ab4548cde72c6fee678cfd84f99af6fd94ea7b85df707b3b",
+      "neoforge": "5d81419a10d1c6513a6cf35413712ddee375d101d5569bb7a0c1f480f7e0e3c3",
+      "reason": "Minecraft 1.20.1 ResourceLocation.tryBuild vs 1.21.1 ResourceLocation.fromNamespaceAndPath."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/KingdomsIdentity.java": {
+      "forge": "636d28d14b67eac6779a7bc1d37bd99fa08328d3483ba7f4d0f9e2e619bf94e2",
+      "neoforge": "86b2144b236f8d8d149662149a58914f9cffe1a1241803a70d13b67055d98f7b",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/McaBridge.java": {
+      "forge": "a8f2bd85bd51b3ff9386e3c89b66118a9ba139e4f57ff9546c07c3611c246213",
+      "neoforge": "008f86cc3a377cedb91a7d627e21098321d8c356368b38ab8713398044ebca77",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/McaCompat.java": {
+      "forge": "a876821984da15988cc6b4720fef5708bcb929b6ebb3035e2df61dbd2a91d4f6",
+      "neoforge": "540a3f1cfd53a9c96104b0ac67118c3afa9c88e2c795e6c44806cf9fd11c06c0",
+      "reason": "Forge 1.20.1 vs NeoForge 1.21.1 equivalent method/variable adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/MixinTargetPlugin.java": {
+      "forge": "2120580d90a7ef20c24410e8a997319519d5aa9de15f4c200212d1776d1a2546",
+      "neoforge": "4b33575b5415975e12825cd80b5c17e0aff7325f245e644c5ae2fac76633d69c",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/QuestsBridge.java": {
+      "forge": "38c9414f410553ed30770fa94abecbced0e3a5fbbe1871cc3289b05a5b87ea91",
+      "neoforge": "0cfba8db41caff0d68a2f6ec9b9fc288e59e842ca23491cc74c6cd8a06626d88",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/ReputationBridge.java": {
+      "forge": "31e05ad2d4e8f6bbd49a6b459ac855254946e82bd8d74ea12c394dc6917618ad",
+      "neoforge": "1aa1f9bec34bb48a64c2a173f1a65e81036d4594907cacfb7b01692e43fdfd99",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/RomanticExpansionCompat.java": {
+      "forge": "e09c178ccf29e5b28d6b45d4e51811dc512009dc7cc9e6d5b36bde1836133679",
+      "neoforge": "f2a28c33f39572ba413d38da0a0e583eb45ef38f9cae40f5c081afd7abe98754",
+      "reason": "NeoForge ModList + NeoForge.EVENT_BUS vs Forge FML ModList + MinecraftForge.EVENT_BUS."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/SeasonsBridge.java": {
+      "forge": "d270ee0f39b0cef84cfd442ad0fcedf0e0090c19931661526f34c27e249d4dc8",
+      "neoforge": "e9c2d242339afca3c7f2f168216e20293b1e4b20002f4eb48e7b9bc8b9cb52ce",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/SocialExpansionCompat.java": {
+      "forge": "c27244563285fc232f4a03f6f534feeae7992bb11f056959803f4a4238d1fc89",
+      "neoforge": "0954894e120bfa35fd46d3f1691cd07a31791bfb74c75e55039423627b769de0",
+      "reason": "NeoForge ModList + NeoForge.EVENT_BUS vs Forge FML ModList + MinecraftForge.EVENT_BUS."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/Townstead.java": {
+      "forge": "5c4799978d5efadaaefcd62a47fd8a95478b2e933918da642af38e865c0ad42b",
+      "neoforge": "c9c24a29c268d751d9e7de130f0c5a65e40573a6403959c44953cb5e8704a395",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/TownsteadChronicles.java": {
+      "forge": "41012bbbbb5080574abfd273c4ea59c793f2ab3688be18bad73baa4cb86e0701",
+      "neoforge": "7620d560c731738390774a0278063019daf34802d3b4de5d8dd3d281d54814a2",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/TownsteadCompat.java": {
+      "forge": "1ee100d74d0513545c1ad615055dac8b731529c01221304c88ea1ba7b1e43ce6",
+      "neoforge": "a005a6e23b134a703f3db5ddaacc7ea87d0af1c80e95d55e2839fb2026d82898",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/crime/ConversationsCrimeCompat.java": {
+      "forge": "3c8a922823c16ccfaf467243e7b475f28332a0d17566293d56d7b6f65c9c7eff",
+      "neoforge": "ac81d5b0d4dc7d530ab72a12b63988dab8ce5566e1148add17407e2130361379",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/crime/ConversationsCrimeEvents.java": {
+      "forge": "6926642a45ab3f5e4dcef06bdf014caab05892b39d154d8275b0ae54a01f7597",
+      "neoforge": "b7931344949d9445c9d9b9d322c1eac868b81ee64cc1e6e42f72f2c110cbe8a3",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/ecosystem/ImmersiveCraftingBridge.java": {
+      "forge": "15f0a3df8c2a286aff0bac0bd6615b2c584b4dd49c745a34d4a0960f2b47f4d2",
+      "neoforge": "4d20945e55c199efce5fe80abde6243a8cd1fbe0173ff52557dc4261160c034a",
+      "reason": "1.21.1 DataComponents.CUSTOM_DATA + CustomData component access replacing ItemStack NBT."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/ecosystem/IntegrationRegistry.java": {
+      "forge": "993e2173512ae0b0459ad3ada8a38c44c6d7763e8b10b9c5500086602b54dff6",
+      "neoforge": "30f472318b13e8e41880e1b7d1f49bc57129d6e6db09441304b75f6e613b1060",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/ecosystem/KingdomsSocialBridge.java": {
+      "forge": "4abf2c28a2da81f84dd5c80f5b340d389a5198ed20d480da006ad675ed84c601",
+      "neoforge": "26ebe14d0d82faa46da97540fddb86d6793119e1f63ae4e9c826179a7334fd13",
+      "reason": "Minecraft 1.20.1 ResourceLocation.tryBuild vs 1.21.1 ResourceLocation.fromNamespaceAndPath."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/heartstead/ReflectiveHeartsteadBridge.java": {
+      "forge": "7e4763df8e28615591f2ce8514acae5afd7d2508d81fc9706b8c35197e81c3c8",
+      "neoforge": "8cf02615c76e9c2d8b492da321e0f104ae8c1ad9515fb9b049392425d859ecb8",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/mca/McaBinding.java": {
+      "forge": "df6fb6a2ddc24140a2d5d737c333f5c8bd85ee724f4256b7fbdb219e57f83729",
+      "neoforge": "96f975d3d9b12922ed2045aff39b47e459f1f8302c80291a1c0a25236187407f",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/mca/McaHandles.java": {
+      "forge": "2177923d52d4858985144b4a8a0e0feba67f724e41298bdbf873bbaefdbd392e",
+      "neoforge": "7189c7040ef73787900a2a95ab7ff81812b79ae545c6785f7ea3ff2f8ae3e1c1",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/mobcompat/MobCompatBridge.java": {
+      "forge": "54ba5cd145735d7fc04e7776d6687c77c109e8687c2467ad687d7f55959cd0be",
+      "neoforge": "1becdc3083b1cf57b54cd345e8d0114b2dfde63566e0a5580de562dc705e7f79",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/mobcompat/MobCompatEventObserver.java": {
+      "forge": "28f98fcee5be33488e62aa0ec24ad2919e0004d37cbec61b76330013312f1064",
+      "neoforge": "2b8ba19e1bc0152ffd8bf8e2d3a94a1fa74abbfe75aabc0188a83c68f7fe0e0c",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/mobcompat/MobCompatSurrenderDirector.java": {
+      "forge": "cc8d4331027eaf886f63d65ece8ec78b44bfd2e8ba227b215a9b20e1258d5ad2",
+      "neoforge": "bcb56fe4a2b94756a37283f82369f7afbcf8848f5a74e55394d62dfe9bb38c71",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/ConversationsQuestsCompat.java": {
+      "forge": "436f5995df33de2f81e15a348c4dc51ed7b527e3bbc186098de3f3c4c9a4ac26",
+      "neoforge": "8f6640586982045c81732371ee7b463856d499a05f7ec2bb190dd28bd299c784",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/ConversationsQuestsEvents.java": {
+      "forge": "89eaac9d8f900c1888bbe990c32c505323ec58d4bf78965d7d85983f081c63cd",
+      "neoforge": "7076c21aed5a0814f270f6d927544dff940371793b6fb9e3f28df5ad8640f45c",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/TalkAboutObjective.java": {
+      "forge": "e2693973f19dbc00e56a2f25412838d6d8ca3bf3d168a3ecaee6de2987957a3f",
+      "neoforge": "350599dfdb36db4c73ed75ea6285db06ecc6098600e0db7882283980ce527b8a",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/UnlockTopicReward.java": {
+      "forge": "6f34b04ea850aecc8ee37a35e1a1d21a2aeffdf5db2a6ecaf66b718f1d23d74c",
+      "neoforge": "fcc582a8971f444b61138169e89e7226e04d04a65c835ac05992306cd0362fcc",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/reputation/ConversationsReputationCompat.java": {
+      "forge": "09ff055ab3a7ec3a5675f9f5243163c6f6d4b8e3aec910d7771ac1d31f628d2c",
+      "neoforge": "efe4291a3636fd11fe0599efd964cd0c4069ba7fe9ea61b9d044dd6fc4da8f80",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/reputation/ConversationsReputationEvents.java": {
+      "forge": "453032b4bb39ed3771ea8c3745d0e9566f753b4e2fd7aad1f45f7dacdb52a8ce",
+      "neoforge": "2d467f5e932847e06f6636fb07bd641e9a1e5f0b895b337cac3ba08d1d31c62d",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/romantic/ReflectiveRomanticExpansionBridge.java": {
+      "forge": "cc40be2829de8af9ee75f69899ba7db361d884fb9e9dff72d3e8181572ce6909",
+      "neoforge": "8ae90adf5ec00258d69f0d4b0e8cd37f0b373c59efeb211cf6611a1552b13bb6",
+      "reason": "NeoForge 1.21.1 vs Forge 1.20.1 platform API adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/romantic/RomanticExpansionEventObserver.java": {
+      "forge": "b858694e2f0e46a69397162459b089377c12fe6f55074fadaa4e307d6a8bfd26",
+      "neoforge": "5a030eb19986c281f44c8391f197e12530e90b2dbd3a8d16cc24f07e56de7c6c",
+      "reason": "NeoForge ModList + NeoForge.EVENT_BUS vs Forge FML ModList + MinecraftForge.EVENT_BUS."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/socialexpansion/ReflectiveSocialExpansionBridge.java": {
+      "forge": "99ced4bfad69d37ab779ab437b1af900a8d0ea85a0f782b3e8cb7c17369c1776",
+      "neoforge": "b78f8ffbcfa9bb637209742be935b772a99f89ffbaa1de8e91b26780dd0b1cc0",
+      "reason": "NeoForge 1.21.1 SocialAccess.contacts/data Optional API + CustomPacketPayload vs Forge Capability/SimpleChannel."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/socialexpansion/SocialExpansionBinding.java": {
+      "forge": "707eecb30212a8d4d1db5d36ab54f69b7f47ae940b47d0b13e442b746d8a6720",
+      "neoforge": "2858e3ca4d7cb9fb78353209d2a7e158f75debd0f9ad74f2c67a2daafcb6bb01",
+      "reason": "NeoForge 1.21.1 SocialAccess.contacts/data Optional API + CustomPacketPayload vs Forge Capability/SimpleChannel."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/state/TownsteadIntegrationSavedData.java": {
+      "forge": "c4d43e02f698a2cb8df87613a64b0dd3b2931b1bab80847a88a1ec62de9a5969",
+      "neoforge": "db2d90b48cf833dc566a6b92f1a52ad4761b00e3c307389c87c4bfbb9b3ef3ab",
+      "reason": "2.0.4/2.1.0 NeoForge 1.21.1 loader, Mojmap/codec, or MCA 7.8.x adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/supernatural/SupernaturalIdentityResolver.java": {
+      "forge": "3febf757369cc1307d23ef28072b753e67cea1b6e7568a8667ca60faf85b2fc4",
+      "neoforge": "c45ec74f3c14e0e0d6370e23ac361552343e589c1564364bbe0ed2dd8f9c3937",
+      "reason": "Forge net.minecraftforge.fml.ModList vs NeoForge net.neoforged.fml.ModList Townstead load guard."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/supernatural/native_dialogue/NativeNpcDialoguePack.java": {
+      "forge": "5466eaff69fbcca4c67b7a7900906f4c32b19d029d282759a988604ad31703c2",
+      "neoforge": "7776de04e242c10026822952a9f8cb2024650cc92a00cd48e9e7ea78745bc6cb",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/supernatural/native_dialogue/NativeNpcMemorySavedData.java": {
+      "forge": "83538effa39184e95a69d701b05ada4023a56e1a5a988a65552c85e4fb3f7444",
+      "neoforge": "e004593b78bf7a225882389a89705336165470901953c7bb5dca7c1056a91e88",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/townstead/ReflectiveTownsteadBridge.java": {
+      "forge": "2c977fee562d81e714e42a52bc4d222f4f780ebd8afb50f3cef819c280e35994",
+      "neoforge": "cf28bef1047c73886bb7a1c970da9ed7f04e6e80fb17154a26620c633cdaf2cf",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/townstead/v1/ApiV1TownsteadBridge.java": {
+      "forge": "0c83762d4abb5d4780ef16f94bbd35741f967f79d8e6f17a0f3bbc94e11198dc",
+      "neoforge": "da0ce2675f9ddbc464f18de1c597770cbee7cc450f449533cf4ea7b1df9923c3",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/vampirism/VampirismBinding.java": {
+      "forge": "275b8a7b8f45840894e037301c22c72b2ddc634eb3d7ce1acd6bd58909fb2912",
+      "neoforge": "826c6794ea512e92da22b2d2a3f1ecd38050bb027106996c0eb21ef2c9f77dea",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/werewolves/WerewolvesBinding.java": {
+      "forge": "ddaea6092d867712644c9f0106625ebb504d962e074ca3fc906a73f4543bf30d",
+      "neoforge": "ae383371dce4c6b43d0a797ff1c0bb77af1e49ca6d605755913f418436b75a7e",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/conversation/ContentReloadCoordinator.java": {
+      "forge": "2cabcd35328ebba389c39098b0a538bd449b03a158efab4a01897b9875579283",
+      "neoforge": "da93de199e40bc403180edca5ef2724539f0dfdbaf83b3e6efa790ab5aafa2dd",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/conversation/ContentSources.java": {
+      "forge": "4448d93ffa259b2be56a674aa5bfb1c5d4d64d2b6618be36eaf0b4dc17bae8ce",
+      "neoforge": "f6788e8eec3ba2b22d74744f59c603a916fb8b3f01f3e022acb35aa341b89ee6",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/conversation/ConversationSessions.java": {
+      "forge": "b865c8ee8674fa88d0beaacb3ea5fd15166350e7518d6faa25f38f7a4a7c975f",
+      "neoforge": "27ed776e25fe5a75342b8e3b6ce723861cebf1821b5f36149400927063b135d6",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/conversation/TopicGate.java": {
+      "forge": "22a59f906661ae2e7a80b38a4219da5c312666c12887bdd50bb0fa832fe8a59c",
+      "neoforge": "4878d308b042e76d0a7ec402fcc409b452d76ffa09433ae470eccaaffaaf23d8",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/court/CourtMemorySavedData.java": {
+      "forge": "f1567523d20da95109db332c8d46a34155a2e220e7385abaee363159b2fe1479",
+      "neoforge": "55eaa684c99fa2209bd4c4a9bdc859e1f26b4d4318336b61d2c704d36e53d9f2",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/disposition/DispositionSavedData.java": {
+      "forge": "cddc7ba8dbacd292d86c8da6094df939566602bbb655ca53cb02bbf18a06582e",
+      "neoforge": "7a09280c3da2207ef8abe7232a435e1b849efaf4e82433e2066c08287631e47f",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/event/ConversationsEvents.java": {
+      "forge": "ba0db3911ce275610fa93f04be0462bfe322dd74ffb13e2358961b4788f7cebc",
+      "neoforge": "532eec8a929e25a558edec4fd434f04c080bf49c25316e6f826b1b3215248a1e",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/expression/ExpressionDirector.java": {
+      "forge": "b2a1e86fdea0655c8c26949b0e57bfbbb366539646ec45c6788985550e966521",
+      "neoforge": "9c16493ae5a716f0b634747a45f45d9c02d7a341fb8bb48500e3cb5d677701cf",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/ConversationsAttachments.java": {
+      "forge": null,
+      "neoforge": "633c88502204f9aa57a21fb3d3487eb109a2c6ce51c4669e9356a75bf781bd3b",
+      "reason": "NeoForge AttachmentType system replacing Forge Capabilities."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/ConversationsCapabilities.java": {
+      "forge": "3de6185044da5b8cff6dc2b028292df6f60d0b3d254f07167eca7dcf11d43f93",
+      "neoforge": null,
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/ForgeCapsMigration.java": {
+      "forge": null,
+      "neoforge": "ec5395e3658fdba64f900b70e3a1035ea47056a1a16136e57f8a8497784d380a",
+      "reason": "NeoForge AttachmentType system replacing Forge Capabilities."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/GiftMemoryData.java": {
+      "forge": "f1487ec480e804beb7d13bb40f2491786d72fb3da1762547e49a1eefcdc11f10",
+      "neoforge": "316a85713a117c6d2df256e97051333cc7bd153703eae3143104f18239392dd8",
+      "reason": "NeoForge AttachmentType system replacing Forge Capabilities."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/GiftMemoryProvider.java": {
+      "forge": "f8ae2ff18a55b1084721f53a8a4861bb1b016bcc54ccc8b9da2f4f50a8d1edf0",
+      "neoforge": null,
+      "reason": "NeoForge AttachmentType system replacing Forge Capabilities."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/GiftTracker.java": {
+      "forge": "f0603afe06491e69a0419cada559f0de099afed67b9c74e0b3c8b2d9fb2c9003",
+      "neoforge": "8475487a6f0d86c6cda58913eb04b2be9cf0c4cf419ee88c8a0788fb95cb41d1",
+      "reason": "NeoForge AttachmentType system replacing Forge Capabilities."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/PrivateItemGuard.java": {
+      "forge": "8e497fc452005effaff3cfee4ce78fef3cfbb303b2054521a7923c2c4dd471e2",
+      "neoforge": "e9889922123044d44f7aba8425cddc439c3858619a337f93c155fb6f8f74b9ca",
+      "reason": "1.21.1 BuiltInRegistries.ITEM + DataComponents.CUSTOM_DATA vs 1.20.1 ForgeRegistries.ITEMS + ItemStack.getTag."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gossip/GossipSavedData.java": {
+      "forge": "1dfc655c02fd0b069ef5cee00beb0864785cd1e2139bca88fc259fd3e1140b3a",
+      "neoforge": "878ce13d6c691423368aa2648ecfeec048bdf19095fa4a055b8ebf249f212bef",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/history/CommitmentObserver.java": {
+      "forge": "c12f57821359f66dc194b0f45fa3c07b4b108fe407a799f94c979dd414768685",
+      "neoforge": "cbd163f2145ba16de3b87ef83683a7aea808d2c571ee8690d0435153436def90",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/history/ConversationHistoryBackupSavedData.java": {
+      "forge": "c03768e1d2ea5c84dd74eeb7a2ef95c353b41d98cb5b8a6cdea77c7d1bdaa58d",
+      "neoforge": "9551d602361b4a32caddad09927d62c2b1b830eb6b4e06ae4a13a94d8e2ef104",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/history/ConversationHistorySavedData.java": {
+      "forge": "3374fbaea7a847fdfee111b5c50d29ee52ee47e1c04fc1683a097b5a7439aff3",
+      "neoforge": "6dc1b13a8b35bcd08f3dee8dfdbb4b84bf6e3768ecb4256896a51e9ea269c0ba",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/hub/HubDomain.java": {
+      "forge": "a7f91183a9bf09a23fa636ec61bf2ae0babe4856fbcf5c935e2cc260fe2d4152",
+      "neoforge": "2607eb5d026b256437fad30cebdf7a4d1edc005b87a8fc0ce472491dacd75c72",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/identity/VillagerIdentitySavedData.java": {
+      "forge": "23f10431beae756e8408a043b5c95c332c370aa9ead3d3e63d165b2ac18e7cfb",
+      "neoforge": "eaf8b1ab1d7284aa8be3f2b38188f98ee1979f05d545b91e84e8aaec39adfe36",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/BreedableRelationshipMixin.java": {
+      "forge": "ed2052f73db8291a693a3c9c6c62ef800c2c398145c1ab80adff5c100e9f6b4f",
+      "neoforge": "fe53d5144707d7758b3b256a9f2de75d41e82b51c65123aca355701f078f08bd",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/DialoguesMixin.java": {
+      "forge": "1d3d2ad1192f77c23c3d1db61bef78cd213fc8e6cade0605336c461098b0aade",
+      "neoforge": "4bc41822809c840667ece418a8ff7a601955d4c3594da74b76529a2672bfdeaf",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/EntityCommandHandlerMixin.java": {
+      "forge": "d7b27395076e0c3aef8db91c9f140f9fc6ce10a5aa309be19d400df66cf4b51f",
+      "neoforge": "f0a1f592d84231605bba277d13ee48ec708aa35b7f0356ea7ae0d6c5b8928d41",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractTaskMovementMixin.java": {
+      "forge": "f78fc6de7331172eec282e80a6149198eb4d80f3dcf483aeaddc28b7542f6d95",
+      "neoforge": "63d876bb731072953ba58f97e3055233ad6adfe4686278a97f7a8271fb86a038",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractTaskMovementTimedMixin.java": {
+      "forge": "5d867d637ab97f18314a9daceea3d316e736f035e9bd7f7d3b3bff553a2a1890",
+      "neoforge": "adbd465d89c0821f9629dc06f401c75b9304b9f0f137cd9931f22658abdfb0fa",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractionDialogueInitMessageMixin.java": {
+      "forge": "c97f7a9c78fda9950a72e064854f9e0bf2b0a52e2f6992f0524a22a262762e6a",
+      "neoforge": "94093b1d224fcf4621f3cbace0fe1a067f7d87b4721696e35dbb99c33966b179",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractionDialogueMessageMixin.java": {
+      "forge": "cc0c4382da84180280cd848a4b700790c7e41e64e3e327c525d62b95fc399abd",
+      "neoforge": "830acfc8b5b244ebc895a0b636f2751dafc0a516f0b7795ad307455d71733660",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractionVillagerMessageMixin.java": {
+      "forge": "82f4334fbd6234d6cc70a13465341e68917987d13dd1a6dc608f8b526c3d003c",
+      "neoforge": "f230da070ba299dfe00c29b08c709ad026e60e8dab14e17efb0125ace242f7f0",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/McaInteractionCloseMixin.java": {
+      "forge": "2e8a81ac569f84db9be083aa8a5edf83400edf7e9a964a083e577bdfdba48fae",
+      "neoforge": "68e9512d329c4a19619a8fdc68399101b3e8082598029f14d99f704c37c22570",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/NetworkHandlerMixin.java": {
+      "forge": "3669585900b406eee520e10d1be1e229717035e6fd5d152225c22767c2c2706a",
+      "neoforge": "6b9a865f6fff55f5c533da9641c7eeda618c53edfe4b0b3578645fbfd1e4154b",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/PlayerLegacyDataMixin.java": {
+      "forge": null,
+      "neoforge": "6b83bdfac576178741168fc94b78c68aac6f65563923cff0401e0fa7cec390a6",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/QuestionMixin.java": {
+      "forge": "16117b81bf98fcaf495ff22f88dab46296fa5d44f9b044994a52ca792e71425a",
+      "neoforge": "2e1ee28e33b017f7097e3a19f045de4b3e39de83f6c1f360fa55d42ce79b6f71",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/DialogueLineFallbackMixin.java": {
+      "forge": "c50ec7978e49e83290e5f56efc8f5fc6407ec37bb3c44b05555a274feecfc0ed",
+      "neoforge": "d8e3cb7d855fb6cb65703f679cbe999c6d36a29d17ef2dc85cf4c0273db022b8",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/DialogueTypeGatedOverlayScopeMixin.java": {
+      "forge": "e61087a07514b3d330bcf881d3c690e66a32dde234c0851e95b018db1957dbe3",
+      "neoforge": "8e61f28efdb59b638d41262bb9e07bb6e9fabf0d2ad51507af9c1105a771e1d4",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/DialogueTypeOverlayScopeMixin.java": {
+      "forge": "f866ea19e3cf5fd6555034e4a19711c01eb2759f7cf5370bdc796157b064f7d9",
+      "neoforge": "3af28d5ea2025c3034e296cef6bad5b87ffee01aa07fc795b63dec62a878103d",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/HeartsteadInteractGuardMixin.java": {
+      "forge": "91e42a070116ddc84169a727bafa9a633bb2a18da2aefff9c13c730ddb790601",
+      "neoforge": "89d8e6f2b3751d2d9047b65822c4c761d636c8792d531f8dff8a011c46e5abb7",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/InteractScreenChoiceMixin.java": {
+      "forge": "35084f8a931ccb90c2db2e2812d320b53e0461d44f14eb165c772440e1c16bd3",
+      "neoforge": "2a867313735249f697efc6327998c08b7bc306613ec151209cca3f9439457659",
+      "reason": "Forge dual-root MCA targets, SRG aliases, and 3-arg mouseScrolled vs NeoForge net.conczin.mca, Mojmap, and 4-arg mouseScrolled, with shared 2.1.4 NativeSettingsOverlay and live style transition cleanup."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/InteractScreenLegacyTalkMixin.java": {
+      "forge": "ae98585d56be1d04506c6c53e1dfedf258c6967413471fe5b08c322298dbeb24",
+      "neoforge": "1a440115d2ac23a759e72ba35991e2c06869ee83cd0ea58338bddc4545c2a49a",
+      "reason": "Forge dual MCA package root targets (forge.net.mca + forge.net.conczin.mca) vs NeoForge single net.conczin.mca target (2.1.1 C01)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/MCAClientMixin.java": {
+      "forge": "1871e2c4fdc2b13e9fd59ec00d749c12ac30cc0ac4cb10484a3d42f63529d1eb",
+      "neoforge": "2971536c95ae73728eb9c4c25f282a96877b4b24e9f5144a2f2c763c4408cc96",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/TownsteadRpgDialogueScreenMixin.java": {
+      "forge": "15dbd6b444b89a95e08dd3ac9c26f21de5b2d8edb515bc4d3759faa37b2780a4",
+      "neoforge": "9f910b644775364d39879045a504a7ab50a06900409ab0971ece345239e9ea42",
+      "reason": "Forge 1.20.1 SRG method aliases (m_7856_, m_86600_, m_7379_, m_7861_, m_7933_) vs NeoForge 1.21.1 Mojmap method names (2.1.1 C03)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/VillagerMessageMixin.java": {
+      "forge": "6c0e198401e39afa18ee264b77e5c75a0de94a40f41406084a765c1e7ef7b489",
+      "neoforge": null,
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/VillagerMessageSpeechMixin.java": {
+      "forge": null,
+      "neoforge": "73291ba2e4d6a1141bc2b73226e7d9c42533ffd10106365a98ce0a4fa70d73eb",
+      "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/AttentionDeltaS2C.java": {
+      "forge": "91f2da614dd3e7b9ccf7a5da15fb2e9fa3d633385167f4e9f732e2b957f1f6f1",
+      "neoforge": "4ac2ec58f208c227dcbf6a3e36917b273314aa475c2fc5acd3e889edde58e2a3",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/AttentionSnapshotS2C.java": {
+      "forge": "7d608290b3b54d73c46d2d222aacca1ec3a1ee643d5bad44bb460f524c2b13a2",
+      "neoforge": "eb811b5cee8a526a4804e1479027b2cd3fba34c7d9b2419df12e68812bc2bc97",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/AttentionSnoozeC2S.java": {
+      "forge": "daea9e60c702ace7f3c71fc457f190820e46136effd892963ad3ce31734734ad",
+      "neoforge": "51aacf51149ac192ecc6b4a0beef58ed1c3d8060b1e0076c934843124a2126c1",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceClearS2C.java": {
+      "forge": "e7e4408b7dd3531aff2a9881bd97dd3caa12b0b4aa2cd9666997b13d74b952e6",
+      "neoforge": "0838841c57711880a05e47b87f8f420bfa79d1fa2a626df3d4d63373499e9009",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceOfferS2C.java": {
+      "forge": "6d98f7849ee5d5c746c83be433d7d0819349c8c955da95faf6a79cda36890f36",
+      "neoforge": "1a5228a8a2a2be85a644010e872d967876b447ef908590bc50e84880d95f76b4",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceReturnC2S.java": {
+      "forge": "7e6b79f99dc960bf44c993f508a99f4be16b3ca11fa2601eae2a662fe41be5b3",
+      "neoforge": "6933da1ed131b067ee51332a70da21895058c8e57361439389929ac4d91f670d",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceSelectC2S.java": {
+      "forge": "d577f1067eeb0a20a1229459539add9d4e0869c7764a4ecd4e87ead3b389e827",
+      "neoforge": "e9dc5a6d0128ef86af241f0c10b2d2fbe7dc7d8ba0a6b4d1a9fac293499bd976",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationCloseC2S.java": {
+      "forge": "e7f516006ae920f298df244c7b26afd061b1873ed42ca56abcd038a5c7f72823",
+      "neoforge": "6b1d88175597d02c927cc6105dad6b1d7ac3d2e9f68bf1089ea0087848b6da38",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationClosedS2C.java": {
+      "forge": "4bc5e162ce2adda1495ae1c378c11f4e16d2140e3fc0d758e607078e8cba6610",
+      "neoforge": "e057b3a238ef63fecdf73194678b1bb7a62753e75a8ae152d9e9d36e3956086d",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationOpenedS2C.java": {
+      "forge": "56c5e942e4500233930935b82dc8cc7e715fc2290e34c2c24d28548f3d622416",
+      "neoforge": "dae532c277e96893419bd966783ba9d7df15bf465aa8d784628ecab8601ae36f",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationPresenceC2S.java": {
+      "forge": "f290f977436b763e8bafa1f18f991c0ca2cbeb55f7e8d76b4907fe80f72cc472",
+      "neoforge": "f696880aff42e53dc34c91719a7b03bb246af549041c1a4fe32b371d764a5d4c",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationsNetwork.java": {
+      "forge": "4f7adc76464f276f80b5836d5a3e5d2583404d153e893fa6eb5e1f30fe983b09",
+      "neoforge": "35210b4ba6274aad9be46ce27cc8a361bb03568e81047c367fa2fc4654453d36",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/DynamicAudienceActionC2S.java": {
+      "forge": "1e72c33341ad3289966ca91af0ef84150c385c591dfc491c5c1a6472110f67b2",
+      "neoforge": "e08721a82e638cb6363f8db7cfafa9f729812528260be7efc84068d97d155d8e",
+      "reason": "Protocol 11 CustomPacketPayload + StreamCodec adaptation for NeoForge 1.21.1."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/DynamicAudienceClearS2C.java": {
+      "forge": "fa876141b7cfcae36e0d3592680f969a2ae7c73edd7767d6c5d87e057eb400a1",
+      "neoforge": "bd1f569b237c5c26fb87629fa4d5c263a904871073805f78430fe49c7816be09",
+      "reason": "Protocol 11 CustomPacketPayload + StreamCodec adaptation for NeoForge 1.21.1."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/DynamicAudiencePageS2C.java": {
+      "forge": "2c99a450b93f9d62c37d5b7299959ca57b905e34db0e598edb67ef626f9903d0",
+      "neoforge": "4309bbb182682d3d3abf4bb6bcf9f2f005ff8d97fb09a5d99f771731a16fd81b",
+      "reason": "Protocol 11 CustomPacketPayload + StreamCodec adaptation for NeoForge 1.21.1."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/DynamicAudienceSelectC2S.java": {
+      "forge": "8cb59d8f11cdcdab908c2ba59aa6b9a699e5d6f4c44e27d54c0e50987f9f4f67",
+      "neoforge": "78e3545f1941ef6ee64a8b235393492bb0916213fa0ca35114fa2f0b41199d5f",
+      "reason": "Protocol 11 CustomPacketPayload + StreamCodec adaptation for NeoForge 1.21.1."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ExpressionStartS2C.java": {
+      "forge": "462e02eaa603089f53b4a38a3e437e44adfc27114b19a2ef294eecd4067d02ef",
+      "neoforge": "1b4793642637ccd18f6c5c8b253a3c11d15b45641a09a287f17fc8115851a1ed",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ExpressionStopS2C.java": {
+      "forge": "33cc3296adf8d9443be92c55f966c38b42681c8c06b95847a28ac18a7c72a9d5",
+      "neoforge": "48713c6a05ea090108f6bd9a350a6f242355c483b2b03606a4bbbcbfc00d6ae6",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/GroupConversationUpdateS2CPacket.java": {
+      "forge": "80eb326c0540cd5a73e4e6fc7a4e2512cde3ea26595270f762d02ef83dc029ae",
+      "neoforge": "1c3177b014ac033d95be50dd1516dfe3129f457e9dbcf700e208a883401e2a19",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/InteractionRouteQueryC2S.java": {
+      "forge": "51f0b57befd24ad09543412daf3f4902d85bebbfcbdc29d95f88ecd39f4d4f44",
+      "neoforge": "1b692c1a87d76b6d6e1e3111b8cf6bd4a6f4108045ca57497a96567aeb690f63",
+      "reason": "2.0.4/2.1.0 NeoForge 1.21.1 loader, Mojmap/codec, or MCA 7.8.x adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/NativeNpcDialogueCloseS2C.java": {
+      "forge": "ed0b1bef05229f7d071f8580efecb61345a89f98cdd5e7a171275e24f66e6a4b",
+      "neoforge": "209e0e7cce1d358496d6e635145d087fa66ddb2a7260ea179129ea50571b63cc",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/NativeNpcDialogueOpenS2C.java": {
+      "forge": "0960952811a2e8330828097dfea1cd4b9ea3bac94fc74ff2e9e4eb76687abd21",
+      "neoforge": "ed6b3027b637aeb0246c9220d7a57f123f4e5954e6cf08e4dfae3197f349cafc",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/NativeNpcDialogueSelectC2S.java": {
+      "forge": "5c6eb4ea0b2038001534c98b5b6efb37029313b067f62d39e0e2e908ed3add10",
+      "neoforge": "a57908a89679f0c40bf80a4b3c73bcf455230ca409875557f209b1644f79ead6",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/OpenSocialJournalS2CPacket.java": {
+      "forge": "d22f22ea18f5d518fea2e451fb93d37501f9db16afbad18a883347a440b5a7c2",
+      "neoforge": "c72a474db36a88bdf286e87630a4156324e9b357af0df12aabb6505314ebbb5b",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/PresentationCapabilitiesC2S.java": {
+      "forge": "5c4387001c1a30981bf1644f4e075d1ff629ad9e5153734fc6b123d9056ab476",
+      "neoforge": "43609a8569a0fc3b8909a297b2b4dcce06d8a835cc0c42c8fef556384b1dd60b",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/SocialActivityHudS2CPacket.java": {
+      "forge": "ceb8a5620202bfb4c3bf1bbd387573fe12172f6dfbb55653a435cbb991709403",
+      "neoforge": "ffadf5e444edd3db6eb7f160e800709a1201840a0c34318b3537f8698258e483",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/SocialInitiativePromptS2CPacket.java": {
+      "forge": "b1648596531f28eeb0763e8117f52582f146bc80eac2da8ea5f4f31a4a402a05",
+      "neoforge": "f1e31487c66162deb503acddaa986e1da541f997de64fe666cf51d3d0d381f7e",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/SocialJournalActionC2SPacket.java": {
+      "forge": "286af385dc93fb571f233869342548d88c3a61e307f365dd83a0f63e4fa7cc30",
+      "neoforge": "07f83dbe32da069de4c2f427ec4025fc5ca7adb9222b717e3ad6a18a5340b9bc",
+      "reason": "Forge SimpleChannel vs NeoForge CustomPacketPayload + StreamCodec with shared 2.1.4 disabled-journal REQUEST_SYNC guard."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/SocialJournalSyncS2CPacket.java": {
+      "forge": "c7c2d0641b1e7e60132d4f1da328b291d205e35134e9f68aa882585484bbc1bd",
+      "neoforge": "41a674a3c2a41ad0e22a9994f5f015323a6adb5abc96608f610c14b17c4220bb",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/SocialRunecraftSyncS2CPacket.java": {
+      "forge": "5dc3dcd0fac573bc3c6da48a41f81b78c8aadbfee351b19430a55acf34e5f0b4",
+      "neoforge": "4cb5ff1f66f55f8d2f1f599999958c1d7bb2d0f7413553433a1548eb0b3fbe00",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload/StreamCodec and PayloadRegistrar adaptation for Protocol 7."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/TownsteadSpecialActionsS2C.java": {
+      "forge": "007babbef28d16b468ad913950e58974a05a35b644ce095e13107ed575367d54",
+      "neoforge": "73ce7829a002f678eb27a0d81c88f193e23f4193b624eab5da6bdc919a2dd209",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/TypingStatusC2S.java": {
+      "forge": null,
+      "neoforge": "0ff24b487e59d0335d0618bcfa34f8d8e12bfea049cb9efdbe2188c81c8fd54a",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/personality/Personalities.java": {
+      "forge": "9f6509b7a0487784a2bac3ef4d197f0ebb94d5b34a131fe5eb2779d8805d1644",
+      "neoforge": "1a8a2546d4eaaf75c0bcd5af6ff0be5b0c0a0574e940b3dcc93b22c9faa85e11",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/progress/ProgressSavedData.java": {
+      "forge": "059c3b8b90ced0d4df8d6b4033ac24359f2caf8358d50e7d7c89a6145347f791",
+      "neoforge": "6f91d70f4cccdcfe22f3eeb2407726a7114586bb3d537472697fe8d4b34b14d5",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/scene/BusyState.java": {
+      "forge": "c272b916daec3f6a1773e48903ef7d330c425a6d24d0ff50ca3b5c9383f0cb86",
+      "neoforge": "d63a7055768e035a6947a8c68163e467bffcf77076d644e93c4d76ba889a3322",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/ambition/AmbitionSavedData.java": {
+      "forge": "eaf59beee7e88ca897276299ec67a6cf30e21189b9022cb0e2b1dcd424797709",
+      "neoforge": "65a4fc5da5b2dfdc35d6654ba4120fd9855b9d973f749de3ccc688fb96bdfc3c",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/clock/SocialClockSavedData.java": {
+      "forge": "bf43d3c8108e1b8b43b690a41ccbac67b94cfa841c35323a8bad1ff97453cad2",
+      "neoforge": "6479da3a24159e52d873e56b306da932674531369ba6f19c61f1975fd9de2916",
+      "reason": "NeoForge 1.21.1 SavedData.Factory and HolderLookup.Provider save signature alongside 1-arg save bridge."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/emotion/EmotionSavedData.java": {
+      "forge": "feb1c148981067226c0d67c834dffcc35e9eaaceb16e33febbd382a2596cbdbc",
+      "neoforge": "95c028c3eada4f8118257184cd11dffc8f208f06d65d28fc3ba0f485873fdf1f",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/event/SocialEventBus.java": {
+      "forge": "f0b8ad08127641d0c81915aee97dd27336413c37c9d1dbdadb6468b97752b91b",
+      "neoforge": "3bcbc45184e89a5bf478f90fb54127c8a430c62e200ed11520ce75ad6d5cff84",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/heartstead/HeartsteadBridgeSavedData.java": {
+      "forge": "10096185581c40d3fbb56813707b61226a9d865fbcbdd96fdabd210012996df4",
+      "neoforge": "4135fca7754c0d2703e41084653b2634b897f233aa87115de5e374fe32d20032",
+      "reason": "2.0.3 Forge 1.20.1 vs NeoForge 1.21.1 loader/Minecraft API adaptation (MobCompat, Heartstead, Vampirism/Werewolves, Townstead, ShoulderSurfing, or netty/client hooks)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/institution/SiteInstitutionSavedData.java": {
+      "forge": "8a787e2524548cba7026849045fed7e56138ec36787afa16dd91b1ad353faaea",
+      "neoforge": "f3ae688ae37d64d4b67cf90641eeb33d6e8b2e2a2cba3025bc8a12fb0803c8b5",
+      "reason": "NeoForge 1.21.1 SavedData.Factory and HolderLookup.Provider save signature alongside 1-arg save bridge."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/journal/PlayerJournalArchiveSavedData.java": {
+      "forge": "d71587a68ddbd6503fa0af25d88f8546a31ccbb1bb964e8302ea3d1246f7634f",
+      "neoforge": "358d50ffbf3dba0e2a87fc7410ffdf7e83d3d0fbeef7f78a7ed7195e3f739958",
+      "reason": "2.0.4/2.1.0 NeoForge 1.21.1 loader, Mojmap/codec, or MCA 7.8.x adaptation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/journal/SocialJournalService.java": {
+      "forge": "1ac5b16ae1e26b785297b04a6ef26e45e41379ecd203a903aa3069c39e177081",
+      "neoforge": "9a41625a74b5a017c10087797bdd7a85e2e467ab61b190041469fd5c94d5b67c",
+      "reason": "Forge ConversationsCapabilities vs NeoForge ConversationsAttachments."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/journal/SocialLifeSavedData.java": {
+      "forge": "217e4d61196b3862dd288d9d9ad32b972abcd2539b3ced9b2126815a05b42053",
+      "neoforge": "0ddb8422ed0592b1908e03f53c561a3e2b5d16a88818cbb30c95121662aa75dc",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/memory/SocialMemorySavedData.java": {
+      "forge": "4ccfc4b65d8e7a274e4ca89c32147bf143ac49d48ddc207630beced32799474c",
+      "neoforge": "70485ef13b06b70b92a51c2fa5ca28772d930b3426693467b9fd755f9f3dfa44",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/network/SocialNetworkSavedData.java": {
+      "forge": "617ddb9e1f1fa869f102e55ace01bee7d73340968ac1af426b0e8640406d774d",
+      "neoforge": "3b8ccffb425dbd98bf980630fa83795e3e1684a9f95330b8296111b604e4b77a",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/relationship/RelationshipSavedData.java": {
+      "forge": "6f1ff43b2452564a05056ed26501b0af57c1d5d398df81bdd66e5216c56a18eb",
+      "neoforge": "5b0c23a521903026fc45b6b9fc24518f94feefae563fb2e6bf714c2044b9c937",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/romantic/RomanticExpansionBridgeSavedData.java": {
+      "forge": "2f1aec9d22aa4e5024d46f51bc589fefd67a36a54998b9db0dd1f455fd8d68d5",
+      "neoforge": "afd455dfc11fbb4712def6c78945e368aca54d943add676a65e5ba309d77d044",
+      "reason": "1.21.1 SavedData.Factory + HolderLookup.Provider save signature vs 1.20.1 SavedData."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/socialexpansion/SocialExpansionBridgeSavedData.java": {
+      "forge": "10d67bdb72f0540c55eaa8b702713eb0608c2c55a19018708fcafae7194e7367",
+      "neoforge": "3451b31f81dc99035b8a809c6784dd5b8cb8fc2b281ffa2e15f5beaf4a0bc8c5",
+      "reason": "NeoForge 1.21.1 SocialAccess.contacts/data Optional API + CustomPacketPayload vs Forge Capability/SimpleChannel."
+    },
+    "src/main/java/dev/otectus/mcaconversations/template/SlotRenderer.java": {
+      "forge": "782aac6fa972f07bb5fab7c87306c391b701eb06a37e7023326addb5657928b9",
+      "neoforge": "a4f31c84e904e1a177ea8491eccbeb91593e3cd8ecee479f8fe576d9e519c7a3",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/template/TemplateContextFactory.java": {
+      "forge": "8d0828a9fce08426cebe0239dca808dc1d8e6262bda14c6d6acc4fa6c2d1e4e4",
+      "neoforge": "419c596266ebade76ec2c1ab69ca2b3e06c2beb652791fc85a92e3495446e525",
+      "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
+    },
+    "src/main/java/dev/otectus/mcaconversations/village/VillageCultureSavedData.java": {
+      "forge": "07e95774a18aa2c6c54853dfbe6ed9adb4115e7d9cab877994a953c46d3c1072",
+      "neoforge": "8c01f18f9736f424eb257287131a02fdab9d0d62a01b172f36d35da2b1f310ba",
+      "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/resources/META-INF/mods.toml": {
+      "forge": "9b8e6342cc5344156a31c41a696554ada5afaacdd9399ac7e4d00c33b45895ee",
+      "neoforge": null,
+      "reason": "NeoForge neoforge.mods.toml dependency metadata replaces Forge mods.toml."
+    },
+    "src/main/resources/META-INF/neoforge.mods.toml": {
+      "forge": null,
+      "neoforge": "891ab2d8017e83cda3a9d0b0b3aee6e616dee0e068c66646e54fe5a6be0b5cfe",
+      "reason": "NeoForge neoforge.mods.toml dependency metadata replaces Forge mods.toml."
+    },
+    "src/main/resources/mcaconversations.mixins.json": {
+      "forge": "428972613dafb23dc5c7e686d70ebe40bedbadd73295571296c5aacbff3b399f",
+      "neoforge": "63fc418599aa780b0e2134947d3c5a25bf7b1badf56fb0c3d0e3b9918621a77f",
+      "reason": "NeoForge 1.21.1 Mojmap client mixin list (VillagerMessageSpeechMixin)."
+    },
+    "src/main/resources/pack.mcmeta": {
+      "forge": "18c50663587d8c124e49471ba8605738cde39151a209c23f26ffbc94c022db4a",
+      "neoforge": "cd4c8fe98a96997ae84cf0f589eb6dc302201c6ac432cd5dd23f8f9a6fea44ad",
+      "reason": "Platform resource metadata."
+    },
+    "src/test/java/dev/otectus/mcaconversations/AuditRegressionTest.java": {
+      "forge": "277b202500547d6f90dd8609152c31b740f8be1e7d3c4503805ded8b414683ab",
+      "neoforge": "650b4390f15fd8a602a8a0813954588a11c31862c063463d62275ebd5e8484b7",
+      "reason": "Forge SocialJournalSyncS2CPacket.encode(packet, buf) vs NeoForge StreamCodec encode(buf, packet)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/ConfigSpecTest.java": {
+      "forge": "05c6aaee26b2e3ecee005ed4fdf2d7dea3190031c73254c76197cda1e5d5ad6c",
+      "neoforge": "c606608265a1e5145a0206b89eaabc17d12242b3a974e02274865e33c27ecc6d",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/FeatureIdTest.java": {
+      "forge": "9e4a9c6a48b960df68d2aa98863ff8d07ea3452bee3923f72785c78ba1977ec7",
+      "neoforge": "984b232dbab574b3e7fc9acc8c523b3ab058bdbbd58f4446d96e92f64241616d",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/HubEntryModeTest.java": {
+      "forge": "f6c05c582368431845cae70117f235d12c194d69bcb0ecf1e7fcd8ea78402c52",
+      "neoforge": "b63171b516b4e4bbaa1b8bf86e04fde3d55c3d4bbb7005eaa8abd79c3328c415",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/MixinTargetProbeTest.java": {
+      "forge": "92b4e293cdb1baeeee1cf83304e51f2af7daeb6cf5b8a2a59a0740a66610d4a3",
+      "neoforge": "e997bb7c21c251f6ab26ab9613fa2a3526f92888459d122175b2785f2130ac35",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoCapitalsStaticLinkTest.java": {
+      "forge": "26d64f8f2a84185d839a5a32f0e591e127b355b1d963309782fe9c306f44e839",
+      "neoforge": "d2d56ea0d9aac9ec803a421af97247982e8a658e4e4004da978268e11cdbfe19",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoExpansionStaticLinkTest.java": {
+      "forge": "08fc3b7ea83e40da4c768c0857eb50891ac2e8978f642808267e50631fa55b39",
+      "neoforge": "5a17ff025e12e92a08c235d92f756757edc4f578e003e93e51b775bf2c4ef851",
+      "reason": "ModDevGradle TestPaths working-dir resolution, ResourceLocation.fromNamespaceAndPath, and HolderLookup save parameter."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoHeartsteadStaticLinkTest.java": {
+      "forge": "6f27c8f29502eefd9ca755ef3615b50a1caceb4d341715a39a26dcc8e8194627",
+      "neoforge": "483fa3a3d60b8b8f8a75a3f2deccc9088abe0471fa2af29a30f56baa04dac370",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoKingdomsStaticLinkTest.java": {
+      "forge": "869e7167756fe876151805b2f661f68321688cd295f7467a84702f724fb35096",
+      "neoforge": "9037966f2c80652a3f464b4e3ed1adc5e0f036e7bb629ede3a3fd0223b21d8de",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoMcaStaticLinkTest.java": {
+      "forge": "e6c68af1d77e9bceacd73ea91d811fdf1d486e3975f3e4f281dd8e2ae61d8416",
+      "neoforge": "9bafed16d9283d3aee2aa8123aa90427831919d2679467d7058ef2b4ea60262b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoOptionalEcosystemStaticLinkTest.java": {
+      "forge": "3a88dd17a03502a1b8ab3ad759d4e669b6cf201005d7cd16c14dd1f525616ea1",
+      "neoforge": "c50755dae6ed13a7abaf9adf15493f882f6af043fa35b65d390e7076d8fc0349",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoTownsteadStaticLinkTest.java": {
+      "forge": "d9574f908bfcbcd9287feaf3cb7647a8332d71507a912be12dc9a94ceeceb8e3",
+      "neoforge": "51df003fb032ac70c498192f63c042feeeb8b8c1db37f770485792631b9f7b79",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/PresentationIsolationTest.java": {
+      "forge": "916a46f12fe044e507f2fa595b9a644287e7b85d311468506976e245bf6c730a",
+      "neoforge": "d0e5f40429aa2d0436fd760a44d2f9df9bdf9cb168b82e6e927665769e6c4309",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/api/ApiBoundaryIsolationTest.java": {
+      "forge": "f941c418d373064bc8a06cb179804d939b382cb6c73da28801ccfbdeb33615a1",
+      "neoforge": "e7b29487d81abad8fe08249989db85c5df9eaa92ce8fa7c7ad32d544cfd93a8e",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/CapitalsNarrativeContractTest.java": {
+      "forge": "7ef95c84d5e0053ab8c10f113e4013b614ec52c3a8fbf7821c59b3c5d3dddc67",
+      "neoforge": "ee5aa5e71882b9aa499e074e51b03ced14fd731c4848dbb158966c102078b961",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/ContentCompiler.java": {
+      "forge": "844016ec6231e1270441c1be645b022680d7cf8df47f224201de80909f6a9ae6",
+      "neoforge": "6d9cfdb76312bcf2077350210aed7e0ef19c36016965d1b955d27c242f8fb76e",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/ContentCompilerTest.java": {
+      "forge": "396845a5346f3b76360288e17a52086676a815c5800c5ddd8bf9d6e8c1190ec5",
+      "neoforge": "8bbf60af6a66c32ce3f18190a91c461e45b04e87623fc596d36cb1ac71d485f6",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/VoiceFamilyCompiler.java": {
+      "forge": "9efff20f1d0b0e844d72a9821634c12fdd726d7afd7e01bb8c3f72bcd854be27",
+      "neoforge": "5871d547b0892c1d902f32d8070f522809214a2f81b939662dd09b5a4ff289f4",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/VoiceFamilyCompilerTest.java": {
+      "forge": "d43db75396f6d880f259b16f6b8a936f6c390693304b7d1f902c8085ef5190ce",
+      "neoforge": "2d58b9f0bc54b4bb9ecd11eeeaae959d655efa24300ec39874ae1aa81b4f037b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/ChatDeliveryTest.java": {
+      "forge": "7c474d7745871e1fb4125fc04c614addb82d14034d345ca00f86a88d1a115bc7",
+      "neoforge": "08483021a7d20ed071e1ac58e49703b490291aafa11cd509fa9cdda771161ca0",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/ChatIntentTestData.java": {
+      "forge": "59cf32225e1523e799072462f61e4306f08f8b52e1179fbd6fe49aadb13cf79c",
+      "neoforge": "b0bb6a392831b2b43c16b360f8c8ceb98390ba6b76fe1b28dfae73398227e4a6",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/IntentMatcherTest.java": {
+      "forge": "ee7aef9f641c0e6c082d78bb5408beca8df52db09dd85cf7e16ca265cc54d6ca",
+      "neoforge": "f05744e7639c1b8a296938e25cf89151a43428257eb0e4950400fecfeb064e02",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/group/GroupConversationTest.java": {
+      "forge": "181c16f1b04be3f799866e43fdc3aa16cef8aa6375e50762e017a33f79c3e55d",
+      "neoforge": "40447cc9abd38bf1850ce6952827a246e932b888dd338086ad4a3e2ed01edf1e",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/camera/DialoguePerspectiveCoordinatorTest.java": {
+      "forge": "17502199654cedd969488d620080229df02f7191b6d1d9409b365b2f321bc5f0",
+      "neoforge": "bebe68594ba6f1e4c08b9170d42eaf7f034f7adde678d388d16687b85edce587",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/camera/ShoulderSurfingBridgeTest.java": {
+      "forge": "f1d36e048b677274b3024dedc1b05810010d892acc3b43568109be541661fd9f",
+      "neoforge": "e01e6ce402a2cdf27497900950a466572a6f70b238358cf923c6a1cfeadcd73d",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/dialogue/ClientChoiceCloseMessageTest.java": {
+      "forge": "a5382f40732ab49a91642d1a4c39e1fae780d4fa129388aee419f69540b8b12a",
+      "neoforge": "81674bad4ed84d0a626991c914112a431de96b2b434a74dc8a2bc617b08d6c1b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicLabelResolverTest.java": {
+      "forge": "39b0b8206b86d6cd7001dc661ce1726bf729c9135a7083ae42ece61a31b1f632",
+      "neoforge": "91a7db5834bd1dfd200414f7018ffe275db77a99ae06712d58a9cb143fdd4ac6",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicOptionArtTest.java": {
+      "forge": "9f08b9b1608fa2cf7305017444007765b90ec78cdca45b0492902bff70b75453",
+      "neoforge": "15121d26a47191292ee265bb99e30aec5596c9bfb5b42bbd74c262044a0aa4d7",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/dialogue/cinematic/KingdomsCinematicModelTest.java": {
+      "forge": "072bf81c369982e25b268797d5eca94579c52c5d8a6ea92648546a2bb02d7e58",
+      "neoforge": "e33777831798dc77bb726c948d89039f798520a58f0e5d3fc1babbdeb8f5eec2",
+      "reason": "1.21.1 ResourceLocation.fromNamespaceAndPath adaptation (Forge 1.20.1 uses tryBuild)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/journal/SocialJournalScreenRenderOrderTest.java": {
+      "forge": null,
+      "neoforge": "1e076c5f3d092a663b369376116045df153565ad1e313978598dc627e62cfb89",
+      "reason": "NeoForge 1.21.1-only J01 regression test guarding against Screen.render() second-pass blur over drawn journal content."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/speech/SpeechAssociationTest.java": {
+      "forge": "a85fea18d4d83202fc6445e293cb1fe1d8c08cfccbea2e1e787003fceb26ec40",
+      "neoforge": "ef4bfd2d6afea2d8b1c04d3e7248cdebe634b5b091cc06d5eed967f06325b1c2",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CapitalsBindingProbeTest.java": {
+      "forge": "edb9e55a87f091d8b34ffff3510c1f86e1bb5141bd0e22b9b70705dd6597b99e",
+      "neoforge": "6caf4e264147bca4ec22929d76fd07f3a3bcee82c9b4318859b78f64b6790bc0",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CapitalsBridgeTest.java": {
+      "forge": "1bad7890513085a448284352760e68643d1ef9bd0078c8e3a4eccede3e3865af",
+      "neoforge": "8f28876f7ffea14ecd89c1e1c5e1b6b39a66ad34c1f49350192f00e8b2a5b527",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CapitalsCacheLifetimeTest.java": {
+      "forge": "52155984e7782080e8c0bb9bda86ee1f0f413a178d319a20ae3f6e7556d21afb",
+      "neoforge": "a8ab2fd715a805e5a74b66c4f52d550881c19a52c14aaa522c3e05e596f4d4a2",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CivicBridgeTest.java": {
+      "forge": "a39de602debcc2cd47ee70b600d2a8c19594710cca5feaa0c7c5fce2b4bd8c81",
+      "neoforge": "15a3115a0ad428536df458b7af7a6ea5e2604680aaa9be44817ea4f0107f63d5",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/ConstraintVocabularyProbeTest.java": {
+      "forge": "61a2812da7575116d8df708379aa5b3a62eed6e1f6b765eeb3af396872cae62f",
+      "neoforge": "6d1ee9334485dfde6cc65bdbf593624f024581fc566b5d918a10500cce85cbb6",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CrimeIntegrationTest.java": {
+      "forge": "369c4ce52bd61cd214ce87af46d2647d6e6158939a302dd8ae215099912f9df2",
+      "neoforge": "3bb5658d2c2087fee0c0c47fe6c2036fe8a8890d235ae92614705e2f278f5886",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/EcosystemBridgeIsolationTest.java": {
+      "forge": "d13d71c27521fae48abb906c73fec3ccbc976f878b6135cecf7650d7b0a4bb1f",
+      "neoforge": "ae1de3d8e2f884c918a35a47bf06c6218af64586231e8ad32acbce7d67c98b7c",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/McaBindingProbeTest.java": {
+      "forge": "e52f0ea4cd700ceb0be476c566c91b5f199a6dbd0aab65a221f9d9769d1690b1",
+      "neoforge": "04fc51f87da23d247ab43dd2882afb017c0f72ce32cd81b42b57d5725b56c495",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/McaDialogueReloadProbeTest.java": {
+      "forge": "469f81cad36311fa31e6cb5cded0757c5ac83bd7b658156a5b9eaca1a8256b39",
+      "neoforge": "fc4dc78c3939ef3e493bd24c0359a9a0f0ab990f74793def3fb0dc8db2f8ce4c",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/McaHidingClassLoader.java": {
+      "forge": null,
+      "neoforge": "ff4a969941b3188c25b4d33b91fddcc78a2031f69b037c16cc05f5631ff50729",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/MixinTargetPluginTest.java": {
+      "forge": "2ff69504e140fe5e5388de9eaba2cdc3383421ef6643a91e15ec5cecb037068b",
+      "neoforge": "f4080e226628b68b253bc38599330a7aa4ba68b5ad6b83f9bbf9ccabab970092",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/ReputationIntegrationTest.java": {
+      "forge": "a2ef0557a9ef723c57d0498a20281a8ff5a1fa27ba2e47402a8f6e697d8cb8a7",
+      "neoforge": "8096a3027f2e3b9092adef4e0ff4719270d2bf075009a24ff3885b1cc7ba70fe",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadApiV1ProbeTest.java": {
+      "forge": "499be6fcfed17f2059a9107cf08a13777e0b6ce9ce4f35225782a499158924da",
+      "neoforge": "fb6a97a79ffb99a45a297500fbf6176f69745fef6ee8da5b6a0f6a91747bf8f4",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadBindingProbeTest.java": {
+      "forge": "366252193a06f74932094dfa286d3a61206c47f7c8fd7082de19f88692c422bb",
+      "neoforge": "d790bc1546efd9678f96bea69b633fbca6ddcfb0d19e21c6917fb25ea6a57625",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadBridgeTest.java": {
+      "forge": "c478b41cf57182ef90b5da64fab005d58f4763823e1afaf8ac677d980804e437",
+      "neoforge": "c61099ce123570be358699fd399da5d777061383eaeed65b7dd1888dee7becf4",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadUiMixinProbeTest.java": {
+      "forge": "7407edc6ebcc74a9d97ae0efb00c110e4eda77df73a720572631b0719b9d61bd",
+      "neoforge": "222a4e89bff9f3c42b89e8437807a96ef6f5a5aa6dffe3921db0f1896b2f7aa8",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/mobcompat/MobCompatContentContractTest.java": {
+      "forge": "b8dd6e6a34835703d18a1df098fb67de6edfb46a50fbaa435a987e4541e6d97f",
+      "neoforge": "4f7dbf424a26fc653a74e1f66de472d04d84c9195fa995abe7c253802982a6aa",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/mobcompat/MobCompatSurrenderIntegrationTest.java": {
+      "forge": "1affdf0da795615decfa673282905696e1122f2b1480cd848a52aec4104972ca",
+      "neoforge": "b0b60c4608735a714350932f6cd96a2783c81ba1e4aa4178fbe9481c83f1b80b",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/quests/QuestsInterop204Test.java": {
+      "forge": "f92b5d0632038d9a5fc569932f5f192c514678a7e34cedc826c48bb1a4cce011",
+      "neoforge": "886f60fdd585fb8f45b21e0dea3dbfb6e2974cd385d01210916cb4415b80c701",
+      "reason": "2.0.4/2.1.0 NeoForge 1.21.1 loader, Mojmap/codec, or MCA 7.8.x adaptation."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/supernatural/NativeNpcDialogueServiceTest.java": {
+      "forge": "69fac94235cf1b2f836133f837ea609c9bc6eb96136874983c25f6a48bd64a32",
+      "neoforge": "a5a746dc2defae76b91bfc2f65300725f09f732e5696b022457cd7395fc75456",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/BeatContractLintTest.java": {
+      "forge": "7485c36b7d93a951feb5f2fa3fd646472a2e2c94d6dfb995aa70f2c3bb77237b",
+      "neoforge": "a9003e86308e5c3f6250c6b554032c8470eb0a467687cd8755f30e9824dc4bfa",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ChatCoverageTest.java": {
+      "forge": "ab0514d1e6c9be9051b99ad6de08f4f3a81f10edfe19482c6464cf5ba3dca87f",
+      "neoforge": "6f4b7e05d745dd533bf0de683dce71b647f3b38519bd909781f76cb388a22b04",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ChatIntentLintTest.java": {
+      "forge": "56f87623508a4ae319a90d5982201901eca7cf4a92fcb32797e142dfa97faa05",
+      "neoforge": "24906ee3d480753795a106a3103829c86b317d95fea300fbff666c9c9f708c18",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/CivicContentContractTest.java": {
+      "forge": "1fdd0eb9b96552dc1ddd71ba99b93379318968048aa8f499e944b508603a87e1",
+      "neoforge": "4fb343947cde44d859a2e7f9b3b227be30df22bcd3e5ec53b3bdf4c77f45c62e",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ContentCoverageReportTest.java": {
+      "forge": "3cb3bca6545f63aacd093424253cdd48843b23c962157e671ba2b49adb59ec39",
+      "neoforge": "2aaae815d93adaab035584de35b776981bb22656a04f4e51f25c0ecd1ddcb514",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ContentFixture.java": {
+      "forge": "3d2ccdef614b808e4b9f0c60b35f422dab1adc56dbf219e1f33228484dfbe19f",
+      "neoforge": "2f604e12d1e45fb421eced264c4029db1e30c9dd00d11d8f643b7817f2cd35b8",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ContentLintTest.java": {
+      "forge": "48434f3a6df76d89b3d2b76fd8534763edc73ec79ea82bddb8f868dea7591116",
+      "neoforge": "6e7a7347052eb3f36e54d09871d3fdfac2c4ece0af8afaf5152779b327d1694f",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ConversationGraphLintTest.java": {
+      "forge": "2e0dbfac7eac3f0e8e899f46829567bf3ba7e473b51ae913f0a47eecced3752b",
+      "neoforge": "ede345e4cfe85b18ab036c992859bdef00fa6a2ade5a98d8c4f38e68b955c7ed",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ConversationTraceGenerationTest.java": {
+      "forge": "5c286444d9e4d13b94d98ad4574e641d9b3206b30be0a37e9cad2e7aec32af3b",
+      "neoforge": "5926bbb3d1d2b55ff51737a4de64465f55e226375cd24fd7606d5b398310582a",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/DedicatedServerSafetyTest.java": {
+      "forge": "cb43cf4faf0df2060c3e325e1eb9f520ebcedbfb233bbf690aaaf19156cafe81",
+      "neoforge": "52306f381399e18633bf7e2335b8b215369d6d96ec834259eca72e9f23b52245",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/FamilyPerspectiveTest.java": {
+      "forge": "e20c5188fe9057c7b9ccd606e4924bac234c64dd2977f2090e429fcb0d31d180",
+      "neoforge": "ac31deca8633b80bedcab38914bfe21fcd2af786d6563003ff09d6ce78308332",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/FeatureOffLintTest.java": {
+      "forge": "fc1e5e5a57cd39c459581f4155acea00dcaf33d41572161653a3bda3bdbf29d9",
+      "neoforge": "b74c7bdf87de441313563ea3e3571fefc57057c4d0e8deb41ab4863947a93815",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/GreetingVoiceLintTest.java": {
+      "forge": "3944e2ac2336b1b64f2305653a8df1eadb8b39f9985533848a7b2fbeaff4ab75",
+      "neoforge": "10eb5a0316988ea7ccad9792c972708b73b2ae2e149f80fd71d99399ac9ee937",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/HeartsteadContentContractTest.java": {
+      "forge": "2de3fe6a0e85f8d8359d300d516592e728bcc7839b106424df8f659fb7316e11",
+      "neoforge": "327ab6bf04ba90a54e558f69412010b98f7d87b885fb318b2d672b763a6ee430",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/LivingHistoriesReportTest.java": {
+      "forge": "365e60495ae93fd482404085da53e34f29a65941cf473bf3bb688451d0b2887e",
+      "neoforge": "a1c0d717ade96e20e9695627360aa14d5f47fe29432834e0fe71ed605e8a4fd4",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/LocaleParityTest.java": {
+      "forge": "0b38101a528f7f485a0921644d846420234a6f065fb66b473d7a91c3c3d3ba80",
+      "neoforge": "01dd96909861458e8e5f22c7668e0ef8f3a93386c8dfcce26907a80f07ec9446",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/LocalizationAuditTest.java": {
+      "forge": "e068fd7051c6f1f946abb93a1c67206bb074fd4e8a6ee89c7703c3fa6935fe51",
+      "neoforge": "805037013a21265cb52cff07c8e89809e6dd423f127cd9f05dbf7cb584b3a54b",
+      "reason": "NeoForge TestPaths repository-root resolution and ResourceLocation.fromNamespaceAndPath adaptation."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/MinimalSkinIsTextureFreeLintTest.java": {
+      "forge": "3de4a92521321895a030a70b03fb460f69084ce685382fb6b5dede96c9a5a6a8",
+      "neoforge": "883c2e3e30dab2c08ec8b5668bded396d173b011716a7118f8352e315eacec92",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/MixinsJsonLintTest.java": {
+      "forge": "8f1a65ae110850064e8560f9bbd4f0d4046eed34874da6dddd262ee8550ccba1",
+      "neoforge": "44fa48269dac8dbff74b4fe8c88b3fa4ed22e43e06ece09403452462652137a4",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NarrativeInventoryReportTest.java": {
+      "forge": "8bddaef17a14dfde6f41d9b95f06e52fc2d0909b334d3d6f957ec777dcd84ef2",
+      "neoforge": "b0b5e65a20b82801d9aa93a4f51264d4d7ac329d79fa39135c65ea339d98f449",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NativeConstraintTokens.java": {
+      "forge": "1bbc9f44186267faedde9ef9a9a350ececcd2a990e2073cb568d0c4c23593553",
+      "neoforge": "4208ae078a838cea51370200264a10ddfca5e2d42433e35588de2f744b71fb6e",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NeoForgePortLintTest.java": {
+      "forge": null,
+      "neoforge": "989876271cad9cb6390cb911c7beecb89bb2d215c440688d3d526d230a1d745b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NoBareSayLintTest.java": {
+      "forge": "cb2cda0e7e7ed426a4e5c8a95a4a92fea0f0b634ea50d9632e1b82a43d86517c",
+      "neoforge": "a0a2398bcb5003b1d1813be92e35b1557dec04b455f028bb4de2931e3698bc52",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NoProfessionOverlayLintTest.java": {
+      "forge": "4233aaa05ce380fa78f05bc9db8d29378019012262dacda59215de2e8f67645a",
+      "neoforge": "198f4006e41770201e57e24d3cd8104c9d7e8d6468d337fb376405ce8da8e9ae",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/OptionalProfessionIsolationTest.java": {
+      "forge": "7b044568019eb3b92626cb9fc9f17bc8a9adc7d11aded588369992c928d8881d",
+      "neoforge": "6baf8c4d699e0496eee185c2db2b42b4f8d672393fb903c015ba843f05aa12e3",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/OverlayLintTest.java": {
+      "forge": "c5d5c1c9d96b4aa35ab71a354128169381dd4bb3c692be31ed73228e9391eb1b",
+      "neoforge": "9c3ae035213b8abe088d8b1f189ec88be826956cf6261bd81a21848fb630d037",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ProfessionCoverageTest.java": {
+      "forge": "5f16e7234a2c90eaad652efcf6680935baee8df165512492fa205a0528564e68",
+      "neoforge": "a864cbae22a3d4fe89315ef05a2f1240340a32fd977dcd292db61969fac5a48b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ReloadFixture.java": {
+      "forge": "e277547b83b4226ffcbd420653238999f8e1b365bb831e6795a2ad4a5001b708",
+      "neoforge": "6100a7e814a69782b8c7cd3dbcb8e5c9b1637b7addd968d16926beae73ff52eb",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SavedDataContractTest.java": {
+      "forge": null,
+      "neoforge": "77b36f6de64a8c9ffa83cf7aea75a2ed2e083e81b493408c69cb34db46cd79f8",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SceneCatalogLintTest.java": {
+      "forge": "8e7183de239abdd63a08d5c3308b5e8dbddc04725406ba7a22bb603582198837",
+      "neoforge": "0f8eab3b965e41c74654f4409824180bc11a64c569e5258811985b10ee9b2ef2",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SignatureOverlayLintTest.java": {
+      "forge": "766561a50627a0af9105430fdb3c2a6fd42a01a50cca36bd0408922ce87ed5cf",
+      "neoforge": "0177968dba5c119141cbee6bf89e861838c2c251d04c87d6f713a2360b1e750a",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SocialSurfaceManifestTest.java": {
+      "forge": "05c1f238b268d6c88274f716dc15a93f404e0b22ee542d594e1d576464ad522b",
+      "neoforge": "ccd6687ff8be829a2ac0634d83ed0eda673cd76aa037345f444f3b28c57c9a9b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SourceNarrativeLintTest.java": {
+      "forge": "8fac7dbe88e1e57df714029e2f5cc9c0a0aef2eb57bf15648f0c32c89e3e488e",
+      "neoforge": "c09435b8ad7a70a63103dc7cba1450e3855136c41330748146f94626ac05a649",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/StrangerSafeSurfaceLintTest.java": {
+      "forge": "be5fbd3f1d0d2295220b056af6cf337d610e4baddb9fcc3872b6b17c0f169f65",
+      "neoforge": "82a33bced9f476b5a19f1a74b955d941f4ba4126909c13615b67a3bee6b9b005",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/TopicDepthTest.java": {
+      "forge": "c9c815b2f95b445f509b98bd9c0d6e903b245b207efccc4a584e0f232d877816",
+      "neoforge": "15e140ccf76299a57a152df3fb61b8c3ee094fc3239ef84a2ce3daf9ba46fad3",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/TopicPathSimulationTest.java": {
+      "forge": "69dab8d1a237dc4c90abc66b7b8c46c524f3d5d4f2edf0d2b41fbd85ad56c339",
+      "neoforge": "e975061092ea7270c6abb832db1ede87b8b2c8db8436f1f6ee1a6dd48524627d",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/TownsteadContentContractTest.java": {
+      "forge": "491d5bf4457239aabc29df6ee530150f9bdb5ba14a4cdba03815fcec0a5edba4",
+      "neoforge": "d5f7a161f102e6e2a3344babb13500b7997f0bd0bb9635c7394944c20b372286",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/VerbalTicLintTest.java": {
+      "forge": "9e91bd5d3599e55f15c3afb716d4baced4c1a2a1fb9c4ae78ef5e985dac66d52",
+      "neoforge": "39d3e412e61539ef87c09584543db591e353996ea5869afd9173b0d8f3b98497",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/context/CivicContextSourceTest.java": {
+      "forge": "8a06b04bfdcfedd9f1a3cf04b5c90cbb0168d7ce5a98365f7d61e37709aa0c5e",
+      "neoforge": "d520239e06ce2aceadfe1c200f3cfc76ce3f07419559a36c34b846c2c3b91be7",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/context/ContextKeyOwnershipTest.java": {
+      "forge": "ed193fad7269e4576989f5266ff7d25ee5145d61b829139a840a7e98c68a6cc3",
+      "neoforge": "4630d6df5f014b75974bf462527855fec8c9324ca66d765a7883c73c38f96452",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/ConversationSessionTest.java": {
+      "forge": "80e55b9da33a22978c38befe39962de93aa2913981bc0d5d738e4bcec3fcf15b",
+      "neoforge": "a29a8b1650b526736362a5b2b7d93b6a74d334959e0936b7171ddfe88bb47a37",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/FamilyChatRoutingTest.java": {
+      "forge": "d9df9591215f5469904e4ad17b7ea1ce131b0aa71ec78f0dc77f97ef3d1cad2f",
+      "neoforge": "acbddfac0dcefba21e2afc4078ed59383f71352e6c898ab21904da3ca2bbc693",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/ReactionSemanticTest.java": {
+      "forge": "38cf516811e5d6448159192c4c61d10fa6457b4e5a1384ddbefe0dad64dc69f0",
+      "neoforge": "fa99c2e0a27534bb99177adf0fa13763246caf0ddac7e1f1d409a4bea522b2cb",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/TopicAgeGateTest.java": {
+      "forge": "2d969e19c2a65c064f8d6c61e73b99dbd4fd6113edfaa1d1f3e9067fe2cbe5c4",
+      "neoforge": "45fb884b33cda5fccbc374747196305f105a3eadf5add1e7b130ed9e32ebce16",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/UtteranceTagTest.java": {
+      "forge": "87c43c2705dc41e7ece2079fad18b5381ca8002a9fa3dfe432db494bbf3f5848",
+      "neoforge": "63ebc81c843c1b0511fe7106dc6a6b13e5e5e55c907ef5eebf8f83e35a36edba",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/expression/BundledExpressionContentTest.java": {
+      "forge": "005314216f6ff986c3890dd8e5c6b709ee880e8b59897b90551700494aed6f3f",
+      "neoforge": "70dfab53511f9eac8b5d4239e2c0f667b91f952da0636851c3c3543a694e374f",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/expression/PlayerEmoteRuleTest.java": {
+      "forge": "5ff7cdcbb86f7a7c774f3a50bb2112fe99df6c715361dc95952d0c17d02433b0",
+      "neoforge": "85a23c566e80006751125ffded78204cc5c7017628bf0b838e9bfc5223126a7c",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/expression/SamplePackTest.java": {
+      "forge": "8d2ae2f994db485598e4f1357ace2ec1d1f0868db68eea2d1a27e88074094c1c",
+      "neoforge": "a49f3ad2bebf155f7e3b72fde6303aa4ab0e968590d5dfcedbe6ed48bfd845ff",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gift/AttachmentNbtRoundTripTest.java": {
+      "forge": null,
+      "neoforge": "e9490d524b352fb188af234e9f00e97233746f1e61a6b40e0b5d5e0f3c76e513",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gift/ForgeCapabilityInvalidationRegressionTest.java": {
+      "forge": "5684350c6db83f7aac989b9fabdaf1869385b1d81d6ae4540162a1e78519e92f",
+      "neoforge": null,
+      "reason": "Forge-only capability LazyOptional recreation regression test (NeoForge uses AttachmentType)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gift/ForgeCapsFixtures.java": {
+      "forge": null,
+      "neoforge": "a8aae562bf2f8ea826ab0b5524279586c21bddcc5b6aaf2db9044806e74656cc",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gift/ForgeCapsMigrationTest.java": {
+      "forge": null,
+      "neoforge": "9f0c38d126905c80beb3b41de12dcb7aef1a5779e2ccf6117703585e8362f1ee",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gossip/GossipEventTypeTest.java": {
+      "forge": "30aae245993e1e16455636ba65740a726b740ea374fcea2e8905039f4bd56c26",
+      "neoforge": "8ed73609f1724a1da3ed149ff823987b093fdaf54cd57a968e80a3fe081ee3a2",
+      "reason": "ModDevGradle TestPaths.of, NeoForge test harnesses, or 1.21.1 port regression guards."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gossip/GossipNbtRoundTripTest.java": {
+      "forge": "e78b0472dc59d2f2ca2c936ecb40cf620f1bfa84d44cb09960062123f0fccc21",
+      "neoforge": "0ba3f63a269afb2e9d2de02b7d6551eb881f5ca582b04379996eb0a8d3b54bba",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/history/CommitmentObserverTest.java": {
+      "forge": "751d6240d21efd31643163dc77226252d543a5ddb63acfe9c59c5d2511bf06d2",
+      "neoforge": "837c034294aa3bb7a080d161a3c7a0f106dab8109aaf91e613e10c54a4fd28ce",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/hub/DynamicHubTest.java": {
+      "forge": "85fa38ecde367d6b2f570e8d0620255df298230a01fd7331fb3d1be843cb859d",
+      "neoforge": "92a2619d4e14a8928cad1889b11b68dca4311a767a59b6aaf91d134b71a0b076",
+      "reason": "NeoForge ModDevGradle TestPaths resolution vs Forge Path.of with shared 2.1.4 domain-specific passive-notice follow-up regression."
+    },
+    "src/test/java/dev/otectus/mcaconversations/identity/VillagerIdentityGeneratorTest.java": {
+      "forge": "a337b3d3a41733a843110732bfd94e24fc2827abed6c8b1612f5eb6f6d6da3bf",
+      "neoforge": "038437be169d8be6d4e9b77ed8ed87cb277c5e08a133154d5e5b1d9a04a397b3",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/interiority/InteriorityTest.java": {
+      "forge": "b282f1ef23b3ce08866ad7d564ea49b9785a2dfcfb7adc8c1bb6653301cb89f9",
+      "neoforge": "949440b26ffca81d454119a24f0497d19166a93b16b7a271ec8c3bb2097b7f2c",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceClearCodecTest.java": {
+      "forge": "a42e1306df53327a13e57266759f87a211a6b6bb1251e3db137adc1e8e48f5eb",
+      "neoforge": "7c2316e14c7d03cb75d023294b37199015d48bad574bac053a3d7632ab1f583b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceClearPayloadTest.java": {
+      "forge": null,
+      "neoforge": "b8ab368dcc0a4c688f7f84e7c322e7117523d4722ec552fdc9bf3e47f3da598c",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceOfferCodecTest.java": {
+      "forge": "c873eab5915006151f03ee0f23a9fa85044aa6ef142bab04d13270c5a3038b8d",
+      "neoforge": "cfea78c64172ffcc548f144dd571e4fdeed9b8dceef2b1d6d7328687165cee35",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceOfferPayloadTest.java": {
+      "forge": null,
+      "neoforge": "ad5f78462fb9561148826368d476615ba76df01d27b19a67c8f94abea9b3706b",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceReturnCodecTest.java": {
+      "forge": "2fd5221da77cec9e26ee489b85703162ca7630978defaffca9ca02bfe20aa71d",
+      "neoforge": "212a25c883447e4b219878c1b944478a0c819383b4086edb35a228958addd264",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceSelectCodecTest.java": {
+      "forge": "0f6a037e720293476db82a83a49b69c8719cc931f0e4092fee33f7b53642a806",
+      "neoforge": "64839ba45526e7143b884e8a7f5cd24e120934a5fec9ed1591c7b9d4af4120ab",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceSelectPayloadTest.java": {
+      "forge": null,
+      "neoforge": "451c129cca151554fa6e04abbf268dd3603507cf1ff43151bee5921e8a45ad4e",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ConversationLifecycleCodecTest.java": {
+      "forge": "5b092044476c3c04ac38baebbaf7209637964b22f2dead2d3776760c30431cfa",
+      "neoforge": "57aeb6acf81d5ccdff65d7c2a2f8283cd8a1d3ea0537163d0530bc32c9f8c738",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/DialogueWireTest.java": {
+      "forge": "5b8b928d37769c45a79ffaee8d0d66b36edcbec50563ebc01d8aeeb66b573993",
+      "neoforge": "17e12ea6c6cec2172f087f37f8443e4b58ea07d7bbd2de5a8fb70fcd7ab6ba53",
+      "reason": "Loader-specific buffer codecs and payload registration."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/InteractionRouteCodecTest.java": {
+      "forge": "e1df2058f2078aa5ece43a8b54426055a7a600a8758c6e5847d84079cb470eac",
+      "neoforge": "80daa0dbc4b78b89574fb0c1d4e92c596c265751b5eaa5580f6a8c8920b39fe2",
+      "reason": "2.0.4/2.1.0 NeoForge 1.21.1 loader, Mojmap/codec, or MCA 7.8.x adaptation."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/PacketDecoderBoundsRegressionTest.java": {
+      "forge": "b15b8a64a1d2acbfba72df90e67502b36b6f2a670dd988b16a527607181e60b6",
+      "neoforge": "b3ca6dbcd69ceede942219e4d12abda026fa069adb0a0643dee4004a749ae1b2",
+      "reason": "Forge package-private SocialRunecraftSyncS2CPacket.decode vs NeoForge CustomPacketPayload STREAM_CODEC.decode."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/PresentationPacketCodecTest.java": {
+      "forge": "5ec2102e48cbcf248318aa571b74b714c0c7904211af6f4b5ca439020dc3d563",
+      "neoforge": "24fb3d39fd9a495f165ace7b9a8410782319279924fd8dd612cc7ff62208d025",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/Protocol7PacketCodecTest.java": {
+      "forge": "f8fef65af7b4c496b8622b7c6d6ddb7e898ee22ac0b8bdea7b04fbadab802f99",
+      "neoforge": "5787e7b6f269439f662958e0e214f230c01d50a8b5fe5b3db74f8063cb862505",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/TypingStatusPayloadTest.java": {
+      "forge": null,
+      "neoforge": "1e2c82ac2f9c1326e4ef759592116db26527df795bcbe9485a976ab2f133eb32",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/personality/PersonalitiesTest.java": {
+      "forge": "8e80253a4c1221544cfe974438bf0d7c0fe44db3f46cdb0c75e61d17d98a5289",
+      "neoforge": "230b66e9760d337797de02b5572fc815112c17bea8977e04a4292ccdbeb6c266",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/scene/SceneEpisodesTest.java": {
+      "forge": "41ae68d5207981875edeca5ab9e360289ef002b03e8aefd8020c1e166d6169ec",
+      "neoforge": "41c54f511942e0078d1b80b83ca45ac2469fc0b0b0a94362438604a7845ea3d3",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/season/TownsteadHolidaysTest.java": {
+      "forge": "ef0853d3ac58e83eca142251b7e827b3f35a52dc8c1f4691cac598a58e32d4c7",
+      "neoforge": "1d4f0ed3213f5ad613fea6a0023ecd1e587ee424cdf2de43fef7d86bcafe06e0",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/AuditRemediationRegressionTest.java": {
+      "forge": "a0c5ec2cc05760e0f92317a11448fe114a8fef0dcab73e566ebb50f96ee79630",
+      "neoforge": "f866840944eeaced45fbbeed13cbe1769998ab3ebfca4abac1b22db4ca3af123",
+      "reason": "NeoForge ModDevGradle unit-test working directory resolved via support.TestPaths.of."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/MultiplayerSecurityAndSessionTest.java": {
+      "forge": "c822b838b1510557f430bccf945644898363ee65b285099c47c5ea840bc97926",
+      "neoforge": "1648c47b169333c8a3b59e95b221a4dc3d2c5314116d0d8d1802fff659ebad84",
+      "reason": "NeoForge EntityInteractSpecific + EntityInteract same-tick deduplication test (XM-002)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/SaveMigrationAndRecoveryTest.java": {
+      "forge": "92eb2ab7583ee9de069b7395500fb6dd2ee18a651707c4f87305aaa99d672466",
+      "neoforge": "60eff56ce26a47aba8bb678bbcfbb3430be7904c13dbb02259b850b1bbd2b5b3",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/SocialEventBusTest.java": {
+      "forge": "b1043b6eea6c35bc46bd4ac9ec8d1a78d2cdf986cafb65cf643daf6b08293310",
+      "neoforge": "b1fbdfe876509bf7e057d5d04315cc65b9d6ad9faa19018d4d12bf8cb9cb3984",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/SocialJournalRecoveryAndPaginationTest.java": {
+      "forge": "8f36eea7156f8ccabc44deb6ea7142d1f8af23407ddfc8c36075f4231a10317f",
+      "neoforge": "6893288c336a27383937f980dd1662f5464291e922b50944b6bd2158cfa63774",
+      "reason": "Forge ResourceLocation(ns, path) vs NeoForge ResourceLocation.fromNamespaceAndPath with shared 2.1.4 MobCompat canonical upgrade merge and disabled-journal empty-state tests."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/SocialPerformanceBenchmarkTest.java": {
+      "forge": "f26b20eaaba96c0fde720a55f82995b70a20c6ec44566f5fe77c9177a064358c",
+      "neoforge": "298b9476e583907aeae861b15619c3b23a27925387e475bac54510a2d0ad1004",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/journal/JournalShardsTest.java": {
+      "forge": "6c5a51eb53841bde32e9805bae30ae03020ccce03ad4794ea2604c380d11ee57",
+      "neoforge": "e68cc4710fe22d7990c501dc4892c62e4964cc2f68af34b1dd23d4a5bb1046ad",
+      "reason": "Compressed NBT uses File on 1.20.1 and Path on 1.21.1."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/romantic/RomanticExpansionLifecycleTest.java": {
+      "forge": "8806ec480242fc696472f1688bebad12665ef82260f9975a8485a6c637e3768f",
+      "neoforge": "425256c882cf9a6dcf15a68898e092f8af4297eb2ae7a9db5541e99fba9d2e93",
+      "reason": "ModDevGradle TestPaths working-dir resolution, ResourceLocation.fromNamespaceAndPath, and HolderLookup save parameter."
+    },
+    "src/test/java/dev/otectus/mcaconversations/social/socialexpansion/SocialExpansionLifecycleTest.java": {
+      "forge": "c8302bc2bd6f433f6022c1b4890facaf7af67d5a161d6f27f97c88b47388f4b4",
+      "neoforge": "521cca53fa1439f31bf2ac8c5a1581108e1bf9d90ff6d0f2a51be52a69c50aca",
+      "reason": "ModDevGradle TestPaths working-dir resolution, ResourceLocation.fromNamespaceAndPath, and HolderLookup save parameter."
+    },
+    "src/test/java/dev/otectus/mcaconversations/support/MixinClassLoader.java": {
+      "forge": null,
+      "neoforge": "51500014b3f58bd3effa274e74abde41a34bf7cea5564ba87e0966dbee7cdbd0",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/support/TestPaths.java": {
+      "forge": "d3faa865c0a2dc1e0d5a075d38e794635d30569c544513e2aa894397d3607fd9",
+      "neoforge": "87059835a650733146a76fa8670d7836db6ce229f5e4612ae4c981b6b6e8b809",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/template/TemplateEngineTest.java": {
+      "forge": "a0a2c8faa86c638afe433f974611116da78ac54ebd8d63182584672c2f123a86",
+      "neoforge": "181ba9e401d2d07a95fe8657878fa82af1e9e649dcafdf942984c73e44f85853",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/village/VillageCultureTest.java": {
+      "forge": "664801054a9b912c9a6b07a89b4067d6d2c7befdd899e6de5302bf5c2bcd022a",
+      "neoforge": "83d751901522cab2e1fd765480eb4b4263a606c32280fe8f93b090919ab6ad9f",
+      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
+    }
+  }
+}

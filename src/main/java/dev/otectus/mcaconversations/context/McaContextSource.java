@@ -132,7 +132,9 @@ public final class McaContextSource implements ConversationContextSource {
         // --- Speaker -------------------------------------------------------------------------------
         builder.put(ContextKeys.SPEAKER_UUID, villager.getUUID());
         builder.put(ContextKeys.SPEAKER_NAME, McaCompat.getVillagerName(villager));
-        builder.put(ContextKeys.SPEAKER_AGE, McaCompat.getAgeGroup(villager));
+        var age = McaCompat.ageGroup(villager);
+        builder.put(ContextKeys.SPEAKER_AGE, age == dev.otectus.mcaconversations.conversation.AgeGroup.UNKNOWN
+                ? java.util.Optional.empty() : java.util.Optional.of(age.id()));
         String personality = Personalities.normalize(McaCompat.getPersonality(villager).orElse(null));
         if (personality == null || personality.isBlank()) {
             builder.unknown(ContextKeys.SPEAKER_PERSONALITY);

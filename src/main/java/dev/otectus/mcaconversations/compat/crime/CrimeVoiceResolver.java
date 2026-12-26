@@ -26,14 +26,20 @@ public final class CrimeVoiceResolver implements CrimeDialogueResolver {
     @Nullable
     public Component resolve(@Nullable LivingEntity speaker, ServerPlayer listener, ResourceLocation event,
                              DialogueContext context, Component fallback) {
-        if (!McaConversationsConfig.COMMON.enableCrime.get() || speaker == null || listener == null
-                || !McaCompat.isMcaVillager(speaker)) {
+        try {
+            if (!McaConversationsConfig.COMMON.enableCrime.get() || speaker == null || listener == null
+                    || !McaCompat.isMcaVillager(speaker)) {
+                return null;
+            }
+            String phrase = CrimeVoiceKeys.phraseFor(event);
+            if (phrase == null) {
+                return null;
+            }
+            return McaCompat.getDialogueLine(speaker, listener, phrase).orElse(null);
+        } catch (Throwable t) {
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "Crime voice resolution failed; falling back to Crime default", t);
             return null;
         }
-        String phrase = CrimeVoiceKeys.phraseFor(event);
-        if (phrase == null) {
-            return null;
-        }
-        return McaCompat.getDialogueLine(speaker, listener, phrase).orElse(null);
     }
 }

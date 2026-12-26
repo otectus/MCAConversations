@@ -324,8 +324,14 @@ public final class PersonaAccess {
     }
 
     private static void forget(UUID entity) {
-        POSITIVES.keySet().removeIf(key -> key.entity().equals(entity));
-        EVIDENCE.keySet().removeIf(key -> key.entity().equals(entity));
-        STORIES.keySet().removeIf(key -> key.subject().entity().equals(entity));
+        if (!POSITIVES.isEmpty()) {
+            POSITIVES.keySet().removeIf(key -> key.entity().equals(entity));
+        }
+        if (!EVIDENCE.isEmpty()) {
+            EVIDENCE.keySet().removeIf(key -> key.entity().equals(entity));
+        }
+        if (!STORIES.isEmpty()) {
+            STORIES.keySet().removeIf(key -> key.subject().entity().equals(entity));
+        }
     }
 }

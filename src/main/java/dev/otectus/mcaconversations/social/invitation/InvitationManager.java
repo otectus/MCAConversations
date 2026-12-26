@@ -388,9 +388,19 @@ public final class InvitationManager {
         }
         InvitationRecord updated;
         switch (decision) {
-            case ACCEPTED -> updated = current.withState(InvitationState.ACCEPTED);
+            case ACCEPTED -> {
+                if (current.state() == InvitationState.ACCEPTED) {
+                    return Optional.empty();
+                }
+                updated = current.withState(InvitationState.ACCEPTED);
+            }
             case DECLINED -> updated = current.withState(InvitationState.DECLINED);
-            case POSTPONED -> updated = current.postponed(POSTPONE_EXTRA_DAYS, POSTPONE_EXTRA_TICKS);
+            case POSTPONED -> {
+                if (current.state() != InvitationState.PENDING) {
+                    return Optional.empty();
+                }
+                updated = current.postponed(POSTPONE_EXTRA_DAYS, POSTPONE_EXTRA_TICKS);
+            }
             case CANCELLED -> {
                 updated = current.withState(InvitationState.CANCELLED);
                 if (current.strictCommitment() && current.state() == InvitationState.ACCEPTED && relData != null) {
@@ -417,26 +427,12 @@ public final class InvitationManager {
         MinecraftServer server = level.getServer();
         long today = WorldClock.gameDay(server);
         long nowTick = WorldClock.gameTime(server);
-        SocialLifeSavedData data = SocialLifeSavedData.get(server);
-        RelationshipSavedData relData = RelationshipSavedData.get(server);
-        Optional<InvitationRecord> opt = data.invitation(invitationId);
-        if (opt.isEmpty()) {
+        Optional<InvitationRecord> completed = completePure(SocialLifeSavedData.get(server),
+                RelationshipSavedData.get(server), invitationId, actorPlayerId, CorrespondencePolicy.gate(server));
+        if (completed.isEmpty()) {
             return false;
         }
-        InvitationRecord current = opt.get();
-        if (!current.state().isOpen() || !current.participantIds().contains(actorPlayerId)) {
-            return false;
-        }
-        if (!CorrespondencePolicy.contact(server, current.issuerVillagerId(), actorPlayerId).allowed()) {
-            return false;
-        }
-        InvitationRecord completed = current.withState(InvitationState.COMPLETED);
-        data.putInvitation(completed);
-        RelationshipRecord rel = relData.getOrCreate(current.issuerVillagerId(), actorPlayerId);
-        rel.add(RelationshipDimension.RELIABILITY, current.strictCommitment() ? 0.08F : 0.04F);
-        rel.add(RelationshipDimension.TRUST, 0.04F);
-        rel.add(RelationshipDimension.FAMILIARITY, 0.05F);
-        relData.markModified();
+        InvitationRecord current = completed.get();
         SocialEventBus.emit(
                 SocialEventType.COMMITMENT_FULFILLED,
                 SOURCE,
@@ -449,6 +445,29 @@ public final class InvitationManager {
                 SocialEventVisibility.PARTICIPANTS_ONLY,
                 Map.of("invitation_id", invitationId.toString(), "kind", current.kind().key()));
         return true;
+    }
+
+    /** Completes an accepted invitation once: a second call finds it closed and changes nothing. */
+    public static Optional<InvitationRecord> completePure(
+            SocialLifeSavedData data,
+            RelationshipSavedData relData,
+            UUID invitationId,
+            UUID actorPlayerId,
+            CorrespondencePolicy.Gate gate) {
+        InvitationRecord current = data.invitation(invitationId).orElse(null);
+        if (current == null || current.state() != InvitationState.ACCEPTED
+                || !current.participantIds().contains(actorPlayerId)
+                || !gate.check(current.issuerVillagerId(), actorPlayerId).allowed()) {
+            return Optional.empty();
+        }
+        InvitationRecord completed = current.withState(InvitationState.COMPLETED);
+        data.putInvitation(completed);
+        RelationshipRecord rel = relData.getOrCreate(current.issuerVillagerId(), actorPlayerId);
+        rel.add(RelationshipDimension.RELIABILITY, current.strictCommitment() ? 0.08F : 0.04F);
+        rel.add(RelationshipDimension.TRUST, 0.04F);
+        rel.add(RelationshipDimension.FAMILIARITY, 0.05F);
+        relData.markModified();
+        return Optional.of(completed);
     }
 
     public static int tickExpiry(MinecraftServer server) {
@@ -573,7 +592,7 @@ public final class InvitationManager {
         return cancelled;
     }
 
-    private static boolean isRomanticActivityId(ResourceLocation id) {
+    public static boolean isRomanticActivityId(ResourceLocation id) {
         if (id == null) {
             return false;
         }

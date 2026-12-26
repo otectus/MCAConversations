@@ -82,7 +82,7 @@ public final class RelationshipService {
             return Optional.empty();
         }
         RelationshipRecord snapshot = opt.map(r -> RelationshipRecord.load(r.save())).orElseGet(RelationshipRecord::new);
-        syncAuthoritativeRoles(snapshot, 0, marriedTo, engagedWith, promisedTo, relative);
+        syncAuthoritativeRoles(snapshot, 0, false, marriedTo, engagedWith, promisedTo, relative);
         String state = marriedTo ? "married" : (engagedWith ? "engaged" : (promisedTo ? "promised" : "single"));
         return Optional.of(snapshot.toApiView(villagerId, playerId, 0, state));
     }
@@ -112,6 +112,14 @@ public final class RelationshipService {
         try {
             progressionMult = Math.max(0.0F, (float) dev.otectus.mcaconversations.McaConversationsConfig
                     .relationshipProgressionMultiplier());
+            var policyProviders = dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry
+                    .instance().packPolicyProviders();
+            for (var provider : policyProviders) {
+                var policy = provider.resolvePolicy(server);
+                if (policy != null && policy.relationshipGainMultiplier().isPresent()) {
+                    progressionMult *= Math.max(0.0F, Math.min(4.0F, policy.relationshipGainMultiplier().get().floatValue()));
+                }
+            }
         } catch (Throwable ignored) {
         }
         float scale = offCooldown ? record.computeGainMultiplier(categoryTag, today) * progressionMult : 0.0F;
@@ -157,11 +165,16 @@ public final class RelationshipService {
                 || (!canonicalId.equals(villager.getUUID())
                         && McaCompat.isRelative(player.serverLevel(), villager.getUUID(), player.getUUID())));
 
-        syncAuthoritativeRoles(record, hearts, marriedTo, engagedWith, promisedTo, relative);
-        if (explicitRomanticAction && romanceEligible
-                && record.get(RelationshipDimension.ROMANTIC_INTEREST) >= 0.25F
-                && record.courtshipStage() == CourtshipStage.NONE) {
-            record.setCourtshipStage(CourtshipStage.INTERESTED);
+        syncAuthoritativeRoles(record, hearts, true, marriedTo, engagedWith, promisedTo, relative);
+        if (explicitRomanticAction && romanceEligible) {
+            float rom = record.get(RelationshipDimension.ROMANTIC_INTEREST);
+            if (rom >= 0.55F
+                    && (record.courtshipStage() == CourtshipStage.NONE
+                    || record.courtshipStage() == CourtshipStage.INTERESTED)) {
+                record.setCourtshipStage(CourtshipStage.COURTING);
+            } else if (rom >= 0.25F && record.courtshipStage() == CourtshipStage.NONE) {
+                record.setCourtshipStage(CourtshipStage.INTERESTED);
+            }
         }
         data.markModified();
 
@@ -206,6 +219,17 @@ public final class RelationshipService {
             boolean engagedWithPlayer,
             boolean promisedToPlayer,
             boolean relative) {
+        syncAuthoritativeRoles(record, mcaHearts, true, marriedToPlayer, engagedWithPlayer, promisedToPlayer, relative);
+    }
+
+    public static void syncAuthoritativeRoles(
+            RelationshipRecord record,
+            int mcaHearts,
+            boolean heartsAuthoritative,
+            boolean marriedToPlayer,
+            boolean engagedWithPlayer,
+            boolean promisedToPlayer,
+            boolean relative) {
         if (record == null) {
             return;
         }
@@ -216,14 +240,15 @@ public final class RelationshipService {
         float riv = record.get(RelationshipDimension.RIVALRY);
         float res = record.get(RelationshipDimension.RESENTMENT);
 
-        if (fam >= 0.12F || record.interactionCount() >= 1 || mcaHearts >= 10 || mcaHearts <= -10) {
+        if (fam >= 0.12F || record.interactionCount() >= 1
+                || (heartsAuthoritative && (mcaHearts >= 10 || mcaHearts <= -10))) {
             record.removeRole(RelationshipRole.STRANGER);
             record.addRole(RelationshipRole.ACQUAINTANCE);
         }
 
         // Negative / hostile heart & resentment roles (prevents -100 hearts showing "Acquaintance").
-        boolean adversary = mcaHearts <= -50 || (res >= 0.75F && trust <= -0.35F);
-        boolean rival = !adversary && (mcaHearts <= -20 || riv >= 0.45F || res >= 0.50F);
+        boolean adversary = (heartsAuthoritative && mcaHearts <= -50) || (res >= 0.75F && trust <= -0.35F);
+        boolean rival = !adversary && ((heartsAuthoritative && mcaHearts <= -20) || riv >= 0.45F || res >= 0.50F);
         if (adversary) {
             record.addRole(RelationshipRole.ADVERSARY);
             record.removeRole(RelationshipRole.RIVAL);
@@ -237,7 +262,7 @@ public final class RelationshipService {
             record.addRole(RelationshipRole.RIVAL);
             record.removeRole(RelationshipRole.CLOSE_FRIEND);
             record.removeRole(RelationshipRole.CONFIDANT);
-            if (mcaHearts <= -20) {
+            if (heartsAuthoritative && mcaHearts <= -20) {
                 record.removeRole(RelationshipRole.FRIEND);
             }
         } else {
@@ -245,22 +270,39 @@ public final class RelationshipService {
         }
 
         // Positive progression aligned with MCA hearts + dimensions, WITH demotion on drops.
-        if (!adversary && !rival && ((fam >= 0.40F && (aff >= 0.30F || mcaHearts >= 35)) || mcaHearts >= 45)) {
-            record.addRole(RelationshipRole.FRIEND);
-        } else if (mcaHearts < 15 && fam < 0.35F) {
-            record.removeRole(RelationshipRole.FRIEND);
-        }
-        if (!adversary && !rival && (mcaHearts >= 65
-                || (fam >= 0.65F && (aff >= 0.50F || mcaHearts >= 55) && trust >= 0.35F))) {
-            record.addRole(RelationshipRole.CLOSE_FRIEND);
-        } else if (mcaHearts < 40 && fam < 0.55F) {
-            record.removeRole(RelationshipRole.CLOSE_FRIEND);
-        }
-        if (!adversary && !rival && (mcaHearts >= 80
-                || (trust >= 0.70F && fam >= 0.60F && res < 0.25F && mcaHearts >= 0))) {
-            record.addRole(RelationshipRole.CONFIDANT);
-        } else if (mcaHearts < 50 && trust < 0.55F) {
-            record.removeRole(RelationshipRole.CONFIDANT);
+        // When hearts are not authoritative (unloaded villager), preserve existing heart-earned roles
+        // unless rival/adversary conditions invalidate them.
+        if (heartsAuthoritative) {
+            if (!adversary && !rival && mcaHearts >= 0
+                    && ((fam >= 0.40F && (aff >= 0.30F || mcaHearts >= 35)) || mcaHearts >= 45)) {
+                record.addRole(RelationshipRole.FRIEND);
+            } else if (mcaHearts < 0 || (mcaHearts < 15 && fam < 0.35F)) {
+                record.removeRole(RelationshipRole.FRIEND);
+            }
+            if (!adversary && !rival && mcaHearts >= 0
+                    && (mcaHearts >= 65
+                    || (fam >= 0.65F && (aff >= 0.50F || mcaHearts >= 55) && trust >= 0.35F))) {
+                record.addRole(RelationshipRole.CLOSE_FRIEND);
+            } else if (mcaHearts < 0 || (mcaHearts < 40 && fam < 0.55F)) {
+                record.removeRole(RelationshipRole.CLOSE_FRIEND);
+            }
+            if (!adversary && !rival && mcaHearts >= 0
+                    && (mcaHearts >= 80
+                    || (trust >= 0.70F && fam >= 0.60F && res < 0.25F))) {
+                record.addRole(RelationshipRole.CONFIDANT);
+            } else if (mcaHearts < 0 || (mcaHearts < 50 && trust < 0.55F)) {
+                record.removeRole(RelationshipRole.CONFIDANT);
+            }
+        } else if (!adversary && !rival) {
+            if (fam >= 0.40F && aff >= 0.30F) {
+                record.addRole(RelationshipRole.FRIEND);
+            }
+            if (fam >= 0.65F && aff >= 0.50F && trust >= 0.35F) {
+                record.addRole(RelationshipRole.CLOSE_FRIEND);
+            }
+            if (trust >= 0.70F && fam >= 0.60F && res < 0.25F) {
+                record.addRole(RelationshipRole.CONFIDANT);
+            }
         }
         if (prof >= 0.45F) {
             record.addRole(RelationshipRole.BUSINESS_ASSOCIATE);
@@ -280,6 +322,10 @@ public final class RelationshipService {
             record.removeRole(RelationshipRole.ROMANTIC_PARTNER);
             record.addRole(RelationshipRole.FORMER_PARTNER);
             record.setCourtshipStage(CourtshipStage.FORMER_PARTNER);
+        } else if (record.courtshipStage() == CourtshipStage.ENGAGED
+                || record.courtshipStage() == CourtshipStage.PROMISED) {
+            float rom = record.get(RelationshipDimension.ROMANTIC_INTEREST);
+            record.setCourtshipStage(rom >= 0.25F ? CourtshipStage.INTERESTED : CourtshipStage.NONE);
         }
     }
 
@@ -292,15 +338,30 @@ public final class RelationshipService {
             JsonObject obj = json.getAsJsonObject();
             EnumMap<RelationshipDimension, Float> mins = new EnumMap<>(RelationshipDimension.class);
             EnumMap<RelationshipDimension, Float> maxes = new EnumMap<>(RelationshipDimension.class);
-            if (obj.has("min") && obj.get("min").isJsonObject()) {
-                obj.getAsJsonObject("min").entrySet().forEach(e ->
-                        RelationshipDimension.byKey(e.getKey())
-                                .ifPresent(dim -> mins.put(dim, e.getValue().getAsFloat())));
+            if (obj.has("min")) {
+                if (!obj.get("min").isJsonObject()) {
+                    throw new IllegalArgumentException("conversations_relationship_v2.min expects an object");
+                }
+                for (Map.Entry<String, JsonElement> e : obj.getAsJsonObject("min").entrySet()) {
+                    RelationshipDimension dim = RelationshipDimension.byKey(e.getKey())
+                            .orElseThrow(() -> new IllegalArgumentException(
+                                    "Unknown relationship dimension in min: " + e.getKey()));
+                    mins.put(dim, e.getValue().getAsFloat());
+                }
             }
-            if (obj.has("max") && obj.get("max").isJsonObject()) {
-                obj.getAsJsonObject("max").entrySet().forEach(e ->
-                        RelationshipDimension.byKey(e.getKey())
-                                .ifPresent(dim -> maxes.put(dim, e.getValue().getAsFloat())));
+            if (obj.has("max")) {
+                if (!obj.get("max").isJsonObject()) {
+                    throw new IllegalArgumentException("conversations_relationship_v2.max expects an object");
+                }
+                for (Map.Entry<String, JsonElement> e : obj.getAsJsonObject("max").entrySet()) {
+                    RelationshipDimension dim = RelationshipDimension.byKey(e.getKey())
+                            .orElseThrow(() -> new IllegalArgumentException(
+                                    "Unknown relationship dimension in max: " + e.getKey()));
+                    maxes.put(dim, e.getValue().getAsFloat());
+                }
+            }
+            if (mins.isEmpty() && maxes.isEmpty()) {
+                throw new IllegalArgumentException("conversations_relationship_v2 requires at least one min/max bound");
             }
             return new DimensionCondition(Map.copyOf(mins), Map.copyOf(maxes));
         }
@@ -335,18 +396,36 @@ public final class RelationshipService {
                         .orElseThrow(() -> new IllegalArgumentException("Unknown role: " + json.getAsString()));
                 return new RoleCondition(Set.of(role), Set.of());
             }
+            if (!json.isJsonObject()) {
+                throw new IllegalArgumentException("conversations_role_v2 expects a role string or object");
+            }
             JsonObject obj = json.getAsJsonObject();
             Set<String> any = new LinkedHashSet<>();
             Set<String> none = new LinkedHashSet<>();
-            if (obj.has("any_of") && obj.get("any_of").isJsonArray()) {
+            if (obj.has("any_of")) {
+                if (!obj.get("any_of").isJsonArray()) {
+                    throw new IllegalArgumentException("conversations_role_v2.any_of expects an array");
+                }
                 for (JsonElement e : obj.getAsJsonArray("any_of")) {
-                    RelationshipRole.byKey(e.getAsString()).ifPresent(r -> any.add(r.key()));
+                    String role = RelationshipRole.byKey(e.getAsString())
+                            .map(RelationshipRole::key)
+                            .orElseThrow(() -> new IllegalArgumentException("Unknown role in any_of: " + e.getAsString()));
+                    any.add(role);
                 }
             }
-            if (obj.has("not") && obj.get("not").isJsonArray()) {
-                for (JsonElement e : obj.getAsJsonArray("not")) {
-                    RelationshipRole.byKey(e.getAsString()).ifPresent(r -> none.add(r.key()));
+            if (obj.has("not")) {
+                if (!obj.get("not").isJsonArray()) {
+                    throw new IllegalArgumentException("conversations_role_v2.not expects an array");
                 }
+                for (JsonElement e : obj.getAsJsonArray("not")) {
+                    String role = RelationshipRole.byKey(e.getAsString())
+                            .map(RelationshipRole::key)
+                            .orElseThrow(() -> new IllegalArgumentException("Unknown role in not: " + e.getAsString()));
+                    none.add(role);
+                }
+            }
+            if (any.isEmpty() && none.isEmpty()) {
+                throw new IllegalArgumentException("conversations_role_v2 requires at least one role in any_of or not");
             }
             return new RoleCondition(Set.copyOf(any), Set.copyOf(none));
         }

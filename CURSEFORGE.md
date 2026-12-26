@@ -13,6 +13,21 @@ what you've talked about before.
 
 ---
 
+## New in 2.1.3 (Protocol `13`)
+
+- **Townstead animation compatibility (`0.7.7`–`0.8.2`):** Fixed conversation gestures interfering with Townstead's villager animations and poses across all `McaAnimationBridge.apply*` overloads and `0.8.2`'s bend/rig residue cleanup.
+- **MCA Reborn & Townstead startup hardening:** Tightened exact JVM descriptors and fail-closed probe checks across MCA and Townstead mixins to prevent startup crashes across different mod versions.
+
+## New in 2.1.2 (Protocol `13`)
+
+- **Living Social Journal overhaul & crisp blur-free rendering:** Added live People search, filters (**All**, **Friends**, **Family**, **In Memory**), sorting (**Recent**, **Name**, **Relationship**), **Quiet Nights**, invitation cancellation, timed read-dwell marking, crisp NeoForge `1.21.1` rendering above the screen blur pass, organic journal disclosures/thank-you/catch-up/condolence letters, six-audience **Standing** summaries, and localized return-summary cards.
+- **MCA: Kingdoms `0.6.2+` governance expansion:** Added the **Espionage** tab, **Consult War Room Map** shortcut, **Kingdom & Civic** info drawer, overhead governance attention signals, and scrollable Kingdom Affairs overlay.
+- **Dialogue, promised supplies & ecosystem hardening:** Expanded 36 profession packs with 61 interactive follow-up scenes, completed European Portuguese (`pt_pt`) personality voice overlays across all 21 namespaces, fulfilled explicitly promised everyday supply items cleanly through MCA's gift path, demoted positive roles when villagers turn hostile, and hardened Townstead `0.7.6`–`0.8.2`, MCA Reborn `7.8.5+1.21.1`, MobCompat canonical actor identity, and sibling APIs (`Quests 2.0.6`, `Reputation 0.7.3`, `Crime 1.0.6`).
+
+## New in 2.1.0 (Protocol `11`)
+
+- **MCA: Kingdoms `0.6.0+` Conversational Governance:** Added conditional sidebar governance tabs (**Local Affairs**, **Politics**, **Diplomacy**, **Treasury**, **Justice**, **Defence**, plus **Work**) in `CINEMATIC` dialogue, a compact **Kingdom Affairs** overlay in other styles, private EN/PT chat governance routing requiring explicit option numbers to commit, reflective handoffs to Kingdoms' Task Hub and War Room, and 7 `kingdom_audience` branching topics (`87` catalog topics total).
+
 ## New in 2.0.4
 
 - **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT) & Redrawn Icons:** Rewrote all 37 profession packs, 72 branching topic packs, 6 personality voice families, 21 personality overlays, 1,002 MobCompat entries, and Social 2.0/letter/journal/chronicle writing for natural, expressive dialogue, and redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals while preserving resource-pack paths and sprite coordinates.
@@ -26,7 +41,7 @@ what you've talked about before.
 - **Heartstead (`pueblovivo`) Deep Integration (Optional):** Full reflection-only compatibility with Heartstead `1.27.2` (and `1.27.0`), unifying CINEMATIC dialogue, Aerial View / skill tree / mission access, needs & bounded moodlets, Townstead priority coordination, chat/gift deduplication, restaurants, pets & zoos, settlement progression, 8 branching topics, 6 shared outing adapters, and `/conversations compat heartstead`.
 - **Cinematic Feature Parity & Crisp Sprites:** Adds an **Ambient Needs Strip** and a 3-tab scrollable **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`) to `CINEMATIC` style showing MCA genetics, traits, family, village, Townstead hunger/thirst/fatigue/temperature, Heartstead emotions/skills/tastes/RPG info, and dynamic `townstead_more` actions, with crisp aspect-preserving icons across all conversation screens.
 - **Default-On Overhead Speech Bubbles & Chat Suppression:** Moves villager chat lines into shader-safe parchment speech bubbles overhead while keeping Chat Mode choices and TTS working cleanly.
-- **Quest Filtering, Activity Gating & Screen Fixes:** Adds optional `"quest"` filtering on `conversations_quest_completed`, defers initiative while villagers participate in `mcaactivities`, fixes chore/location reply crashes in non-Cinematic styles, keeps conversations open across quest/crime child screens, and exits cleanly on **Go Home** and MCA: Mob Compatibility's **Other** button.
+- **Quest Filtering, Activity Gating & Screen Fixes:** Adds optional `"quest"` filtering on `conversations_quest_completed`, defers initiative while villagers participate in external activities, fixes chore/location reply crashes in non-Cinematic styles, keeps conversations open across quest/crime child screens, and exits cleanly on **Go Home** and MCA: Mob Compatibility's **Other** button.
 
 ## New in 1.8.7
 
@@ -248,30 +263,34 @@ about our future? Is anything weighing on you?*
 
 ## Requirements
 
-**Languages:** English (`en_us`) and Brazilian Portuguese (`pt_br`) are complete across menus, dialogue, all 21 personality overlays, and Chat Mode (40,939 key/value entries per locale across 23 namespaces). European Portuguese (`pt_pt`) is also completely translated across menus, the 15,099-key base dialogue pool, Townstead emotions, Chronicle entries, and Chat Mode.
+**Languages:** English (`en_us`), Brazilian Portuguese (`pt_br`), and European Portuguese (`pt_pt`) are
+all complete across menus, the Social Journal, dialogue, all 21 personality overlays, Townstead
+emotions, Chronicle entries, and Chat Mode (**`49,071`** key/value entries per locale across **`23`**
+namespaces, including **`1,922`** keys in `mcaconversations`).
 
 | | |
 |---|---|
-| **Minecraft** | 1.21.1 |
-| **Mod loader** | NeoForge 21.1.234+ |
+| **Minecraft** | `1.21.1` |
+| **Mod loader** | NeoForge `[21.1.234,21.2)` (built `21.1.268`) |
 | **Java** | 21 |
-| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.7.13,8)` for NeoForge (verified on `7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`) |
-| **Multiplayer** | Both client and server must install MCA: Conversations at a matching protocol (**Protocol 10** for `2.0.4`) |
-| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware dialogue, live `Quests` category in Cinematic mode, speaker-constrained `talk_about` objective, and persisted `unlock_topic` reward |
-| **Optional** | **MCA: Reputation** `[0.2,)` — public standing, six-audience awareness, and villagers telling each other what you've done |
-| **Optional** | **MCA Capitals** `[1.3,)` — capitals talk about their sovereign, heirs, houses and court |
-| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, council/warfare talk, and `realm_court` petitions/work (`0.4.0+`) |
-| **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, guard challenges, and live `Crime` actions in Cinematic mode |
-| **Optional** | **MCA: Mob Compatibility** `0.3.4+` / `0.4.1+` / `0.4.3+` — 14 species families (including Fantasy Knights & Factions and Millager + 19 sub-roles), 14 MobCompat topics, surrender/redemption dialogue, and hostile/non-NPC exclusions |
-| **Optional** | **Heartstead (`pueblovivo`)** `1.27.0+` / `1.27.2+` — unified CINEMATIC actions, needs/moodlets, personality facets, restaurants, pets/zoos, settlements, 8 branching topics, and 6 outing adapters |
+| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.7.13,8)` for NeoForge (probed across `7.7.13`–`7.8.6+1.21.1`). If pairing with **Townstead `0.8.3+1.21.1`**, use MCA `7.8.3`–`7.8.6+1.21.1`; Townstead `0.8.2+1.21.1` needs `7.8.3+1.21.1` or `7.8.4+1.21.1` |
+| **Multiplayer** | Both client and server must install MCA: Conversations at a matching protocol (**Protocol `13`** for `2.1.2`–`2.1.3`) |
+| **Optional** | **MCA: Quests** `[0.8,)` (`2.0.6`) — quest-aware dialogue, live `Quests` category in Cinematic mode, speaker-constrained `talk_about` objective, and persisted `unlock_topic` reward |
+| **Optional** | **MCA: Reputation** `[0.2,)` (`0.7.3`) — public standing, six-audience summaries, and villagers telling each other what you've done |
+| **Optional** | **MCA Capitals** `[1.3,)` (`1.3.5+`) — capitals talk about their sovereign, heirs, houses and court |
+| **Optional** | **MCA: Kingdoms** `[0.1,)` (`0.6.2+`, formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, `realm_court` petitions/work (`0.4.0+`), and `0.6.0+` / `0.6.2+` conversational governance (including Espionage & War Room) |
+| **Optional** | **MCA: Crime** `[0.7,)` (`1.0.6`) — wanted/heat/jail awareness, witnesses, guard challenges, and live `Crime` actions in Cinematic mode |
+| **Optional** | **MCA: Mob Compatibility** `0.3.4+` / `0.4.1+` / `0.4.3+` — 14 species families (including Fantasy Knights & Factions and Millager + 19 sub-roles), 14 MobCompat topics, surrender/redemption dialogue, canonical actor identity, and hostile/non-NPC exclusions |
+| **Optional** | **Heartstead (`pueblovivo`)** `1.27.0` / `1.27.2` — unified CINEMATIC actions, needs/moodlets, personality facets, restaurants, pets/zoos, settlements, 8 branching topics, and 6 outing adapters |
 | **Optional** | **Vampirism & Werewolves** — zero-static-link native NPC dialogue packs (`hunter`, `vampire`, `werewolf_human`) and 4 supernatural branching topics |
 | **Optional** | **MCA: Romantic Expansion & MCA Social Expansion** — reflection-only relationship, vow/umbrella, and remote-correspondence integration |
-| **Optional** | **Townstead** `[0.7.5,0.9)` — *Life here* topics, needs, schedules, trades, calendar, Chronicles, and village spirit (via `api.v1` on `0.8.0+`), gossip, numbered choices, and clean emotion coexistence with Townstead's RPG screen |
+| **Optional** | **Townstead** `[0.7.5,0.9)` (`0.7.6`–`0.8.3`) — *Life here* topics, needs, schedules, trades, calendar, Chronicles, village spirit (via `api.v1` on `0.8.0+`), Persona/story/costume ownership, animation bridge coordination, numbered choices, and dialogue menu toggle |
+| **Optional** | **Runic Mods, Immersive Crafting, Effective Instruments & Shoulder Surfing Reloaded** — zero-static-link reflective bridges |
 | **Optional** | **Serene Seasons** — villagers track the real season when installed (calendar fallback otherwise) |
 
 > This is an **add-on** — MCA Reborn must be installed for it to do anything. Every optional mod above is a soft dependency: install any, all, or none of them.
 
-> **Not the same file as the 1.20.1 download.** Use the `-neoforge-...+1.21.1.jar` build for NeoForge 1.21.1 and the 1.20.1 build for Forge 1.20.1. Architectury is not required on either loader.
+> **Not the same file as the `1.20.1` download.** Use `mcaconversations-neoforge-2.1.3-1.21.1.jar` for NeoForge `1.21.1` and `mcaconversations-2.1.3.jar` for Forge `1.20.1`. Architectury is not required on either loader.
 
 > **Back up your world before upgrading from 1.20.1.** Conversations imports your remembered gifts and chat-mode choice automatically on first load, and world data files keep compatible names and contents (multi-dimension `1.8.6` stores automatically migrate pre-1.8.6 Overworld records).
 
@@ -306,5 +325,5 @@ the project's `DATAPACK.md` for the full JSON vocabulary.
 
 ## Status & license
 
-Alpha — actively developed; feedback and bug reports welcome. Licensed **GPL-3.0-only**, matching
+Actively developed (**`2.1.3`**); feedback and bug reports welcome. Licensed **GPL-3.0-only**, matching
 MCA Reborn.

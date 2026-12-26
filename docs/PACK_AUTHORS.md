@@ -17,9 +17,8 @@ Adding dialogue requires **both** halves because Minecraft loads `data/` from da
 
 | Minecraft Version | `pack.mcmeta` Format |
 |---|---|
-| **1.20.1** (Forge / Fabric) | `"pack_format": 15` (works for both data and resource packs) |
-| **1.21.1** (NeoForge) | **Data pack:** `"pack_format": 48` · **Resource pack:** `"pack_format": 34` (split into separate `datapack/` and `resourcepack/` folders or include `supported_formats`) |
-| **26.2** (Fabric) | `"pack_format": 107` (data pack: `[107, 1]`), `"pack_format": 88` (resource pack: `[88, 0]`) — split into separate `datapack/` and `resourcepack/` folders |
+| **1.20.1** (Forge) | `"pack_format": 15` (works for both data and resource packs) |
+| **1.21.1** (NeoForge) | **Data pack:** `"pack_format": 48` · **Resource pack:** `"pack_format": 34` (split into separate `datapack/` and `resourcepack/` folders or include `supported_formats`: `{"min_inclusive": 34, "max_inclusive": 48}`) |
 
 ```json
 {
@@ -599,9 +598,9 @@ Since `2.0.0`, packs can also author self-contained multi-turn social dialogue D
 }
 ```
 
-### Bundled Draft-2020-12 JSON schemas (`data/mcaconversations/schemas/`)
+### Bundled JSON schemas (`data/mcaconversations/schemas/` & `assets/mcaconversations/schemas/`)
 
-All six formal Draft-2020-12 schemas ship inside the jar under `data/mcaconversations/schemas/`:
+Six formal Draft-2020-12 schemas ship inside the jar under `data/mcaconversations/schemas/` (plus `assets/mcaconversations/schemas/kingdom_gate.schema.json` for `kingdom_gate` catalog metadata):
 1. `social_dialogue.schema.json` — multi-turn `data/<ns>/social_dialogues/*.json` topics, predicates (`min_trust`, `max_resentment`, `min_familiarity`, `min_respect`, `emotions`, `roles`, `hobbies`, `interests`, `professions`, `ages`, `cultures`, `required_integrations`, `min_personality`), and DAG nodes/responses
 2. `identity_tokens.schema.json` — `data/<ns>/identity_tokens/*.json` including the `2.0.0` `hobby` family and `aliases`
 3. `invitation_type.schema.json` — metadata schema for custom `InvitationTypeProvider` invitation kinds
@@ -621,10 +620,11 @@ In addition to sample packs `01`–`11`, the repository includes four `2.0.0` wo
 
 ## Custom conditions and actions reference
 
-### Closed `FeatureId` list
+### Closed `FeatureId` list (`43` IDs)
 
 Used by `conversations_enabled` and `conversations_disabled` (unknown IDs score `0` on both and warn once):
-`topics`, `states`, `templates`, `gossip`, `quests`, `crime`, `world` (weather only), `seasons`, `holidays`, `dispositions`, `checks`, `branching`, `chat`, `townstead`, `expressions`, `attention`, `capitals`, `capital_topics`, `capital_news`, `capital_diplomacy`, `dynamic`, `identity`, `episodes`, `history`, `social_opinions`, `village_culture`, `group`.
+- **Core & Living Histories (`27`):** `topics`, `states`, `templates`, `gossip`, `quests`, `crime`, `world` (weather only), `seasons`, `holidays`, `dispositions`, `checks`, `branching`, `chat`, `townstead`, `expressions`, `attention`, `capitals`, `capital_topics`, `capital_news`, `capital_diplomacy`, `dynamic`, `identity`, `episodes`, `history`, `social_opinions`, `village_culture`, `group`.
+- **Optional Integrations (`16`):** `mobcompat`, `mobcompat_topics`, `mobcompat_root`, `mobcompat_surrender`, `heartstead`, `heartstead_needs`, `heartstead_quests`, `heartstead_businesses`, `heartstead_pets_zoo`, `heartstead_rpg`, `romantic_expansion`, `romantic_expansion_dialogue`, `romantic_expansion_confidant`, `social_expansion`, `social_expansion_continuity`, `social_expansion_conflict`.
 
 ### Registered dialogue conditions
 
@@ -656,11 +656,16 @@ Used by `conversations_enabled` and `conversations_disabled` (unknown IDs score 
 | `conversations_recent` | `{level: "scene"\|"subject"\|"shape"\|"topic", id, within_days, not?}` |
 | `conversations_exchange` | `{subject?, stance?, outcome?, within_days?, not?}` remembered decisions |
 | `conversations_scene` | `{is, not?}` matches frozen scene plan |
-| `conversations_quest_available` / `_active` / `_ready` / `_completed` | **MCA: Quests** gates |
+| `conversations_quest_available` / `_active` / `_ready` / `_completed` | **MCA: Quests** gates (`_completed` supports optional `"quest"` ID filter) |
 | `conversations_reputation` / `_incident` / `_profile` | **MCA: Reputation** standing, incident, and `0.6.0+` facet gates |
 | `conversations_kingdom` / `conversations_realm` | **MCA: Kingdoms** gates (`subject`, `include`, `exclude`, `when_unknown`, `standing`, `realm` actions/roles/court/favour) |
 | `conversations_crime_wanted` / `_band` / `_jailed` / `_heat` | **MCA: Crime** legal state gates |
 | `conversations_townstead` / `_available` / `_tags` / `_spirit` / `_skill` | **Townstead** state, capabilities, tags, spirit, and skill gates |
+| `conversations_mobcompat` | **MCA: Mob Compatibility** species, sub-role, standing, and surrender/redemption gates |
+| `conversations_heartstead_need` / `_mood` / `_activity` / `_social` / `_business` / `_pet_zoo` / `_settlement` / `_quest` / `_rpg` / `_capability` | **Heartstead (`pueblovivo`)** 10 state and capability gates |
+| `conversations_vampirism` / `conversations_werewolves` | **Vampirism** and **Werewolves** faction/form state gates |
+| `conversations_romantic_state` | **MCA: Romantic Expansion** engagement/wedding/umbrella/confidant state gates |
+| `conversations_social_expansion` | **MCA Social Expansion** contact, completed-exchange, tension, and favorite-discovery gates |
 
 ### Registered dialogue actions
 
@@ -680,6 +685,10 @@ Used by `conversations_enabled` and `conversations_disabled` (unknown IDs score 
 | `conversations_quest_open` | Opens or accepts an MCA: Quests quest |
 | `conversations_reputation_signal` | Records a deduplicated deed/apology in MCA: Reputation |
 | `conversations_civic` / `conversations_realm` | Requests **MCA: Kingdoms** guild introductions/commissions or realm court actions |
+| `conversations_mobcompat_redeem` | Triggers atomic in-dialogue surrender redemption for an eligible MobCompat character |
+| `conversations_heartstead_action` / `_moodlet` / `_order` / `_react` / `_reconcile` | Bounded **Heartstead** social actions, moodlet writebacks, orders, reactions, and reconciliations |
+| `conversations_romantic_record` | Records server-validated private **Romantic Expansion** confidant disclosures and follow-up flags |
+| `conversations_social_expansion_action` | Delegates **Social Expansion** exchange continuations, face-to-face apologies/reconciliations, or contact opens |
 
 ---
 

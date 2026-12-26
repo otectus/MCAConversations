@@ -89,22 +89,49 @@ public final class CinematicNineSlice {
             int textureWidth, int textureHeight,
             int x, int y, int width, int height,
             float alpha) {
-        if (texture == null || width <= 0 || height <= 0 || alpha <= 0.005F) {
+        if (texture == null || width <= 0 || height <= 0 || srcWidth <= 0 || srcHeight <= 0 || alpha <= 0.005F) {
             return;
         }
-        List<Patch> patches = computePatches(u0, v0, srcWidth, srcHeight, corner, x, y, width, height);
-        if (patches.isEmpty()) {
-            return;
-        }
+        int safeCorner = Math.max(0, Math.min(corner, Math.min(srcWidth, srcHeight) / 2));
+        int c = Math.min(safeCorner, Math.min(width, height) / 2);
+        int srcMidW = Math.max(1, srcWidth - safeCorner * 2);
+        int srcMidH = Math.max(1, srcHeight - safeCorner * 2);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         try {
             graphics.setColor(1.0F, 1.0F, 1.0F, Math.max(0.0F, Math.min(1.0F, alpha)));
-            for (int i = 0; i < patches.size(); i++) {
-                Patch p = patches.get(i);
-                graphics.blit(texture, p.x(), p.y(), p.width(), p.height(),
-                        (float) p.u(), (float) p.v(), p.uWidth(), p.vHeight(),
+            if (c <= 0) {
+                graphics.blit(texture, x, y, width, height,
+                        (float) (u0 + safeCorner), (float) (v0 + safeCorner), srcMidW, srcMidH,
                         textureWidth, textureHeight);
+                return;
+            }
+            int midW = width - c * 2;
+            int midH = height - c * 2;
+            int right = x + width - c;
+            int bottom = y + height - c;
+            int farU = u0 + srcWidth - c;
+            int farV = v0 + srcHeight - c;
+
+            graphics.blit(texture, x, y, c, c, (float) u0, (float) v0, c, c, textureWidth, textureHeight);
+            graphics.blit(texture, right, y, c, c, (float) farU, (float) v0, c, c, textureWidth, textureHeight);
+            graphics.blit(texture, x, bottom, c, c, (float) u0, (float) farV, c, c, textureWidth, textureHeight);
+            graphics.blit(texture, right, bottom, c, c, (float) farU, (float) farV, c, c, textureWidth, textureHeight);
+            if (midW > 0) {
+                graphics.blit(texture, x + c, y, midW, c, (float) (u0 + safeCorner), (float) v0, srcMidW, c,
+                        textureWidth, textureHeight);
+                graphics.blit(texture, x + c, bottom, midW, c, (float) (u0 + safeCorner), (float) farV, srcMidW, c,
+                        textureWidth, textureHeight);
+            }
+            if (midH > 0) {
+                graphics.blit(texture, x, y + c, c, midH, (float) u0, (float) (v0 + safeCorner), c, srcMidH,
+                        textureWidth, textureHeight);
+                graphics.blit(texture, right, y + c, c, midH, (float) farU, (float) (v0 + safeCorner), c, srcMidH,
+                        textureWidth, textureHeight);
+            }
+            if (midW > 0 && midH > 0) {
+                graphics.blit(texture, x + c, y + c, midW, midH, (float) (u0 + safeCorner), (float) (v0 + safeCorner),
+                        srcMidW, srcMidH, textureWidth, textureHeight);
             }
         } finally {
             graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);

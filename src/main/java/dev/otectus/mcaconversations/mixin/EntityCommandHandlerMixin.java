@@ -27,7 +27,7 @@ public abstract class EntityCommandHandlerMixin {
     @Final
     protected Entity entity;
 
-    @Inject(method = "stopInteracting", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "stopInteracting()V", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$keepGuiOpen(CallbackInfo ci) {
         if (NativeGuiIntegration.trySuppressStopInteracting(interactingPlayer, entity)) {
             ci.cancel();

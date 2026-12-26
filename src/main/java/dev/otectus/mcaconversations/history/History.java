@@ -272,7 +272,7 @@ public final class History {
                         // One occurrence per stored transition: the game tick it was stored at tells two
                         // same-day repairs apart, where the day alone (the pre-2.0.3 identity) collided.
                         "reconciled:" + villagerId + ":" + playerId + ":" + templateId + ":"
-                                + level.getDayTime() / 24000L + ":" + level.getGameTime(),
+                                + dev.otectus.mcaconversations.util.WorldClock.gameDay(level) + ":" + level.getGameTime(),
                         1.0f, java.util.Map.of("topic", templateId));
             }
             return Optional.of(updated);
@@ -495,7 +495,7 @@ public final class History {
             return false;
         }
         try {
-            long today = server.overworld().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
             return ConversationHistorySavedData.get(server)
                     .change(villager.getUUID(), history -> history.putEpisode(episode, today));
         } catch (Throwable t) {
@@ -522,7 +522,7 @@ public final class History {
             return false;
         }
         try {
-            long today = server.overworld().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
             return ConversationHistorySavedData.get(server).mutate(villager.getUUID(), history ->
                     history.episode(episodeId)
                             .map(episode -> history.putEpisode(
@@ -696,7 +696,7 @@ public final class History {
         if (server == null) {
             return;
         }
-        long gameDay = villager.level().getGameTime() / 24000L;
+        long gameDay = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
         try {
             UUID playerId = player.getUUID();
             ConversationHistorySavedData.get(server).mutate(villager.getUUID(),

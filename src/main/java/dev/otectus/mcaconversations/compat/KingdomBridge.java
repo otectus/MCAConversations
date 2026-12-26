@@ -151,11 +151,11 @@ public final class KingdomBridge {
                         Class<?> community = Class.forName(generation.className(COMMUNITY_REF), false, loader);
                         communityConstructor = community.getConstructor(ResourceLocation.class, int.class);
                         factionsLocalStanding = service.getMethod("getLocalStanding", UUID.class, community);
-                    } catch (ClassNotFoundException | NoSuchMethodException olderFacade) {
+                    } catch (Throwable olderFacade) {
                         // Additive capability. ReputationBridge supplies the same tri-state local input
                         // for older Kingdoms builds; absence is still OptionalInt.empty(), never zero.
                     }
-                } catch (ClassNotFoundException | NoSuchMethodException unavailable) {
+                } catch (Throwable unavailable) {
                     McaConversations.LOGGER.info("[MCA: Conversations] MCA: Kingdoms has kingdom gates but "
                             + "no compatible factions facade; standing clauses remain unavailable.");
                 }

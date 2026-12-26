@@ -113,7 +113,12 @@ public final class SpeakerPortraitRenderer {
         float standingHeight = resolveStandingHeight(target);
         float standingEye = resolveStandingEyeHeight(target, standingHeight);
         Framing framing = computeFraming(innerX, innerY, innerW, innerH, standingHeight, standingEye);
-        float sittingCompensation = target.isPassenger() ? Math.min(0.45F, standingHeight * 0.22F) * framing.scale() : 0.0F;
+        // Compensate vertical offsets purely in the render matrix — NEVER mutate SynchedEntityData
+        // (setPose/clearSleepingPos/setCustomNameVisible trigger onSyncedDataUpdated & refreshDimensions
+        // twice per frame, and RenderNameTagEvent already suppresses nameplates while rendering).
+        float poseCompensation = target.isPassenger()
+                ? Math.min(0.45F, standingHeight * 0.22F) * framing.scale()
+                : (target.getPose() == Pose.CROUCHING ? 0.16F * framing.scale() : 0.0F);
 
         float savedBodyRot = target.yBodyRot;
         float savedBodyRotO = target.yBodyRotO;
@@ -123,32 +128,12 @@ public final class SpeakerPortraitRenderer {
         float savedXRotO = target.xRotO;
         float savedHeadRot = target.yHeadRot;
         float savedHeadRotO = target.yHeadRotO;
-        Pose savedPose = target.getPose();
-        Optional<BlockPos> savedSleepingPos = target.getSleepingPos();
-        boolean savedShift = target.isShiftKeyDown();
-        boolean savedSwim = target.isSwimming();
-        boolean savedNameVisible = target.isCustomNameVisible();
         int savedFireTicks = target.getRemainingFireTicks();
 
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         boolean scissorActive = false;
         rendering = true;
         try {
-            if (savedSleepingPos.isPresent()) {
-                target.clearSleepingPos();
-            }
-            if (savedPose != Pose.STANDING) {
-                target.setPose(Pose.STANDING);
-            }
-            if (savedShift) {
-                target.setShiftKeyDown(false);
-            }
-            if (savedSwim) {
-                target.setSwimming(false);
-            }
-            if (savedNameVisible) {
-                target.setCustomNameVisible(false);
-            }
             if (savedFireTicks > 0) {
                 target.setRemainingFireTicks(0);
             }
@@ -169,7 +154,7 @@ public final class SpeakerPortraitRenderer {
             Quaternionf cameraOrientation = new Quaternionf().rotateY((float) Math.PI);
             graphics.pose().pushPose();
             try {
-                graphics.pose().translate(framing.anchorX(), framing.anchorY() - sittingCompensation, 50.0F);
+                graphics.pose().translate(framing.anchorX(), framing.anchorY() - poseCompensation, 50.0F);
                 graphics.pose().scale(framing.scale(), framing.scale(), -framing.scale());
                 graphics.pose().mulPose(flipZ);
                 Lighting.setupForEntityInInventory();
@@ -200,21 +185,6 @@ public final class SpeakerPortraitRenderer {
             target.xRotO = savedXRotO;
             target.yHeadRot = savedHeadRot;
             target.yHeadRotO = savedHeadRotO;
-            if (target.getPose() != savedPose) {
-                target.setPose(savedPose);
-            }
-            if (savedSleepingPos.isPresent()) {
-                target.setSleepingPos(savedSleepingPos.get());
-            }
-            if (target.isShiftKeyDown() != savedShift) {
-                target.setShiftKeyDown(savedShift);
-            }
-            if (target.isSwimming() != savedSwim) {
-                target.setSwimming(savedSwim);
-            }
-            if (target.isCustomNameVisible() != savedNameVisible) {
-                target.setCustomNameVisible(savedNameVisible);
-            }
             if (savedFireTicks > 0) {
                 target.setRemainingFireTicks(savedFireTicks);
             }

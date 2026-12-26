@@ -74,6 +74,7 @@ public abstract class NetworkHandlerMixin {
                      dev.otectus.mcaconversations.conversation.ContentOperation.open()) {
             ChatModeSession.markRedirectInstalled();
             if (McaHandles.isQuestionResponse(message)) {
+                dev.otectus.mcaconversations.conversation.TalkOpening.noteSent();
                 // questionText() re-parses the line out of JSON, so ask whether we are redirecting
                 // before paying for it: with no scope open this fires for every GUI dialogue packet.
                 if (ChatModeSession.activeFor(player)
@@ -87,6 +88,7 @@ public abstract class NetworkHandlerMixin {
                     ci.cancel();
                 }
             } else if (McaHandles.isDialogueResponse(message)) {
+                dev.otectus.mcaconversations.conversation.TalkOpening.noteSent();
                 // Record what the player was actually offered for BOTH frontends. This payload is the
                 // only place the constraint-filtered answer list exists, and knowing it is what lets
                 // the submission validator reject an answer that was never on screen.
@@ -161,6 +163,7 @@ public abstract class NetworkHandlerMixin {
                     ci.cancel();
                 }
             } else if (McaHandles.isVillagerMessage(message)) {
+                dev.otectus.mcaconversations.conversation.TalkOpening.noteSent();
                 if (NativeGuiIntegration.redirectVillagerMessageToGui(player, message)) {
                     ci.cancel();
                 }
@@ -168,6 +171,12 @@ public abstract class NetworkHandlerMixin {
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("chat-mode delivery redirect failed; passing packet through", t);
         }
+    }
+
+    /** Client side: the one place that shows a Talk request really left, whoever pressed the button. */
+    @Inject(method = "sendToServer", at = @At("HEAD"), require = 0)
+    private static void mcaconversations$noteTalkRequest(@Coerce Object message, CallbackInfo ci) {
+        dev.otectus.mcaconversations.conversation.TalkInitDispatch.onSendToServer(message);
     }
 
     @org.spongepowered.asm.mixin.Unique

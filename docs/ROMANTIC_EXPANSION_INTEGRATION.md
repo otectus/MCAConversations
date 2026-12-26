@@ -23,7 +23,7 @@ MCA: Romantic Expansion (CurseForge Project ID **`1533463`**) ships under loader
 | **Bouquet, Proposal Requests, Ceremony/Ring Flow, Affection Points, Shared Umbrella, Carry, Family Settings** | **Romantic Expansion** | Operated natively by `mcaromanticexpansion`. Conversations never intercepts proposal screens, never bypasses item/ring/cooldown checks, and never converts affection into MCA villager hearts |
 | **Branching Confidant Dialogue, Private Disclosures & Milestones** | **MCA: Conversations** | `RomanticExpansionEventObserver` subscribes at `EventPriority.LOWEST` (`receiveCanceled = false`), defers mutations on `MinecraftServer`, and re-reads authoritative MCA state in `RomanticExpansionReconciler` |
 | **Cross-Provider Invitations & Dates** | **Conversations `InvitationManager`** | Server re-validates `McaCompat.isRomanceEligible`; separation immediately cancels stale romantic/wedding invitations without applying a reliability penalty |
-| **Heartstead, Townstead, Quests, Activities, MobCompat Coexistence** | **Each respective owner** | `InitiativeGate` and `SocialInitiativeEngine` suppress NPC initiatives while a player is in a shared umbrella or carry interaction (`quietDuringPairedActivity`) |
+| **Heartstead, Townstead, Quests, MobCompat Coexistence** | **Each respective owner** | `InitiativeGate` and `SocialInitiativeEngine` suppress NPC initiatives while a player is in a shared umbrella or carry interaction (`quietDuringPairedActivity`) |
 
 ---
 

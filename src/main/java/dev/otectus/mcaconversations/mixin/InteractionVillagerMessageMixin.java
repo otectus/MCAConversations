@@ -30,7 +30,7 @@ public abstract class InteractionVillagerMessageMixin {
     @Final
     private UUID villagerUUID;
 
-    @Inject(method = "handleServer", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "handleServer(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$keepGuiOpenForCommand(ServerPlayer player, CallbackInfo ci) {
         if (NativeGuiIntegration.tryHandleVillagerCommand(player, villagerUUID, command)) {
             mcaconversations$creditCommandContact(player);
@@ -38,7 +38,7 @@ public abstract class InteractionVillagerMessageMixin {
         }
     }
 
-    @Inject(method = "handleServer", at = @At("RETURN"), require = 0)
+    @Inject(method = "handleServer(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("RETURN"), require = 0)
     private void mcaconversations$afterNativeVillagerCommand(ServerPlayer player, CallbackInfo ci) {
         mcaconversations$creditCommandContact(player);
     }

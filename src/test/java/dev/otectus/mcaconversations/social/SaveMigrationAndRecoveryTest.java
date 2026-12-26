@@ -138,7 +138,7 @@ class SaveMigrationAndRecoveryTest {
         }
         var outcome = SocialDialogueCatalog.parseAndValidate(docs);
         assertTrue(outcome.problems().isEmpty(), "Bundled social_dialogues had validation issues: " + outcome.problems());
-        assertTrue(outcome.catalog().size() >= 26, "Expected >= 26 built-in themes, got " + outcome.catalog().size());
+        assertEquals(57, outcome.catalog().size(), "Every bundled topic must load");
 
         for (SocialDialogueCatalog.TopicEntry topic : outcome.catalog().all()) {
             for (SocialDialogueCatalog.NodeSpec node : topic.nodes().values()) {

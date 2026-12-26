@@ -86,7 +86,7 @@ public final class VanillaContextSource implements ConversationContextSource {
         }
 
         // --- Pinned -------------------------------------------------------------------------------
-        builder.put(ContextKeys.TIME_DAY, level.getDayTime() / 24000L);
+        builder.put(ContextKeys.TIME_DAY, dev.otectus.mcaconversations.util.WorldClock.gameDay(level));
         builder.put(ContextKeys.PLACE_DIMENSION, level.dimension().location().toString());
         builder.put(ContextKeys.PLACE_BIOME_FAMILY, biomeFamily(level, villager.blockPosition()));
         if (player == null) {
@@ -239,7 +239,7 @@ public final class VanillaContextSource implements ConversationContextSource {
 
     /** Test seam: the level's day, defaulting to 0 rather than throwing on a null level. */
     static long dayOf(ServerLevel level) {
-        return level == null ? 0L : level.getDayTime() / 24000L;
+        return level == null ? 0L : dev.otectus.mcaconversations.util.WorldClock.gameDay(level);
     }
 
     /** Normalises a token the way every source in this package does. */

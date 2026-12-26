@@ -71,15 +71,46 @@ public final class ConversationsCrimeEvents {
 
     @SubscribeEvent
     public void onJailed(PlayerJailedEvent event) {
-        if (event.getPlayer() != null) {
-            JAILED.add(event.getPlayer().getUUID());
+        try {
+            if (event.getPlayer() != null) {
+                JAILED.add(event.getPlayer().getUUID());
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Crime jailed event failed; ignoring", t);
         }
     }
 
     @SubscribeEvent
     public void onReleased(PlayerReleasedFromJailEvent event) {
-        if (event.getPlayer() != null) {
-            JAILED.remove(event.getPlayer().getUUID());
+        try {
+            ServerPlayer player = event.getPlayer();
+            if (player != null) {
+                JAILED.remove(player.getUUID());
+                if (player.getServer() != null) {
+                    long today = dev.otectus.mcaconversations.social.clock.SocialClockGovernor
+                            .businessDay(player.getServer());
+                    net.minecraft.resources.ResourceLocation domain =
+                            net.minecraft.resources.ResourceLocation.tryParse("mcacrime:justice");
+                    if (domain != null) {
+                        var correction = new dev.otectus.mcaconversations.api.v1.event.CorrectionEvent(
+                                java.util.UUID.randomUUID(),
+                                "crime:wanted:" + player.getUUID(),
+                                domain,
+                                java.util.Optional.empty(),
+                                today,
+                                "mcaconversations.justice.sentence_served",
+                                java.util.Map.of("player", player.getUUID().toString(), "status", "released"),
+                                java.util.Optional.empty());
+                        dev.otectus.mcaconversations.social.information.InformationLedger.applyCorrection(
+                                dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(player.getServer()),
+                                dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(player.getServer()),
+                                correction,
+                                java.util.Map.of());
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Crime released event failed; ignoring", t);
         }
     }
 

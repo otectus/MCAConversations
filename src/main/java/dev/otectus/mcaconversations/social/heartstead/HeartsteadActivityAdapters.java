@@ -2,10 +2,7 @@ package dev.otectus.mcaconversations.social.heartstead;
 
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
-import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
-import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.api.v1.model.ActivitySessionView;
-import dev.otectus.mcaconversations.api.v1.model.MemoryCategory;
 import dev.otectus.mcaconversations.api.v1.spi.SocialActivityAdapter;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
 import dev.otectus.mcaconversations.compat.Heartstead;
@@ -15,9 +12,7 @@ import dev.otectus.mcaconversations.compat.HeartsteadRpgView;
 import dev.otectus.mcaconversations.compat.HeartsteadScheduleView;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.scene.BusyState;
-import dev.otectus.mcaconversations.social.event.SocialEventBus;
-import dev.otectus.mcaconversations.social.memory.SocialMemoryService;
-import dev.otectus.mcaconversations.util.WorldClock;
+import dev.otectus.mcaconversations.social.invitation.InvitationKind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -26,7 +21,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -45,7 +39,6 @@ public final class HeartsteadActivityAdapters {
     public static final ResourceLocation ID_HOBBY = id("heartstead_hobby_session");
     public static final ResourceLocation ID_DATE = id("heartstead_romantic_date");
 
-    private static final ResourceLocation SOURCE = id("heartstead_activities");
 
     private HeartsteadActivityAdapters() {
     }
@@ -112,8 +105,8 @@ public final class HeartsteadActivityAdapters {
             this.spec = new ActivitySpec(
                     kind.id,
                     Component.translatable(kind.titleKey),
-                    2,
-                    4,
+                    1,
+                    3,
                     kind.steps,
                     kind.requiresLocation);
         }
@@ -164,13 +157,8 @@ public final class HeartsteadActivityAdapters {
                             romanceEligible = false;
                             break;
                         }
-                    } else if (McaCompat.isFamilyNodePlayer(level, pid)) {
-                        anyPlayer = true;
-                        if (!McaCompat.isAdult(host)
-                                || (McaCompat.isMarried(host) && !McaCompat.isMarriedToPlayer(host, pid))) {
-                            romanceEligible = false;
-                            break;
-                        }
+                    } else {
+                        return false;
                     }
                 }
                 if (!anyPlayer) {
@@ -238,41 +226,6 @@ public final class HeartsteadActivityAdapters {
             };
             Heartstead.tryApplyBoundedMoodlet(host, moodId, kind == OutingKind.ROMANTIC_DATE ? 2 : 1,
                     3.0F, "sunflower", label);
-
-            long today = WorldClock.gameDay(level.getServer());
-            long nowTick = WorldClock.gameTime(level.getServer());
-            UUID partnerPlayer = session.participantIds().stream()
-                    .filter(id -> level.getServer().getPlayerList().getPlayer(id) != null)
-                    .findFirst().orElse(null);
-
-            SocialMemoryService.recordVerified(
-                    level,
-                    host.getUUID(),
-                    Optional.ofNullable(partnerPlayer),
-                    Optional.of(host.blockPosition()),
-                    MemoryCategory.SHARED_ACTIVITY,
-                    kind == OutingKind.ROMANTIC_DATE ? 0.75F : 0.55F,
-                    0.60F,
-                    "heartstead:outing:" + session.sessionId(),
-                    SOURCE,
-                    kind.id.getPath(),
-                    kind == OutingKind.ROMANTIC_DATE,
-                    Optional.of(kind.id));
-            Heartstead.recordIngestedMemory();
-
-            SocialEventBus.emit(
-                    SocialEventType.SHARED_ACTIVITY_COMPLETED,
-                    SOURCE,
-                    Optional.of(host.getUUID()),
-                    Optional.ofNullable(partnerPlayer),
-                    session.participantIds(),
-                    Optional.empty(),
-                    today,
-                    nowTick,
-                    kind == OutingKind.ROMANTIC_DATE
-                            ? SocialEventVisibility.PARTICIPANTS_ONLY
-                            : SocialEventVisibility.LOCAL_SETTLEMENT,
-                    Map.of("activity", kind.id.toString()));
         }
 
         private void triggerPhysicalStart(
@@ -307,6 +260,16 @@ public final class HeartsteadActivityAdapters {
                 Heartstead.tryWalkTo(host, walkTarget, 400);
             }
         }
+    }
+
+    /** The outing an accepted invitation becomes with Heartstead installed. A date is never assumed. */
+    public static Optional<ResourceLocation> outingFor(InvitationKind kind) {
+        return switch (kind) {
+            case DINNER -> Optional.of(ID_DINE_OUT);
+            case FISHING_TRIP -> Optional.of(ID_FISHING);
+            case WALK, SUNSET_WATCH -> Optional.of(ID_STROLL);
+            default -> Optional.empty();
+        };
     }
 
     public static List<ResourceLocation> allActivityIds() {

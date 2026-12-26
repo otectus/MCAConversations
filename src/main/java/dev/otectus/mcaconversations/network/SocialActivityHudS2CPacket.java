@@ -6,6 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.Optional;
 import java.util.UUID;
 
 /** Protocol 7 packet 20: lightweight activity progress update for shared social activities. */
@@ -23,21 +24,41 @@ public record SocialActivityHudS2CPacket(
     public static final StreamCodec<FriendlyByteBuf, SocialActivityHudS2CPacket> STREAM_CODEC =
             StreamCodec.of(SocialActivityHudS2CPacket::encode, SocialActivityHudS2CPacket::decode);
 
-    private static final int MAX_STR = 128;
+    private static final int MAX_STR = dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.MAX_ACTIVITY_ID_LENGTH;
 
     public SocialActivityHudS2CPacket {
-        activityId = clamp(activityId);
-        stateKey = clamp(stateKey);
+        DialogueLimits.check("activityId", activityId, MAX_STR);
+        DialogueLimits.check("stateKey", stateKey, MAX_STR);
+    }
+
+    /** Packs {@code state} and optional {@code hostVillagerId} into {@link #stateKey} without changing Protocol 13 wire shape. */
+    public static String encodeStateKey(String state, UUID hostVillagerId) {
+        String base = state == null ? "" : state;
+        return hostVillagerId == null ? base : base + "|" + hostVillagerId;
+    }
+
+    /** Lifecycle state without any host villager suffix ({@code active}, {@code completed}, {@code cancelled}, etc.). */
+    public String lifecycleKey() {
+        int sep = stateKey.indexOf('|');
+        return sep >= 0 ? stateKey.substring(0, sep) : stateKey;
+    }
+
+    /** Canonical host villager UUID when encoded in {@link #stateKey}. */
+    public Optional<UUID> hostVillagerId() {
+        int sep = stateKey.indexOf('|');
+        if (sep < 0 || sep + 1 >= stateKey.length()) {
+            return Optional.empty();
+        }
+        try {
+            return Optional.of(UUID.fromString(stateKey.substring(sep + 1)));
+        } catch (IllegalArgumentException ignored) {
+            return Optional.empty();
+        }
     }
 
     @Override
     public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
         return TYPE;
-    }
-
-    private static String clamp(String s) {
-        if (s == null) return "";
-        return s.length() <= MAX_STR ? s : s.substring(0, MAX_STR);
     }
 
     private static void encode(FriendlyByteBuf buf, SocialActivityHudS2CPacket m) {

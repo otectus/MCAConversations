@@ -93,7 +93,12 @@ public final class ContextKey<T> {
             throw new IllegalArgumentException("custom context key requires non-null id and type");
         }
         String keyId = (id.getNamespace() + ":" + id.getPath()).toLowerCase(Locale.ROOT);
-        return (ContextKey<T>) CUSTOM_REGISTRY.computeIfAbsent(keyId, k -> new ContextKey<>(k, type, volatileField));
+        ContextKey<?> existing = CUSTOM_REGISTRY.computeIfAbsent(keyId, k -> new ContextKey<>(k, type, volatileField));
+        if (!existing.type.equals(type)) {
+            throw new IllegalStateException("custom context key '" + keyId + "' already registered with type "
+                    + existing.type.getName() + ", cannot re-register as " + type.getName());
+        }
+        return (ContextKey<T>) existing;
     }
 
     private static synchronized <T> ContextKey<T> register(String id, Class<T> type, boolean volatileField) {
@@ -115,6 +120,7 @@ public final class ContextKey<T> {
             return Optional.empty();
         }
         ContextKeys.touch();
+        EcosystemContextSource.registerBuiltInCustomKeys();
         String normalized = id.trim().toLowerCase(Locale.ROOT);
         synchronized (ContextKey.class) {
             ContextKey<?> builtIn = REGISTRY.get(normalized);

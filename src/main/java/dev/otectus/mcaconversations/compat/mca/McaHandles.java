@@ -130,6 +130,7 @@ public final class McaHandles {
     private static final MethodHandle H_TREE_GET_OR_EMPTY = R.handle(McaBinding.FAMILY_TREE_GET_OR_EMPTY);
     private static final MethodHandle H_NODE_NAME = R.handle(McaBinding.NODE_GET_NAME);
     private static final MethodHandle H_NODE_SET_NAME = R.handle(McaBinding.NODE_SET_NAME);
+    private static final MethodHandle H_ATTRACTION = R.handle(McaBinding.ATTRACTED_TO_PLAYER);
     private static final MethodHandle H_SAVE_GET = R.handle(McaBinding.PLAYER_SAVE_GET);
     private static final MethodHandle H_SAVE_ENTITY_DATA = R.handle(McaBinding.PLAYER_SAVE_ENTITY_DATA);
     private static final MethodHandle H_SAVE_FAMILY_ENTRY = R.handle(McaBinding.PLAYER_SAVE_FAMILY_ENTRY);
@@ -153,6 +154,8 @@ public final class McaHandles {
     private static final MethodHandle H_SEND_TO_PLAYER = R.handle(McaBinding.NETWORK_SEND_TO_PLAYER);
     private static final MethodHandle H_NEW_QUESTION_RESPONSE = R.handle(McaBinding.QUESTION_RESPONSE_NEW);
     private static final MethodHandle H_NEW_DIALOGUE_RESPONSE = R.handle(McaBinding.DIALOGUE_RESPONSE_NEW);
+    private static final MethodHandle H_ASK_QUESTION = R.handle(McaBinding.ASK_QUESTION);
+    private static final MethodHandle H_IS_QUESTION_PENDING = R.handle(McaBinding.IS_QUESTION_PENDING);
     private static final MethodHandle H_QUESTION_TEXT = R.handle(McaBinding.QUESTION_RESPONSE_TEXT);
     private static final MethodHandle H_QUESTION_SILENT = R.handle(McaBinding.QUESTION_RESPONSE_SILENT);
     private static final MethodHandle H_RESPONSE_QUESTION = R.handle(McaBinding.DIALOGUE_RESPONSE_QUESTION);
@@ -648,12 +651,85 @@ public final class McaHandles {
             return false;
         }
         try {
-            Object packet = H_NEW_DIALOGUE_RESPONSE.invoke(question, player, villager);
-            H_SEND_TO_PLAYER.invoke(packet, player);
-            return true;
+            return putQuestion(villager, player, question);
         } catch (Throwable t) {
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "could not send MCA's '{}' menu", questionId, t);
             return false;
         }
+    }
+
+    /**
+     * Shows a question to the player the way MCA itself does. From 7.8.6 on that is {@code askQuestion},
+     * which also records the question as pending: a menu sent past it looks right and then has every
+     * answer refused.
+     */
+    private static boolean putQuestion(Object villager, ServerPlayer player, Object question) throws Throwable {
+        if (R.has(McaBinding.ASK_QUESTION)) {
+            Object handler = ref(H_INTERACTIONS, villager);
+            if (handler == null) {
+                return false;
+            }
+            H_ASK_QUESTION.invoke(handler, player, question);
+            return true;
+        }
+        Object packet = H_NEW_DIALOGUE_RESPONSE.invoke(question, player, villager);
+        if (packet == null) {
+            return false;
+        }
+        H_SEND_TO_PLAYER.invoke(packet, player);
+        return true;
+    }
+
+    /** Whether this MCA remembers which question it asked, and so can refuse an answer to another. */
+    public static boolean tracksPendingQuestions() {
+        return R.has(McaBinding.IS_QUESTION_PENDING);
+    }
+
+    /**
+     * MCA's own word on whether this villager is waiting for an answer to {@code questionId}. Empty
+     * when this MCA does not keep track. A read that fails counts as not pending.
+     */
+    public static java.util.Optional<Boolean> isQuestionPending(Object villager, ServerPlayer player, String questionId) {
+        if (!tracksPendingQuestions()) {
+            return java.util.Optional.empty();
+        }
+        if (!isVillager(villager) || player == null || questionId == null) {
+            return java.util.Optional.of(Boolean.FALSE);
+        }
+        try {
+            Object handler = ref(H_INTERACTIONS, villager);
+            return java.util.Optional.of(handler != null
+                    && (boolean) H_IS_QUESTION_PENDING.invoke(handler, player, questionId));
+        } catch (Throwable t) {
+            return java.util.Optional.of(Boolean.FALSE);
+        }
+    }
+
+    /** Whether MCA's loaded dialogue data contains this question. */
+    public static boolean hasQuestion(String questionId) {
+        return questionId != null && ref(H_GET_QUESTION, dialogues(), questionId) != null;
+    }
+
+    public static boolean hasValidOpening() {
+        return validOpening(ref(H_GET_QUESTION, dialogues(), "root"));
+    }
+
+    private static boolean validOpening(Object root) {
+        if (!"root".equals(ref(H_QUESTION_GET_NAME, root))
+                || !(ref(H_QUESTION_IS_AUTO, root) instanceof Boolean auto)) return false;
+        List<Object> answers = questionAnswers(root);
+        if (answers.isEmpty()) return false;
+        for (Object answer : answers) {
+            // MCA's automatic root legitimately uses an unnamed answer.
+            if (!(ref(H_ANSWER_GET_NAME, answer) instanceof String name)
+                    || (!auto && name.isBlank()) || ref(H_GET_ANSWER, root, name) != answer) return false;
+            List<Object> results = answerResults(answer);
+            if (results == null || results.isEmpty() || results.stream().anyMatch(java.util.Objects::isNull)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** True when all reflective handles required for root dialogue initialization resolved. */
@@ -676,30 +752,23 @@ public final class McaHandles {
         }
         Object dialogues = dialogues();
         Object root = ref(H_GET_QUESTION, dialogues, "root");
-        if (root == null) {
-            return DispatchResult.NOT_DISPATCHED;
+        if (!validOpening(root)) {
+            return DispatchResult.FAILED_AFTER_ENTRY;
         }
         boolean entered = false;
         try {
             boolean auto = (boolean) H_QUESTION_IS_AUTO.invoke(root);
             if (auto) {
+                entered = true;
                 Object answer = H_QUESTION_GET_RANDOM_ANSWER.invoke(root);
                 String qName = ref(H_QUESTION_GET_NAME, root) instanceof String s ? s : "root";
                 String aName = ref(H_ANSWER_GET_NAME, answer) instanceof String s ? s : null;
-                if (aName == null) {
-                    return DispatchResult.NOT_DISPATCHED;
-                }
-                entered = true;
+                if (aName == null) return DispatchResult.FAILED_AFTER_ENTRY;
                 H_SELECT_ANSWER.invoke(dialogues, villager, player, qName, aName);
                 return DispatchResult.COMPLETED;
             }
-            Object packet = H_NEW_DIALOGUE_RESPONSE.invoke(root, player, villager);
-            if (packet == null) {
-                return DispatchResult.NOT_DISPATCHED;
-            }
             entered = true;
-            H_SEND_TO_PLAYER.invoke(packet, player);
-            return DispatchResult.COMPLETED;
+            return putQuestion(villager, player, root) ? DispatchResult.COMPLETED : DispatchResult.NOT_DISPATCHED;
         } catch (Throwable t) {
             if (entered) {
                 dev.otectus.mcaconversations.McaConversations.LOGGER.warn(
@@ -1053,6 +1122,9 @@ public final class McaHandles {
     }
 
     private static OptionalInt villageId(Object village) {
+        if (village == null || !R.has(McaBinding.VILLAGE_GET_ID)) {
+            return OptionalInt.empty();
+        }
         try {
             return OptionalInt.of((int) H_VILLAGE_ID.invoke(village));
         } catch (Throwable t) {
@@ -1386,6 +1458,15 @@ public final class McaHandles {
         return id == null ? Optional.empty() : Optional.of(id.toString());
     }
 
+    /** Require readable partner, lineage and MCA attraction checks, including its gender-check config. */
+    public static boolean permitsRomance(net.minecraft.world.entity.Entity villager, ServerPlayer player) {
+        Object save = staticRef(H_SAVE_GET, player);
+        Object family = familyNode(player.serverLevel(), villager.getUUID());
+        return save != null && R.has(McaBinding.ATTRACTED_TO_PLAYER) && R.has(McaBinding.NODE_IS_RELATIVE)
+                && Boolean.FALSE.equals(ref(H_NODE_RELATIVE, family, player.getUUID()))
+                && Boolean.TRUE.equals(ref(H_ATTRACTION, villager, save));
+    }
+
     public static boolean isRelative(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
         return R.has(McaBinding.NODE_IS_RELATIVE)
                 && boolArg(H_NODE_RELATIVE, familyNode(level, villagerUuid), otherUuid);
@@ -1535,6 +1616,9 @@ public final class McaHandles {
     // --- Village and buildings --------------------------------------------------------------------
 
     public static OptionalInt villagePopulation(ServerLevel level, int villageId) {
+        if (!R.has(McaBinding.VILLAGE_GET_POPULATION)) {
+            return OptionalInt.empty();
+        }
         Object village = village(level, villageId);
         if (village == null) {
             return OptionalInt.empty();
@@ -1548,7 +1632,7 @@ public final class McaHandles {
 
     /** Per-player reputation inside an MCA village ({@code Village.getReputation(Player)}). */
     public static OptionalInt villageReputation(ServerLevel level, int villageId, Player player) {
-        if (level == null || player == null) {
+        if (level == null || player == null || !R.has(McaBinding.VILLAGE_GET_REPUTATION)) {
             return OptionalInt.empty();
         }
         Object village = village(level, villageId);
@@ -1583,7 +1667,7 @@ public final class McaHandles {
 
     /** Id of an opaque MCA {@code Building} handle, or empty if unreadable. */
     public static OptionalInt buildingId(Object buildingHandle) {
-        if (buildingHandle == null) {
+        if (buildingHandle == null || !R.has(McaBinding.BUILDING_GET_ID)) {
             return OptionalInt.empty();
         }
         try {

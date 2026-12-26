@@ -85,7 +85,13 @@ public final class InteractionScenario {
         this.activities = loaded.test("mcaactivities");
         this.integrated = integrated;
         this.saveAndReopen = saveAndReopen;
-        script();
+        if (Boolean.getBoolean("interaction.kingdomAffairs")) {
+            KingdomAffairsScenario.script(this, loaded);
+        } else if (Boolean.getBoolean("interaction.talk")) {
+            TalkScenario.script(this, loaded);
+        } else {
+            script();
+        }
     }
 
     public boolean finished() {
@@ -363,7 +369,7 @@ public final class InteractionScenario {
     // ---------------------------------------------------------------- reusable steps
 
     /** Closes whatever is open, stands the villager in front of the player and right-clicks it. */
-    private void open(String style, int who) {
+    void open(String style, int who) {
         add(style + ": bring villager " + who + " over", () -> {
             if (mc.screen != null) {
                 mc.screen.onClose();
@@ -383,7 +389,7 @@ public final class InteractionScenario {
         rightClick(style, who);
     }
 
-    private void rightClick(String style, int who) {
+    void rightClick(String style, int who) {
         add(style + ": right-click villager " + who, () -> {
             Entity villager = clientVillager(who);
             var hit = new EntityHitResult(villager);
@@ -394,7 +400,7 @@ public final class InteractionScenario {
     }
 
     /** Presses one of MCA's own buttons through whichever interface the active style draws. */
-    private void press(String style, String layout, String command) {
+    void press(String style, String layout, String command) {
         String id = "gui.button." + command;
         if (style.equals("CINEMATIC")) {
             settle(style + ": let the cinematic menu build", 12);
@@ -421,7 +427,7 @@ public final class InteractionScenario {
         add(style + ": press " + command, () -> click(id), () -> true, 4);
     }
 
-    private void close(String style) {
+    void close(String style) {
         add(style + ": close with Escape", () -> {
             if (mc.screen != null) {
                 key(GLFW.GLFW_KEY_ESCAPE);
@@ -432,23 +438,39 @@ public final class InteractionScenario {
         }, () -> mc.screen == null, 4);
     }
 
-    private void screenshot(String name) {
+    void screenshot(String name) {
         add(name + " screenshot", () -> Screenshot.grab(output.toFile(), name + ".png", mc.getMainRenderTarget(),
                 message -> {
                 }), () -> true, 1);
     }
 
-    private void settle(String name, int settle) {
+    void settle(String name, int settle) {
         add(name, () -> {
         }, () -> true, settle);
     }
 
-    private void add(String name, Runnable action, BooleanSupplier until, int settle) {
+    void add(String name, Runnable action, BooleanSupplier until, int settle) {
         add(name, action, until, settle, 120);
     }
 
-    private void add(String name, Runnable action, BooleanSupplier until, int settle, int timeout) {
+    void add(String name, Runnable action, BooleanSupplier until, int settle, int timeout) {
         steps.add(new Step(name, action, until, settle, timeout));
+    }
+
+    Minecraft mc() {
+        return mc;
+    }
+
+    Path output() {
+        return output;
+    }
+
+    UUID villagerId(int who) {
+        return villagers[who];
+    }
+
+    void setVillagerId(int who, UUID id) {
+        villagers[who] = id;
     }
 
     // ---------------------------------------------------------------- engine
@@ -507,16 +529,16 @@ public final class InteractionScenario {
 
     // ---------------------------------------------------------------- client input
 
-    private Screen interactScreen() {
+    Screen interactScreen() {
         Screen screen = mc.screen;
         return screen != null && screen.getClass().getSimpleName().equals("InteractScreen") ? screen : null;
     }
 
-    private String layout() {
+    String layout() {
         return interactScreen() == null ? "" : String.valueOf(invoke(interactScreen(), "getActiveScreen"));
     }
 
-    private void click(String identifier) {
+    void click(String identifier) {
         Screen screen = interactScreen();
         if (screen == null) {
             throw new AssertionError("no interaction screen to press " + identifier + " on: " + mc.screen);
@@ -537,7 +559,7 @@ public final class InteractionScenario {
         throw new AssertionError("MCA offers no active " + identifier + " in layout " + layout());
     }
 
-    private void key(int key) {
+    void key(int key) {
         Screen screen = mc.screen;
         screen.keyPressed(key, 0, 0);
         if (mc.screen == screen) {
@@ -546,7 +568,7 @@ public final class InteractionScenario {
     }
 
     /** Points the cinematic interface's own focus at an option, as its arrow keys would. */
-    private void focusCinematic(String identifier) {
+    void focusCinematic(String identifier) {
         try {
             Object gui = field(interactScreen(), "mcaconversations$cinematic");
             Object snapshot = field(gui, "lastSnapshot");
@@ -575,17 +597,17 @@ public final class InteractionScenario {
         }
     }
 
-    private void resize(int scale) {
+    void resize(int scale) {
         mc.options.guiScale().set(scale);
         mc.resizeDisplay();
     }
 
-    private void command(String command) {
+    void command(String command) {
         mc.player.connection.sendCommand(command);
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void selectStyle(String name) {
+    static void selectStyle(String name) {
         try {
             Class<?> config = Class.forName("dev.otectus.mcaconversations.McaConversationsConfig");
             Object client = config.getField("CLIENT").get(null);
@@ -605,7 +627,7 @@ public final class InteractionScenario {
 
     // ---------------------------------------------------------------- server state
 
-    private List<UUID> nearbyVillagers() {
+    List<UUID> nearbyVillagers() {
         List<Entity> found = new ArrayList<>();
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (entity instanceof Villager && entity.getClass().getSimpleName().equals("VillagerEntityMCA")) {
@@ -616,7 +638,7 @@ public final class InteractionScenario {
         return found.stream().map(Entity::getUUID).toList();
     }
 
-    private Entity clientVillager(int who) {
+    Entity clientVillager(int who) {
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (entity.getUUID().equals(villagers[who])) {
                 return entity;
@@ -625,11 +647,11 @@ public final class InteractionScenario {
         return null;
     }
 
-    private ServerPlayer player() {
+    ServerPlayer player() {
         return mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());
     }
 
-    private Entity villager(int who) {
+    Entity villager(int who) {
         for (ServerLevel level : mc.getSingleplayerServer().getAllLevels()) {
             Entity entity = level.getEntity(villagers[who]);
             if (entity != null) {
@@ -655,7 +677,7 @@ public final class InteractionScenario {
                         .map(GlobalPos::pos).map(InteractionScenario::xyz).orElse(""));
     }
 
-    private <T> T onServer(Callable<T> work) {
+    <T> T onServer(Callable<T> work) {
         java.util.function.Supplier<T> task = () -> {
             try {
                 return work.call();
@@ -673,7 +695,7 @@ public final class InteractionScenario {
 
     // ---------------------------------------------------------------- reflection
 
-    private static Object invoke(Object target, String name, Object... args) {
+    static Object invoke(Object target, String name, Object... args) {
         for (Class<?> type = target.getClass(); type != null; type = type.getSuperclass()) {
             for (Method method : type.getDeclaredMethods()) {
                 if (method.getName().equals(name) && method.getParameterCount() == args.length && !method.isBridge()) {
@@ -698,7 +720,7 @@ public final class InteractionScenario {
         throw new AssertionError("no " + name + "/" + args.length + " on " + target.getClass().getName());
     }
 
-    private static Field fieldOf(Object target, String name) throws ReflectiveOperationException {
+    static Field fieldOf(Object target, String name) throws ReflectiveOperationException {
         for (Class<?> type = target.getClass(); type != null; type = type.getSuperclass()) {
             for (Field field : type.getDeclaredFields()) {
                 if (field.getName().equals(name) || field.getName().endsWith("$" + name)) {
@@ -710,11 +732,11 @@ public final class InteractionScenario {
         throw new NoSuchFieldException(target.getClass().getName() + "." + name);
     }
 
-    private static Object field(Object target, String name) throws ReflectiveOperationException {
+    static Object field(Object target, String name) throws ReflectiveOperationException {
         return fieldOf(target, name).get(target);
     }
 
-    private static void set(Object target, String name, Object value) throws ReflectiveOperationException {
+    static void set(Object target, String name, Object value) throws ReflectiveOperationException {
         fieldOf(target, name).set(target, value);
     }
 }

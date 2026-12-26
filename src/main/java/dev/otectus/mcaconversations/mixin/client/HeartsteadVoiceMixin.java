@@ -26,7 +26,8 @@ public abstract class HeartsteadVoiceMixin {
         }
     }
 
-    @Inject(method = "say", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "say(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;)V",
+            at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onSay(Entity entity, String sound, CallbackInfo ci) {
         if (entity != null
                 && HeartsteadClientBridge.conversationsOwnsInteractUi()

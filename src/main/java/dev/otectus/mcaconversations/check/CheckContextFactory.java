@@ -44,6 +44,10 @@ public final class CheckContextFactory {
         // How well this kind of thing lands on this personality. Bounded by the interiority profile's
         // own clamp to less than one tier margin, so it colours the outcome without deciding it.
         int personalityFit = check.stance().map(stance -> Interiority.stanceBias(villager, stance)).orElse(0);
+        int vectorFit = personalityVectorModifier(villager, check.stance().orElse(null));
+        personalityFit = Math.max(-dev.otectus.mcaconversations.interiority.InteriorityProfile.MAX_STANCE_BIAS,
+                Math.min(dev.otectus.mcaconversations.interiority.InteriorityProfile.MAX_STANCE_BIAS,
+                        personalityFit + vectorFit));
         // What the village as a whole thinks of this player, as a small additive term. Exactly 0
         // without MCA: Reputation, and only ever non-zero for TRUST and RESPECT (spec 30.3).
         int publicStandingFit = dev.otectus.mcaconversations.compat.ReputationBridge
@@ -54,7 +58,8 @@ public final class CheckContextFactory {
                         hasState(villager, player, ConversationState.ANNOYED),
                         hasState(villager, player, ConversationState.GRATEFUL),
                         hasState(villager, player, ConversationState.SMITTEN),
-                        hasState(villager, player, ConversationState.PROUD));
+                        hasState(villager, player, ConversationState.PROUD))
+                + emotionEngineModifier(villager, check.axis());
         // The real arc stage, so re-rolling is impossible within a stage but the dice genuinely change
         // once the relationship moves on.
         int arcStage = check.arc().map(arcId -> Progress.arcStage(villager, player, arcId)).orElse(0);
@@ -70,6 +75,58 @@ public final class CheckContextFactory {
         return Optional.of(new CheckInputs(axisValue, hearts, personalityFit, publicStandingFit,
                 moodAdjust, roll, check.difficulty(),
                 McaConversationsConfig.COMMON.enableCheckTiers.get(), vectorEnabled, townsteadFit));
+    }
+
+    private static int personalityVectorModifier(Entity villager,
+                                                 dev.otectus.mcaconversations.conversation.StanceFamily stance) {
+        if (villager == null || stance == null) {
+            return 0;
+        }
+        try {
+            var idOpt = dev.otectus.mcaconversations.identity.Identity.of(villager);
+            long seed = idOpt.map(dev.otectus.mcaconversations.identity.VillagerIdentityRecord::profileSeed)
+                    .orElseGet(() -> villager.getUUID().getLeastSignificantBits());
+            var vec = dev.otectus.mcaconversations.social.personality.PersonalityVector.derive(
+                    McaCompat.getPersonality(villager).orElse(""), seed, idOpt.orElse(null));
+            float raw = switch (stance) {
+                case EMPATHY -> vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.EMPATHY) * 3.0F;
+                case CURIOSITY -> vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.CURIOSITY) * 3.0F;
+                case HUMOR -> (vec.humorReceptivity() - 0.5F) * 6.0F;
+                case CHALLENGE -> (vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.CONFIDENCE)
+                        - vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.RESERVEDNESS)) * 2.5F;
+                case PRACTICAL_HELP -> vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.GENEROSITY) * 3.0F;
+                case FLIRTATION, SELF_DISCLOSURE -> (vec.disclosurePacing() - 0.5F) * 5.0F;
+                case RESTRAINT -> (vec.formalityBias() - 0.5F) * 4.0F;
+                case DISMISSAL -> -vec.get(dev.otectus.mcaconversations.social.personality.PersonalityDimension.SUSPICION) * 2.5F;
+                default -> 0.0F;
+            };
+            return Math.max(-3, Math.min(3, Math.round(raw)));
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    private static int emotionEngineModifier(Entity villager, DispositionAxis axis) {
+        if (villager == null || villager.getServer() == null) {
+            return 0;
+        }
+        try {
+            var emo = dev.otectus.mcaconversations.social.emotion.EmotionEngine
+                    .evaluate(villager.getServer(), villager);
+            if (emo.intensity() < 0.40F || "contentment".equals(emo.dominantEmotion())) {
+                return 0;
+            }
+            int delta = switch (emo.dominantEmotion()) {
+                case "happiness", "gratitude", "relief", "pride", "excitement" -> 2;
+                case "curiosity", "anticipation" -> axis == DispositionAxis.RESPECT ? 2 : 1;
+                case "frustration", "stress", "fear", "grief", "embarrassment" -> -2;
+                case "concern", "jealousy" -> -1;
+                default -> 0;
+            };
+            return Math.max(-3, Math.min(3, delta));
+        } catch (Throwable ignored) {
+            return 0;
+        }
     }
 
     private static boolean hasState(Entity villager, ServerPlayer player, ConversationState state) {

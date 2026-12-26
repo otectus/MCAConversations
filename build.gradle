@@ -239,6 +239,13 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    // Gradle checks inputs before doFirst. Supplying or replacing the optional jar must rerun its probe.
+    def ssJar = project.findProperty('shoulderSurfingJar') ?: System.getProperty('mcaconversations.shouldersurfing.probe.jar')
+    if (ssJar != null && !ssJar.toString().isBlank()) {
+        def shoulderSurfing = project.file(ssJar)
+        inputs.file(shoulderSurfing).withPropertyName('shoulderSurfingJar')
+        systemProperty 'mcaconversations.shouldersurfing.probe.jar', shoulderSurfing.absolutePath
+    }
     maxHeapSize = '2g'
     // ModDevGradle's unitTest runner works out of build/minecraft-junit, so the content lints,
     // locale parity and mixin-JSON tests cannot reach src/ through a bare relative path.
@@ -254,10 +261,6 @@ test {
                 .flatten()
                 .findAll { it.name.contains('mca-neoforge') }
                 .join(File.pathSeparator)
-        def ssJar = project.findProperty('shoulderSurfingJar') ?: System.getProperty('mcaconversations.shouldersurfing.probe.jar')
-        if (ssJar != null && !ssJar.toString().isBlank()) {
-            systemProperty 'mcaconversations.shouldersurfing.probe.jar', ssJar.toString()
-        }
     }
 }
 

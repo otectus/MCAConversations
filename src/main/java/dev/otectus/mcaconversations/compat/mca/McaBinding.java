@@ -224,6 +224,7 @@ public final class McaBinding {
     private static final String C_RESIDENCY = "entity.ai.Residency";
     private static final String C_RELATIONSHIP = "entity.ai.relationship.EntityRelationship";
     private static final String C_COMMAND_HANDLER = "entity.interaction.EntityCommandHandler";
+    private static final String C_VILLAGER_COMMAND_HANDLER = "entity.interaction.VillagerCommandHandler";
     private static final String C_CONSTRAINT = "entity.interaction.Constraint";
     private static final String C_CONFIG = "Config";
     private static final String C_NETWORK = "network.Network";
@@ -285,6 +286,7 @@ public final class McaBinding {
 
     // VillagerLike ----------------------------------------------------------------------------------
     public static final Member GET_PROFESSION_TEXT = virtual(C_VILLAGER_LIKE, "getProfessionText", Object.class, 0);
+    public static final Member ATTRACTED_TO_PLAYER = optionalVirtual(C_VILLAGER_LIKE, "canBeAttractedTo", boolean.class, 1);
     public static final Member GET_AGE_STATE = virtual(C_VILLAGER_LIKE, "getAgeState", Object.class, 0);
 
     // Brain / hearts / mood -------------------------------------------------------------------------
@@ -516,6 +518,13 @@ public final class McaBinding {
             optionalVirtual(C_VILLAGE, "getMaxPopulation", int.class, 0);
     public static final Member VILLAGE_GET_TAXES = optionalVirtual(C_VILLAGE, "getTaxes", float.class, 0);
 
+    // MCA 7.8.6 keeps the question it last asked each player and refuses an answer to any other. Absent
+    // before that, where MCA accepts whatever is submitted.
+    public static final Member ASK_QUESTION =
+            optionalVirtual(C_VILLAGER_COMMAND_HANDLER, "askQuestion", void.class, 2);
+    public static final Member IS_QUESTION_PENDING =
+            optionalVirtual(C_VILLAGER_COMMAND_HANDLER, "isQuestionPending", boolean.class, 2);
+
     // Optional dialogue result builders (used for MobCompat species/role/surrender root greetings)
     public static final Member RESULT_CLASS = optionalCls(C_RESULT);
     public static final Member QUESTION_GET_ANSWERS = optionalVirtual(C_QUESTION, "getAnswers", Object.class, 0);
@@ -538,7 +547,7 @@ public final class McaBinding {
             RELATIONSHIP_OF, GET_PARTNER_UUID, GET_PARTNER_NAME, IS_MARRIED, IS_MARRIED_TO,
             GET_RELATIONSHIP_WORLD, GET_RELATIONSHIP_UUID,
             FAMILY_TREE_GET, FAMILY_TREE_GET_OR_EMPTY, NODE_GET_NAME, NODE_SET_NAME,
-            PLAYER_SAVE_GET, PLAYER_SAVE_ENTITY_DATA, PLAYER_SAVE_FAMILY_ENTRY,
+            ATTRACTED_TO_PLAYER, PLAYER_SAVE_GET, PLAYER_SAVE_ENTITY_DATA, PLAYER_SAVE_FAMILY_ENTRY,
             GET_INTERACTING_PLAYER, STOP_INTERACTING, SET_INTERACTING_PLAYER, COMMAND_HANDLER_HANDLE,
             DIALOGUES_GET_INSTANCE, DIALOGUES_SELECT_ANSWER, DIALOGUES_GET_QUESTION,
             QUESTION_GET_NAME, QUESTION_IS_AUTO, QUESTION_GET_RANDOM_ANSWER, QUESTION_GET_ANSWER, ANSWER_GET_NAME,
@@ -562,7 +571,8 @@ public final class McaBinding {
             BRAIN_GET_MOOD_VALUE, BRAIN_GET_MOVE_STATE, MEMORIES_GET_FATIGUE, MEMORIES_GET_LAST_SEEN,
             VILLAGER_GET_NICKNAME, VILLAGE_GET_CENTER, VILLAGE_HAS_BUILDING, VILLAGE_GET_MAX_POPULATION,
             VILLAGE_GET_TAXES,
-            RESULT_CLASS, QUESTION_GET_ANSWERS, ANSWER_GET_RESULTS, RESULT_FROM_JSON);
+            RESULT_CLASS, QUESTION_GET_ANSWERS, ANSWER_GET_RESULTS, RESULT_FROM_JSON,
+            ASK_QUESTION, IS_QUESTION_PENDING);
 
     // ---------------------------------------------------------------------------------------------
     // The client manifest: MCA's speech association (feedback remediation §2.2).
@@ -772,6 +782,11 @@ public final class McaBinding {
         } else if (resolved.containsKey(TRAIT_ID_LEGACY)) {
             missingOptional.remove(TRAIT_GET_ID.toString());
         }
+        if (resolved.containsKey(DIALOGUE_APPLY_FALLBACK)) {
+            missingOptional.remove(DIALOGUE_APPLY_FALLBACK_GATED.toString());
+        } else if (resolved.containsKey(DIALOGUE_APPLY_FALLBACK_GATED)) {
+            missingOptional.remove(DIALOGUE_APPLY_FALLBACK.toString());
+        }
 
         Status status = missingRequired.isEmpty() ? Status.BOUND : Status.PARTIAL;
         return new Resolution(status, root, resolved, missingRequired, missingOptional);
@@ -865,12 +880,18 @@ public final class McaBinding {
                     || Modifier.isStatic(candidate.getModifiers()) != (member.kind == Kind.STATIC)) {
                 continue;
             }
+            // The overload's parameter is itself in MCA's relocatable package.
+            if (member == ATTRACTED_TO_PLAYER && !candidate.getParameterTypes()[0].getName().endsWith("." + C_PLAYER_SAVE)) {
+                continue;
+            }
             if (member.firstParamHint != null
                     && (member.arity == 0 || !candidate.getParameterTypes()[0].equals(member.firstParamHint))) {
                 continue;
             }
+            if (match != null) {
+                return null; // Ambiguous overload with same name & arity; fail closed rather than picking randomly.
+            }
             match = candidate;
-            break;
         }
         if (match == null) {
             return null;
@@ -885,18 +906,25 @@ public final class McaBinding {
 
     /** Finds a constructor by arity alone, for the same reason {@link #bindMethod} avoids param types. */
     private static MethodHandle bindConstructor(MethodHandles.Lookup lookup, Class<?> owner, Member member) {
+        java.lang.reflect.Constructor<?> match = null;
         for (java.lang.reflect.Constructor<?> candidate : owner.getConstructors()) {
             if (candidate.getParameterCount() != member.arity) {
                 continue;
             }
-            try {
-                candidate.setAccessible(true);
-                return erase(lookup.unreflectConstructor(candidate), member.erasedType());
-            } catch (Throwable t) {
-                return null;
+            if (match != null) {
+                return null; // Ambiguous constructor overload of identical arity.
             }
+            match = candidate;
         }
-        return null;
+        if (match == null) {
+            return null;
+        }
+        try {
+            match.setAccessible(true);
+            return erase(lookup.unreflectConstructor(match), member.erasedType());
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private static MethodHandle bindGetter(MethodHandles.Lookup lookup, Class<?> owner, Member member) {

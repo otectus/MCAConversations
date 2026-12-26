@@ -141,7 +141,7 @@ public final class GroupDirector {
         if (!(lead.level() instanceof ServerLevel level)) {
             return offers;
         }
-        long today = level.getDayTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(level);
         ConversationSession session = ConversationSessions.raw(player.getUUID()).orElse(null);
         if (session == null || !lead.getUUID().equals(session.villagerId())) {
             return offers;

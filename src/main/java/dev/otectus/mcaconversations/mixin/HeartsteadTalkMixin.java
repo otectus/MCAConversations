@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "com.delirium.pueblovivo.life.Talk", remap = false)
 public abstract class HeartsteadTalkMixin {
 
-    @Inject(method = "onChat", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "onChat(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)V",
+            at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$onHeartsteadChat(ServerPlayer player, String message, CallbackInfo ci) {
         if (HeartsteadChatCoordination.shouldSuppressHeartsteadChat(player, message)) {
             ci.cancel();

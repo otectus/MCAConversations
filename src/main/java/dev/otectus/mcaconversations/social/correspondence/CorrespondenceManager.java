@@ -357,6 +357,9 @@ public final class CorrespondenceManager {
             return false;
         }
         String normAction = pivotAction.trim().toLowerCase(java.util.Locale.ROOT);
+        if (normAction.startsWith("mcaconversations.journal.letter.reply.")) {
+            normAction = normAction.substring("mcaconversations.journal.letter.reply.".length());
+        }
         if (!"apologize_delay".equals(normAction)
                 && !"reschedule".equals(normAction)
                 && !"acknowledge_warmly".equals(normAction)) {
@@ -482,16 +485,35 @@ public final class CorrespondenceManager {
             return false;
         }
         LetterRecord rec = opt.get();
-        if (!player.getUUID().equals(rec.recipientPlayerId()) || !rec.delivered()) {
+        if (!player.getUUID().equals(rec.recipientPlayerId()) || !rec.delivered() || rec.read()) {
             return false;
         }
         data.putLetter(rec.markRead());
         return true;
     }
 
+    public static boolean isAllowedReplyTag(String replyTag) {
+        if (replyTag == null || replyTag.isBlank()) {
+            return false;
+        }
+        String s = replyTag.trim();
+        if (s.length() > 96) {
+            return false;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            boolean ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
+                    || c == '_' || c == '.' || c == '-';
+            if (!ok) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static boolean replyToLetter(ServerPlayer player, UUID letterId, String replyTag) {
         if (player == null || player.getServer() == null || letterId == null
-                || replyTag == null || replyTag.isBlank()) {
+                || !isAllowedReplyTag(replyTag)) {
             return false;
         }
         MinecraftServer server = player.getServer();

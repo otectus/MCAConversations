@@ -166,30 +166,39 @@ public final class KingdomAudienceBridge {
         if (cached != null) {
             return cached;
         }
-        boolean ok = false;
-        if (KingdomsIdentity.installed().filter(g -> g == KingdomsIdentity.Generation.CURRENT).isPresent()) {
-            try {
-                Class<?> api = Class.forName(API_CLASS);
-                Method ver = api.getMethod("contractVersion");
-                int v = ((Number) ver.invoke(null)).intValue();
-                if (v == CONTRACT_VERSION) {
-                    mContractVersion = ver;
-                    mCapabilities = api.getMethod("capabilities", MinecraftServer.class);
-                    mOpen = api.getMethod("open", ServerPlayer.class, Entity.class, UUID.class);
-                    mChoose = api.getMethod("choose", ServerPlayer.class, Entity.class, UUID.class, long.class, UUID.class, String.class);
-                    mCheck = api.getMethod("check", ServerPlayer.class, UUID.class);
-                    mClose = api.getMethod("close", ServerPlayer.class, UUID.class);
-                    mActiveDebates = findOptionalMethod(api, "activeDebates", ServerLevel.class, String.class);
-                    mWarfareStatus = findOptionalMethod(api, "warfareStatus", ServerLevel.class, String.class);
-                    mAttentionSignal = findOptionalMethod(api, "attentionSignal", ServerPlayer.class, Entity.class);
-                    ok = true;
-                }
-            } catch (Throwable absent) {
-                ok = false;
+        synchronized (KingdomAudienceBridge.class) {
+            cached = bound;
+            if (cached != null) {
+                return cached;
             }
+            boolean ok = false;
+            if (KingdomsIdentity.installed().filter(g -> g == KingdomsIdentity.Generation.CURRENT).isPresent()) {
+                try {
+                    Class<?> api = Class.forName(API_CLASS, false, KingdomAudienceBridge.class.getClassLoader());
+                    Method ver = api.getMethod("contractVersion");
+                    int v = ((Number) ver.invoke(null)).intValue();
+                    if (v == CONTRACT_VERSION) {
+                        mContractVersion = ver;
+                        mCapabilities = api.getMethod("capabilities", MinecraftServer.class);
+                        mOpen = api.getMethod("open", ServerPlayer.class, Entity.class, UUID.class);
+                        mChoose = api.getMethod("choose", ServerPlayer.class, Entity.class, UUID.class, long.class, UUID.class, String.class);
+                        mCheck = api.getMethod("check", ServerPlayer.class, UUID.class);
+                        mClose = api.getMethod("close", ServerPlayer.class, UUID.class);
+                        mActiveDebates = findOptionalMethod(api, "activeDebates", ServerLevel.class, String.class);
+                        mWarfareStatus = findOptionalMethod(api, "warfareStatus", ServerLevel.class, String.class);
+                        mAttentionSignal = findOptionalMethod(api, "attentionSignal", ServerPlayer.class, Entity.class);
+                        ok = true;
+                    } else {
+                        McaConversations.LOGGER.warn("[MCA: Conversations] MCA: Kingdoms audience API contract version {} != expected {}; audience integration disabled.",
+                                v, CONTRACT_VERSION);
+                    }
+                } catch (Throwable absent) {
+                    ok = false;
+                }
+            }
+            bound = ok;
+            return ok;
         }
-        bound = ok;
-        return ok;
     }
 
     @SuppressWarnings("unchecked")

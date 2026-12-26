@@ -330,8 +330,12 @@ public final class ClientSocialSink implements SocialPacketSink {
     public void socialActivityHud(SocialActivityHudS2CPacket message) {
         Minecraft mc = Minecraft.getInstance();
         syncConnectionIdentity(mc != null ? mc.getConnection() : null);
-        activeActivity = "completed".equals(message.stateKey()) || "cancelled".equals(message.stateKey())
-                ? null : message;
+        String lifecycle = message.lifecycleKey();
+        if ("active".equals(lifecycle)) {
+            activeActivity = message;
+        } else if (activeActivity != null && activeActivity.sessionId().equals(message.sessionId())) {
+            activeActivity = null;
+        }
     }
 
     @Override

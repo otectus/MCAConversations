@@ -70,12 +70,13 @@ public final class RealmDialogue {
     }
 
     public static void perform(String action, Entity villager, ServerPlayer player) {
-        long day = (player.getServer() != null && player.getServer().overworld() != null
-                ? player.getServer().overworld().getDayTime() : player.level().getDayTime()) / 24000L;
+        long day = dev.otectus.mcaconversations.util.WorldClock.gameDay(player.level());
         UUID operation = UUID.nameUUIDFromBytes(("mcaconversations:realm|" + player.getUUID() + "|" + villager.getUUID() + "|" + action + "|" + day)
                 .getBytes(StandardCharsets.UTF_8));
         RealmBridge.Reply reply = RealmBridge.act(player, villager, action, operation);
-        if (!reply.duplicate() && !reply.reason().isBlank()) player.sendSystemMessage(Component.translatable(reply.reason()));
+        if (!reply.duplicate() && !reply.reason().isBlank()) {
+            player.sendSystemMessage(AudienceTextSanitizer.toServerComponent(reply.reason()));
+        }
         String commitment = reply.commitment();
         int colon = commitment.indexOf(':');
         if (!reply.committed() || colon <= 0) return;

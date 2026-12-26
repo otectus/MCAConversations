@@ -64,7 +64,7 @@ public final class TemplateContextFactory {
                                     context.with(var, Component.translatable(item.getDescriptionId())));
                         });
                 case TIME_OF_DAY -> context.with(var,
-                        Component.translatable(timeOfDayKey(player.serverLevel().getDayTime() % 24000L)));
+                        Component.translatable(timeOfDayKey(Math.floorMod(player.serverLevel().getDayTime(), 24000L))));
                 case PROFESSION_NAME -> {
                     String profId = McaCompat.getProfessionId(villager).orElse("");
                     if (profId.isEmpty() || "minecraft:none".equals(profId)) {
@@ -89,7 +89,8 @@ public final class TemplateContextFactory {
                     String tier = dev.otectus.mcaconversations.compat.ReputationBridge
                             .tierId(player, villager);
                     if (!tier.isEmpty()) {
-                        context.with(var, Component.translatable("mcareputation.tier." + tier));
+                        context.with(var, Component.translatableWithFallback(
+                                "mcareputation.tier." + tier, humanize(tier)));
                     }
                 }
                 case REPUTATION_SCORE -> {
@@ -118,7 +119,8 @@ public final class TemplateContextFactory {
                     String tier = dev.otectus.mcaconversations.compat.ReputationBridge
                             .tierId(player, villager);
                     if (!tier.isEmpty()) {
-                        context.with(var, Component.translatable("mcareputation.tier." + tier));
+                        context.with(var, Component.translatableWithFallback(
+                                "mcareputation.tier." + tier, humanize(tier)));
                     }
                 }
                 // MCA: Capitals variables. Resolved together because they all need the same court,
@@ -126,7 +128,7 @@ public final class TemplateContextFactory {
                 // to no capital, or the office being named is vacant.
                 case CAPITAL_NAME, SOVEREIGN_NAME, SOVEREIGN_TITLE, HEIR_NAME, HOUSE_NAME,
                         HOUSE_WORDS, VILLAGER_TITLE, RIVAL_CAPITAL_NAME, ALLY_CAPITAL_NAME ->
-                        capitalVariable(context, var, villager);
+                        capitalVariable(context, var, villager, player);
                 case CIVIC_ORGANIZATION -> CivicBridge.speakerContext(player, villager)
                         .ifPresent(contact -> context.with(var, Component.translatable(contact.nameKey())));
                 case TOWNSTEAD_ROOT, TOWNSTEAD_SPECIES, TOWNSTEAD_ANCESTRY, TOWNSTEAD_LINEAGE, TOWNSTEAD_LIFE_STAGE, TOWNSTEAD_APPARENT_AGE, TOWNSTEAD_AGE_DESCRIPTION, TOWNSTEAD_PERSONALITY, TOWNSTEAD_PROFESSION_TIER, TOWNSTEAD_PROFESSION_XP, TOWNSTEAD_NEED_STATE, TOWNSTEAD_SCHEDULE_ACTIVITY, TOWNSTEAD_SCHEDULE_TEMPLATE, TOWNSTEAD_CALENDAR_DATE, TOWNSTEAD_CALENDAR_MONTH, TOWNSTEAD_CALENDAR_WEEKDAY, TOWNSTEAD_SEASON, TOWNSTEAD_BUILDING, TOWNSTEAD_SPIRIT_READOUT, TOWNSTEAD_SPIRIT_TIER, TOWNSTEAD_PRIMARY_SPIRIT, TOWNSTEAD_SECONDARY_SPIRIT, TOWNSTEAD_HERITAGE_SUMMARY, TOWNSTEAD_WORK_PRODUCT, TOWNSTEAD_VENUE -> townsteadVariable(context, var, villager);
@@ -162,6 +164,9 @@ public final class TemplateContextFactory {
                         romanticVariable(context, var, villager, player);
                 case SOCIAL_EXP_CHANNEL, SOCIAL_EXP_DISCOVERED_FAVORITE ->
                         socialExpansionVariable(context, var, villager, player);
+                case ECO_RUNIC_DEITY, ECO_RUNIC_RACE, ECO_CRAFT_RECOGNITION, ECO_SKILL_VERBS,
+                        ECO_MARKET_CAUSE, ECO_WARFARE_STATUS, ECO_COUNCIL_DEBATE ->
+                        ecosystemVariable(context, var, villager, player);
             }
         }
         return context;
@@ -174,7 +179,7 @@ public final class TemplateContextFactory {
      * resolved must degrade to its fallback text, never take the line with it.
      */
     private static void capitalVariable(TemplateContext context, TemplateVariable var,
-                                        Entity villager) {
+                                        Entity villager, ServerPlayer player) {
         if (villager == null || !CapitalsCompat.isActive()
                 || !(villager.level() instanceof ServerLevel level)) {
             return;
@@ -189,7 +194,7 @@ public final class TemplateContextFactory {
             switch (var) {
                 case CAPITAL_NAME -> literal(context, var, court.name());
                 case SOVEREIGN_NAME -> court.sovereign()
-                        .ifPresent(id -> literal(context, var, bridge.displayName(level, court, id)));
+                        .ifPresent(id -> maskedLiteral(context, var, player, bridge.displayName(level, court, id)));
                 case SOVEREIGN_TITLE -> {
                     // By the sovereign's gender, not the speaker's — a queen is a queen to everyone.
                     if (court.sovereign().isPresent() || court.playerSovereign()) {
@@ -198,7 +203,7 @@ public final class TemplateContextFactory {
                     }
                 }
                 case HEIR_NAME -> court.heir()
-                        .ifPresent(id -> literal(context, var, bridge.displayName(level, court, id)));
+                        .ifPresent(id -> maskedLiteral(context, var, player, bridge.displayName(level, court, id)));
                 case HOUSE_NAME -> literal(context, var,
                         standing(bridge, level, court, villager).houseName());
                 case HOUSE_WORDS -> literal(context, var,
@@ -206,8 +211,8 @@ public final class TemplateContextFactory {
                 case VILLAGER_TITLE -> {
                     String titleId = standing(bridge, level, court, villager).titleId();
                     if (!titleId.isBlank() && !"none".equals(titleId)) {
-                        context.with(var,
-                                Component.translatable("mcaconversations.capital.title." + titleId));
+                        context.with(var, Component.translatableWithFallback(
+                                "mcaconversations.capital.title." + titleId, humanize(titleId)));
                     }
                 }
                 case RIVAL_CAPITAL_NAME -> firstRelation(bridge, level, court,
@@ -306,9 +311,11 @@ public final class TemplateContextFactory {
                             context.with(var, named.matches("[a-z0-9_.:-]+") && named.contains(".")
                                     ? Component.translatableWithFallback(named, humanize(named)) : Component.literal(named));
                         } else if (level <= 5) {
-                            context.with(var, Component.translatable("townstead.profession.level." + level));
+                            context.with(var, Component.translatableWithFallback(
+                                    "townstead.profession.level." + level, professionTierFallback(level)));
                         } else {
-                            context.with(var, Component.translatable("townstead.profession.level.5").copy()
+                            context.with(var, Component.translatableWithFallback(
+                                            "townstead.profession.level.5", "Master").copy()
                                     .append(" " + roman(level - 4)));
                         }
                     }
@@ -356,7 +363,8 @@ public final class TemplateContextFactory {
                 case TOWNSTEAD_SEASON -> {
                     String season = s.calendar().season();
                     if (season != null && !season.isBlank()) {
-                        context.with(var, Component.translatable("townstead.calendar.season." + season));
+                        context.with(var, Component.translatableWithFallback(
+                                "townstead.calendar.season." + season, humanize(season)));
                     }
                 }
                 case TOWNSTEAD_BUILDING -> {
@@ -429,7 +437,9 @@ public final class TemplateContextFactory {
             switch (var) {
                 case HEARTSTEAD_MOOD -> {
                     if (!s.needs().emotion().isBlank() && !"neutral".equals(s.needs().emotion())) {
-                        literal(context, var, humanize(s.needs().emotion()));
+                        String mood = s.needs().emotion();
+                        context.with(var, Component.translatableWithFallback(
+                                "mcaconversations.heartstead.mood." + mood, humanize(mood)));
                     }
                 }
                 case HEARTSTEAD_MOODLET -> {
@@ -439,7 +449,9 @@ public final class TemplateContextFactory {
                 }
                 case HEARTSTEAD_LOWEST_NEED -> {
                     if (!"none".equals(s.needs().lowestNeed())) {
-                        literal(context, var, humanize(s.needs().lowestNeed()));
+                        String need = s.needs().lowestNeed();
+                        context.with(var, Component.translatableWithFallback(
+                                "mcaconversations.heartstead.need." + need, humanize(need)));
                     }
                 }
                 case HEARTSTEAD_ACTIVITY -> {
@@ -451,8 +463,8 @@ public final class TemplateContextFactory {
                 case HEARTSTEAD_FAVORITE_FOOD -> literal(context, var, humanize(s.identity().favTaste1()));
                 case HEARTSTEAD_HOBBY -> literal(context, var, humanize(s.identity().favTaste2()));
                 case HEARTSTEAD_TOP_SKILL -> literal(context, var, humanize(s.identity().topSkillId()));
-                case HEARTSTEAD_FRIEND -> literal(context, var, s.social().bestFriendName());
-                case HEARTSTEAD_RIVAL -> literal(context, var, s.social().rivalName());
+                case HEARTSTEAD_FRIEND -> maskedLiteral(context, var, player, s.social().bestFriendName());
+                case HEARTSTEAD_RIVAL -> maskedLiteral(context, var, player, s.social().rivalName());
                 case HEARTSTEAD_VENUE -> {
                     String venue = !s.business().chefVenueName().isBlank()
                             ? s.business().chefVenueName() : s.business().nearestVenueName();
@@ -465,7 +477,13 @@ public final class TemplateContextFactory {
                     literal(context, var, rank);
                 }
                 case HEARTSTEAD_QUEST_TITLE -> literal(context, var, s.quest().title());
-                case HEARTSTEAD_RPG_CLASS -> literal(context, var, humanize(s.rpg().rpgClass()));
+                case HEARTSTEAD_RPG_CLASS -> {
+                    String rpgClass = s.rpg().rpgClass();
+                    if (rpgClass != null && !rpgClass.isBlank()) {
+                        context.with(var, Component.translatableWithFallback(
+                                "mcaconversations.heartstead.class." + rpgClass, humanize(rpgClass)));
+                    }
+                }
                 case HEARTSTEAD_RPG_LEVEL -> {
                     if (s.rpg().isCombatant() && s.rpg().level() > 0) {
                         literal(context, var, Integer.toString(s.rpg().level()));
@@ -490,13 +508,14 @@ public final class TemplateContextFactory {
                     && dev.otectus.mcaconversations.social.romantic.RomanticExpansionReconciler
                     .hasConfirmedPartnerForDisplay(player, villager)) {
                 dev.otectus.mcaconversations.compat.RomanticExpansion.snapshot(player)
-                        .partnerName().ifPresent(name -> literal(context, var, name));
+                        .partnerName().ifPresent(name -> maskedLiteral(context, var, player, name));
             } else if (var == TemplateVariable.ROMANTIC_GESTURE_KIND && player.getServer() != null) {
                 dev.otectus.mcaconversations.social.romantic.RomanticExpansionBridgeSavedData.get(player.getServer())
                         .peekPlayer(player.getUUID())
                         .map(ps -> ps.lastGestureKind)
                         .filter(s -> s != null && !s.isBlank())
-                        .ifPresent(kind -> literal(context, var, humanize(kind)));
+                        .ifPresent(kind -> context.with(var, Component.translatableWithFallback(
+                                "mcaconversations.romantic.gesture." + kind, humanize(kind))));
             }
         } catch (Throwable t) {
             dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
@@ -548,6 +567,16 @@ public final class TemplateContextFactory {
         return out.toString();
     }
 
+    private static String professionTierFallback(int level) {
+        return switch (level) {
+            case 1 -> "Novice";
+            case 2 -> "Apprentice";
+            case 3 -> "Journeyman";
+            case 4 -> "Expert";
+            default -> "Master";
+        };
+    }
+
     private static void spiritName(TemplateContext context, TemplateVariable var, String id) {
         if (id != null && !id.isBlank()) {
             context.with(var, Component.translatableWithFallback(spiritKey(id), humanize(id)));
@@ -572,6 +601,92 @@ public final class TemplateContextFactory {
     private static void literal(TemplateContext context, TemplateVariable var, String value) {
         if (value != null && !value.isBlank()) {
             context.with(var, Component.literal(value));
+        }
+    }
+
+    private static void maskedLiteral(TemplateContext context, TemplateVariable var,
+                                      ServerPlayer viewer, String value) {
+        if (value != null && !value.isBlank()) {
+            dev.otectus.mcaconversations.compat.policy.AudienceNames.forViewer(viewer, value)
+                    .filter(s -> !s.isBlank())
+                    .ifPresent(masked -> context.with(var, Component.literal(masked)));
+        }
+    }
+
+    private static void ecosystemVariable(TemplateContext context, TemplateVariable var,
+                                          Entity villager, ServerPlayer player) {
+        if (player == null || villager == null || !(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        try {
+            switch (var) {
+                case ECO_RUNIC_DEITY -> dev.otectus.mcaconversations.compat.ecosystem.RunicEcosystemBridge
+                        .playerDeityTag(player)
+                        .filter(s -> !s.isBlank())
+                        .ifPresent(d -> context.with(var, Component.translatableWithFallback(
+                                "runic_gods.deity." + d.substring(d.lastIndexOf(':') + 1), humanize(d))));
+                case ECO_RUNIC_RACE -> dev.otectus.mcaconversations.compat.ecosystem.RunicEcosystemBridge
+                        .playerRaceTag(player)
+                        .filter(s -> !s.isBlank())
+                        .ifPresent(r -> context.with(var, Component.translatableWithFallback(
+                                "runic_races.race." + r.substring(r.lastIndexOf(':') + 1), humanize(r))));
+                case ECO_CRAFT_RECOGNITION -> {
+                    var richOpt = dev.otectus.mcaconversations.compat.ecosystem.ImmersiveCraftingBridge
+                            .inspectRichProvenance(level, player.getMainHandItem());
+                    if (richOpt.isPresent()) {
+                        var prov = richOpt.get();
+                        var voices = dev.otectus.mcaconversations.social.economy.ThreeVoiceAttributionResolver
+                                .resolveFromProvenance(prov);
+                        if (!voices.isEmpty()) {
+                            var primary = voices.get(0);
+                            String maker = primary.actorName().orElse("");
+                            if (!maker.isBlank()) {
+                                String masked = dev.otectus.mcaconversations.compat.policy.AudienceNames
+                                        .forViewer(player, maker).orElse(maker);
+                                literal(context, var, humanize(prov.qualityTier()) + " (" + masked + ")");
+                            } else {
+                                literal(context, var, humanize(prov.qualityTier()));
+                            }
+                        } else {
+                            literal(context, var, humanize(prov.qualityTier()));
+                        }
+                    }
+                }
+                case ECO_SKILL_VERBS -> {
+                    var verbs = dev.otectus.mcaconversations.social.progression.SkillVerbRegistry
+                            .collectUnlockedVerbs(player);
+                    if (!verbs.isEmpty()) {
+                        String first = verbs.iterator().next();
+                        context.with(var, Component.translatableWithFallback(
+                                "mcaconversations.skill_verb." + first, humanize(first)));
+                    }
+                }
+                case ECO_MARKET_CAUSE -> dev.otectus.mcaconversations.social.economy.MarketExplanationService
+                        .explainCommodity(level,
+                                dev.otectus.mcaconversations.context.EcosystemContextSource.commodityForVillager(villager),
+                                Optional.empty())
+                        .filter(exp -> exp.causeTranslationKey() != null && !exp.causeTranslationKey().isBlank())
+                        .ifPresent(exp -> context.with(var, Component.translatableWithFallback(
+                                exp.causeTranslationKey(), humanize(exp.causeTranslationKey()))));
+                case ECO_WARFARE_STATUS -> dev.otectus.mcaconversations.compat.ecosystem.KingdomsSocialBridge
+                        .currentWarfareStatus(level, Optional.empty())
+                        .filter(w -> w.activeHostilities() && w.alertLevelKey() != null && !w.alertLevelKey().isBlank())
+                        .ifPresent(w -> context.with(var, Component.translatableWithFallback(
+                                w.alertLevelKey(), humanize(w.alertLevelKey()))));
+                case ECO_COUNCIL_DEBATE -> {
+                    var debates = dev.otectus.mcaconversations.compat.ecosystem.KingdomsSocialBridge
+                            .activeCouncilDebates(level, Optional.empty());
+                    if (!debates.isEmpty() && debates.get(0).motionKey() != null && !debates.get(0).motionKey().isBlank()) {
+                        String key = debates.get(0).motionKey();
+                        context.with(var, Component.translatableWithFallback(key, humanize(key)));
+                    }
+                }
+                default -> {
+                }
+            }
+        } catch (Throwable t) {
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "ecosystem template variable {} failed; using fallback", var.jsonName(), t);
         }
     }
 

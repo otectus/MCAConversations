@@ -1,8 +1,12 @@
 package dev.otectus.mcaconversations.compat.ecosystem;
 
+import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.api.v1.spi.SocialActivityAdapter;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
+import dev.otectus.mcaconversations.api.v1.spi.SocialGameAdapter;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * Tracks future companion integration contracts ({@code mca_activities}, {@code mca_commerce},
@@ -12,14 +16,16 @@ import java.util.List;
  */
 public final class FutureSocialContracts {
 
-    private static final int BUILTIN_ACTIVITY_ADAPTER_FLOOR = 14;
-
     private FutureSocialContracts() {
     }
 
     public static List<IntegrationRegistry.Entry> probeAll() {
         SocialExtensionRegistry reg = SocialExtensionRegistry.instance();
-        boolean hasExternalActivity = reg.activityAdapters().size() > BUILTIN_ACTIVITY_ADAPTER_FLOOR;
+        // Every adapter this mod registers, its Heartstead outings included, carries its own namespace.
+        boolean hasExternalActivity = Stream.concat(
+                        reg.activityAdapters().stream().map(SocialActivityAdapter::activityId),
+                        reg.gameAdapters().stream().map(SocialGameAdapter::activityId))
+                .anyMatch(id -> id != null && !McaConversations.MOD_ID.equals(id.getNamespace()));
         return List.of(
                 contractOrActive("mca_activities", "mcaactivities", "MCA: Activities", hasExternalActivity,
                         "SocialActivityAdapter & SocialGameAdapter SPI"),

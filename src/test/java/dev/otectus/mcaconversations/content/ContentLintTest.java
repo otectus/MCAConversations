@@ -64,7 +64,8 @@ class ContentLintTest {
                     "conversations_enabled", "conversations_disabled", "conversations_gossip", "conversations_weather",
                     "conversations_season", "conversations_holiday", "conversations_personality",
                     "conversations_disposition", "conversations_check", "conversations_progress",
-                    "conversations_relationship", "conversations_family",
+                    "conversations_relationship", "conversations_relationship_v2",
+                    "conversations_role_v2", "conversations_custom_condition", "conversations_family",
                     "conversations_quest_available", "conversations_quest_active", "conversations_quest_ready",
                     "conversations_quest_completed",
                     "conversations_reputation", "conversations_reputation_incident",
@@ -102,6 +103,7 @@ class ContentLintTest {
                     "conversations_episode", "conversations_thread", "conversations_commitment",
                     "conversations_claim", "conversations_opinion", "conversations_role",
                     "conversations_mobcompat_redeem",
+                    "conversations_custom_action", "conversations_consequence", "conversations_social_dialogue",
                     dev.otectus.mcaconversations.compat.RomanticExpansionActions.ACTION_ID,
                     dev.otectus.mcaconversations.compat.SocialExpansionActions.ACTION_ID).stream(),
             HeartsteadActions.TYPES.stream())

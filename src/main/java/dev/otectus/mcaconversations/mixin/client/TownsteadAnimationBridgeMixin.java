@@ -25,8 +25,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "com.aetherianartificer.townstead.client.animation.McaAnimationBridge", remap = false)
 public abstract class TownsteadAnimationBridgeMixin {
 
-    /** Both {@code apply} overloads: a new villager is being posed; it is not an alternate rig unless said. */
-    @Inject(method = "apply", at = @At("HEAD"), require = 0)
+    /**
+     * Both {@code apply} overloads: a new villager is being posed; it is not an alternate rig unless said.
+     * Uses the Mixin {@code *} quantifier because {@code McaAnimationBridge} declares a 7-arg public wrapper
+     * before the 9-arg private implementation; without {@code *}, Mixin stops at the first overload
+     * ({@code maxMatchCount = 1}) and never inspects the 9-arg body.
+     */
+    @Inject(method = "apply*", at = @At("HEAD"), require = 0)
     private static void mcaconversations$frameStart(CallbackInfo ci) {
         TownsteadPoseRoute.frameStart();
     }
@@ -43,21 +48,35 @@ public abstract class TownsteadAnimationBridgeMixin {
     }
 
     /** Townstead has cleared stale channels: remember the parts as they stand before its sources. */
-    @Inject(method = "apply", at = @At(value = "INVOKE", target = "clearStaleResidue", shift = At.Shift.AFTER),
+    @Inject(method = "apply*", at = @At(value = "INVOKE", target = "clearStaleResidue", shift = At.Shift.AFTER),
             require = 0)
     private static void mcaconversations$beforeSources(CallbackInfo ci) {
         TownsteadPoseRoute.beforeSources();
     }
 
-    /** Townstead 0.8.2+: {@code clearStaleResidue} was renamed to {@code clearHostResidue}. */
-    @Inject(method = "apply", at = @At(value = "INVOKE", target = "clearHostResidue", shift = At.Shift.AFTER),
+    /** Townstead 0.8.2+: {@code clearStaleResidue} was replaced in {@code apply} by {@code clearStaleBend} + {@code clearRigResidue} + {@code BendStateRegistry.clearEntity(UUID)}. */
+    @Inject(method = "apply*", at = @At(value = "INVOKE", target = "clearHostResidue", shift = At.Shift.AFTER),
             require = 0)
     private static void mcaconversations$beforeSourcesHost(CallbackInfo ci) {
         TownsteadPoseRoute.beforeSources();
     }
 
+    /** Townstead 0.8.2+: residue cleaner invoked directly before source evaluation. */
+    @Inject(method = "apply*", at = @At(value = "INVOKE", target = "clearRigResidue", shift = At.Shift.AFTER),
+            require = 0)
+    private static void mcaconversations$beforeSourcesRigResidue(CallbackInfo ci) {
+        TownsteadPoseRoute.beforeSources();
+    }
+
+    /** Townstead 0.7.6–0.8.2+: runs right after residue clearing and right before iterating {@code SOURCES}. Idempotent with {@code beforeSources}. */
+    @Inject(method = "apply*", at = @At(value = "INVOKE", target = "clearEntity(Ljava/util/UUID;)V", shift = At.Shift.AFTER),
+            require = 0)
+    private static void mcaconversations$beforeSourcesClearEntity(CallbackInfo ci) {
+        TownsteadPoseRoute.beforeSources();
+    }
+
     /** Townstead's sources ran: yield if they posed the villager, else apply the Conversations gesture. */
-    @Inject(method = "apply", at = @At(value = "INVOKE", target = "syncMcaDependentParts"), require = 0)
+    @Inject(method = "apply*", at = @At(value = "INVOKE", target = "syncMcaDependentParts"), require = 0)
     private static void mcaconversations$beforeSync(CallbackInfo ci) {
         TownsteadPoseRoute.beforeSync();
     }

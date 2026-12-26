@@ -270,6 +270,10 @@ public final class DialogueMenuResolver {
         lastNotifiedFallbackKey = null;
     }
 
+    public static void clearFallbackNoticeLatch() {
+        lastNotifiedFallbackKey = null;
+    }
+
     public static Component choiceLabel(Choice choice) {
         return Component.translatable(choice == Choice.TOWNSTEAD_RPG
                 ? "gui.mcaconversations.settings.dialogue_menu.townstead"

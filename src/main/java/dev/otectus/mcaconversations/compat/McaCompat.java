@@ -141,11 +141,11 @@ public final class McaCompat {
         return false;
     }
 
-    /** The entity level's current day count ({@code dayTime / 24000}). Safe default: 0. */
+    /** The world calendar day at this entity. Safe default: 0. */
     public static long getWorldDay(Entity entity) {
         if (entity != null) {
             try {
-                return entity.level().getDayTime() / 24000L;
+                return dev.otectus.mcaconversations.util.WorldClock.gameDay(entity.level());
             } catch (Throwable t) {
                 McaConversations.LOGGER.debug("getWorldDay failed; defaulting 0", t);
             }
@@ -354,7 +354,7 @@ public final class McaCompat {
 
     /** True when the villager's MCA age state is ADULT. Safe default: false (fail closed for gating). */
     public static boolean isAdult(Entity villager) {
-        return "adult".equals(McaHandles.ageStateName(villager));
+        return ageGroup(villager) == AgeGroup.ADULT;
     }
 
     /** True when the villager is married (to anyone — player or villager). Safe default: false. */
@@ -485,9 +485,6 @@ public final class McaCompat {
         if (!isAdult || prohibitedFamilyRelation) {
             return false;
         }
-        if (villagerMarriedToThisPlayer) {
-            return true;
-        }
         return !villagerCommittedToOther && !playerHasOtherPartner;
     }
 
@@ -504,17 +501,20 @@ public final class McaCompat {
         }
         UUID playerUuid = player.getUUID();
         UUID villagerUuid = villager.getUUID();
-        boolean prohibited = isProhibitedFamilyRelation(villager, player);
-        boolean villagerMarriedToPlayer = isMarriedToPlayer(villager, playerUuid);
-        boolean villagerCommittedToOther = (isMarried(villager) && !villagerMarriedToPlayer)
-                || (isEngaged(villager) && !isEngagedWith(villager, playerUuid));
-        PlayerPartnerView partner = playerPartner(player);
-        boolean playerHasOtherPartner = (partner.marriedToPlayer() || partner.marriedToVillager()
-                || partner.engagedWithPlayer() || partner.engagedWithVillager())
-                && partner.partnerUuid().map(id -> !id.equals(villagerUuid)).orElse(true);
-        return isRomanceEligiblePure(
-                true, villagerMarriedToPlayer, villagerCommittedToOther,
-                playerHasOtherPartner, prohibited);
+        if (villager.level() != player.level() || !McaHandles.permitsRomance(villager, player)) return false;
+        return isRomanceEligiblePure(true, isMarriedToPlayer(villager, playerUuid),
+                !availablePartner(relationshipState(villager), McaHandles.partnerUuid(villager), playerUuid),
+                !availablePartner(McaHandles.playerRelationshipState(player), McaHandles.playerPartnerUuid(player), villagerUuid),
+                isProhibitedFamilyRelation(villager, player));
+    }
+
+    static boolean availablePartner(Optional<String> state, Optional<UUID> partner, UUID target) {
+        return switch (state.orElse("")) {
+            case "single", "widow" -> true;
+            case "married", "married_to_player", "married_to_villager", "promised", "engaged" ->
+                    partner.filter(target::equals).isPresent();
+            default -> false;
+        };
     }
 
     /** True when the villager's MCA age state is BABY (used for birth detection). Safe default: false. */
@@ -539,7 +539,19 @@ public final class McaCompat {
      * {@link AgeGroup#UNKNOWN}, which no age allow-list ever admits.
      */
     public static AgeGroup ageGroup(Entity villager) {
-        return AgeGroup.fromMca(McaHandles.ageStateName(villager));
+        String state = McaHandles.ageStateName(villager);
+        // MCA before 7.8 leaves a villager summoned with NBT (a command, a structure, another mod's
+        // spawner) on "unassigned" for good. Vanilla's age is still right, and MCA itself reads zero or
+        // more as adult; a child's stays unknown, because which childhood stage it is cannot be told.
+        Integer vanillaAge = villager instanceof net.minecraft.world.entity.AgeableMob mob ? mob.getAge() : null;
+        return resolveAge(state, vanillaAge);
+    }
+
+    static AgeGroup resolveAge(String state, Integer vanillaAge) {
+        if ("unassigned".equalsIgnoreCase(state) && vanillaAge != null && vanillaAge >= 0) return AgeGroup.ADULT;
+        AgeGroup group = AgeGroup.fromMca(state);
+        // A tracked ADULT can lag an age edit. Never grant adult access on conflicting evidence.
+        return group == AgeGroup.ADULT && vanillaAge != null && vanillaAge < 0 ? AgeGroup.UNKNOWN : group;
     }
 
     // ------------------------------------------------------------------

@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "com.aetherianartificer.townstead.client.gui.dialogue.EmotionTagOverrides", remap = false)
 public abstract class TownsteadEmotionTagOverridesMixin {
 
-    @Inject(method = "getTaggedText", at = @At("RETURN"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "getTaggedText(Ljava/lang/String;)Ljava/lang/String;", at = @At("RETURN"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$taggedByKey(String key, CallbackInfoReturnable<String> cir) {
         if (cir.getReturnValue() == null) {
             String ours = ConversationsEmotionTags.byKey(key);
@@ -29,7 +29,7 @@ public abstract class TownsteadEmotionTagOverridesMixin {
         }
     }
 
-    @Inject(method = "applyTagsToResolvedText", at = @At("RETURN"), cancellable = true, require = 0, remap = false)
+    @Inject(method = "applyTagsToResolvedText(Ljava/lang/String;)Ljava/lang/String;", at = @At("RETURN"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$taggedByText(String plainText, CallbackInfoReturnable<String> cir) {
         if (cir.getReturnValue() == null) {
             String ours = ConversationsEmotionTags.byResolvedText(plainText);

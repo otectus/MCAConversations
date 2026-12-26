@@ -351,6 +351,10 @@ public final class ChatModeDispatcher {
                     dev.otectus.mcaconversations.hub.DynamicHub.open(target.entity(), player, gameDay(player));
             java.util.Optional<dev.otectus.mcaconversations.hub.HubSlot> picked =
                     dev.otectus.mcaconversations.hub.HubLabels.resolve(hub, address.message());
+            if (picked.isEmpty() && dev.otectus.mcaconversations.hub.HubLabels.asksForAttention(address.message())) {
+                picked = dev.otectus.mcaconversations.hub.DynamicHub
+                        .resolveAttentionFollowUp(hub, target.entity(), player, gameDay(player));
+            }
             if (picked.isPresent() && driveHubSlot(target, player, picked.get(), now)) {
                 return;
             }
@@ -971,8 +975,7 @@ public final class ChatModeDispatcher {
     /** The current game day, for the records that count in days rather than ticks. */
     private static long gameDay(ServerPlayer player) {
         MinecraftServer server = player.getServer();
-        return server == null || server.overworld() == null
-                ? 0L : server.overworld().getDayTime() / 24000L;
+        return dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
     }
 
     /**
@@ -989,6 +992,11 @@ public final class ChatModeDispatcher {
                 dev.otectus.mcaconversations.conversation.ConversationCatalogLoader.active()
                         .topic(slot.topic());
         if (entry.isEmpty()) {
+            if (dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog.active()
+                    .topic(slot.topic()).isPresent()) {
+                return dev.otectus.mcaconversations.social.dialogue.SocialDialogueRunner
+                        .tryOpen(target.entity(), player, java.util.Optional.of(slot.topic()));
+            }
             return false;
         }
         String question = entry.get().entryQuestion();
@@ -1154,7 +1162,7 @@ public final class ChatModeDispatcher {
         Object[] fallback = new Object[extraArgs.length + 1];
         fallback[0] = player.getDisplayName();
         System.arraycopy(extraArgs, 0, fallback, 1, extraArgs.length);
-        return Component.translatable("dialogue." + aged, fallback);
+        return Component.translatable("dialogue." + effective, fallback);
     }
 
     static Component topicName(Scored s) {
@@ -1177,8 +1185,7 @@ public final class ChatModeDispatcher {
         if (session == null || session.villagerId == null) {
             return -1;
         }
-        int stickinessTicks = McaConversationsConfig.chatModeStickinessTicks();
-        if (stickinessTicks > 0 && now - session.lastExchangeGameTime >= stickinessTicks) {
+        if (ChatModeSession.stickinessLapsed(session, now, McaConversationsConfig.chatModeStickinessTicks())) {
             return -1; // stickiness window lapsed
         }
         for (int i = 0; i < candidates.size(); i++) {
@@ -1304,13 +1311,19 @@ public final class ChatModeDispatcher {
      * reaches the ordinary path, which holds them then.
      */
     static void proactiveGreet(VillagerCandidate target, ServerPlayer player, long now, boolean brief) {
-        proactiveGreet(target, player, now, brief, null, null);
+        proactiveGreet(target, player, now, brief, null, null, null);
     }
 
     static void proactiveGreet(VillagerCandidate target, ServerPlayer player, long now, boolean brief,
                                Runnable onDelivered, Runnable onDropped) {
+        proactiveGreet(target, player, now, brief, null, onDelivered, onDropped);
+    }
+
+    static void proactiveGreet(VillagerCandidate target, ServerPlayer player, long now, boolean brief,
+                               java.util.function.BooleanSupplier deliveryGate,
+                               Runnable onDelivered, Runnable onDropped) {
         // Brief: a villager at work says hello without a gesture that could interrupt the job.
-        hail(target, player, now, 0, true, false, !brief, onDelivered, onDropped);
+        hail(target, player, now, 0, true, false, !brief, true, deliveryGate, onDelivered, onDropped);
     }
 
     /**
@@ -1375,11 +1388,13 @@ public final class ChatModeDispatcher {
 
     private static void hail(VillagerCandidate target, ServerPlayer player, long now, int stagger,
                              boolean makeSticky, boolean holdAttention, boolean react) {
-        hail(target, player, now, stagger, makeSticky, holdAttention, react, null, null);
+        hail(target, player, now, stagger, makeSticky, holdAttention, react, false, null, null, null);
     }
 
     private static void hail(VillagerCandidate target, ServerPlayer player, long now, int stagger,
                              boolean makeSticky, boolean holdAttention, boolean react,
+                             boolean proactiveUnsolicited,
+                             java.util.function.BooleanSupplier deliveryGate,
                              Runnable onDelivered, Runnable onDropped) {
         // What the villager may assume decides the words: a first meeting never draws the pool that
         // greets old friends by name (Stability spec §9.2).
@@ -1390,12 +1405,23 @@ public final class ChatModeDispatcher {
         boolean wave = react && GreetingPolicy.waves(pool)
                 && dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
                         .ofEntity(target.entity()).allowWarmWave();
+        Runnable deliveredCallback = proactiveUnsolicited && makeSticky
+                ? () -> {
+                    if (onDelivered != null) {
+                        onDelivered.run();
+                    }
+                    long deliveredAt = player.getServer() == null ? now
+                            : player.getServer().overworld().getGameTime();
+                    ChatModeSession.recordExchange(player.getUUID(), target.entity().getUUID(), deliveredAt);
+                    dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.open(player, target.entity());
+                }
+                : onDelivered;
         dev.otectus.mcaconversations.conversation.DeliveryIntent intent = wave
-                ? dev.otectus.mcaconversations.conversation.DeliveryIntent.greeting(onDelivered, onDropped)
-                : dev.otectus.mcaconversations.conversation.DeliveryIntent.none(onDelivered, onDropped);
+                ? dev.otectus.mcaconversations.conversation.DeliveryIntent.greeting(deliveryGate, deliveredCallback, onDropped)
+                : dev.otectus.mcaconversations.conversation.DeliveryIntent.none(deliveryGate, deliveredCallback, onDropped);
         ChatDelivery.villagerSays(target.entity(), player, voiced(target.entity(), player, pool), stagger,
                 UtteranceAudience.ofStaticLine(pool), intent);
-        if (makeSticky) {
+        if (makeSticky && !proactiveUnsolicited) {
             ChatModeSession.recordExchange(player.getUUID(), target.entity().getUUID(), now);
             dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.open(player, target.entity());
             dev.otectus.mcaconversations.conversation.Relationships.creditContact(target.entity(), player);
@@ -1542,11 +1568,45 @@ public final class ChatModeDispatcher {
         return out;
     }
 
-    static boolean isOptedIn(ServerPlayer player) {
-        // The attachment always resolves, and ChatModePlayerState.isEnabled() already falls back to
-        // chatModeDefaultOn when the player has made no explicit choice — so the capability era's
-        // orElse(default) is now built into the value itself.
-        return ConversationsAttachments.chatMode(player).isEnabled();
+    /** Thread-safe opt-in cache so off-thread {@code ServerChatEvent} never reads player attachments. */
+    private static final java.util.concurrent.ConcurrentHashMap<UUID, Boolean> OPT_IN_CACHE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static void syncOptInCache(ServerPlayer player) {
+        if (player == null) {
+            return;
+        }
+        OPT_IN_CACHE.put(player.getUUID(), ConversationsAttachments.chatMode(player).isEnabled());
+    }
+
+    public static void setOptInCache(UUID playerId, boolean enabled) {
+        if (playerId != null) {
+            OPT_IN_CACHE.put(playerId, enabled);
+        }
+    }
+
+    public static void clearOptInCache(UUID playerId) {
+        if (playerId != null) {
+            OPT_IN_CACHE.remove(playerId);
+        }
+    }
+
+    public static void resetOptInCache() {
+        OPT_IN_CACHE.clear();
+    }
+
+    public static boolean isOptedIn(ServerPlayer player) {
+        if (player == null) {
+            return false;
+        }
+        MinecraftServer server = player.getServer();
+        if (server != null && !server.isSameThread()) {
+            Boolean cached = OPT_IN_CACHE.get(player.getUUID());
+            return cached != null ? cached : McaConversationsConfig.COMMON.chatModeDefaultOn.get();
+        }
+        boolean enabled = ConversationsAttachments.chatMode(player).isEnabled();
+        OPT_IN_CACHE.put(player.getUUID(), enabled);
+        return enabled;
     }
 
     /**
@@ -1566,6 +1626,7 @@ public final class ChatModeDispatcher {
         if (trimmed.isEmpty() || trimmed.startsWith("/")) {
             return false;
         }
-        return ChatModeSession.activeFor(player);
+        return ChatModeSession.hasActiveStickyOrOffer(
+                player.getUUID(), player.level().getGameTime(), McaConversationsConfig.chatModeStickinessTicks());
     }
 }

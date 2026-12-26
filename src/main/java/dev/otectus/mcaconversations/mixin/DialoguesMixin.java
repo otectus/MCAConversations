@@ -123,7 +123,8 @@ public abstract class DialoguesMixin {
      * anything, so a callback arriving from a superseded attempt or another server lifecycle is
      * recognisable and cannot commit.
      */
-    @Inject(method = "apply", at = @At("HEAD"), require = 0, remap = false)
+    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+            at = @At("HEAD"), require = 0, remap = false)
     private void mcaconversations$applyHead(Map<ResourceLocation, JsonElement> data, ResourceManager manager,
                                             ProfilerFiller profiler, CallbackInfo ci) {
         try {
@@ -142,7 +143,8 @@ public abstract class DialoguesMixin {
      * future, which is a crash during world load. A failure here means no publication, which means
      * the previous bundle stays in force.
      */
-    @Inject(method = "apply", at = @At("TAIL"), require = 0, remap = false)
+    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+            at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$applyTail(Map<ResourceLocation, JsonElement> data, ResourceManager manager,
                                             ProfilerFiller profiler, CallbackInfo ci) {
         try {

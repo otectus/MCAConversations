@@ -72,7 +72,8 @@ UUID and entity id), with a request id, epoch, revision, generation and a time-t
   Townstead `0.8.x`, `TalkOwnershipCoordinator` withholds Conversations presentation, HUD hiding,
   and cinematic camera framing until a generic route is confirmed (never running `maybeAutoOpenDialogue`
   during `render()`). If `CINEMATIC` Talk is awaiting choices, it renders a non-interactive loading
-  state transitioning to a localized retry prompt, and held opening inputs must release before any
+  state. A villager's line without a question ends the wait and is shown as an answer; only a request
+  with no reply at all turns into a localized retry prompt, and held opening inputs must release before any
   choice can arm or fire (`ConfirmationArming`).
 - **Legacy Townstead `0.7.6` (`InteractScreenLegacyTalkMixin`)**: When Townstead is installed
   without `TownsteadConfig.isRpgDialogueEnabled()`, `MixinTargetPlugin` enables a narrow priority-900
@@ -242,7 +243,7 @@ The status command prints it.
   disabled.
 - `persona_registry` and `story_candidate` are exact-signature reads of Townstead internals
   (`PersonaInstances`, `StoryService`), isolated in the v1 adapter. Townstead's public API v1 has no
-  UUID protection lookup on 0.8.0 to 0.8.2. A failure withdraws the capability, and the decision defers.
+  UUID protection lookup on 0.8.0 to 0.8.3. A failure withdraws the capability, and the decision defers.
 - With the `stories` system on, a letter or invitation from a villager that is not loaded waits until
   that villager is loaded: a story offer can only be read on the live villager.
 - A villager discarded for some reason other than a costume revert (a conversion, a command) also

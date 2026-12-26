@@ -2,12 +2,12 @@ package dev.otectus.mcaconversations.social.journal;
 
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
+import dev.otectus.mcaconversations.compat.Heartstead;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.policy.AudienceNames;
 import dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy;
 import dev.otectus.mcaconversations.social.CanonicalActorIds;
 import dev.otectus.mcaconversations.social.ambition.AmbitionManager;
-import dev.otectus.mcaconversations.social.clock.SocialClockGovernor;
 import dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager;
 import dev.otectus.mcaconversations.social.correspondence.LetterKind;
 import dev.otectus.mcaconversations.social.correspondence.LetterSenders;
@@ -184,7 +184,7 @@ public final class OrganicSocialDirector {
         }
         MinecraftServer server = player.getServer();
         ServerLevel level = player.serverLevel();
-        long today = SocialClockGovernor.businessDay(server);
+        long today = WorldClock.gameDay(server);
         SocialLifeSavedData life = SocialLifeSavedData.get(server);
         UUID playerId = player.getUUID();
         if (life.lettersSentToPlayerOnDay(playerId, today) >= Math.max(0, McaConversationsConfig.correspondenceDailyCap())) {
@@ -287,6 +287,9 @@ public final class OrganicSocialDirector {
             return false;
         }
         double freqMult = McaConversationsConfig.invitationFrequencyMultiplier();
+        if (Heartstead.active() && McaConversationsConfig.heartsteadActivitiesAndInvitations()) {
+            freqMult *= McaConversationsConfig.heartsteadAutonomousFrequencyScale();
+        }
         if (freqMult <= 0.0D) {
             return false;
         }
@@ -301,7 +304,7 @@ public final class OrganicSocialDirector {
         }
         SocialLifeSavedData life = SocialLifeSavedData.get(server);
         UUID playerId = player.getUUID();
-        long today = SocialClockGovernor.businessDay(server);
+        long today = WorldClock.gameDay(server);
         PlayerQuietPreferences.Entry quiet = life.quietPreferences().get(playerId);
         Optional<String> settlement = McaCompat.getHomeVillageName(villager);
         if (quiet.isSuppressedFor(canonicalId, settlement, isNight(level))) {

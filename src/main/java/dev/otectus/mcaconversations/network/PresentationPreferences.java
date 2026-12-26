@@ -14,7 +14,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class PresentationPreferences {
 
     private static final int MAX_PLAYERS = 1024;
+    private static final long RESYNC_COOLDOWN_NANOS = 1_000_000_000L;
     private static final Map<UUID, PresentationCapabilitiesC2S> PREFERENCES = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> LAST_RESYNC_NANOS = new ConcurrentHashMap<>();
 
     private PresentationPreferences() {
     }
@@ -29,8 +31,13 @@ public final class PresentationPreferences {
         boolean signalsWereOff = !wantsSignals(player);
         PREFERENCES.put(player, capabilities);
         if (signalsWereOff && capabilities.signals()) {
-            // Turned back on: the next refresh owes this player a full snapshot.
-            dev.otectus.mcaconversations.attention.AttentionService.requestResync(player);
+            long now = System.nanoTime();
+            Long prev = LAST_RESYNC_NANOS.get(player);
+            if (prev == null || (now - prev) >= RESYNC_COOLDOWN_NANOS) {
+                LAST_RESYNC_NANOS.put(player, now);
+                // Turned back on: the next refresh owes this player a full snapshot.
+                dev.otectus.mcaconversations.attention.AttentionService.requestResync(player);
+            }
         }
     }
 
@@ -49,10 +56,12 @@ public final class PresentationPreferences {
     public static void forget(UUID player) {
         if (player != null) {
             PREFERENCES.remove(player);
+            LAST_RESYNC_NANOS.remove(player);
         }
     }
 
     public static void reset() {
         PREFERENCES.clear();
+        LAST_RESYNC_NANOS.clear();
     }
 }

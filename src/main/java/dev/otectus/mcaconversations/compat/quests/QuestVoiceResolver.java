@@ -26,16 +26,22 @@ public final class QuestVoiceResolver implements QuestDialogueResolver {
     @Nullable
     public Component resolve(ServerPlayer player, @Nullable Entity villager, QuestDefinition def,
                              String lifecycleState, Component fallback) {
-        if (!McaConversationsConfig.COMMON.enableQuests.get() || villager == null
-                || !McaCompat.isMcaVillager(villager)) {
+        try {
+            if (!McaConversationsConfig.COMMON.enableQuests.get() || villager == null || def == null
+                    || !McaCompat.isMcaVillager(villager)) {
+                return null;
+            }
+            String phrase = phraseFor(lifecycleState);
+            if (phrase == null) {
+                return null;
+            }
+            return McaCompat.getDialogueLine(villager, player, phrase, def.title(PlaceholderResolver.forPlayer(player)))
+                    .orElse(null);
+        } catch (Throwable t) {
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "Quest voice resolution failed; falling back to Quests default", t);
             return null;
         }
-        String phrase = phraseFor(lifecycleState);
-        if (phrase == null) {
-            return null;
-        }
-        return McaCompat.getDialogueLine(villager, player, phrase, def.title(PlaceholderResolver.forPlayer(player)))
-                .orElse(null);
     }
 
     /** Maps a Quests lifecycle state to a Conversations say-key, or {@code null} for states we leave untouched. */

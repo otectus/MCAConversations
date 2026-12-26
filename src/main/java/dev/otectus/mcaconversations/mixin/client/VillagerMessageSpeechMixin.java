@@ -65,15 +65,18 @@ public abstract class VillagerMessageSpeechMixin {
             target = "Lnet/minecraft/client/multiplayer/chat/ChatListener;handleSystemMessage(Lnet/minecraft/network/chat/Component;Z)V"),
             index = 0, require = 0)
     private Component mcaconversations$beforeChat(Component chat) {
+        UUID pendingUuid = mcaconversations$pendingUuid;
+        Component pendingContent = mcaconversations$pendingContent;
+        mcaconversations$pendingUuid = null;
+        mcaconversations$pendingContent = null;
         try {
             ClientDiagnostics.fired(ClientDiagnostics.Hook.VILLAGER_MESSAGE);
             Component fallbackContent = mcaconversations$message(chat);
-            Component content = mcaconversations$pendingContent != null
-                    ? mcaconversations$pendingContent : fallbackContent;
+            Component content = pendingContent != null ? pendingContent : fallbackContent;
             SpeechAssociation.beforeChat(content);
             mcaconversations$sighted(content, ClientUtteranceLedger.Surface.CHAT);
             VillagerChatInterceptor.armVillagerMessage(
-                    mcaconversations$pendingUuid, content, chat, VillagerChatInterceptor.inDialogueGuiPhrase());
+                    pendingUuid, content, chat, VillagerChatInterceptor.inDialogueGuiPhrase());
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("speech association before chat failed; MCA's behaviour stands", t);
         }

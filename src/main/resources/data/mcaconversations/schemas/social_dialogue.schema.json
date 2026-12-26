@@ -3,53 +3,231 @@
   "$id": "https://mcaconversations.otectus.dev/schemas/social_dialogue.schema.json",
   "title": "MCA: Conversations 2.0 Social Dialogue Definition",
   "type": "object",
-  "required": ["topics"],
+  "required": [
+    "topics"
+  ],
   "properties": {
     "topics": {
       "type": "object",
       "minProperties": 1,
       "additionalProperties": {
         "type": "object",
-        "required": ["entry_node", "nodes"],
+        "required": [
+          "nodes"
+        ],
         "properties": {
-          "domain": { "type": "string", "minLength": 1 },
-          "schema_version": { "type": "integer", "minimum": 1 },
-          "weight": { "type": "integer", "minimum": 1 },
-          "cooldown_days": { "type": "integer", "minimum": 0 },
-          "entry_node": { "type": "string", "minLength": 1 },
+          "domain": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_./-]+$"
+          },
+          "schema_version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "cooldown_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "entry_node": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_./-]+$"
+          },
           "priority_tier": {
             "type": "string",
             "enum": [
-              "IMMEDIATE_DANGER_INTERRUPTION", "WARM_GREETING", "RETURNING_PLAYER_SUMMARY",
-              "DISCOVERY_QUEST_NOTICE", "ORDINARY_CONVERSATION", "BACKGROUND_AMBIENT_CHATTER"
+              "URGENT_INTERACTION",
+              "APPLICABLE_PROMISE",
+              "RECENT_SHARED_EVENT",
+              "RESIDENT_AMBITION",
+              "KNOWN_PUBLIC_DEVELOPMENT",
+              "ORDINARY_CONVERSATION"
             ]
           },
-          "preserve_warm_greeting": { "type": "boolean" },
+          "preserve_warm_greeting": {
+            "type": "boolean"
+          },
           "conditions": {
             "type": "object",
             "properties": {
-              "min_trust": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
-              "max_resentment": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-              "min_familiarity": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
-              "min_respect": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
-              "emotions": { "type": "array", "items": { "type": "string" } },
-              "roles": { "type": "array", "items": { "type": "string" } },
-              "hobbies": { "type": "array", "items": { "type": "string" } },
-              "interests": { "type": "array", "items": { "type": "string" } },
-              "professions": { "type": "array", "items": { "type": "string" } },
-              "ages": { "type": "array", "items": { "type": "string" } },
-              "cultures": { "type": "array", "items": { "type": "string" } },
-              "required_integrations": { "type": "array", "items": { "type": "string" } },
-              "epistemic_requirement": { "type": "string" },
-              "audience_standing_check": { "type": "string" },
-              "skill_verb_gate": { "type": "string" },
-              "item_provenance_check": { "type": "boolean" },
-              "cultural_clue_or_root": { "type": "array", "items": { "type": "string" } },
+              "min_trust": {
+                "type": "number",
+                "minimum": -1.0,
+                "maximum": 1.0
+              },
+              "max_resentment": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "min_familiarity": {
+                "type": "number",
+                "minimum": -1.0,
+                "maximum": 1.0
+              },
+              "min_respect": {
+                "type": "number",
+                "minimum": -1.0,
+                "maximum": 1.0
+              },
+              "emotions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "enum": [
+                    "happiness",
+                    "excitement",
+                    "contentment",
+                    "fatigue",
+                    "stress",
+                    "frustration",
+                    "concern",
+                    "grief",
+                    "embarrassment",
+                    "loneliness",
+                    "fear",
+                    "pride",
+                    "relief",
+                    "anticipation"
+                  ]
+                },
+                "maxItems": 64
+              },
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "enum": [
+                    "stranger",
+                    "acquaintance",
+                    "neighbor",
+                    "friend",
+                    "close_friend",
+                    "confidant",
+                    "rival",
+                    "mentor",
+                    "apprentice",
+                    "colleague",
+                    "business_associate",
+                    "employer",
+                    "employee",
+                    "family_member",
+                    "romantic_partner",
+                    "former_partner",
+                    "adversary"
+                  ]
+                },
+                "maxItems": 64
+              },
+              "hobbies": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "maxItems": 64
+              },
+              "interests": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "maxItems": 64
+              },
+              "professions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "maxItems": 64
+              },
+              "ages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "enum": [
+                    "toddler",
+                    "child",
+                    "teen",
+                    "adult"
+                  ]
+                },
+                "maxItems": 64
+              },
+              "cultures": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "maxItems": 64
+              },
+              "required_integrations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "maxItems": 64
+              },
+              "epistemic_requirement": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "audience_standing_check": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "skill_verb_gate": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "item_provenance_check": {
+                "type": "boolean"
+              },
+              "cultural_clue_or_root": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "maxItems": 64
+              },
               "min_personality": {
                 "type": "object",
-                "additionalProperties": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": -1.0,
+                  "maximum": 1.0
+                }
               }
-            }
+            },
+            "additionalProperties": false
           },
           "nodes": {
             "type": "object",
@@ -57,39 +235,164 @@
             "maxProperties": 32,
             "additionalProperties": {
               "type": "object",
-              "required": ["phrase"],
+              "required": [
+                "phrase"
+              ],
               "properties": {
-                "phrase": { "type": "string", "minLength": 1 },
-                "context_vars": { "type": "array", "items": { "type": "string" } },
+                "phrase": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_./:-]+$"
+                },
+                "context_vars": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "maxItems": 16
+                },
                 "responses": {
                   "type": "array",
                   "maxItems": 8,
                   "items": {
                     "type": "object",
-                    "required": ["label"],
+                    "required": [
+                      "label"
+                    ],
                     "properties": {
-                      "id": { "type": "string" },
-                      "label": { "type": "string", "minLength": 1 },
+                      "id": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^[a-z0-9_./-]+$",
+                        "not": {
+                          "const": "__back__"
+                        }
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9_./:-]+$"
+                      },
                       "attitude": {
                         "type": "string",
-                        "enum": ["friendly", "reserved", "humorous", "sympathetic", "formal", "curious", "confrontational"]
+                        "enum": [
+                          "friendly",
+                          "reserved",
+                          "humorous",
+                          "sympathetic",
+                          "formal",
+                          "curious",
+                          "confrontational",
+                          "playful",
+                          "warm",
+                          "supportive",
+                          "respectful",
+                          "romantic",
+                          "flirt"
+                        ]
                       },
-                      "next": { "type": "string" },
-                      "end": { "type": "boolean" },
+                      "next": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^[a-z0-9_./-]+$"
+                      },
+                      "end": {
+                        "type": "boolean"
+                      },
                       "deltas": {
                         "type": "object",
-                        "additionalProperties": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": -1.0,
+                          "maximum": 1.0
+                        },
+                        "propertyNames": {
+                          "enum": [
+                            "familiarity",
+                            "trust",
+                            "respect",
+                            "affection",
+                            "professional_confidence",
+                            "gratitude",
+                            "resentment",
+                            "rivalry",
+                            "romantic_interest",
+                            "reliability"
+                          ]
+                        }
                       },
-                      "emotion": { "type": "string" },
-                      "memory": { "type": "string" }
-                    }
+                      "emotion": {
+                        "type": "string",
+                        "enum": [
+                          "happiness",
+                          "excitement",
+                          "contentment",
+                          "fatigue",
+                          "stress",
+                          "frustration",
+                          "concern",
+                          "grief",
+                          "embarrassment",
+                          "loneliness",
+                          "fear",
+                          "pride",
+                          "relief",
+                          "anticipation"
+                        ]
+                      },
+                      "memory": {
+                        "type": "string",
+                        "enum": [
+                          "first_meeting",
+                          "meaningful_conversation",
+                          "gift",
+                          "shared_activity",
+                          "act_of_kindness",
+                          "assistance",
+                          "commission",
+                          "promise",
+                          "agreement",
+                          "disagreement",
+                          "apology",
+                          "betrayal",
+                          "discovery",
+                          "danger",
+                          "celebration",
+                          "family_milestone",
+                          "personal_achievement",
+                          "quest_outcome",
+                          "long_absence"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 }
-              }
+              },
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_./-]+$"
             }
           }
-        }
+        },
+        "additionalProperties": false
+      },
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "^[a-z0-9_./-]+$"
       }
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
     }
-  }
+  },
+  "additionalProperties": false
 }

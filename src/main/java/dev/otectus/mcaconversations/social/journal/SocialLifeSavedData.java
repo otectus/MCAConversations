@@ -48,7 +48,6 @@ public final class SocialLifeSavedData extends SavedData {
     public static final int MAX_PLAYERS_JOURNAL = 256;
     public static final int MAX_NOTES_PER_PLAYER = 256;
     public static final int MAX_PENDING_RECOVERY_PER_PLAYER = 128;
-    public static final int MAX_UNLOCK_PLAYERS = 512;
     public static final int MAX_UNLOCK_CHARACTERS_PER_PLAYER = 256;
     public static final int MAX_UNLOCK_TOPICS_PER_CHARACTER = 32;
     public static final int MAX_EXPOSURE_TRACKED = 4096;
@@ -61,14 +60,13 @@ public final class SocialLifeSavedData extends SavedData {
     private final Map<UUID, CorrectionEvent> corrections = new LinkedHashMap<>();
     private final Map<UUID, Map<UUID, SocialIntroductionRecord>> introductions = new LinkedHashMap<>();
     private final FactMentionTracker factMentions = new FactMentionTracker();
-    private final Map<UUID, Map<UUID, DisclosedNpcNote>> disclosedJournals = new LinkedHashMap<>();
+    private final Map<UUID, Map<UUID, DisclosedNpcNote>> disclosedJournals = new LinkedHashMap<>(16, 0.75F, true);
     /**
      * Spillover archive used when hot {@link #disclosedJournals} exceeds {@link #MAX_PLAYERS_JOURNAL}
-     * without a {@link MinecraftServer} attached (unit tests) or as an index of archived players.
+     * in detached snapshots and legacy inline saves.
      * On a live server, spilled journals are persisted to {@link PlayerJournalArchiveSavedData}.
      */
     private final Map<UUID, Map<UUID, DisclosedNpcNote>> archivedJournals = new LinkedHashMap<>();
-    private final java.util.Set<UUID> archivedPlayerIds = new java.util.LinkedHashSet<>();
     private final Map<UUID, Long> lastJournalUpdateDay = new LinkedHashMap<>();
     private final Map<UUID, Long> journalRevisions = new LinkedHashMap<>();
     private final Map<UUID, Integer> journalRecoveryVersion = new LinkedHashMap<>();
@@ -81,7 +79,8 @@ public final class SocialLifeSavedData extends SavedData {
     private final Map<UUID, long[]> loadedExposure = new LinkedHashMap<>();
     private final CulturalClueService culturalClues = new CulturalClueService();
     private final Map<UUID, java.util.Set<String>> dismissedReturns = new LinkedHashMap<>();
-    private transient MinecraftServer attachedServer;
+    private transient java.nio.file.Path archiveDirectory;
+    private final java.util.Set<UUID> pendingDeceasedCheck = new java.util.HashSet<>();
 
     private SocialLifeSavedData() {
     }
@@ -93,7 +92,9 @@ public final class SocialLifeSavedData extends SavedData {
                         (tag, registries) -> load(tag),
                         null),
                 DATA_NAME);
-        data.attachedServer = server;
+        if (data.archiveDirectory == null) {
+            data.attachArchives(server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data"));
+        }
         return data;
     }
 
@@ -239,6 +240,15 @@ public final class SocialLifeSavedData extends SavedData {
         return factMentions;
     }
 
+    /** Records a per-speaker fact mention and marks saved data dirty so cooldowns survive restart. */
+    public void recordFactMention(UUID speakerId, UUID playerId, String factId, long businessDay, int revision) {
+        if (speakerId == null || playerId == null || factId == null || factId.isBlank()) {
+            return;
+        }
+        factMentions.recordMention(speakerId, playerId, factId, businessDay, revision);
+        setDirty();
+    }
+
     public void recordCorrection(CorrectionEvent correction) {
         if (correction == null || correction.correctionId() == null) {
             return;
@@ -263,11 +273,13 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public List<SocialIntroductionRecord> introductionsForPlayer(UUID playerId) {
+        ensureMetadata(playerId);
         Map<UUID, SocialIntroductionRecord> map = playerId == null ? null : introductions.get(playerId);
         return map == null ? List.of() : List.copyOf(map.values());
     }
 
     public void putIntroduction(UUID playerId, SocialIntroductionRecord intro) {
+        ensureMetadata(playerId);
         if (playerId == null || intro == null || intro.introId() == null) {
             return;
         }
@@ -377,60 +389,130 @@ public final class SocialLifeSavedData extends SavedData {
         return victim;
     }
 
-    private Map<UUID, DisclosedNpcNote> loadOrHotJournal(UUID playerId, boolean create) {
-        Map<UUID, DisclosedNpcNote> hot = disclosedJournals.get(playerId);
-        if (hot != null) {
-            return hot;
+    void attachArchives(java.nio.file.Path directory) {
+        // Older saves may contain inline overflow and cold players' metadata in the main
+        // file. Fold each into its own shard once, retaining the original hot working set.
+        Set<UUID> cold = new java.util.LinkedHashSet<>(archivedJournals.keySet());
+        for (var index : List.of(introductions, journalRevisions, journalRecoveryVersion, pendingRecoveryRefs,
+                prunedNoteIds, persistedTopicUnlocks, dismissedReturns, lastJournalUpdateDay)) {
+            cold.addAll(index.keySet());
         }
-        // Check durable overflow archive before creating or returning empty.
-        Map<UUID, DisclosedNpcNote> restored = archivedJournals.remove(playerId);
-        boolean restoredFromShard = false;
-        if (restored == null && attachedServer != null) {
-            PlayerJournalArchiveSavedData shard = PlayerJournalArchiveSavedData.peek(attachedServer, playerId);
-            if (shard != null && !shard.isEmpty()) {
-                restored = new LinkedHashMap<>(shard.notes());
-                lastJournalUpdateDay.putIfAbsent(playerId, shard.lastUpdatedDay());
-                shard.store(Map.of(), 0L);
-                restoredFromShard = true;
+        cold.removeAll(disclosedJournals.keySet());
+        for (var entry : archivedJournals.entrySet()) {
+            UUID id = entry.getKey();
+            var notes = disclosedJournals.computeIfAbsent(id, ignored -> new LinkedHashMap<>());
+            entry.getValue().forEach((actor, note) -> {
+                if (!isNotePruned(id, actor)) notes.putIfAbsent(actor, note);
+            });
+            pendingDeceasedCheck.add(id);
+            setDirty();
+        }
+        archivedJournals.clear();
+        // An affected save can contain a newly created, partial hot record beside an unindexed
+        // legacy file. Preserve newer disclosures and intentional pruning while recovering omissions.
+        for (UUID id : List.copyOf(disclosedJournals.keySet())) {
+            CompoundTag disk = PlayerJournalArchiveSavedData.read(directory, id);
+            if (disk == null) continue;
+            var map = disclosedJournals.get(id);
+            if (disk.contains("metadata", Tag.TAG_COMPOUND)) {
+                var metadata = load(disk.getCompound("metadata"));
+                // A spill may have completed just before a crash, ahead of the main world save.
+                if (metadata.journalRevision(id) <= journalRevision(id)) continue;
+                transferMetadata(id, metadata, true);
+                metadata.transferMetadata(id, this, false);
+                map.clear();
+            }
+            var shard = PlayerJournalArchiveSavedData.load(disk);
+            shard.notes().forEach((actor, note) -> {
+                if (!isNotePruned(id, actor)) map.putIfAbsent(actor, note);
+            });
+            lastJournalUpdateDay.merge(id, shard.lastUpdatedDay(), Math::max);
+            pendingDeceasedCheck.add(id);
+            setDirty();
+        }
+        // Only enable spilling after reconciling existing files. Never replace a shard
+        // with an empty journal merely because the main save has metadata for its owner.
+        archiveDirectory = directory;
+        for (UUID id : cold) {
+            if (!disclosedJournals.containsKey(id)) loadOrHotJournal(id, true);
+            spill(id);
+        }
+        while (disclosedJournals.size() > MAX_PLAYERS_JOURNAL) spill(disclosedJournals.keySet().iterator().next());
+    }
+
+    private void ensureMetadata(UUID playerId) {
+        if (archiveDirectory != null && playerId != null && !disclosedJournals.containsKey(playerId)) {
+            loadOrHotJournal(playerId, true);
+        }
+    }
+
+    private Map<UUID, DisclosedNpcNote> loadOrHotJournal(UUID playerId, boolean create) {
+        var hot = disclosedJournals.get(playerId);
+        if (hot != null) return hot;
+        var restored = archivedJournals.get(playerId);
+        CompoundTag disk = restored == null && archiveDirectory != null
+                ? PlayerJournalArchiveSavedData.read(archiveDirectory, playerId) : null;
+        if (!create && disk == null) return restored;
+        if (disclosedJournals.size() >= MAX_PLAYERS_JOURNAL) {
+            spill(disclosedJournals.keySet().iterator().next());
+        }
+        if (disk != null) {
+            var shard = PlayerJournalArchiveSavedData.load(disk);
+            restored = shard.notes();
+            lastJournalUpdateDay.putIfAbsent(playerId, shard.lastUpdatedDay());
+            if (disk.contains("metadata", Tag.TAG_COMPOUND)) {
+                load(disk.getCompound("metadata")).transferMetadata(playerId, this, false);
             }
         }
-        if (restored == null && !create) {
-            return null;
-        }
-        archivedPlayerIds.remove(playerId);
-        ensureHotPlayerSlot(playerId);
-        Map<UUID, DisclosedNpcNote> map = restored != null ? new LinkedHashMap<>(restored) : new LinkedHashMap<>();
+        var map = restored == null ? new LinkedHashMap<UUID, DisclosedNpcNote>() : new LinkedHashMap<>(restored);
         disclosedJournals.put(playerId, map);
-        if (restored != null || restoredFromShard) {
+        archivedJournals.remove(playerId);
+        if (restored != null) {
+            pendingDeceasedCheck.add(playerId);
             setDirty();
         }
         return map;
     }
 
-    private void ensureHotPlayerSlot(UUID incomingPlayer) {
-        if (disclosedJournals.containsKey(incomingPlayer) || disclosedJournals.size() < MAX_PLAYERS_JOURNAL) {
-            return;
+    private void spill(UUID id) {
+        var notes = disclosedJournals.get(id);
+        if (archiveDirectory == null) {
+            // Detached NBT snapshots have no external storage. Keep the complete inline archive.
+            archivedJournals.put(id, notes);
+        } else {
+            SocialLifeSavedData metadata = new SocialLifeSavedData();
+            transferMetadata(id, metadata, false);
+            PlayerJournalArchiveSavedData.write(archiveDirectory, id, notes,
+                    lastJournalUpdateDay.getOrDefault(id, 0L), metadata.save(new CompoundTag()));
+            // Drop RAM ownership only after the complete replacement is durable.
+            transferMetadata(id, metadata, true);
+            lastJournalUpdateDay.remove(id);
         }
-        Iterator<Map.Entry<UUID, Map<UUID, DisclosedNpcNote>>> it = disclosedJournals.entrySet().iterator();
-        if (it.hasNext()) {
-            Map.Entry<UUID, Map<UUID, DisclosedNpcNote>> oldest = it.next();
-            UUID spilledId = oldest.getKey();
-            Map<UUID, DisclosedNpcNote> spilledNotes = oldest.getValue();
-            it.remove();
-            long updated = lastJournalUpdateDay.getOrDefault(spilledId, 0L);
-            if (attachedServer != null) {
-                PlayerJournalArchiveSavedData.get(attachedServer, spilledId).store(spilledNotes, updated);
-                archivedPlayerIds.add(spilledId);
-            } else {
-                archivedJournals.put(spilledId, new LinkedHashMap<>(spilledNotes));
-                archivedPlayerIds.add(spilledId);
-            }
-            setDirty();
-        }
+        disclosedJournals.remove(id);
+        pendingDeceasedCheck.remove(id);
+        setDirty();
+    }
+
+    // Reuse the main NBT codecs for per-player auxiliary records, including legacy migrations.
+    private void transferMetadata(UUID id, SocialLifeSavedData to, boolean remove) {
+        transfer(id, introductions, to.introductions, remove);
+        transfer(id, journalRevisions, to.journalRevisions, remove);
+        transfer(id, journalRecoveryVersion, to.journalRecoveryVersion, remove);
+        transfer(id, pendingRecoveryRefs, to.pendingRecoveryRefs, remove);
+        transfer(id, prunedNoteIds, to.prunedNoteIds, remove);
+        transfer(id, persistedTopicUnlocks, to.persistedTopicUnlocks, remove);
+        transfer(id, dismissedReturns, to.dismissedReturns, remove);
+    }
+
+    private static <T> void transfer(UUID id, Map<UUID,T> from, Map<UUID,T> to, boolean remove) {
+        if (remove) from.remove(id);
+        else if (from.containsKey(id)) to.putIfAbsent(id, from.get(id));
     }
 
     public boolean isPlayerArchived(UUID playerId) {
-        return playerId != null && (archivedPlayerIds.contains(playerId) || archivedJournals.containsKey(playerId));
+        return playerId != null && (pendingDeceasedCheck.contains(playerId) || !disclosedJournals.containsKey(playerId)
+                && (archivedJournals.containsKey(playerId) || (archiveDirectory != null
+                && java.nio.file.Files.isRegularFile(PlayerJournalArchiveSavedData.path(archiveDirectory, playerId)))));
     }
 
     /** Lazily reconciles deceased flags on a restored player's notes against authoritative MCA state. */
@@ -438,10 +520,13 @@ public final class SocialLifeSavedData extends SavedData {
         if (playerId == null || isDeceased == null) {
             return 0;
         }
-        Map<UUID, DisclosedNpcNote> map = loadOrHotJournal(playerId, false);
-        if (map == null || map.isEmpty()) {
+        Map<UUID, DisclosedNpcNote> peek = loadOrHotJournal(playerId, false);
+        if (peek == null || peek.isEmpty()) {
+            pendingDeceasedCheck.remove(playerId);
             return 0;
         }
+        Map<UUID, DisclosedNpcNote> map = loadOrHotJournal(playerId, true);
+        pendingDeceasedCheck.remove(playerId);
         int updated = 0;
         for (Map.Entry<UUID, DisclosedNpcNote> e : new ArrayList<>(map.entrySet())) {
             DisclosedNpcNote note = e.getValue();
@@ -462,10 +547,12 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public long journalRevision(UUID playerId) {
+        ensureMetadata(playerId);
         return playerId == null ? 0L : journalRevisions.getOrDefault(playerId, 0L);
     }
 
     public long bumpJournalRevision(UUID playerId) {
+        ensureMetadata(playerId);
         if (playerId == null) {
             return 0L;
         }
@@ -475,10 +562,12 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public int journalRecoveryVersion(UUID playerId) {
+        ensureMetadata(playerId);
         return playerId == null ? 0 : journalRecoveryVersion.getOrDefault(playerId, 0);
     }
 
     public void setJournalRecoveryVersion(UUID playerId, int version) {
+        ensureMetadata(playerId);
         if (playerId == null) {
             return;
         }
@@ -490,6 +579,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public java.util.Set<UUID> pendingRecoveryRefs(UUID playerId) {
+        ensureMetadata(playerId);
         if (playerId == null) {
             return java.util.Set.of();
         }
@@ -498,6 +588,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public void addPendingRecoveryRef(UUID playerId, UUID villagerId) {
+        ensureMetadata(playerId);
         if (playerId == null || villagerId == null || isNotePruned(playerId, villagerId)) {
             return;
         }
@@ -508,6 +599,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public boolean removePendingRecoveryRef(UUID playerId, UUID villagerId) {
+        ensureMetadata(playerId);
         if (playerId == null || villagerId == null) {
             return false;
         }
@@ -523,6 +615,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public boolean isNotePruned(UUID playerId, UUID villagerId) {
+        ensureMetadata(playerId);
         if (playerId == null || villagerId == null) {
             return false;
         }
@@ -531,6 +624,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public void markNotePruned(UUID playerId, UUID villagerId) {
+        ensureMetadata(playerId);
         if (playerId == null || villagerId == null) {
             return;
         }
@@ -548,6 +642,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     private void unmarkNotePruned(UUID playerId, UUID villagerId) {
+        ensureMetadata(playerId);
         var set = prunedNoteIds.get(playerId);
         if (set != null && set.remove(villagerId)) {
             if (set.isEmpty()) {
@@ -558,17 +653,11 @@ public final class SocialLifeSavedData extends SavedData {
 
     /** Persists a player+character-scoped topic unlock (idempotent, survives null/unloaded turn-ins). */
     public boolean recordTopicUnlock(UUID playerId, UUID characterId, String topic) {
+        ensureMetadata(playerId);
         if (playerId == null || characterId == null || topic == null || topic.isBlank()) {
             return false;
         }
         String norm = topic.trim().toLowerCase(java.util.Locale.ROOT);
-        if (!persistedTopicUnlocks.containsKey(playerId) && persistedTopicUnlocks.size() >= MAX_UNLOCK_PLAYERS) {
-            Iterator<UUID> it = persistedTopicUnlocks.keySet().iterator();
-            if (it.hasNext()) {
-                it.next();
-                it.remove();
-            }
-        }
         Map<UUID, java.util.Set<String>> byChar =
                 persistedTopicUnlocks.computeIfAbsent(playerId, k -> new LinkedHashMap<>());
         if (!byChar.containsKey(characterId) && byChar.size() >= MAX_UNLOCK_CHARACTERS_PER_PLAYER) {
@@ -590,6 +679,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public boolean hasPersistedTopicUnlock(UUID playerId, UUID characterId, String topic) {
+        ensureMetadata(playerId);
         if (playerId == null || characterId == null || topic == null || topic.isBlank()) {
             return false;
         }
@@ -602,6 +692,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public java.util.Set<String> persistedTopicUnlocksFor(UUID playerId, UUID characterId) {
+        ensureMetadata(playerId);
         if (playerId == null || characterId == null) {
             return java.util.Set.of();
         }
@@ -665,7 +756,8 @@ public final class SocialLifeSavedData extends SavedData {
                 && nextMilestones.size() == existing.milestoneKeys().size()) {
             return false;
         }
-        map.put(villagerId, new DisclosedNpcNote(
+        Map<UUID, DisclosedNpcNote> writable = loadOrHotJournal(playerId, true);
+        writable.put(villagerId, new DisclosedNpcNote(
                 existing.villagerId(), existing.displayName(), existing.knownProfession(),
                 existing.lastKnownSettlement(), existing.disclosedInterests(), existing.disclosedAmbition(),
                 existing.knownFamilyLinks(), existing.relationshipLabelKey(),
@@ -676,6 +768,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public long lastJournalUpdateDay(UUID playerId) {
+        ensureMetadata(playerId);
         return lastJournalUpdateDay.getOrDefault(playerId, 0L);
     }
 
@@ -705,6 +798,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public boolean isReturnCardDismissed(UUID playerId, String cardId) {
+        ensureMetadata(playerId);
         if (playerId == null || cardId == null || cardId.isBlank()) {
             return false;
         }
@@ -713,6 +807,7 @@ public final class SocialLifeSavedData extends SavedData {
     }
 
     public boolean dismissReturnCard(UUID playerId, String cardId) {
+        ensureMetadata(playerId);
         if (playerId == null || cardId == null || cardId.isBlank()) {
             return false;
         }
@@ -816,7 +911,7 @@ public final class SocialLifeSavedData extends SavedData {
                 changed = true;
             }
         }
-        for (Map.Entry<UUID, Map<UUID, DisclosedNpcNote>> pEntry : archivedJournals.entrySet()) {
+        for (Map.Entry<UUID, Map<UUID, DisclosedNpcNote>> pEntry : List.copyOf(archivedJournals.entrySet())) {
             DisclosedNpcNote note = pEntry.getValue().get(villagerId);
             if (note != null && !note.deceased()) {
                 pEntry.getValue().put(villagerId, note.markDeceased());
@@ -850,7 +945,7 @@ public final class SocialLifeSavedData extends SavedData {
                 affected.add(pEntry.getKey());
             }
         }
-        for (Map.Entry<UUID, Map<UUID, DisclosedNpcNote>> pEntry : archivedJournals.entrySet()) {
+        for (Map.Entry<UUID, Map<UUID, DisclosedNpcNote>> pEntry : List.copyOf(archivedJournals.entrySet())) {
             DisclosedNpcNote note = pEntry.getValue().get(villagerId);
             if (note != null && note.deceased()) {
                 pEntry.getValue().put(villagerId, note.markAlive());
@@ -1025,12 +1120,6 @@ public final class SocialLifeSavedData extends SavedData {
             }
         }
         root.put("journal_revisions", revTag);
-
-        ListTag archivedIdsTag = new ListTag();
-        for (UUID id : new java.util.TreeSet<>(archivedPlayerIds)) {
-            archivedIdsTag.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));
-        }
-        root.put("archived_player_ids", archivedIdsTag);
 
         return root;
     }
@@ -1283,15 +1372,7 @@ public final class SocialLifeSavedData extends SavedData {
                 }
             }
         }
-        if (root.contains("archived_player_ids", Tag.TAG_LIST)) {
-            ListTag archivedList = root.getList("archived_player_ids", Tag.TAG_STRING);
-            for (int i = 0; i < archivedList.size(); i++) {
-                try {
-                    data.archivedPlayerIds.add(UUID.fromString(archivedList.getString(i)));
-                } catch (IllegalArgumentException ignored) {
-                }
-            }
-        }
+        // Legacy archived_player_ids was incomplete. Discover cold shards directly by UUID.
         return data;
     }
 }

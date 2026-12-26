@@ -20,9 +20,6 @@ import java.util.UUID;
 public final class RelationshipSavedData extends SavedData {
 
     private static final String DATA_NAME = "mcaconversations_relationships_v2";
-    public static final int MAX_VILLAGERS = 4096;
-    public static final int MAX_PAIRS_PER_VILLAGER = 32;
-
     private final Map<UUID, Map<UUID, RelationshipRecord>> byVillager = new LinkedHashMap<>();
 
     private RelationshipSavedData() {
@@ -53,29 +50,35 @@ public final class RelationshipSavedData extends SavedData {
         if (villagerId == null || playerId == null) {
             return new RelationshipRecord();
         }
-        if (!byVillager.containsKey(villagerId) && byVillager.size() >= MAX_VILLAGERS) {
-            var it = byVillager.keySet().iterator();
-            if (it.hasNext()) {
-                it.next();
-                it.remove();
-            }
-        }
         Map<UUID, RelationshipRecord> pairs = byVillager.computeIfAbsent(villagerId, k -> new LinkedHashMap<>());
         RelationshipRecord existing = pairs.get(playerId);
         if (existing != null) {
             return existing;
         }
-        if (pairs.size() >= MAX_PAIRS_PER_VILLAGER) {
-            var oldestPair = pairs.keySet().iterator();
-            if (oldestPair.hasNext()) {
-                oldestPair.next();
-                oldestPair.remove();
-            }
-        }
         RelationshipRecord created = new RelationshipRecord();
         pairs.put(playerId, created);
         setDirty();
         return created;
+    }
+
+    public java.util.Set<String> recentDialogue(UUID actor, UUID player, long today) {
+        RelationshipRecord pair = peek(actor, player).orElse(null);
+        if (pair == null) return java.util.Set.of();
+        if (pair.expireDialogue(today)) setDirty();
+        return pair.recentDialogue();
+    }
+
+    public boolean claimDialogue(UUID actor, UUID player, String topic, long today, int days) {
+        RelationshipRecord pair = getOrCreate(actor, player);
+        if (!pair.claimDialogue(topic, today, days)) return false;
+        setDirty();
+        return true;
+    }
+
+    public void expireDialogue(long today) {
+        for (var pairs : byVillager.values()) {
+            for (var pair : pairs.values()) if (pair.expireDialogue(today)) setDirty();
+        }
     }
 
     public void markModified() {
@@ -139,7 +142,7 @@ public final class RelationshipSavedData extends SavedData {
         RelationshipSavedData data = new RelationshipSavedData();
         if (root != null && root.contains("villagers", Tag.TAG_LIST)) {
             ListTag villagers = root.getList("villagers", Tag.TAG_COMPOUND);
-            for (int i = 0; i < villagers.size() && data.byVillager.size() < MAX_VILLAGERS; i++) {
+            for (int i = 0; i < villagers.size(); i++) {
                 CompoundTag vTag = villagers.getCompound(i);
                 if (!vTag.hasUUID("villager") || !vTag.contains("pairs", Tag.TAG_LIST)) {
                     continue;
@@ -147,7 +150,7 @@ public final class RelationshipSavedData extends SavedData {
                 UUID villagerId = vTag.getUUID("villager");
                 Map<UUID, RelationshipRecord> pairs = new LinkedHashMap<>();
                 ListTag pairList = vTag.getList("pairs", Tag.TAG_COMPOUND);
-                for (int j = 0; j < pairList.size() && pairs.size() < MAX_PAIRS_PER_VILLAGER; j++) {
+                for (int j = 0; j < pairList.size(); j++) {
                     CompoundTag pTag = pairList.getCompound(j);
                     if (pTag.hasUUID("player") && pTag.contains("record", Tag.TAG_COMPOUND)) {
                         pairs.put(pTag.getUUID("player"), RelationshipRecord.load(pTag.getCompound("record")));

@@ -84,7 +84,8 @@ public final class TownsteadEventIngest {
         try {
             GossipSavedData data = GossipSavedData.get(server);
             long now = server.overworld().getGameTime();
-            if (apply(data.townstead(), signal, now, Switches.current(), new Sink() {
+            long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
+            if (apply(data.townstead(), signal, now, today, Switches.current(), new Sink() {
                 @Override
                 public void resident(TownsteadSignal s, GossipEventType type, String origin,
                                      Map<String, String> attributes) {
@@ -108,15 +109,16 @@ public final class TownsteadEventIngest {
      * The pure half: updates the observations for one signal and hands any news to {@code sink}, each
      * piece once per origin. Returns whether the observations changed.
      */
-    static boolean apply(TownsteadObservations observations, TownsteadSignal signal, long now, Switches switches,
+    /** {@code now} is game time; {@code today} is the world calendar day crisis cooldowns are kept in. */
+    static boolean apply(TownsteadObservations observations, TownsteadSignal signal, long now, long today, Switches switches,
                          Sink sink) {
         return switch (signal.kind()) {
             case TIER_CHANGED -> tier(observations, signal, now, switches, sink);
             case SKILL_LEARNED -> skill(observations, signal, now, switches, sink);
             case SKILL_FORGOTTEN -> forgot(observations, signal);
             case LIFE_STAGE_CHANGED -> stage(observations, signal, now, sink);
-            case CRISIS -> crisis(observations, signal, now, switches, sink);
-            case COLLAPSED -> collapsed(observations, signal, now, sink);
+            case CRISIS -> crisis(observations, signal, now, today, switches, sink);
+            case COLLAPSED -> collapsed(observations, signal, now, today, sink);
             case RECOVERED -> recovered(observations, signal);
             case BUILDING_ESTABLISHED -> building(observations, signal, now, true, sink);
             case BUILDING_REMOVED -> building(observations, signal, now, false, sink);
@@ -220,7 +222,7 @@ public final class TownsteadEventIngest {
      * A survival crisis, read from the payload: {@code townstead:cured} is an all-clear, never news of
      * an emergency. Entering uses the sweep's own hysteresis and cooldown.
      */
-    private static boolean crisis(TownsteadObservations observations, TownsteadSignal signal, long now,
+    private static boolean crisis(TownsteadObservations observations, TownsteadSignal signal, long now, long today,
                                   Switches switches, Sink sink) {
         String kind = signal.get("kind");
         if (kind.isEmpty() || kind.endsWith(":cured")) {
@@ -230,7 +232,6 @@ public final class TownsteadEventIngest {
         if (prior == null || prior.crisis()) {
             return false;
         }
-        long today = now / 24000L;
         int cooldown = switches.crisisCooldownDays();
         boolean cooled = prior.lastCrisisDay() == TownsteadGossipDiff.NEVER || today - prior.lastCrisisDay() >= cooldown;
         boolean told = prior.crisisTold();
@@ -247,13 +248,14 @@ public final class TownsteadEventIngest {
         return true;
     }
 
-    private static boolean collapsed(TownsteadObservations observations, TownsteadSignal signal, long now, Sink sink) {
+    private static boolean collapsed(TownsteadObservations observations, TownsteadSignal signal, long now, long today,
+                                     Sink sink) {
         TownsteadObservations.Resident prior = observations.resident(signal.subject());
         if (prior == null || prior.collapsed()) {
             return false;
         }
         news(observations, signal, GossipEventType.COLLAPSE, now,
-                "collapse:" + signal.subject() + ":" + now / 24000L, Map.of(), sink);
+                "collapse:" + signal.subject() + ":" + today, Map.of(), sink);
         observations.putResident(signal.subject(), new TownsteadObservations.Resident(true, true, true,
                 prior.lastCrisisDay(), prior.profession(), prior.tier(), prior.skills(), prior.stage(), prior.age(),
                 prior.birthdayYear(), now));

@@ -3,6 +3,7 @@ package dev.otectus.mcaconversations.compat.supernatural.native_dialogue;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.otectus.mcaconversations.network.DialogueLimits;
 import dev.otectus.mcaconversations.compat.supernatural.SupernaturalIdentityResolver;
 import dev.otectus.mcaconversations.compat.vampirism.VampirismSnapshot;
 import dev.otectus.mcaconversations.compat.werewolves.WerewolvesSnapshot;
@@ -152,15 +153,23 @@ public record NativeNpcDialoguePack(
     }
 
     public static NativeNpcDialoguePack fromJson(JsonObject root) {
+        for (String field : root.keySet()) {
+            if (!Set.of("npc_type", "role_badge", "nodes").contains(field))
+                throw new IllegalArgumentException("Unexpected root field " + field);
+        }
         String npcType = requireString(root, "npc_type");
         String roleBadgeKey = requireString(root, "role_badge");
         JsonObject nodesObj = root.getAsJsonObject("nodes");
         if (nodesObj == null || nodesObj.isEmpty()) {
             throw new IllegalArgumentException("supernatural dialogue pack '" + npcType + "' defines no nodes");
         }
+        if (!nodesObj.has("root")) throw new IllegalArgumentException("Missing root node in " + npcType);
         Map<String, Node> nodes = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> entry : nodesObj.entrySet()) {
             String nodeId = entry.getKey();
+            DialogueLimits.check("node " + nodeId, nodeId, DialogueLimits.ID);
+            if (nodeId.isBlank()) throw new IllegalArgumentException("Blank node in " + npcType);
+            Set<String> ids = new LinkedHashSet<>();
             JsonObject nObj = entry.getValue().getAsJsonObject();
             boolean allowBack = nObj.has("allow_back") && nObj.get("allow_back").getAsBoolean();
             List<PromptVariant> prompts = new ArrayList<>();
@@ -173,11 +182,17 @@ public record NativeNpcDialoguePack(
                     prompts.add(new PromptVariant(cond, requireString(po, "prompt")));
                 }
             }
+            if (prompts.isEmpty()) throw new IllegalArgumentException(nodeId + " requires prompts");
+            if (nObj.has("choices") && (!nObj.get("choices").isJsonArray()
+                    || nObj.getAsJsonArray("choices").size() > DialogueLimits.CHOICES))
+                throw new IllegalArgumentException(nodeId + ".choices expected an array of at most " + DialogueLimits.CHOICES);
             List<Choice> choices = new ArrayList<>();
             if (nObj.has("choices") && nObj.get("choices").isJsonArray()) {
                 for (JsonElement el : nObj.getAsJsonArray("choices")) {
                     JsonObject co = el.getAsJsonObject();
                     String id = requireString(co, "id");
+                    if (id.equals("__back__") || !ids.add(id))
+                        throw new IllegalArgumentException(nodeId + " reserved or duplicate choice " + id);
                     String label = requireString(co, "label");
                     Conditions cond = co.has("conditions")
                             ? parseConditions(co.getAsJsonObject("conditions"))
@@ -196,6 +211,11 @@ public record NativeNpcDialoguePack(
                             replies.add(new ReplyVariant(rCond, requireString(ro, "reply")));
                         }
                     }
+                    if (!nextNode.isEmpty() && !nodesObj.has(nextNode))
+                        throw new IllegalArgumentException(nodeId + "." + id + " unknown next node " + nextNode);
+                    if (cooldown < 0 || cooldown > Integer.MAX_VALUE)
+                        throw new IllegalArgumentException(nodeId + "." + id + " invalid cooldown_ticks");
+                    DialogueLimits.check(nodeId + "." + id + ".memory", memoryKey, DialogueLimits.KEY);
                     choices.add(new Choice(id, label, cond, cooldown, memoryKey, List.copyOf(replies), nextNode, closeOnSelect));
                 }
             }
@@ -223,7 +243,11 @@ public record NativeNpcDialoguePack(
         if (obj == null || !obj.has(key) || !obj.get(key).isJsonPrimitive()) {
             throw new IllegalArgumentException("missing string '" + key + "'");
         }
-        return obj.get(key).getAsString();
+        String value = obj.get(key).getAsString();
+        if (!obj.getAsJsonPrimitive(key).isString() || !value.matches("[A-Za-z0-9_./:-]+"))
+            throw new IllegalArgumentException("Invalid " + key + " " + value);
+        DialogueLimits.check(key, value, key.equals("id") ? DialogueLimits.ID : DialogueLimits.KEY);
+        return value;
     }
 
     private static Optional<Boolean> optionalBool(JsonObject obj, String key) {

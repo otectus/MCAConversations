@@ -21,11 +21,20 @@ Since `1.8.0` (Forge/NeoForge), friendship bands require **separate in-game days
 **Why can't I reroll a failed dialogue check by closing and reopening the menu?**
 Check rolls are deterministically seeded per villager, player, check ID, arc stage, and half-day time bucket. Come back on a later day or raise your trust, warmth, or hearts first.
 
-**Why do I see cinematic camera framing or a different card style?**
-Since `2.0.0`, new installations default to `dialogueMenuStyle = "CINEMATIC"` (smooth over-the-shoulder speaker framing via `ConversationCameraController`, wall-collision pull-in, and automatic yielding to Townstead RPG screens and `MotionMode.OFF`) alongside `motionMode = "REDUCED"`. Press **`P`** while in any conversation card (or edit `config/mcaconversations-client.toml`) to switch anytime between **`CINEMATIC`**, **`Current`** (`RESPONSIVE`, with speaker portrait), **`Minimal`** (`MINIMAL`, flat panel), or **`Original MCA`** (`MCA_ORIGINAL`), or disable camera framing independently via `[camera] cinematicCameraEnabled = false`.
+**Why do I see cinematic camera framing or a different card style — and how do I switch back if I chose `Original MCA` or `Minimal` by mistake?**
+Since `2.0.0`, new installations default to `dialogueMenuStyle = "CINEMATIC"` alongside `motionMode = "REDUCED"`. You can change or restore your presentation anytime:
+1. **Inside a custom card (`P`):** On `CINEMATIC`, `Current` (`RESPONSIVE`), and `Minimal` dialogue screens, press **`P`** (or click the settings icon) to switch styles, dialogue menu host, motion, emotions, and bubbles in place.
+2. **Client command (no OP required):** Run `/conversations client settings` to open the full `ConversationsClientSettingsScreen` from anywhere (even when `MCA_ORIGINAL` style is active), or `/conversations client menu conversations|townstead` to switch dialogue menu host.
+3. **Mod menu or config file:** Open `Mods -> MCA: Conversations -> Config` from the title or pause menu, or edit `config/mcaconversations-client.toml` (if `numberedResponses = false` was previously set, change it back to `true` alongside `dialogueMenuStyle = "CINEMATIC"`). You can also disable camera movement independently via `[camera] cinematicCameraEnabled = false` or `motionMode = "OFF"`.
+
+**How do I calm down or turn off unsolicited villager greetings and remarks without breaking conversations I start?**
+MCA: Conversations separates server speech admission from client visual display, and none of these block conversations when you walk up and talk to a villager yourself:
+- **Quiet Nights (no OP):** Toggle **Quiet Nights** inside the Social Journal (`J`) to suppress unsolicited nighttime villager initiatives and non-urgent correspondence.
+- **Turn off Chat Mode or passing approach greetings:** Run `/conversations chat off` for yourself, or adjust `[chat] chatModeGreetOnApproach = false`, `[social20] enableSocialInitiative = false`, or `[social] ambientPlayerCooldownTicks` (default `200` ticks / 10s) on the server.
+- **Client visual bubbles vs. chat:** `[signals] spokenLineBubbles` and `attentionBubbles` in `P` settings or `/conversations client settings` control only how lines and overhead markers are drawn on your screen.
 
 **Pressing `J` opens MCA: Quests instead of the Social Journal (or vice versa).**
-Both **MCA: Conversations `2.0.0+`** (`key.mcaconversations.open_journal`) and **MCA: Quests** bind **`J`** by default. Open Options → Controls → Key Binds and rebind whichever shortcut you prefer, or use `/conversations journal` in chat.
+Both **MCA: Conversations `2.0.0+`** (`key.mcaconversations.open_journal`) and **MCA: Quests** bind **`J`** by default. Hovering the Social Journal header plaque shows a keybind conflict hint whenever `J` conflicts with another keybind. Open `Options -> Controls -> Key Binds` to rebind whichever shortcut you prefer, or use `/conversations journal` in chat.
 
 **Why doesn't the Social Journal show relationship scores, personality traits, or hidden hobbies?**
 The Social Journal is intentionally restrained: relationships appear in natural prose (*Acquaintance*, *Friend*, *Trusted Confidant*, *Mentor*) rather than numeric meters, and a villager's card only displays personal interests, hobbies, or ambitions they actually chose to share with you (`SocialJournalService.recordDisclosure`).
@@ -52,8 +61,7 @@ Check these in order:
 `chatModeLocalChat` is an **experimental** proximity-chat option (`false` by default). When enabled, opted-in players' chat messages are cancelled globally and rebroadcast only within `chatModeAddressedRadius` as unsigned system text. Leave it `false` unless you specifically want local proximity chat.
 
 **Why aren't villager gestures or overhead bubbles showing up?**
-- Check your version: gestures and attention bubbles were added in **`1.8.3`** (Forge `1.20.1` and NeoForge `1.21.1`). They are not in Fabric `1.20.1` (`1.2.1`) or Fabric `26.2` (`1.6.4`).
-- On `1.8.3+`, check `[expressions] enabled` and `[attention] enabled` in `config/mcaconversations-common.toml`, and check `villagerGestures` / `attentionBubbles` / `mutedCategories` in `P` settings or `config/mcaconversations-client.toml`. If `motionMode = "OFF"` and `villagerGestures = "FOLLOW_MOTION"`, gestures are disabled.
+- Check `[expressions] enabled` and `[attention] enabled` in `config/mcaconversations-common.toml`, and check `villagerGestures` / `attentionBubbles` / `mutedCategories` in `P` settings, `/conversations client settings`, or `config/mcaconversations-client.toml`. If `motionMode = "OFF"` and `villagerGestures = "FOLLOW_MOTION"`, gestures are disabled.
 - Run `/conversations expressions status`, `/conversations attention inspect` (op), and `/conversations client diagnose` (client) to see exact gate reasons.
 
 **Why aren't villagers waving or clapping back when I use Emotecraft?**
@@ -68,19 +76,27 @@ Check these in order:
 **Startup crashes in Mixin on Forge 1.20.1 with MCA `7.7.0-beta.1`.**
 MCA Reborn `7.7.0-beta.1` ships a broken `forge-mca.refmap.json` upstream and crashes with or without MCA: Conversations. Update MCA Reborn to **`7.7.0-beta.2` or newer** (or use `7.6.20`–`7.6.26`).
 
-**Mod complains about Architectury API or Forge Config API Port.**
+**Mod complains about Architectury API.**
 - **Forge 1.20.1**: Architectury API is only needed if you run **MCA `7.6.x`** (MCA `7.7+` dropped it). MCA: Conversations itself does not use Architectury.
 - **NeoForge 1.21.1**: Architectury is not used.
-- **Fabric (`1.20.1` and `26.2`)**: **Forge Config API Port** is a hard requirement because MCA: Conversations uses its TOML config spec on Fabric. On Fabric `1.20.1`, stick to MCA `7.6.20` + Architectury API (MCA `7.7.0-beta.2` uses `ClassTweaker v1` which Fabric Loader `0.16.14` cannot load).
 
 **Multiplayer kicks me with a protocol mismatch.**
 Client and server must run matching network protocols:
-- Forge `1.20.1` `2.0.4+` & NeoForge `1.21.1` `2.0.4+` → **protocol `10`**
+- Forge `1.20.1` `2.1.2`–`2.1.3` & NeoForge `1.21.1` `2.1.2`–`2.1.3` → **protocol `13`**
+- Forge `1.20.1` `2.1.0`–`2.1.1` & NeoForge `1.21.1` `2.1.0`–`2.1.1` → **protocol `11`**
+- Forge `1.20.1` `2.0.4` & NeoForge `1.21.1` `2.0.4` → **protocol `10`**
 - Forge `1.20.1` `2.0.3` & NeoForge `1.21.1` `2.0.3` → **protocol `8`/`9`**
 - Forge `1.20.1` `2.0.0`–`2.0.2` & NeoForge `1.21.1` `2.0.0`–`2.0.2` → **protocol `7`**
 - Forge `1.20.1` `1.8.3`–`1.8.7` & NeoForge `1.21.1` `1.8.3`–`1.8.7` → **protocol `6`**
-- Fabric `26.2` `1.6.4` → **protocol `3`** (cannot connect to Forge/NeoForge)
-- Fabric `1.20.1` `1.2.1` → **protocol `1`**
+
+**Choosing Talk only ever shows "Retry conversation".**
+Up to `2.1.3` the dialogue menu showed this whenever no choices arrived, even when the villager had simply said they were busy. Update to `2.1.4` or newer, on the server as well in multiplayer. From then on the villager's line stays on screen with **Talk again** and **Close**, and any other reason is written out:
+- **"No answer from the server yet."** The server did not reply. It may be overloaded, or another mod may be handling the villager. A late reply still opens the conversation.
+- **"This villager's menu has no Talk option."** A resource pack or mod replaces MCA's menu without its Talk button. Try without other resource packs.
+- **"The request to talk was not sent."** Another mod intercepts MCA's Talk button.
+- **"The dialogue data for villagers is missing on this server."** A datapack replaces MCA's dialogues. An operator can check with `/conversations talk status`.
+
+If it persists, include the output of `/conversations client diagnose` and, from an operator, `/conversations talk status` in your report.
 
 **A broken custom datapack failed validation on startup.**
 Since `2.0.0`, `[dynamic] firstLoadGracefulFallback = true` (default) quarantines offending external datapacks on initial server startup so the bundled content and remaining valid packs still load cleanly with a clear error log naming the quarantined pack. If you set `firstLoadGracefulFallback = false`, a malformed strict section during **initial server startup** withholds Conversations' own topics until fixed and `/reload` succeeds. Subsequent `/reload` failures always retain the last valid bundle safely, and broken entries in the three cosmetic sections (`conversation_expressions`, `conversation_expression_profiles`, `conversation_attention`) are simply skipped without breaking dialogue.
@@ -91,8 +107,8 @@ Since `2.0.0`, `[dynamic] firstLoadGracefulFallback = true` (default) quarantine
 
 When reporting an issue, please include:
 
-1. **Versions & loader**: Minecraft version, loader (Forge / NeoForge / Fabric), MCA: Conversations version, MCA Reborn version, and any optional mods installed (Heartstead `pueblovivo`, Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Emotecraft, Serene Seasons).
-2. **Client diagnostics** (if UI, speech, gestures, or bubbles are involved): output of `/conversations client diagnose` (and `/conversations client speech-trace on` if reporting a speech/TTS mismatch).
+1. **Versions & loader**: Minecraft version, loader (Forge `1.20.1` / NeoForge `1.21.1`), MCA: Conversations version, MCA Reborn version, and any optional mods installed (Heartstead `pueblovivo`, Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Romantic Expansion, Social Expansion, Vampirism, Werewolves, Emotecraft, Serene Seasons).
+2. **Client diagnostics** (if UI, speech, gestures, or bubbles are involved): output of `/conversations client diagnose` (plus `/conversations client trace on|dump` for Talk ownership / route / screen issues, or `/conversations client speech-trace on` if reporting a speech/TTS mismatch).
 3. **Server/dialogue state** (if a topic, greeting, or chat line misbehaved):
    - `/conversations context snapshot`
    - `/conversations chat debug <message>` or `/conversations chat debug-ask <question> <answer>`

@@ -61,7 +61,7 @@ public abstract class InteractionDialogueMessageMixin {
     @org.spongepowered.asm.mixin.Unique
     private boolean mcaconversations$scoped;
 
-    @Inject(method = "handleServer", at = @At("RETURN"), require = 0)
+    @Inject(method = "handleServer(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("RETURN"), require = 0)
     private void mcaconversations$closePairScope(ServerPlayer player, CallbackInfo ci) {
         if (mcaconversations$scoped) {
             mcaconversations$scoped = false;
@@ -91,18 +91,27 @@ public abstract class InteractionDialogueMessageMixin {
         }
     }
 
-    @Inject(method = "handleServer", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "handleServer(Lnet/minecraft/server/level/ServerPlayer;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$validateSubmission(ServerPlayer player, CallbackInfo ci) {
         if (player != null && villagerUUID != null) {
             net.minecraft.world.entity.Entity entity = player.serverLevel().getEntity(villagerUUID);
             if (entity != null && !MobCompatBridge.mayDialogue(entity, player)) {
                 ci.cancel();
+                dev.otectus.mcaconversations.conversation.TalkOpening.refuse(player, entity);
                 return;
             }
         }
         if (!ConversationGuard.isOurQuestion(question) && !TopicGate.isCatalogStarter(question, answer)) {
             if (NativeGuiIntegration.handleNativeDialogueSubmission(player, villagerUUID, question, answer).enteredMca()) {
                 ci.cancel();
+                return;
+            }
+            net.minecraft.world.entity.Entity asked = player == null || villagerUUID == null
+                    ? null : player.serverLevel().getEntity(villagerUUID);
+            if (!dev.otectus.mcaconversations.compat.mca.McaHandles.isQuestionPending(asked, player, question)
+                    .orElse(Boolean.TRUE)) {
+                // MCA asked something else, or nothing. Its handler refuses the answer, so there is no
+                // reply to route and no conversation to credit.
                 return;
             }
             // MCA's own handleServer runs next ONLY on NOT_DISPATCHED: name the pair for the redirect.

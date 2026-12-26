@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dialogues": {
+  "topics": {
     "socialexp_distant_contact": {
       "domain": "community",
       "schema_version": 1,
@@ -29,7 +29,7 @@
               "attitude": "respectful",
               "end": true,
               "deltas": { "respect": 0.04 },
-              "emotion": "calm"
+              "emotion": "contentment"
             }
           ]
         }
@@ -54,8 +54,8 @@
               "attitude": "respectful",
               "end": true,
               "deltas": { "respect": 0.04, "trust": 0.02 },
-              "emotion": "calm",
-              "memory": "repair_respect"
+              "emotion": "contentment",
+              "memory": "apology"
             }
           ]
         }

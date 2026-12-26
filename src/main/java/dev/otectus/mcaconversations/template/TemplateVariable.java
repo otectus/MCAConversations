@@ -121,7 +121,16 @@ public enum TemplateVariable {
     ROMANTIC_PARTNER_NAME("mcaconversations.fallback.romantic_partner"),
     ROMANTIC_GESTURE_KIND("mcaconversations.fallback.romantic_gesture"),
     SOCIAL_EXP_CHANNEL("mcaconversations.fallback.social_exp_channel"),
-    SOCIAL_EXP_DISCOVERED_FAVORITE("mcaconversations.fallback.social_exp_favorite");
+    SOCIAL_EXP_DISCOVERED_FAVORITE("mcaconversations.fallback.social_exp_favorite"),
+
+    // --- Runecraft / Ecosystem Bridges (2.1.4+). Safe neutral fallbacks when optional mods are absent. ---
+    ECO_RUNIC_DEITY("mcaconversations.fallback.eco_runic_deity"),
+    ECO_RUNIC_RACE("mcaconversations.fallback.eco_runic_race"),
+    ECO_CRAFT_RECOGNITION("mcaconversations.fallback.eco_craft_recognition"),
+    ECO_SKILL_VERBS("mcaconversations.fallback.eco_skill_verbs"),
+    ECO_MARKET_CAUSE("mcaconversations.fallback.eco_market_cause"),
+    ECO_WARFARE_STATUS("mcaconversations.fallback.eco_warfare_status"),
+    ECO_COUNCIL_DEBATE("mcaconversations.fallback.eco_council_debate");
 
     private final String fallbackKey;
 

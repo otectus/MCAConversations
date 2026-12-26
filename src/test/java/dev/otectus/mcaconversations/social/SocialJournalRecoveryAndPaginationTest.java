@@ -546,4 +546,50 @@ class SocialJournalRecoveryAndPaginationTest {
                 "Second load of already-alive villager must affect zero players");
         assertFalse(life.onVillagerRevivedAffected(villagerV).contains(unaffectedPlayer));
     }
+
+    @Test
+    void upgradeCoalescesMobCompatProxyAndCanonicalIdsAndDistinguishesDisabledJournalFromNoContacts() {
+        // 1. MobCompat visible mob UUID and hidden proxy villager UUID resolving to the same canonical character
+        //    must merge into ONE journal contact during 2.0.2/2.0.3 -> 2.1.4 save reconciliation.
+        SocialLifeSavedData life = SocialLifeSavedData.createEmptyForTest();
+        ConversationHistoryStore store = new ConversationHistoryStore();
+        UUID player = UUID.randomUUID();
+        UUID visibleMobUuid = UUID.randomUUID();
+        UUID proxyVillagerUuid = UUID.randomUUID();
+        UUID canonicalCharacterUuid = visibleMobUuid;
+
+        store.getOrCreate(visibleMobUuid).pair(player).touch(2L);
+        store.getOrCreate(proxyVillagerUuid).pair(player).touch(6L);
+
+        int created = SocialJournalService.reconcileFromHistoryStorePure(life, store, player, 10L, id -> {
+            if (id.equals(visibleMobUuid) || id.equals(proxyVillagerUuid)) {
+                return new SocialJournalService.RecoveryMetadata(
+                        canonicalCharacterUuid, "Kira", "guard", Optional.of("Ironwatch"),
+                        "friend", true, false);
+            }
+            return null;
+        });
+        assertEquals(1, created, "MobCompat visible mob and hidden proxy villager must not create duplicate notes");
+        assertEquals(1, life.journalForPlayer(player).size());
+        DisclosedNpcNote merged = life.note(player, canonicalCharacterUuid).orElseThrow();
+        assertEquals(2L, merged.firstMetDay(), "earliest firstMetDay must be preserved across merged proxy history");
+        assertEquals(6L, merged.lastSpokenDay(), "latest lastSpokenDay must be preserved across merged proxy history");
+
+        // 2. SocialJournalScreen empty-state resolver never pretends player has met no one when disabled/unavailable.
+        assertEquals("mcaconversations.journal.disabled_server",
+                dev.otectus.mcaconversations.client.journal.SocialJournalScreen.resolveEmptyMessageKey(
+                        0, false, true, true, false, false, false));
+        assertEquals("mcaconversations.journal.disabled_client",
+                dev.otectus.mcaconversations.client.journal.SocialJournalScreen.resolveEmptyMessageKey(
+                        0, true, false, true, false, false, false));
+        assertEquals("mcaconversations.journal.unavailable",
+                dev.otectus.mcaconversations.client.journal.SocialJournalScreen.resolveEmptyMessageKey(
+                        0, true, true, false, true, true, false));
+        assertEquals("mcaconversations.journal.no_people",
+                dev.otectus.mcaconversations.client.journal.SocialJournalScreen.resolveEmptyMessageKey(
+                        0, true, true, true, false, false, false));
+        assertEquals("mcaconversations.journal.no_matches",
+                dev.otectus.mcaconversations.client.journal.SocialJournalScreen.resolveEmptyMessageKey(
+                        0, true, true, true, false, false, true));
+    }
 }

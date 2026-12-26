@@ -21,41 +21,52 @@ import java.util.Optional;
 public final class ImmersiveCraftingBridge {
 
     private static volatile boolean anyCraftModLoaded = false;
+    private static volatile java.util.Map<String, Class<?>> boundCraftApis = java.util.Map.of();
 
     private ImmersiveCraftingBridge() {
     }
 
     public static List<IntegrationRegistry.Entry> probeAll() {
         List<IntegrationRegistry.Entry> out = new ArrayList<>();
-        anyCraftModLoaded = false;
-        out.add(probeCraftMod("immersive_smithing", "immersive_smithing", "Immersive Smithing",
+        java.util.Map<String, Class<?>> apis = new java.util.LinkedHashMap<>();
+        out.add(probeCraftMod(apis, "immersive_smithing", "immersive_smithing", "Immersive Smithing",
                 "com.otectus.immersivesmithing.api.ImmersiveSmithingAPI",
                 "com.otectus.immersivesmithing.quality.QualityData"));
-        out.add(probeCraftMod("immersive_tanning", "immersive_tanning", "Immersive Tanning",
+        out.add(probeCraftMod(apis, "immersive_tanning", "immersive_tanning", "Immersive Tanning",
                 "com.otectus.immersivetanning.api.ImmersiveTanningAPI",
                 "com.otectus.immersivetanning.leather.LeatherworkData"));
-        out.add(probeCraftMod("immersive_jewelry", "immersive_jewelry", "Immersive Jewelry",
+        out.add(probeCraftMod(apis, "immersive_jewelry", "immersive_jewelry", "Immersive Jewelry",
                 "com.otectus.immersivejewelry.api.ImmersiveJewelryAPI",
                 "com.otectus.immersivejewelry.api.jewelry.JewelryData"));
-        out.add(probeCraftMod("immersive_enchanting", "immersive_enchanting", "Immersive Enchanting",
+        out.add(probeCraftMod(apis, "immersive_enchanting", "immersive_enchanting", "Immersive Enchanting",
                 "com.otectus.immersiveenchanting.api.ImmersiveEnchantingApi"));
-        out.add(probeCraftMod("immersive_brewing", "immersive_brewing", "Immersive Brewing",
+        out.add(probeCraftMod(apis, "immersive_brewing", "immersive_brewing", "Immersive Brewing",
                 "com.otectus.immersivebrewing.api.ImmersiveBrewingAPI",
                 "com.otectus.immersivebrewing.api.BrewingMetadataView"));
-        out.add(probeCraftMod("immersive_wool", "immersive_wool", "Immersive Wool",
+        out.add(probeCraftMod(apis, "immersive_wool", "immersive_wool", "Immersive Wool",
                 "com.otectus.immersivewool.api.ImmersiveWoolAPI",
                 "com.otectus.immersivewool.api.WoolSpunEvent"));
+        boolean foundAny = false;
+        for (IntegrationRegistry.Entry entry : out) {
+            if (entry.status() != IntegrationStatus.ABSENT) {
+                foundAny = true;
+                break;
+            }
+        }
+        boundCraftApis = java.util.Map.copyOf(apis);
+        anyCraftModLoaded = foundAny;
         return List.copyOf(out);
     }
 
     private static IntegrationRegistry.Entry probeCraftMod(
+            java.util.Map<String, Class<?>> apis,
             String id, String modId, String displayName, String... candidates) {
         if (!IntegrationRegistry.isModLoaded(modId)) {
             return new IntegrationRegistry.Entry(id, modId, displayName,
                     IntegrationStatus.ABSENT, "Mod not installed.");
         }
-        anyCraftModLoaded = true;
         Optional<Class<?>> api = IntegrationRegistry.findClass(candidates);
+        api.ifPresent(c -> apis.put(modId, c));
         return api.map(c -> new IntegrationRegistry.Entry(id, modId, displayName,
                         IntegrationStatus.ACTIVE, "Bound craftsmanship API " + c.getSimpleName() + "."))
                 .orElseGet(() -> new IntegrationRegistry.Entry(id, modId, displayName,
@@ -83,11 +94,56 @@ public final class ImmersiveCraftingBridge {
             } catch (Throwable ignored) {
             }
         }
+        Optional<ItemProvenanceRecord> reflective = inspectReflectiveCraftApis(stack);
+        if (reflective.isPresent()) {
+            return reflective;
+        }
         net.minecraft.world.item.component.CustomData customData =
                 stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
         return (customData == null || customData.isEmpty())
                 ? Optional.empty()
                 : inspectTagRich(customData.copyTag());
+    }
+
+    /** Attempts reflective data-component API queries on bound Immersive Crafting mods before CUSTOM_DATA fallback. */
+    private static Optional<ItemProvenanceRecord> inspectReflectiveCraftApis(ItemStack stack) {
+        java.util.Map<String, Class<?>> apis = boundCraftApis;
+        if (apis.isEmpty()) {
+            return Optional.empty();
+        }
+        for (java.util.Map.Entry<String, Class<?>> entry : apis.entrySet()) {
+            try {
+                Class<?> api = entry.getValue();
+                Optional<java.lang.reflect.Method> qualityMethod =
+                        IntegrationRegistry.findStaticMethodByNameAndArity(api, "getQualityName", 1)
+                                .or(() -> IntegrationRegistry.findStaticMethodByNameAndArity(api, "getQualityTier", 1));
+                Optional<java.lang.reflect.Method> makerMethod =
+                        IntegrationRegistry.findStaticMethodByNameAndArity(api, "getMakerName", 1)
+                                .or(() -> IntegrationRegistry.findStaticMethodByNameAndArity(api, "getCrafterName", 1));
+                String quality = "";
+                Optional<String> maker = Optional.empty();
+                if (qualityMethod.isPresent()) {
+                    Object qVal = qualityMethod.get().invoke(null, stack);
+                    if (qVal instanceof Optional<?> opt) qVal = opt.orElse(null);
+                    if (qVal != null && !qVal.toString().isBlank()) quality = qVal.toString().trim();
+                }
+                if (makerMethod.isPresent()) {
+                    Object mVal = makerMethod.get().invoke(null, stack);
+                    if (mVal instanceof Optional<?> opt) mVal = opt.orElse(null);
+                    if (mVal != null && !mVal.toString().isBlank()) maker = Optional.of(mVal.toString().trim());
+                }
+                if (!quality.isBlank() || maker.isPresent()) {
+                    boolean repro = "reproduction".equalsIgnoreCase(quality);
+                    return Optional.of(new ItemProvenanceRecord(
+                            ResourceLocation.fromNamespaceAndPath(entry.getKey(), "craft"),
+                            maker, Optional.empty(), Optional.empty(), Optional.empty(),
+                            repro ? "reproduction" : (quality.isBlank() ? "crafted" : quality),
+                            repro, Optional.empty()));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return Optional.empty();
     }
 
     /** Pure NBT inspector covering all 6 Immersive mods + Lorecraft + reproduction detection. */

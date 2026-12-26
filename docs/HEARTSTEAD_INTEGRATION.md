@@ -1,6 +1,10 @@
 # Heartstead (`pueblovivo`) Integration Reference
 
-> Introduced in **MCA: Conversations `2.0.3`** (`network_protocol = 7`) across **Forge `1.20.1`** and **NeoForge `1.21.1`**. Heartstead remains a **100% optional** dependency compiled with zero static bytecode references (`NoHeartsteadStaticLinkTest`).
+## Tested combinations for Conversations 2.1.4
+
+Heartstead 1.27.2 reached gameplay on Forge with MCA 7.7.7 and on NeoForge with MCA 7.7.36-beta.3 and Patchouli 93. On NeoForge, Heartstead 1.27.2 references `net.conczin.mca.client.model.VillagerEntityModelMCA`, which MCA 7.8.6 no longer provides. This pair fails during client startup. Use matching versions across the whole modpack and back up worlds before changing MCA.
+
+> Introduced in **MCA: Conversations `2.0.3`** and maintained through **`2.1.3`** (`network_protocol = 13`) across **Forge `1.20.1`** and **NeoForge `1.21.1`**. Heartstead remains a **100% optional** dependency compiled with zero static bytecode references (`NoHeartsteadStaticLinkTest`).
 
 ---
 
@@ -14,7 +18,6 @@ Heartstead (CurseForge Project ID **`1819425`**) ships under loader mod ID **`pu
 | **1.20.1 Forge** | `heartstead-1.27.0-forge.jar` | `heartsteadProbeTest` -> **PASS** (`PARTIAL`) | `14 / 15` (`READ_SETTINGS` absent; `Ajustes` added post-1.27.0) | `forge.net.conczin.mca` | `HeartsteadClientMixinProbeTest` **PASS** |
 | **1.21.1 NeoForge** | `heartstead-1.27.2-neoforge.jar` | `heartsteadProbeTest` -> **PASS** (`FULL`) | `15 / 15` server capabilities | `net.conczin.mca` | `HeartsteadClientMixinProbeTest` **PASS** |
 | **1.21.1 NeoForge** | `heartstead-1.27.0-neoforge.jar` | `heartsteadProbeTest` -> **PASS** (`PARTIAL`) | `14 / 15` (`READ_SETTINGS` absent) | `net.conczin.mca` | `HeartsteadClientMixinProbeTest` **PASS** |
-| **Fabric** | `heartstead-1.27.2-fabric.jar` *(1.21.1)* | **No mutually compatible release pair** | — | — | `MCAConversations_Fabric` ships for `1.20.1` (`1.2.1`) and `26.2` (`1.6.4`), whereas Heartstead `1.27.2` ships Fabric `1.21.1` only |
 
 ---
 
@@ -34,7 +37,7 @@ Every overlapping domain has a single authoritative owner to prevent duplicate r
 | **Settlement Tiers, Living Houses & Clans** | **Heartstead** | Read-only awareness into topics, ambitions, village gossip, and settlement rank milestones |
 | **Favors/Quests vs. MCA: Quests** | **Heartstead** owns favors; **MCA: Quests** owns its own quests | `HeartsteadCinematicExtension` routes favor clicks to Heartstead's UI without converting Heartstead favors into duplicate `MCA: Quests` entries; `avoid_mca_quests_overlap` avoids prompt clutter |
 | **RPG Classes, Skills & Troop Orders** | **Heartstead** | Heartstead owns skill-point costs, recruitment, and orders; `BusyState` prevents interrupting villagers on attack/defend orders |
-| **MCA: Activities Coexistence** | **MCA: Activities** when an external activity is active | `BusyState.isInExternalMcaActivity(villager)` suppresses duplicate `HeartsteadActivityAdapters` outings |
+| **External Activity Coexistence** | Active external activity provider | `BusyState` defers duplicate `HeartsteadActivityAdapters` outings when a villager is already engaged in an external activity |
 | **Legal Status & Public Reputation** | **MCA: Crime** / **MCA: Reputation** | Kept separate and preserved intact |
 
 ---
@@ -86,7 +89,7 @@ Every overlapping domain has a single authoritative owner to prevent duplicate r
 | `sweepBatchSize` | `16` | `4`–`64` | Max loaded nearby villagers inspected per staggered 40-tick sweep |
 | `actionCooldownTicks` | `2400` | `200`–`24000` | Per-pair server cooldown between `conversations_heartstead_action` / social mutations |
 | `moodletCooldownTicks` | `2400` | `200`–`24000` | Per-villager cooldown between `conversations_heartstead_moodlet` writebacks |
-| `autonomousFrequencyScale` | `1.0` | `0.0`–`2.0` | Scaling factor for Heartstead-driven social initiatives |
+| `autonomousFrequencyScale` | `1.0` | `0.0`–`2.0` | Scaling factor for Heartstead-driven social initiatives and outing suggestions |
 | `debugLogging` | `false` | `true` / `false` | Verbose integration diagnostics in server logs |
 
 ### Client (`config/mcaconversations-client.toml` -> `[heartstead]`)
@@ -138,7 +141,6 @@ Every overlapping domain has a single authoritative owner to prevent duplicate r
 - **No public Heartstead API or event bus**: Heartstead `1.27.x` currently ships package-private classes (`com.delirium.pueblovivo.*`) with Spanish identifiers (`Rutina`, `Animo`, `Misiones`, `Locales`, `Ajustes`) and no formal event bus or Javadoc contract. Conversations binds all symbols via `MethodHandles` (`HeartsteadBinding`) and uses a bounded 40-tick incremental sweep (`HeartsteadEventIngest`) for state transitions.
 - **Settings availability on `1.27.0`**: `Ajustes` does not exist in Heartstead `1.27.0`; `READ_SETTINGS` cleanly degrades (`PARTIAL`, `14/15` caps) and defaults sub-features safely.
 - **Client `Sheet.CACHE` timing**: Heartstead's rich client info sheet (`Sheet`) populates lazily when requested from client networking (`Sheet.request(entityId)`) rather than pushing automatically on entity load.
-- **Fabric version gap**: Heartstead `1.27.2` ships for Fabric `1.21.1` only, while `MCAConversations_Fabric` ships for `1.20.1` (`1.2.1`) and `26.2` (`1.6.4`).
 - **Requested upstream Heartstead API additions**:
   1. A small read-only public snapshot interface (`VillagerLifeView`, `NeedsView`, `BusinessView`, `QuestView`) under an explicit API package.
   2. Server-side NeoForge/Forge event hooks for completed restaurant meals, favor acceptance/completion, zoo visits, settlement rank-ups, and NPC social arguments so zero-polling ingestion can replace the 40-tick sweep.
@@ -160,7 +162,7 @@ All bytecode isolation, content contracts, config contracts, real-JAR binding pr
    - Run a shared dine-out, pet/zoo, or fishing outing (`HeartsteadActivityAdapters`) and verify completion records one `SHARED_ACTIVITY` memory without duplicating rewards.
 4. **`MCA + Conversations + Townstead`**: Verify Townstead topics, shifts, needs strip, and `overrideTownsteadDialogueGui` remain unchanged.
 5. **`MCA + Conversations + Heartstead + Townstead`**: Verify `AUTO` policy assigns hunger/energy/shift to Townstead and social/fun/comfort/activities to Heartstead without duplicate strip chips, duplicate bubbles, or conflicting poses.
-6. **Complete Ecosystem + Heartstead**: Install alongside `MCA: Quests`, `MCA: Reputation`, `MCA: Crime`, `MCA: Kingdoms`, `MCA: Activities`, `MCA: Mob Compatibility`, and `Shoulder Surfing Reloaded`; verify quests, crime actions, activities yield (`isInExternalMcaActivity`), and camera handoffs coexist cleanly.
+6. **Complete Ecosystem + Heartstead**: Install alongside `MCA: Quests`, `MCA: Reputation`, `MCA: Crime`, `MCA: Kingdoms`, `MCA: Mob Compatibility`, and `Shoulder Surfing Reloaded`; verify quests, crime actions, external activity yields, and camera handoffs coexist cleanly.
 7. **Upgrade on Existing World**: Install Heartstead into an established Conversations world; verify MCA hearts, marriages, `VillagerIdentityRecord` seeds, memories, and ambitions remain intact while `mcaconversations_heartstead_bridge.dat` initializes cleanly.
 8. **Removal from Existing World**: Remove Heartstead from a previously integrated world; confirm world loads without errors, readable past memories remain intact, and Hub hides `conversations.cat.heartstead`.
 9. **Unsupported Heartstead JAR**: Pair with an altered or stripped Heartstead jar (or toggle `heartstead.enabled = false`) and run `/conversations compat heartstead status` & `probe` to confirm safe capability degradation without crashing startup.

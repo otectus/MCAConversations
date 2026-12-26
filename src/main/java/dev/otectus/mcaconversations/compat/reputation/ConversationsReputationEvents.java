@@ -54,13 +54,16 @@ public final class ConversationsReputationEvents {
      * greeting — who mentions it, and whether now is the moment, stay the planner's decisions, and a
      * quiet background change is not news.
      */
-    @SubscribeEvent
-    public void onProfileChanged(ReputationProfileChangedEvent event) {
-        try {
-            ReputationBridge.invalidateStandingCache(event.playerId());
-        } catch (Throwable t) {
-            McaConversations.LOGGER.debug("standing profile change note failed; the memo expires on "
-                    + "its own", t);
+    /** Isolated 0.6.0+ listener so pre-0.6 Reputation builds never fail to load core tier events. */
+    public static final class ProfileEvents {
+        @SubscribeEvent
+        public void onProfileChanged(ReputationProfileChangedEvent event) {
+            try {
+                ReputationBridge.invalidateStandingCache(event.playerId());
+            } catch (Throwable t) {
+                McaConversations.LOGGER.debug("standing profile change note failed; the memo expires on "
+                        + "its own", t);
+            }
         }
     }
 }

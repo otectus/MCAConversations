@@ -66,17 +66,66 @@ class SocialClockAndPerfTest {
         assertEquals(2L, rewound.businessDay());
         assertTrue(rewound.newlyCrossedDayBoundaries().isEmpty());
 
-        // Replaying days 1 and 2 must NOT re-emit day boundaries or pay wages twice.
-        var replayDay1 = SocialClockGovernor.advancePure(data, 24_000L, 24_120L, 1, true, false, Set.of(player));
-        var replayDay2 = SocialClockGovernor.advancePure(data, 48_000L, 48_120L, 1, true, false, Set.of(player));
-        assertTrue(replayDay1.newlyCrossedDayBoundaries().isEmpty());
-        assertTrue(replayDay2.newlyCrossedDayBoundaries().isEmpty());
-        assertEquals(2L, data.monotonicBusinessDay());
+        // Days keep passing from there: each is a new business day, and none is processed twice.
+        for (long day = 1L; day <= 3L; day++) {
+            var next = SocialClockGovernor.advancePure(
+                    data, day * 24_000L, day * 24_000L + 120L, 1, true, false, Set.of(player));
+            assertEquals(2L + day, next.businessDay());
+            assertEquals(List.of(2L + day), next.newlyCrossedDayBoundaries());
+            assertEquals(2L + day, data.calendarDay(day), "stored dates must never lie in the future");
+        }
+    }
 
-        // Reaching raw day 3 advances monotonically to business day 3 once.
-        var forwardDay3 = SocialClockGovernor.advancePure(data, 72_000L, 72_120L, 1, true, false, Set.of(player));
-        assertEquals(3L, forwardDay3.businessDay());
-        assertEquals(List.of(3L), forwardDay3.newlyCrossedDayBoundaries());
+    @Test
+    void settingTimeBackAndForwardAgainDoesNotCountTheSameDaysTwice() {
+        SocialClockSavedData data = SocialClockSavedData.createEmptyForTest();
+        Set<UUID> online = Set.of(UUID.randomUUID());
+        SocialClockGovernor.advancePure(data, 100 * 24_000L, 100L, 1, true, false, online);
+        SocialClockGovernor.advancePure(data, 0L, 120L, 1, true, false, online);
+        assertEquals(100L, data.calendarDay(0L));
+        SocialClockGovernor.advancePure(data, 100 * 24_000L, 140L, 1, true, false, online);
+        assertEquals(100L, data.monotonicBusinessDay());
+        assertEquals(100L, data.calendarDay(100L));
+        assertEquals(0L, data.calendarOffsetDays());
+
+        SocialClockSavedData reloaded = SocialClockSavedData.load(data.save(new CompoundTag()));
+        assertEquals(100L, reloaded.calendarDay(100L), "restored clock must survive a restart");
+    }
+
+    @Test
+    void multiDayJumpAfterCommittedRollbackAdvancesEveryAddedDay() {
+        SocialClockSavedData data = SocialClockSavedData.createEmptyForTest();
+        Set<UUID> online = Set.of(UUID.randomUUID());
+        // Day 50 -> admin runs /time set day (rawDay 0)
+        SocialClockGovernor.advancePure(data, 50 * 24_000L, 100L, 1, true, false, online);
+        SocialClockGovernor.advancePure(data, 1_000L, 120L, 1, true, false, online);
+        assertEquals(50L, data.calendarDay(0L));
+
+        // Players play 3 natural days on the rewound timeline (calendarDays 51..53)
+        for (long rawDay = 1L; rawDay <= 3L; rawDay++) {
+            SocialClockGovernor.advancePure(data, rawDay * 24_000L, 120L + rawDay * 24_000L, 1, true, false, online);
+        }
+        assertEquals(53L, data.monotonicBusinessDay());
+        assertEquals(53L, data.calendarDay(3L));
+
+        // Mid-tick read after /time add 10d (before advancePure runs) must already reflect day 63
+        assertEquals(63L, data.calendarDay(13L));
+
+        // End-of-tick advancePure for /time add 10d must advance all 10 days, not swallow 9 of them
+        var jumped = SocialClockGovernor.advancePure(data, 13 * 24_000L, 500_000L, 1, true, false, online);
+        assertEquals(63L, jumped.businessDay());
+        assertEquals(63L, data.calendarDay(13L));
+    }
+
+    @Test
+    void calendarPassesWhileTheServerIsEmpty() {
+        SocialClockSavedData data = SocialClockSavedData.createEmptyForTest();
+        SocialClockGovernor.advancePure(data, 0L, 0L, 1, true, false, Set.of(UUID.randomUUID()));
+        for (long day = 1L; day <= 10L; day++) {
+            SocialClockGovernor.advancePure(data, day * 24_000L, day * 24_000L, 0, true, false, Set.of());
+        }
+        assertEquals(0L, data.monotonicBusinessDay(), "villager life waits for players");
+        assertEquals(10L, data.calendarDay(10L), "a friend still notices ten days away");
     }
 
     @Test

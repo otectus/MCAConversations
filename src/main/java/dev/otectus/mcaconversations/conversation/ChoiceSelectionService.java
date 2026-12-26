@@ -403,10 +403,16 @@ public final class ChoiceSelectionService {
         try (ContentOperation ignored = ContentOperation.open();
              OfferDispatch.Turn turn = OfferDispatch.openTurn()) {
             ConversationSession session = ConversationSessions.raw(player.getUUID()).orElse(null);
-            if (session == null || !session.claimTopicReturn(revision)) {
+            if (session == null
+                    || (session.villagerId() != null && villagerId != null && !session.villagerId().equals(villagerId))
+                    || !session.claimTopicReturn(revision)) {
                 return;
             }
             Entity villager = villagerId == null ? null : player.serverLevel().getEntity(villagerId);
+            if (villager != null && !dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(villager, player)) {
+                reject(player, revision, ChoiceOutcome.SPEAKER_UNAVAILABLE);
+                return;
+            }
             ConversationDistancePolicy policy = distancePolicy();
             ChoiceOutcome outcome = ChoiceOutcome.of(
                     EngagementPolicy.evaluate(player, villager, policy.continueDistanceSqr()));

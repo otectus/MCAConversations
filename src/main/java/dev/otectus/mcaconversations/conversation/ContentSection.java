@@ -3,7 +3,7 @@ package dev.otectus.mcaconversations.conversation;
 import java.util.List;
 
 /**
- * The fifteen datapack sections this mod owns, with the directory each is read from and the class the
+ * The seventeen datapack sections this mod owns, with the directory each is read from and the class the
  * boundary note inventories it under. One enum so the coordinator, the diagnostics and the inventory
  * test all name the same fifteen things in the same order.
  *
@@ -34,7 +34,8 @@ public enum ContentSection {
     /** 1.8.3: attention signal rules (handoff §7.4). Presentation of availability, skipped when broken. */
     CONVERSATION_ATTENTION("conversation_attention", "AttentionCatalog"),
     /** 2.0.0: declarative multi-turn social dialogues with predicate and cycle validation. */
-    SOCIAL_DIALOGUES("social_dialogues", "SocialDialogueLoader");
+    SOCIAL_DIALOGUES("social_dialogues", "SocialDialogueLoader"),
+    SUPERNATURAL_DIALOGUES("supernatural_dialogues", "NativeNpcDialogueRegistry");
 
     private final String directory;
     private final String listener;
