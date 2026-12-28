@@ -76,6 +76,10 @@ public final class CinematicHudSuppressor {
         giftMode = false;
     }
 
+    public static boolean isCurrentlySuppressing() {
+        return cinematicActive && dev.otectus.mcaconversations.McaConversationsConfig.cinematicHideHud();
+    }
+
     /** Pure decision function, safe for unit tests without Minecraft client state. */
     public static boolean shouldSuppressOverlay(
             String overlayPath, boolean active, boolean hideHudConfig, boolean inGiftMode) {

@@ -266,7 +266,9 @@ public final class ClientSocialSink implements SocialPacketSink {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && dev.otectus.mcaconversations.McaConversationsConfig.socialJournalEnabled()) {
             syncConnectionIdentity(mc.getConnection());
-            mc.setScreen(new SocialJournalScreen(message.initialTab()));
+            if (!UnifiedSocialBridge.tryInterceptJournalOpen(message.initialTab())) {
+                mc.setScreen(new SocialJournalScreen(message.initialTab()));
+            }
         }
     }
 
@@ -309,7 +311,10 @@ public final class ClientSocialSink implements SocialPacketSink {
     public void socialInitiativePrompt(SocialInitiativePromptS2CPacket message) {
         Minecraft mc = Minecraft.getInstance();
         if (mc != null && mc.player != null && !message.promptTranslationKey().isBlank()) {
-            mc.player.displayClientMessage(Component.translatable(message.promptTranslationKey()), true);
+            Component text = Component.translatable(message.promptTranslationKey());
+            if (!UnifiedSocialBridge.tryInterceptInitiativePrompt(text.getString())) {
+                mc.player.displayClientMessage(text, true);
+            }
         }
     }
 

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
+## [2.1.5] - December 28th, 2026
+
+### Added
+
+- **Optional MCA: Unified client bridge (`dev.otectus.mcaconversations.client.UnifiedSocialBridge`):** Additive, zero-protocol-change client hooks enabling cooperative Social Journal routing, initiative prompt forwarding, `CinematicHudSuppressor` state visibility, and validated social action dispatch when MCA: Unified is present. Standalone behavior and `api.v1.*` client-isolation remain unchanged.
+
 ## [2.1.4] - December 25th, 2026
 
 ### Added
