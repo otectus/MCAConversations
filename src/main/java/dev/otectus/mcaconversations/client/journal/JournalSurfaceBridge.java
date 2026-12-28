@@ -40,6 +40,9 @@ public final class JournalSurfaceBridge {
             return;
         }
         requestQuerySync(mc, 0, 0, 0, "", 0, 0);
+        if (dev.otectus.mcaconversations.client.UnifiedSocialBridge.tryInterceptJournalOpen(initialTab)) {
+            return;
+        }
         mc.setScreen(new SocialJournalScreen(initialTab));
     }
 
