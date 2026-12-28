@@ -154,6 +154,39 @@ class AuditRemediationRegressionTest {
                 "drifted constructor arity must cause mixin contract verification to fail");
     }
 
+    @Test
+    void mixinTargetPluginMatchesRealBreedableRelationshipGiftArities() {
+        String mixinName = "dev.otectus.mcaconversations.mixin.BreedableRelationshipMixin";
+
+        // Matches MCA's BreedableRelationship: giveGift(ServerPlayer, Memories)V and
+        // acceptGift(ItemStack, GiftType, ServerPlayer, Memories)V.
+        byte[] valid = buildSyntheticClass(
+                "com/example/FakeBreedableRelationship",
+                List.of(),
+                List.of(new SyntheticMethod("giveGift", "(Ljava/lang/Object;Ljava/lang/Object;)V", false),
+                        new SyntheticMethod("acceptGift",
+                                "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V", false)));
+        assertTrue(MixinTargetPlugin.verifyMixinContract(mixinName, valid),
+                "real 2-arg giveGift and 4-arg acceptGift contract must pass");
+
+        byte[] driftedGiveGift = buildSyntheticClass(
+                "com/example/FakeBreedableRelationship",
+                List.of(),
+                List.of(new SyntheticMethod("giveGift", "(Ljava/lang/Object;Ljava/lang/Object;I)V", false),
+                        new SyntheticMethod("acceptGift",
+                                "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V", false)));
+        assertFalse(MixinTargetPlugin.verifyMixinContract(mixinName, driftedGiveGift),
+                "drifted 3-arg giveGift must be rejected");
+
+        byte[] driftedAcceptGift = buildSyntheticClass(
+                "com/example/FakeBreedableRelationship",
+                List.of(),
+                List.of(new SyntheticMethod("giveGift", "(Ljava/lang/Object;Ljava/lang/Object;)V", false),
+                        new SyntheticMethod("acceptGift", "(Ljava/lang/Object;Ljava/lang/Object;)V", false)));
+        assertFalse(MixinTargetPlugin.verifyMixinContract(mixinName, driftedAcceptGift),
+                "drifted 2-arg acceptGift must be rejected");
+    }
+
     private record SyntheticMethod(String name, String desc, boolean isStatic) {
     }
 

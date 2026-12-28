@@ -210,8 +210,8 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
             case HEARTSTEAD_ANIMATOR_MIXIN ->
                     matchesUniqueArityIfPresent(node, "animate", true, 7, "V");
             case BREEDABLE_REL_MIXIN ->
-                    matchesUniqueArityIfPresent(node, "giveGift", false, 3, "V")
-                            && matchesUniqueArityIfPresent(node, "acceptGift", false, 2, "V");
+                    matchesUniqueArityIfPresent(node, "giveGift", false, 2, "V")
+                            && matchesUniqueArityIfPresent(node, "acceptGift", false, 4, "V");
             case NETWORK_HANDLER_MIXIN ->
                     matchesUniqueArityIfPresent(node, "sendToPlayer", true, 2, "V")
                             && matchesUniqueArityIfPresent(node, "sendToServer", true, 1, "V");
